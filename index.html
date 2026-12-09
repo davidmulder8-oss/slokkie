@@ -684,6 +684,34 @@ h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!importan
 .hs svg.ic{width:14px!important;height:14px!important}
 .hn{background:var(--card2)!important}
 
+/* Vier Kanten */
+.vk{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:300px;margin:12px auto 12px;padding:12px;border-radius:18px;background:radial-gradient(120% 120% at 50% 0%,#1d3a2b 0%,#13251c 75%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 12px 34px rgba(0,0,0,.3)}
+.vcell{position:relative;min-width:0}
+.vk .pc{width:100%!important;height:auto!important;aspect-ratio:5/7;font-size:min(4.4vw,18px)}
+.vk .pc span{font-size:min(4vw,16px)}
+.vk .pc .ci{display:none}
+.vcell.tgt::after{content:"";position:absolute;inset:-3px;border-radius:11px;box-shadow:0 0 0 2px var(--acc);animation:vtgt 1.1s ease-in-out 3;pointer-events:none}
+@keyframes vtgt{50%{box-shadow:0 0 0 5px rgba(242,165,65,.35)}}
+.pc.vok{outline:2px solid #8fd6a8!important;outline-offset:2px}
+.pc.vko{outline:2px solid #e5484d!important;outline-offset:2px}
+.vmid{grid-area:2/2/5/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:4px;min-width:0}
+.vmid .pot .stack{width:30px;height:42px}
+.vmid .pot small{font-size:10px}
+.vwho{display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px;max-width:100%}
+.vwho b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vwho .av{width:24px!important;height:24px!important;font-size:11px!important;flex:0 0 24px}
+.vdots{display:inline-flex;gap:3px;margin-left:2px}
+.vdots i{width:7px;height:7px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(239,233,222,.35)}
+.vdots i.on{background:#8fd6a8;box-shadow:none}
+.vq{margin:0;font-size:14px;font-weight:700;line-height:1.3;color:var(--cream)}
+.vq.ok{color:#8fd6a8}.vq.ko{color:#ff9a9e}
+.vcost{font-size:12px;font-weight:600;color:#ffb3b5}
+.tvk{display:grid;grid-template-columns:repeat(5,26px);grid-template-rows:repeat(5,36px);gap:4px}
+.tvk .tc,.tvk .tflp{width:26px!important;height:36px!important}
+.tvk .tc{font-size:11px!important}
+.tvm{grid-area:2/2/5/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.tvm .tchip{font-size:12px;padding:4px 10px}
+.tvk .tc span{font-size:10px!important}
 /* uitleg met animatie */
 .tut{margin:16px 0 4px}
 .tprog{display:flex;gap:4px;margin-bottom:10px}
@@ -1303,6 +1331,7 @@ const TYPES = {
 const MODES = {
   boer:   {l:'Boer en Boerinnen', d:'Psychologisch drankspel: wie dronk er stiekem? Ontmasker de geheime drinker', e:ic('ace'), cat:'origineel', art:'ace', tone:'#1d1913', tag:'Min. 4 spelers'},
   bus:    {l:'Bussen', d:'Het kaartspel: 4 vragen, de piramide en de bus', e:ic('cards'), cat:'klassiek', art:'cards', tone:'#173326', cover:1},
+  vier:   {l:'Vier Kanten', d:'Een vierkant van kaarten. Fout is één slok per open kaart', e:ic('cards'), cat:'klassiek', art:'cards', tone:'#16263a', tag:'Nieuw'},
   rad:    {l:'Het Rad', d:'De oude klassieker. Het rad draait, wijst iemand aan en die doet de opdracht of drinkt', e:ic('target'), cat:'klassiek', art:'shots', tone:'#33181d', cover:1},
   wof:    {l:'Wel of Niet', d:'Durf jij eerlijk antwoord te geven?', e:ic('fire'), cat:'eerlijk', art:'fire', tone:'#36190f', cover:1},
   dow:    {l:'Doen of Waarheid', d:'Hoe goed durf jij je vrienden écht te leren kennen?', e:ic('question'), cat:'eerlijk', art:'target', tone:'#2a1a30', tag:'Ook spicy', cover:1},
@@ -1533,6 +1562,7 @@ function roundTitle(){
     if(st==='pyr') return ['Rij '+Math.max(1, S.n-4), 'De piramide'];
     return ['De bus', S.bus && S.bus.driver ? nm(S.bus.driver)+' moet erin' : ''];
   }
+  if(S.mode==='vier') return r.k===0 && S.vk ? ['Vierkant '+S.vk.sq, 'Vier Kanten'] : null;
   const lab = (TYPES[r.type] || MINI[r.type] || {}).l || (MODES[S.mode] || {}).l || '';
   const word = S.mode==='wof' ? 'Vraag' : S.mode==='dow' ? 'Beurt' : 'Ronde';
   return [word+' '+S.n, S.mode==='dow' && r.who ? nm(r.who) : lab];
@@ -1784,6 +1814,7 @@ function hostStart(){
   S.n = 0; S.r = null; S.res = null; S.bus = null; S.last = null;
   S.hist = []; S.cm = null; resetCur(); S.gid = rid(4); S.score = {}; S.pen = {}; S.boerIdx = Math.floor(Math.random()*Math.max(1, S.players.length)) - 1; S.tstreak = {}; S.dowIdx = Math.floor(Math.random()*Math.max(1, S.players.length)) - 1;
   if(S.mode==='bus') busStart();
+  else if(S.mode==='vier') vierStart();
   else { S.total = S.mode==='wof' ? Math.min(S.set.rounds, MV.welOfNiet.length || 20) : S.set.rounds; nextRound(); }
 }
 
@@ -1855,6 +1886,7 @@ function onAnswer(id, m){
   if(r.type==='boer'){ boerAnswer(id, m, r); return; }
   if(MINI[r.type] || r.type==='wof'){ miniAnswer(id, m, r); return; }
   if(r.type==='ride'){ if((id===S.bus.driver || id===myId)) rideAct(m.v); return; }
+  if(r.type==='vk'){ vkAct(id, m.v); return; }
   if(!r.ids || !r.ids.includes(id) || r.ans[id]) return;
   if(r.type==='tap'){
     const at = Math.min(Number(m.at)||Date.now(), Date.now());
@@ -2262,7 +2294,7 @@ function miniResult(r, res, D, G, on){
 
 /* ronde opnieuw: slokken, uitdelingen en punten van deze ronde terugdraaien */
 function restartRound(){
-  if(!S.r || S.mode==='bus' || !['play','result'].includes(S.phase)) return;
+  if(!S.r || S.mode==='bus' || S.mode==='vier' || !['play','result'].includes(S.phase)) return;
   const back = (map, f) => Object.entries(map||{}).forEach(([id,n]) => { const p = P(id); if(p) f(p, id, n); });
   back(S.cur, (p,id,n) => p.drunk = Math.max(0, p.drunk - n));
   back(S.curG, (p,id,n) => p.given = Math.max(0, p.given - n));
@@ -2463,6 +2495,103 @@ function schatResult(r, res, D, G, on){
   res.note = rows.length ? nm(res.rows[0].id)+' zat het dichtst bij.' : 'Niemand heeft geschat.';
 }
 const fmtNum = n => Number(n).toLocaleString('nl-NL');
+
+/* ---------- Vier Kanten ---------- */
+// 16 kaarten in een vierkant van 5 bij 5: plek 0 is linksboven, daarna met de klok mee
+const VK_POS = [[0,0],[0,1],[0,2],[0,3],[0,4],[1,4],[2,4],[3,4],[4,4],[4,3],[4,2],[4,1],[4,0],[3,0],[2,0],[1,0]];
+const VK_CORNERS = [0,4,8,12];
+// per zijde: eerst de twee kaarten naast een hoek (hoger of lager dan die hoek), als laatste de middelste (binnen of buiten de twee ernaast)
+const VK_TURNS = [[1,'hl',[0]],[3,'hl',[4]],[2,'bb',[1,3]],[5,'hl',[4]],[7,'hl',[8]],[6,'bb',[5,7]],[9,'hl',[8]],[11,'hl',[12]],[10,'bb',[9,11]],[13,'hl',[12]],[15,'hl',[0]],[14,'bb',[13,15]]];
+const vkSquares = () => Math.max(1, Math.min(3, +((S.set && S.set.vk) || 1)));
+function vierStart(){
+  S.vk = {sq:0, turn:-1, deck:[], cards:[], open:[], cur:null, streak:0};
+  S.total = 12 * vkSquares();
+  vkTurn();
+}
+function vkSquare(){
+  const V = S.vk;
+  V.sq++; V.deck = newDeck(1);
+  V.cards = []; while(V.cards.length<16){ const c = V.deck.pop(); if(!V.cards.includes(c)) V.cards.push(c); }
+  V.open = V.cards.map((c, i) => VK_CORNERS.includes(i));
+}
+function vkNextPlayer(){
+  const list = S.players; if(!list.length) return myId;
+  let i = S.vk.turn;
+  for(let k=0;k<list.length;k++){ i = (i+1) % list.length; if(list[i].on){ S.vk.turn = i; return list[i].id; } }
+  S.vk.turn = 0; return list[0].id;
+}
+const vkOpenCount = () => S.vk.open.filter(Boolean).length;
+function vkTurn(){
+  if(S.n >= S.total){ goEnd(); return; }
+  S.n++;
+  const k = (S.n - 1) % 12;
+  if(k===0) vkSquare();
+  // je blijft aan de beurt tot je twee kaarten achter elkaar goed hebt, dan gaat de pot naar de volgende
+  const V = S.vk, cp = V.cur && P(V.cur);
+  if(!(cp && cp.on && V.streak < 2)){ V.cur = vkNextPlayer(); V.streak = 0; }
+  const [pos, kind, ref] = VK_TURNS[k], who = V.cur, t0 = Date.now();
+  S.r = {type:'vk', t0, k, pos, kind, ref, who, st:'guess', streak:V.streak, ids:active().map(p => p.id)};
+  S.res = null; S.phase = 'play';
+  bucket(`Kaart ${k+1} · ${nm(who)}`, vkQuestion(S.r));
+  push();
+}
+function vkQuestion(r){
+  const V = S.vk, a = cardName(V.cards[r.ref[0]]);
+  return r.kind==='hl' ? `Hoger of lager dan ${a}?` : `Binnen of buiten ${a} en ${cardName(V.cards[r.ref[1]])}?`;
+}
+function vkAct(id, v){
+  const r = S.r, V = S.vk; if(!r || r.type!=='vk' || r.st!=='guess') return;
+  if(id!==r.who && id!==myId) return;
+  const ok1 = r.kind==='hl' ? ['hoger','lager'] : ['binnen','buiten']; if(!ok1.includes(v)) return;
+  const x = cv(V.cards[r.pos]);
+  let ok;
+  if(r.kind==='hl'){ const p = cv(V.cards[r.ref[0]]); ok = v==='hoger' ? x>p : x<p; }
+  else { const a = cv(V.cards[r.ref[0]]), b = cv(V.cards[r.ref[1]]), lo = Math.min(a,b), hi = Math.max(a,b); ok = v==='binnen' ? (x>lo && x<hi) : (x<lo || x>hi); }
+  V.open[r.pos] = true;
+  r.v = v; r.ok = ok; r.st = 'shown';
+  V.streak = ok ? V.streak + 1 : 0; r.streak = V.streak;
+  if(V.streak >= 2){ const L = S.players; r.pass = null; for(let j=1;j<=L.length;j++){ const p = L[(V.turn + j) % L.length]; if(p && p.on){ r.pass = p.id; break; } } }
+  if(!ok){
+    const open = vkOpenCount(), want = sip(open), n = addSips(r.who, want);
+    r.fail = {open, n, capped:n<want};
+    if(S.cm) S.cm.note = `${nm(r.who)} fout bij ${cardName(V.cards[r.pos])}: ${n} ${sl(n)}`;
+  } else if(S.cm) S.cm.note = `${nm(r.who)} goed bij ${cardName(V.cards[r.pos])}`;
+  push();
+}
+function viewVk(r){
+  const V = S.vk; if(!V || !V.cards.length) return '';
+  const isMe = r.who===myId, host = role==='host';
+  let h = `<div class="rhead"><span class="pill">${ic('cards')} Vier Kanten</span><span class="pill">${vkSquares()>1 ? 'Vierkant '+V.sq+' · ' : ''}Kaart ${r.k+1}/12</span></div>`;
+  const cells = VK_POS.map(([row, col], i) => {
+    const open = V.open[i], tgt = i===r.pos, ref = r.ref.includes(i);
+    const cls = (tgt && r.st==='shown' ? (r.ok ? 'vok' : 'vko') : '') + (ref && r.st==='guess' ? ' hl' : '');
+    const corner = VK_CORNERS.includes(i);
+    const dl = open ? (corner ? `pot:vc${S.gid}${V.sq}-${i}` : `self:vf${S.gid}${V.sq}-${i}`) : `pot:vd${S.gid}${V.sq}-${i}`;
+    const card = cardHtml(open ? V.cards[i] : null, cls, '', dl);
+    return `<div class="vcell ${tgt && r.st==='guess' ? 'tgt' : ''}" style="grid-area:${row+1}/${col+1}">${card}</div>`;
+  }).join('');
+  const nextCost = sip(vkOpenCount() + (r.st==='guess' ? 1 : 0));
+  const dots = n => `<span class="vdots">${[0,1].map(i => `<i class="${i<n ? 'on' : ''}"></i>`).join('')}</span>`;
+  let mid = `${potHtml(V.deck.length)}<div class="vwho">${av(r.who)}<b>${isMe ? 'Jij' : esc(nm(r.who))}</b>${dots(r.st==='shown' ? Math.min(2, r.streak) : r.streak)}</div>`;
+  if(r.st==='guess') mid += `<p class="vq">${vkQuestion(r)}</p><small class="vcost">Fout kost nu ${nextCost} ${sl(nextCost)}</small>`;
+  else mid += `<p class="vq ${r.ok ? 'ok' : 'ko'}">${r.ok ? 'Goed geraden' : 'Fout geraden'}</p>`;
+  const passTxt = r.st==='shown' ? (r.streak>=2 ? (r.pass ? `Twee goed: de pot gaat naar ${r.pass===myId ? 'jou' : esc(nm(r.pass))}` : 'Twee goed achter elkaar') : r.ok ? (isMe ? 'Nog één goed en je geeft de pot door' : 'Nog één goed en de pot gaat door') : (isMe ? 'Je blijft aan de beurt' : esc(nm(r.who))+' blijft aan de beurt')) : '';
+  h += `<div class="vk">${cells}<div class="vmid">${mid}</div></div>`;
+  if(r.st==='guess'){
+    if(isMe || host){
+      if(!isMe) h += `<p class="sub center">Als host kun je kiezen namens ${esc(nm(r.who))}.</p>`;
+      const o = r.kind==='hl' ? [['hoger', ic('up')+' Hoger', 'o-org'], ['lager', ic('down')+' Lager', 'o-blue']] : [['binnen', 'Binnen', 'o-org'], ['buiten', 'Buiten', 'o-blue']];
+      h += `<div class="two" style="grid-template-columns:1fr 1fr">${o.map(([v, l, c]) => `<button class="bigopt ${c}" data-a="ans" data-v="${v}">${l}</button>`).join('')}</div>`;
+      h += `<p class="sub center">${r.kind==='hl' ? 'Gelijk is fout.' : 'Binnen is ertussenin. Gelijk aan een van de twee is fout.'}</p>`;
+    } else h += waitBox(`${esc(nm(r.who))} is aan de beurt`, vkQuestion(r));
+  } else if(!r.ok){
+    const f = r.fail;
+    h += `<div class="me red"><div class="row"><div class="big">${f.n}</div><div><b>${isMe ? sl(f.n)+' drinken' : esc(nm(r.who))+' drinkt'}</b><small>${f.capped ? DRV+' Rustig aan: maximum bereikt. ' : ''}Er liggen ${f.open} kaarten open, dus ${f.open} ${sl(f.open)}. ${passTxt}.</small></div></div></div>`;
+  } else {
+    h += `<div class="me green"><div class="row"><div class="big">${ic('check')}</div><div><b>${isMe ? 'Goed geraden' : esc(nm(r.who))+' raadt goed'}</b><small>${r.v==='hoger' || r.v==='lager' ? (r.v==='hoger' ? 'Hoger' : 'Lager') : (r.v==='binnen' ? 'Binnen' : 'Buiten')}: ${cardName(V.cards[r.pos])}. ${passTxt}.</small></div></div></div>`;
+  }
+  return h;
+}
 
 /* ---------- Bussen ---------- */
 const ROWSTART = [0,5,9,12,14];
@@ -2729,7 +2858,7 @@ function fxState(){
       if(S.phase==='play'){
         sfx('round');
         const rid = (S.r ? S.r.t0 : 0)+'|'+S.n+'|'+(S.bus ? S.bus.stage : '');
-        if(rid!==FX.rid){ const [b, sm] = roundTitle(); fxRound(b, sm); }
+        if(rid!==FX.rid){ const rt = roundTitle(); if(rt) fxRound(rt[0], rt[1]); }
       }
       if(S.phase==='result' && S.res && S.res.type!=='pyr' && !S.res.drinks.some(d => d.id===myId && d.n>0)){ const w = S.res.revealAt ? Math.max(0, S.res.revealAt - hnow()) + 400 : 0; setTimeout(() => { sfx('safe'); fxSafe('Veilig'); }, w); }
       if(S.phase==='sum' && !((S.cur||{})[myId])){ sfx('safe'); fxSafe('Niks drinken'); confetti(16); }
@@ -2738,6 +2867,8 @@ function fxState(){
     FX.k = k;
   }
   if(S.phase==='play') FX.rid = (S.r ? S.r.t0 : 0)+'|'+S.n+'|'+(S.bus ? S.bus.stage : '');
+  const vks = S.phase==='play' && S.r && S.r.type==='vk' && S.r.st==='shown' ? S.r.t0 : 0;
+  if(vks && vks!==FX.vks && S.r.ok && S.r.who===myId){ sfx('safe'); setTimeout(() => fxSafe('Goed geraden'), 450); } FX.vks = vks;
   const rw = S.phase==='play' && S.bus && S.bus.ride && S.bus.ride.st==='win' ? 'w'+S.bus.ride.tries : '';
   if(rw && rw!==FX.rw){ sfx('win'); fxBus(); } FX.rw = rw;
   const fl = S.bus ? S.bus.flip : 0; if(FX.fl!=null && fl>FX.fl) sfx('flip'); FX.fl = fl;
@@ -2907,6 +3038,7 @@ function viewTop(){
   if(S.phase==='lobby') rd = 'Lobby';
   else if(S.phase==='end') rd = 'Eindstand';
   else if(S.mode==='bus'){ const st = S.bus && S.bus.stage; rd = st==='guess' ? `Ronde ${S.n}/4` : st==='pyr' ? 'Piramide' : 'De bus'; }
+  else if(S.mode==='vier') rd = `Kaart ${S.n}/${S.total}`;
   else rd = `${S.mode==='wof' ? 'Vraag' : S.mode==='dow' ? 'Beurt' : 'Ronde'} ${S.n}/${S.total}`;
   return `<div class="in topin">
     <button class="codechip" data-a="codeTap" aria-label="Spelcode ${S.code}"><i class="net ${netOk?'ok':''}"></i><span class="disp">${S.code}</span></button>
@@ -3031,7 +3163,8 @@ function viewLobby(){
     h += `<h3>Spelvorm</h3>` + catalog(S.mode) + `<h3>${MODES[S.mode].l}: instellingen</h3>` + (RULES[S.mode] ? `<button class="rulesbtn" data-a="rules" data-v="${S.mode}">${ic('info')} Hoe werkt ${MODES[S.mode].l}?</button>` : '');
     if(S.mode==='boer') h += boerLobby();
     if(S.mode==='dow') h += dowLobby(true) + `<p class="hint">Wie twee keer achter elkaar waarheid kiest, moet daarna doen. Overslaan kost 1 tot 12 slokken, afhankelijk van hoe pittig de vraag is, plus een strafpunt.</p>`;
-    if(S.mode!=='bus') h += `<h3>${S.mode==='wof' ? 'Aantal vragen' : S.mode==='dow' ? 'Aantal beurten' : 'Aantal rondes'}</h3><div class="seg">${[10,15,20,30].map(n => `<button class="${s.rounds===n?'on':''}" data-a="set" data-k="rounds" data-v="${n}">${n}</button>`).join('')}</div>`;
+    if(S.mode==='vier') h += `<h3>Aantal vierkanten</h3><div class="seg">${[1,2,3].map(n => `<button class="${vkSquares()===n?'on':''}" data-a="set" data-k="vk" data-v="${n}">${n}</button>`).join('')}</div><p class="hint">Elk vierkant heeft 12 kaarten om te raden. Naast een hoek raad je hoger of lager, de middelste kaart van een zijde is binnen of buiten. Je blijft aan de beurt tot je er twee achter elkaar goed hebt. Fout: ${sip(1)===1 ? 'één slok' : sip(1)+' slokken'} per open kaart.</p>`;
+    if(S.mode!=='bus' && S.mode!=='vier') h += `<h3>${S.mode==='wof' ? 'Aantal vragen' : S.mode==='dow' ? 'Aantal beurten' : 'Aantal rondes'}</h3><div class="seg">${[10,15,20,30].map(n => `<button class="${s.rounds===n?'on':''}" data-a="set" data-k="rounds" data-v="${n}">${n}</button>`).join('')}</div>`;
     h += `<h3>Intensiteit</h3><div class="seg">${[['rustig','Rustig'],['normal','Normaal'],['pittig','Pittig']].map(([k,l]) => `<button class="${s.intensity===k?'on':''}" data-a="set" data-k="intensity" data-v="${k}">${l}</button>`).join('')}</div>
       <p class="hint">${s.intensity==='rustig' ? 'Alle slokken gehalveerd, minimaal 1.' : s.intensity==='pittig' ? 'Overal 1 slok extra.' : 'De standaard slokken.'}</p>`;
     if(S.mode==='mini') h += `<h3>Minigames</h3>${Object.keys(MINI).map(k => `<button class="tog ${(s.mini||{})[k]?'on':''}" data-a="set" data-k="mini" data-v="${k}"><span>${MINI[k].e} ${MINI[k].l}<small>${MINI[k].d}</small></span><i class="sw"></i></button>`).join('')}<p class="hint">Bij elke minigame drinkt de verliezer. Bij een gelijke uitslag drinken alle verliezers.</p>`;
@@ -3049,7 +3182,7 @@ function viewLobby(){
     if(RULES[S.mode]) h += `<button class="rulesbtn" data-a="rules" data-v="${S.mode}">${ic('info')} Hoe werkt ${MODES[S.mode].l}?</button>`;
     h += `<h3>Instellingen</h3><div class="summary">
       Spelvorm: <b>${M.l}${S.mode==='dow' ? (s.dow==='spicy' ? ' · Spicy' : ' · Normaal') : ''}</b><br>
-      ${S.mode!=='bus' ? `Rondes: <b>${s.rounds}</b><br>` : ''}
+      ${S.mode==='vier' ? `Vierkanten: <b>${vkSquares()}</b><br>` : S.mode!=='bus' ? `Rondes: <b>${s.rounds}</b><br>` : ''}
       Intensiteit: <b>${{rustig:'Rustig',normal:'Normaal',pittig:'Pittig'}[s.intensity]}</b>
     </div>
     <div class="waitbox"><div class="spinner"></div><b>Wachten op de host</b><span>Het spel begint zodra de host op Start tikt.</span></div>
@@ -3094,6 +3227,7 @@ function viewPlay(){
   const r = S.r; if(!r) return '';
   if(r.type==='pyr') return viewPyr();
   if(r.type==='ride') return viewRide();
+  if(r.type==='vk') return viewVk(r);
   if(r.type==='rad') return viewRad(r);
   if(r.type==='bq') return viewBusQ(r);
   if(r.type==='dow') return viewDow(r);
@@ -3315,7 +3449,7 @@ function viewEnd(){
   if(rows.length>1){ const low = rows[rows.length-1]; aw.push([ic('check'),'Heilig boontje', esc(low.name), low.drunk+' '+sl(low.drunk)]); }
   let heavy = null;
   hist.forEach(e => { const t = Object.values(e.d||{}).reduce((a,b) => a+b, 0); if(!heavy || t>heavy.t) heavy = {e, t}; });
-  if(heavy && heavy.t) aw.push([ic('skull'),'Zwaarste ronde', esc(heavy.e.label), heavy.t+' '+sl(heavy.t)+(S.mode==='bus' ? '' : ' · ronde '+heavy.e.n)]);
+  if(heavy && heavy.t) aw.push([ic('skull'),'Zwaarste ronde', esc(heavy.e.label), heavy.t+' '+sl(heavy.t)+(S.mode==='bus' || S.mode==='vier' ? '' : ' · ronde '+heavy.e.n)]);
   aw.push([ic('beer'),'Totaal', total+' '+sl(total), hist.length+' '+(hist.length===1?'ronde':'rondes')+' gespeeld']);
   h += `<div class="awards">${aw.map(a => `<div class="award"><span class="ae">${a[0]}</span><small>${a[1]}</small><b>${a[2]}</b><span class="as">${a[3]}</span></div>`).join('')}</div>`;
   if(S.mode==='bus' && S.bus && S.bus.ride){
@@ -3585,6 +3719,13 @@ const RULES = {
     verlies: ['Fout geraden in ronde 1 tot 4: je drinkt het rondenummer.', 'In de bus: fout bij kaart 1 tot 5 kost zoveel slokken als die kaart, en je begint opnieuw.', 'Uitgedeelde slokken drink je natuurlijk ook.'],
     kort: ['Vier vragen over je eigen kaarten', 'Goed: uitdelen, fout: drinken', 'Piramide: leg je kaarten en deel uit', 'Meeste kaarten over: de bus in']
   },
+  vier: {
+    doel: 'Draai de kaarten van het vierkant goed om en voorkom dat je een fout maakt. Hoe meer kaarten er open liggen, hoe groter de straf.',
+    nodig: ['2 of meer spelers, ieder met een eigen telefoon', 'Eén kaartspel: de app legt de kaarten'],
+    hoe: ['De app legt 16 kaarten in een vierkant. Op iedere hoek ligt één open kaart, langs iedere zijde liggen drie dichte kaarten.', 'Om de beurt draai je kaarten om, zijde voor zijde met de klok mee.', 'Je blijft aan de beurt tot je twee kaarten achter elkaar goed hebt. Dan geef je de pot door aan de volgende speler.', 'Een kaart naast een hoek: raad hoger of lager dan die hoek. Gelijk is fout.', 'De middelste kaart van een zijde draai je altijd als laatste om. Raad of hij binnen of buiten de twee kaarten ernaast valt. Gelijk aan een van de twee is fout.', 'De host kan namens een speler kiezen.'],
+    verlies: ['Fout geraden: je neemt één slok voor iedere kaart die op dat moment open ligt. De kaart die je net omdraaide telt mee.', 'Na een fout begint je telling opnieuw en ga je zelf verder.', 'Let op: hoe meer kaarten er open liggen, hoe groter de straf bij een fout.'],
+    kort: ['Speel met een vierkant van kaarten', 'Twee achter elkaar goed: pot naar de volgende', 'Naast een hoek: hoger of lager. In het midden: binnen of buiten', 'Fout: één slok per open kaart']
+  },
   rad: {
     doel: 'Het rad kiest steeds iemand die een opdracht krijgt. Doe de opdracht en deel uit, of weiger en drink.',
     nodig: ['2 of meer spelers, ieder met een eigen telefoon'],
@@ -3655,6 +3796,18 @@ const TUTS = {
     ['De bus', 'Wie de meeste kaarten overhoudt, moet de bus in: zes kaarten, telkens hoger of lager. Fout is drinken en opnieuw beginnen.',
       `<div class="trow tbus">${cardHtml('D5','tc')}${tFlip('C9', .8)}${tFlip('H11', 1.8)}${tFlip('S11', 2.8, 'tbad')}${tBack()}${tBack()}</div><div class="trow">${tChip(ic('up')+' Hoger','',.6)}${tChip(ic('up')+' Hoger','',1.6)}${tChip(ic('up')+' Hoger, maar gelijk','red',2.6)}</div>${tChip('Fout: drinken en opnieuw','red',3.4)}`]
   ],
+  vier: [
+    ['Het vierkant', 'De app legt 16 kaarten in een vierkant. Op iedere hoek ligt een open kaart, langs iedere zijde liggen drie dichte kaarten.',
+      tVk(['S7','','','','H12','','','','D3','','','','C10','','',''], [0,4,8,12], .3)],
+    ['Naast een hoek: hoger of lager', 'Om de beurt draai je een kaart om. Ligt hij naast een hoek, dan raad je hoger of lager dan die hoek. Gelijk is fout.',
+      `<div class="trow">${cardHtml('S7','tc tglow')}${tFlip('H10', 1.4)}${tBack()}${tBack()}${cardHtml('H12','tc')}</div><div class="trow">${tChip(ic('up')+' Hoger dan 7','',.7)}${tChip('10: goed','',2)}</div>`],
+    ['De middelste als laatste', 'De middelste kaart van een zijde komt altijd als laatste. Raad of hij binnen of buiten de twee kaarten ernaast valt.',
+      `<div class="trow">${cardHtml('S7','tc')}${cardHtml('H10','tc tglow')}${tFlip('D6', 1.6)}${cardHtml('C4','tc tglow')}${cardHtml('H12','tc')}</div><div class="trow">${tChip('Binnen 10 en 4?','',.6)}${tChip('6: binnen, goed','',2.2)}</div>`],
+    ['Twee goed: pot door', 'Je blijft aan de beurt tot je twee kaarten achter elkaar goed hebt. Dan geef je de pot door aan de volgende speler.',
+      `<div class="trow">${tA(0,'pi',.1)}${tChip(ic('check')+' Goed','',.6)}${tChip(ic('check')+' Goed','',1.2)}</div><div class="trow">${tChip('Pot naar B','',2)}${tA(1,'pi tglowb',2.3)}</div>`],
+    ['De straf groeit mee', 'Fout geraden? Dan neem je één slok voor iedere kaart die open ligt. Je telling begint opnieuw en je gaat zelf verder.',
+      tVk(['S7','H10','D6','C4','H12','S2','','','D3','','','','C10','S9','','H5'], [0,1,2,3,4,5,8,12,13,15], 0, 15, tChip('10 open','red',1.6) + tChip('10 slokken','red',2))]
+  ],
   rad: [
     ['Het rad kiest iemand', 'Het rad draait en wijst een speler aan.',
       `${tWheel(1372.5, ['A','B','C','D','A','B','C','D'])}${tChip('B is aan de beurt','',3)}`],
@@ -3700,6 +3853,12 @@ const TUTS = {
       `<div class="trow">${[['Teller','target'],['Boer','beer'],['Burger','cheers'],['Burger','cheers']].map(([r,n],i) => `<span class="trole" style="--d:${.3+i*.2}s"><span class="f ${r==='Boer' ? 'gold' : ''}">${ic(n)}<small>${r}</small></span><span class="pc back tc cov"></span></span>`).join('')}</div><div class="trow">${tChip('Goed: punt voor de Teller','',1.6)}${tChip('Fout: 2 slokken','red',2.2)}</div>`]
   ]
 };
+// klein vierkant voor de uitleg: open kaarten ploppen erin, de laatste draait om
+function tVk(cards, open, d0, flipAt, mid){
+  return `<div class="tvk">${VK_POS.map(([row, col], i) => { const o = open.includes(i);
+    const c = o && i===flipAt ? tFlip(cards[i], 1) : o ? cardHtml(cards[i], 'tc pi', '').replace('class="pc', `style="--d:${d0 + open.indexOf(i)*.2}s" class="pc`) : cardHtml(null, 'tc pi').replace('class="pc', `style="--d:${d0 + .1 + i*.05}s" class="pc`);
+    return `<span style="grid-area:${row+1}/${col+1}">${c}</span>`; }).join('')}${mid ? `<div class="tvm">${mid}</div>` : ''}</div>`;
+}
 function tutHtml(k){
   const st = TUTS[k]; if(!st) return '';
   const n = st.length;
@@ -3767,7 +3926,7 @@ function viewMenu(){
   if(RULES[S.mode]) h += `<button class="btn" data-a="rules" data-v="${S.mode}">${ic('info')} Speluitleg: ${MODES[S.mode].l}</button>`;
   h += `<button class="btn" data-a="sound">${ic(SND.on ? 'sound' : 'mute')} Geluid ${SND.on ? 'uit' : 'aan'}zetten</button>`;
   if(host){
-    if(['play','result'].includes(S.phase) && S.r && S.mode!=='bus') h += `<button class="btn" data-a="restart">${ic('refresh')} Ronde opnieuw starten</button>`;
+    if(['play','result'].includes(S.phase) && S.r && S.mode!=='bus' && S.mode!=='vier') h += `<button class="btn" data-a="restart">${ic('refresh')} Ronde opnieuw starten</button>`;
     if(inGame) h += `<button class="btn" data-a="stop">${ic('flag')} Naar de eindstand</button>`;
     if(S.phase!=='lobby') h += `<button class="btn" data-a="toLobby">${ic('home')} Terug naar de lobby</button>`;
     h += `<button class="btn" data-a="close">${ic('exit')} Spel afsluiten</button>`;
@@ -3839,6 +3998,7 @@ function viewBar(){
   else if(S.phase==='play'){
     if(r.type==='pyr') prim = rowDone(S.bus) ? ['sum',`Overzicht rij ${rowOf(S.bus.flip-1)}`] : ['flip',`Draai kaart ${S.bus.flip+1}/15`];
     else if(r.type==='ride') prim = S.bus.ride.st==='win' ? ['sum','Overzicht'] : null;
+    else if(r.type==='vk') prim = r.st==='shown' ? ['vkNext', S.n>=S.total ? ic('flag')+' Naar eindstand' : S.n%12===0 ? 'Nieuw vierkant' : r.streak>=2 ? 'Pot doorgeven' : 'Volgende kaart'] : null;
     else if(r.type==='rad' && r.stage==='dare') prim = null;
     else if(r.type==='dow') prim = null;
     else if(r.type==='boer') prim = r.stage==='deal' ? ['boerNext','Start de geheime fase'] : null;
@@ -3920,7 +4080,7 @@ const A = {
   ans(d){
     if(!S || !S.r) return;
     const v = /^\d+$/.test(d.v) ? +d.v : d.v;
-    if(!['ride','rad','dow'].includes(S.r.type)) ui.sent = {k:rkey(), v};
+    if(!['ride','rad','dow','vk'].includes(S.r.type)) ui.sent = {k:rkey(), v};
     act({t:'answer', v}); render();
   },
   tap(){
@@ -3976,6 +4136,7 @@ const A = {
     const s = S.set;
     if(d.k==='mode'){ S.mode = d.v; if(d.v==='wof' && s.rounds>20) s.rounds = 20; }
     else if(d.k==='rounds') s.rounds = +d.v;
+    else if(d.k==='vk') s.vk = Math.max(1, Math.min(3, +d.v || 1));
     else if(d.k==='intensity') s.intensity = d.v;
     else if(d.k==='type'){ s.types[d.v] = s.types[d.v] ? 0 : 1; if(!Object.values(s.types).some(Boolean)){ s.types[d.v] = 1; toast('Kies minstens één rondetype'); } }
     else if(d.k==='mini'){ s.mini = s.mini || allMini(); s.mini[d.v] = s.mini[d.v] ? 0 : 1; if(!Object.values(s.mini).some(Boolean)){ s.mini[d.v] = 1; toast('Kies minstens één minigame'); } }
@@ -4014,6 +4175,7 @@ const A = {
   },
   skipGives(){ if(isHost() && S.res){ S.res.gives.forEach(g => g.left = 0); push(); } },
   flip(){ if(isHost()) busFlip(); },
+  vkNext(){ if(isHost() && S.r && S.r.type==='vk' && S.r.st==='shown') vkTurn(); },
   sum(){ if(isHost() && S.mode==='bus' && S.phase!=='sum') busSum(); },
   stop(){ if(isHost() && confirm('Spel stoppen en naar de eindstand?')) goEnd(); },
   again(){
