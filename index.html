@@ -520,7 +520,7 @@ body{background-image:none!important;background-color:var(--bg)!important}
 body.spice{background:#161011!important}
 body.dowspicy{background:#150e12!important}
 body *{font-family:"Figtree",system-ui,-apple-system,sans-serif!important}
-body :not(.spinner):not(.cf):not(.reel):not(.wheel):not(#kiss>span):not(#fx *):not(.flyc *){animation-timing-function:var(--ease)!important}
+body :not(.spinner):not(.cf):not(.reel):not(.wheel):not(#kiss>span):not(#fx *):not(.flyc *):not(.tut *){animation-timing-function:var(--ease)!important}
 /* koppen en cijfers: één familie, gewicht 600, tabulair */
 .disp,h2,.q,.me b,.me .big,.dare .txt,.kname,.etitle,.pz-row .nm,.bigword,.wofq,.dc-q,.fact,.verdict,.dowturn .disp,.sumtop .t,.sumtop .n,
 .tapbtn,.bigopt,.dowbtn,.yn button,.numgrid button,.word,.hint-c b,.pc,.pcard,.dl .n,.erow .num,.erow .rk,.award b,.hs,.hn,.profcard b,
@@ -683,6 +683,194 @@ h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!importan
 .hs{color:var(--acc)!important}
 .hs svg.ic{width:14px!important;height:14px!important}
 .hn{background:var(--card2)!important}
+
+/* uitleg met animatie */
+.tut{margin:16px 0 4px}
+.tprog{display:flex;gap:4px;margin-bottom:10px}
+.tprog i{flex:1;height:3px;border-radius:2px;background:rgba(239,233,222,.14);overflow:hidden}
+.tprog i b{display:block;height:100%;width:100%;background:var(--acc);transform:scaleX(0);transform-origin:0 50%}
+.tprog i.done b{transform:none}
+.tprog i.on b{animation:tbarf 7.5s linear forwards}
+@keyframes tbarf{to{transform:none}}
+.tstage{position:relative;height:216px;border-radius:16px;background:radial-gradient(120% 120% at 50% 0%,#26231f 0%,#191714 80%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
+.st{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:14px;visibility:hidden}
+.st.on{visibility:visible}
+.tz{position:absolute;top:0;bottom:0;width:30%;background:none;border:0;padding:0;z-index:3;-webkit-tap-highlight-color:transparent}
+.tz.l{left:0}.tz.r{right:0}
+.tcap{display:grid;margin-top:14px}
+.cp{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .3s var(--ease)}
+.cp.on{opacity:1;visibility:visible}
+.cp small{font-size:12px;font-weight:600;color:var(--acc)}
+.cp h4{margin:4px 0 6px;font-size:20px;font-weight:700;letter-spacing:-.01em;color:var(--cream);line-height:1.2}
+.cp p{margin:0;font-size:16px!important;line-height:1.5!important;color:var(--txt)}
+.tnav{display:flex;gap:8px;margin-top:14px}
+.tnb{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font:600 15px "Figtree",system-ui,sans-serif}
+.tnb svg.ic{width:16px!important;height:16px!important}
+.tnb .arw{display:inline-flex}
+.tnb:not(.nx) .arw{transform:rotate(-90deg)}
+.tnb.nx .arw{transform:rotate(90deg)}
+.tnb:disabled{opacity:.35}
+.tnb.nx{background:var(--cream);color:var(--ink);border-color:transparent}
+/* bouwstenen */
+.trow{display:flex;align-items:center;justify-content:center;gap:8px}
+.trow.wide{gap:24px}
+.trow small{font-size:11px;color:var(--mute);width:20px;text-align:right}
+.ta{position:relative;display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:50%;background:var(--c);color:#16121f;font:800 16px/1 "Figtree",system-ui,sans-serif}
+.tchip{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;background:var(--acc);color:#1b1917;font-size:13px;font-weight:700;white-space:nowrap}
+.tchip svg.ic{width:14px!important;height:14px!important}
+.tchip.red{background:#e5484d;color:#fff}
+.tchip.dim{background:var(--card2);color:var(--txt);box-shadow:inset 0 0 0 1px var(--line)}
+.ttap{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:rgba(255,255,255,.85);box-shadow:0 0 0 2px rgba(255,255,255,.4);opacity:0;pointer-events:none;z-index:2}
+.tq{max-width:280px;padding:10px 14px;border-radius:12px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line);font-size:15px;font-weight:600;text-align:center;color:var(--cream);line-height:1.3}
+.tg4{display:grid;grid-template-columns:1fr 1fr;gap:6px;width:100%;max-width:280px}
+.tg4 b,.tbtns b{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:36px;border-radius:10px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:600;color:var(--txt)}
+.tbtns{display:flex;gap:8px;width:100%;max-width:290px}
+.tbtns b{flex:1;min-height:44px;font-size:14px;font-weight:700}
+.tbtns.big b{min-height:60px;font-size:16px}
+.tbtns b svg.ic{width:16px!important;height:16px!important}
+.tbtns b.g{background:#1f3a2a;color:#bdf0cf;box-shadow:inset 0 0 0 1px rgba(143,214,168,.35)}
+.tbtns b.r{background:#3a1f21;color:#ffc2c4;box-shadow:inset 0 0 0 1px rgba(229,72,77,.4)}
+.tbtns b.b{background:#1f2a3a;color:#c2dcff;box-shadow:inset 0 0 0 1px rgba(110,160,230,.35)}
+.tcode{padding:8px 16px;border-radius:10px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line);font:800 22px/1 "Figtree",system-ui,sans-serif;letter-spacing:.2em;color:var(--cream)}
+.tph{display:flex;flex-direction:column;align-items:center;gap:6px;width:48px;height:84px;padding-top:10px;border-radius:12px;background:#121110;box-shadow:inset 0 0 0 2px #3a3530}
+.tph .ta{width:26px;height:26px;flex-basis:26px;font-size:12px}
+.tph .ln{display:block;width:28px;height:4px;border-radius:2px;background:rgba(239,233,222,.18)}
+.tph .ln.s{width:18px}
+.tph .tlock{display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:var(--card2);color:var(--acc)}
+.tph .tlock svg.ic{width:14px!important;height:14px!important}
+.tvote{position:relative;display:inline-grid;place-items:center}
+.tdot{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--acc);opacity:0}
+.tsplit{display:flex;gap:12px;width:100%;justify-content:center}
+.tgrp{display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.03);box-shadow:inset 0 0 0 1px var(--line)}
+.tgrp small{font-size:12px;font-weight:600;color:var(--mute)}
+.tgo{position:relative;display:grid;place-items:center;width:110px;height:110px;border-radius:50%;background:#3a1f21;box-shadow:inset 0 0 0 2px rgba(229,72,77,.5);font:800 20px/1 "Figtree",system-ui,sans-serif;color:#ffc2c4}
+.tgo span{grid-area:1/1}
+.tgo .n{opacity:0;color:#0f2a1b}
+.tc{width:34px!important;height:48px!important;font-size:14px!important;border-radius:6px!important}
+.tc span{font-size:13px!important}
+.tc .ci{display:none!important}
+.tc.back::after{font-size:14px!important}
+.tflp{position:relative;display:inline-block;width:34px;height:48px}
+.tflp .cov{position:absolute!important;inset:0;visibility:hidden}
+.tfly{display:inline-block}
+.tqs{display:grid;gap:6px;width:100%;max-width:260px}
+.tqs span{padding:7px 12px;border-radius:10px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:600}
+.tpyr{display:grid;gap:3px}
+.tpyr .trow{gap:3px}
+.tpyr .tc,.tpyr .tflp{width:26px!important;height:36px!important}
+.tpyr .tc{font-size:11px!important}
+.tpyr .tc span{font-size:10px!important}
+.thand{display:flex;align-items:center;gap:8px}
+.thand small{font-size:12px;color:var(--mute);font-weight:600}
+.tbus{gap:5px}
+.twrap{position:relative;width:132px;height:132px}
+.tptr{position:absolute;left:50%;top:-6px;margin-left:-8px;border:8px solid transparent;border-top:12px solid var(--acc);z-index:2}
+.twh{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(#2e2a25 0 45deg,#1f1c19 45deg 90deg);box-shadow:inset 0 0 0 2px #3a3530,0 10px 24px rgba(0,0,0,.4);transform:rotate(var(--end))}
+.twh span{position:absolute;left:50%;top:50%;width:0;height:0;transform:rotate(var(--r))}
+.twh b{position:absolute;left:-12px;top:-60px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#16121f;font:800 12px/1 "Figtree",system-ui,sans-serif}
+.tdare{position:relative;width:200px;height:130px}
+.tdc{position:relative;display:flex;flex-direction:column;gap:8px;width:200px;padding:14px;border-radius:14px;background:var(--cream);color:var(--ink);box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.tdare .tdc{position:absolute;left:0;top:0}
+.tdare .tdc.back{background:#2e2a25;color:var(--txt);rotate:-8deg;translate:-16px 8px}
+.tdc span{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700}
+.tdc span svg.ic{width:14px!important;height:14px!important;color:#c8283a}
+.tdc i{display:block;height:6px;border-radius:3px;background:rgba(27,25,23,.18)}
+.tdc.back i{background:rgba(239,233,222,.15)}
+.tdc i.s{width:60%}
+.tdc em{font-style:normal;font-size:12px;font-weight:600;color:#c8283a}
+.tres{display:grid;gap:8px;width:100%;max-width:260px}
+.tbarr{display:grid;grid-template-columns:36px 1fr 18px;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.tbarr span{height:14px;border-radius:7px;background:rgba(255,255,255,.06);overflow:hidden}
+.tbarr i{display:block;height:100%;width:var(--w);border-radius:7px;transform-origin:0 50%}
+.tbarr i.g{background:#8fd6a8}.tbarr i.r{background:#e5484d}
+.tseg{display:flex;padding:3px;border-radius:10px;background:var(--card2);font-size:12px;font-weight:600}
+.tseg span{padding:5px 12px;border-radius:8px;color:var(--mute)}
+.tseg span.on{background:var(--cream);color:var(--ink)}
+.thop{position:relative}
+.thl{position:absolute;left:-4px;top:-4px;width:48px;height:48px;border-radius:50%;box-shadow:0 0 0 3px var(--acc);transform:translateX(192px)}
+.ttiles{display:grid;grid-template-columns:repeat(3,52px);gap:8px}
+.ttiles span{display:grid;place-items:center;height:52px;border-radius:12px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line);color:var(--mute)}
+.ttiles span svg.ic{width:22px!important;height:22px!important}
+.ttiles span.last{color:var(--ink);background:var(--acc)}
+.tlist{display:grid;gap:4px}
+.tlist span{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.tlist .ta{width:22px;height:22px;flex-basis:22px;font-size:10px}
+.trole{position:relative;display:inline-block;width:58px;height:80px}
+.trole .f{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border-radius:9px;background:var(--card2);box-shadow:inset 0 0 0 1px var(--line);color:var(--txt)}
+.trole .f svg.ic{width:20px!important;height:20px!important}
+.trole .f small{font-size:11px;font-weight:700;color:inherit!important}
+.trole .f.gold{background:linear-gradient(160deg,#f6d28b,#d4a24c);color:#1b1917;box-shadow:none}
+.trole .cov{position:absolute!important;inset:0;width:58px!important;height:80px!important;visibility:hidden}
+.tsecret{position:relative}
+.tsip{position:absolute;right:-12px;top:-10px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--acc);color:#1b1917}
+.tsip svg.ic{width:14px!important;height:14px!important}
+.ta.taway{opacity:.35}
+.ta.taway::after{content:"";position:absolute;inset:-4px;border-radius:50%;box-shadow:0 0 0 2px rgba(239,233,222,.3)}
+.ttimer{position:relative;display:grid;place-items:center;width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 3px rgba(239,233,222,.12)}
+.ttimer i{position:absolute;left:50%;top:5px;width:2px;height:19px;opacity:.6;margin-left:-1px;border-radius:1px;background:var(--acc);transform-origin:50% 100%}
+.ttimer b{position:relative;font:800 14px/1 "Figtree",system-ui,sans-serif;color:var(--cream)}
+.tpick{position:relative}
+.ta.tteller{box-shadow:0 0 0 3px var(--acc)}
+/* animaties, alleen op de stap die speelt */
+.st.on .pi{animation:tpi .5s var(--d,0s) var(--ease) both}
+.st.on .ru{animation:tru .55s var(--d,0s) var(--ease) both}
+.st.on .ttap{animation:ttap .9s var(--d,0s) ease-out both}
+.st.on .tok{animation:tpi .5s var(--d,0s) var(--ease) both,tokg .4s var(--k,2s) var(--ease) forwards}
+.st.on .tdot{animation:tdot .55s var(--d,0s) var(--ease) both}
+.st.on .tlose{animation:tpi .5s var(--d,0s) var(--ease) both,tredr .5s 2.2s var(--ease) forwards}
+.st.on .tlosegrp{animation:tru .55s var(--d,0s) var(--ease) both,tredg .5s var(--k,2s) var(--ease) forwards}
+.st.on .tgo{animation:tgoc .2s var(--d,0s) steps(1) forwards}
+.st.on .tgo .w{animation:tout .2s var(--d,0s) steps(1) forwards}
+.st.on .tgo .n{animation:tin .2s var(--d,0s) steps(1) forwards}
+.st.on .tfly{animation:tfly .5s var(--fd,0s) var(--ease) both}
+.st.on .tflp .cov{animation:tcov .22s var(--d,0s) ease-in both}
+.st.on .tflp>.pc:not(.cov){animation:tfr .25s calc(var(--d,0s) + .22s) ease-out both}
+.st.on .tflp.tbad{animation:tshk .45s calc(var(--d,0s) + .6s) both}
+.st.on .tglow{animation:tglw 1.4s 1.8s ease-in-out both}
+.st.on .twh{animation:tspin 2.6s .3s var(--ease) both}
+.st.on .tbarr i{animation:tgrow .8s var(--d,0s) var(--ease) both}
+.st.on .tglowb{animation:tpi .5s var(--d,0s) var(--ease) both,tglw 1.4s var(--k,2s) ease-in-out both}
+.st.on .tlocked{animation:tpi .5s var(--d,0s) var(--ease) both,tdim .4s var(--k,2s) forwards}
+.st.on .thl{animation:thop 2.8s .2s both}
+.st.on .ttiles span{animation:tlit .3s var(--d,0s) both}
+.st.on .ttiles span.last{animation:tlast .4s var(--d,0s) var(--ease) both}
+.st.on .trole .cov{animation:tcov .22s var(--d,0s) ease-in both}
+.st.on .trole .f{animation:tfr .25s calc(var(--d,0s) + .22s) ease-out both}
+.st.on .trole .f.gold{animation:tfr .25s calc(var(--d,0s) + .22s) ease-out both,tglw 1.4s calc(var(--d,0s) + .8s) ease-in-out both}
+.st.on .taway{animation:taway .6s .5s var(--ease) both}
+.st.on .tsip{animation:tsip 1.2s 1.2s ease-in-out 2 both}
+.st.on .ttimer i{animation:ttime 4.5s .8s linear both}
+.st.on .tteller{animation:tpi .5s .1s var(--ease) both}
+@keyframes tpi{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes tru{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes tin{to{opacity:1}}
+@keyframes tout{to{opacity:0}}
+@keyframes ttap{0%{opacity:0;transform:scale(1.6)}30%{opacity:.95;transform:scale(1)}45%{transform:scale(.8)}100%{opacity:0;transform:scale(2)}}
+@keyframes tokg{to{background:#1f3a2a;color:#bdf0cf;box-shadow:inset 0 0 0 2px #8fd6a8}}
+@keyframes tdot{from{opacity:0;transform:translateX(var(--fx)) scale(.5)}40%{opacity:1}to{opacity:0;transform:translate(0,-26px) scale(1)}}
+@keyframes tredr{to{box-shadow:0 0 0 3px #e5484d}}
+@keyframes tredg{to{box-shadow:inset 0 0 0 2px #e5484d;background:rgba(229,72,77,.1)}}
+@keyframes tgoc{to{background:#8fd6a8;box-shadow:none}}
+@keyframes tfly{from{opacity:0;transform:translate(var(--fx,0),var(--fy,-70px)) rotate(-8deg)}to{opacity:1;transform:none}}
+@keyframes tcov{from{visibility:visible;transform:perspective(300px) rotateY(0)}to{visibility:visible;transform:perspective(300px) rotateY(90deg)}}
+@keyframes tfr{from{transform:perspective(300px) rotateY(-90deg)}to{transform:none}}
+@keyframes tshk{0%,100%{transform:none}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+@keyframes tglw{0%,100%{box-shadow:0 0 0 0 rgba(242,165,65,0)}50%{box-shadow:0 0 0 5px rgba(242,165,65,.55)}}
+@keyframes tspin{from{transform:rotate(0)}to{transform:rotate(var(--end))}}
+@keyframes tgrow{from{transform:scaleX(0)}to{transform:none}}
+@keyframes tdim{to{opacity:.35}}
+@keyframes thop{0%{transform:translateX(0)}12%{transform:translateX(64px)}24%{transform:translateX(128px)}36%{transform:translateX(192px)}48%{transform:translateX(0)}60%{transform:translateX(64px)}74%{transform:translateX(128px)}90%,100%{transform:translateX(192px)}}
+@keyframes tlit{0%{color:var(--mute)}50%{color:var(--ink);background:var(--acc)}100%{color:var(--mute)}}
+@keyframes tlast{from{transform:scale(.85);color:var(--mute);background:var(--card2)}to{transform:none}}
+@keyframes taway{from{opacity:1}to{opacity:.35}}
+@keyframes tsip{0%,100%{transform:none}50%{transform:rotate(-30deg) translateY(-4px)}}
+@keyframes ttime{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+/* uitleg vanaf het beginscherm */
+.howrow{display:flex;gap:8px;overflow-x:auto;padding:2px 0 4px;margin-top:8px;scrollbar-width:none}
+.howrow::-webkit-scrollbar{display:none}
+.howrow button{flex:0 0 auto;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--txt);font:600 14px "Figtree",system-ui,sans-serif}
+.howrow button svg.ic{width:15px!important;height:15px!important;color:var(--acc)}
+@media (prefers-reduced-motion: reduce){.tut *{animation:none!important}.ttap,.tdot{display:none}}
 
 /* effecten */
 #fx{position:fixed;inset:0;pointer-events:none;z-index:85}
@@ -2577,7 +2765,7 @@ function render(){
     $('#app').innerHTML = app; last.app = app; postApp();
     if(keep){ const el = document.getElementById(keep[0]); if(el){ try{ el.focus({preventScroll:true}); el.setSelectionRange(keep[1], keep[2]); }catch(e){} } }
   }
-  const mh = viewMenu(); if(mh!==last.menu){ $('#menu').innerHTML = mh; last.menu = mh; }
+  const mh = viewMenu(); if(mh!==last.menu){ $('#menu').innerHTML = mh; last.menu = mh; tutInit(); }
   document.body.classList.toggle('spice', !!(role && S && S.mode==='wof' && S.phase!=='lobby'));
   document.body.classList.toggle('dowspicy', !!(role && S && S.mode==='dow' && S.set && S.set.dow==='spicy'));
   if(S && S.phase==='play' && S.r && S.r.goAt && hnow()>=S.r.goAt && ui.goK!==S.r.t0+'|'+S.r.goAt){ ui.goK = S.r.t0+'|'+S.r.goAt; if(hnow()-S.r.goAt < 1500){ sfx('go'); fxGo(); } }
@@ -2809,6 +2997,8 @@ function viewHome(){
     <h3>Spelvormen</h3>
     <div class="shelf">${Object.keys(MODES).map(k => gameCard(k, false, `data-a="createWith" data-v="${k}"`)).join('')}</div>
     <p class="hint">Tik op een spelvorm om er meteen een spel mee te starten</p>
+    <h3>Hoe werkt het?</h3>
+    <div class="howrow">${Object.keys(MODES).filter(k => TUTS[k]).map(k => `<button data-a="rules" data-v="${k}">${ic('info')} ${MODES[k].l}</button>`).join('')}</div>
     <p class="hint center">Tik op je foto om hem te wijzigen.</p>
     <button class="link" data-a="delProfile">Profiel verwijderen</button>
     <p class="foot">18+ Drink onbewust</p>
@@ -3431,11 +3621,125 @@ const RULES = {
     kort: ['Antwoord op je telefoon', 'Fout of traag: drinken', 'Goed en snel: uitdelen']
   }
 };
+/* ================= Uitleg met animatie per spel ================= */
+// vier vaste voorbeeldspelers voor de animaties
+const TPL = [['A','#ff5d73'],['B','#4cc9f0'],['C','#ffd23f'],['D','#7bd389']];
+const tA = (i, x='', d) => `<span class="ta ${x}" style="--c:${TPL[i][1]}${d!=null ? ';--d:'+d+'s' : ''}">${TPL[i][0]}</span>`;
+const tChip = (t, cls, d) => `<span class="tchip ${cls||''} pi" style="--d:${d}s">${t}</span>`;
+const tTap = d => `<i class="ttap" style="--d:${d}s"></i>`;
+const tFlip = (c, d, x='') => `<span class="tflp ${x}" style="--d:${d}s">${cardHtml(c,'tc')}<span class="pc back tc cov"></span></span>`;
+const tBack = () => cardHtml(null, 'tc');
+const tPh = (i, inner, d) => `<div class="tph pi" style="--d:${d}s">${tA(i)}${inner || '<i class="ln"></i><i class="ln s"></i>'}</div>`;
+const tWheel = (end, letters) => `<div class="twrap"><i class="tptr"></i><div class="twh" style="--end:${end}deg">${letters.map((l,k) => `<span style="--r:${k*45+22.5}deg"><b style="--c:${TPL['ABCD'.indexOf(l)][1]}">${l}</b></span>`).join('')}</div></div>`;
+
+const TUTS = {
+  classic: [
+    ['Iedereen speelt op zijn eigen telefoon', 'Eén iemand maakt het spel. De rest doet mee met de code van 4 letters.',
+      `<span class="tcode pi" style="--d:.2s">ABCD</span><div class="trow">${[0,1,2,3].map(i => tPh(i, '', .6+i*.25)).join('')}</div>`],
+    ['Quiz', 'Kies het goede antwoord. De snelste goede deelt uit. Fout of geen antwoord: 2 slokken.',
+      `<div class="tq ru" style="--d:.1s">Wat is de hoofdstad van Australië?</div><div class="tg4"><b class="pi" style="--d:.5s">Sydney</b><b class="pi tok" style="--d:.6s;--k:2s">Canberra${tTap(1.6)}</b><b class="pi" style="--d:.7s">Melbourne</b><b class="pi" style="--d:.8s">Perth</b></div>${tChip('Goed en snel: deel uit','',2.4)}`],
+    ['Wie is het meest waarschijnlijk', 'Iedereen stemt op iemand. Wie de meeste stemmen krijgt, drinkt.',
+      `<div class="tq ru" style="--d:.1s">Wie komt het vaakst te laat?</div><div class="trow wide">${tA(0,'pi',.4)}${tA(1,'pi',.5)}<span class="tvote">${tA(2,'pi tlose',.6)}<i class="tdot" style="--fx:-128px;--d:1.3s"></i><i class="tdot" style="--fx:-64px;--d:1.6s"></i><i class="tdot" style="--fx:64px;--d:1.9s"></i></span>${tA(3,'pi',.7)}</div>${tChip(ic('beer')+' C drinkt','red',2.6)}`],
+    ['Ik heb nog nooit en Dit of dat', 'Heb je het wel gedaan, dan drink je. Bij Dit of dat drinkt de kleinste groep.',
+      `<div class="tsplit"><div class="tgrp ru" style="--d:.3s"><small>Strand</small><div class="trow">${tA(0,'pi',.8)}${tA(1,'pi',1)}${tA(3,'pi',1.2)}</div></div><div class="tgrp ru tlosegrp" style="--d:.4s;--k:2s"><small>Bergen</small><div class="trow">${tA(2,'pi',1.1)}</div></div></div>${tChip('Kleinste groep drinkt','red',2.3)}`],
+    ['Tik-race', 'Tik zodra de knop groen wordt. Te vroeg kost 1 slok, de laatste drinkt 2.',
+      `<div class="tgo" style="--d:1.6s"><span class="w">Wacht</span><span class="n">Nu</span>${tTap(2.1)}</div>${tChip('Snelste: 0,28 s','',2.6)}`]
+  ],
+  bus: [
+    ['Vier kaarten, één kaartspel', 'Iedereen speelt met zijn eigen kaarten. De app deelt uit één kaartspel van 52, dus elke kaart bestaat maar één keer.',
+      `<div class="trow">${['H12','S7','D3','C14'].map((c,i) => `<span class="tfly" style="--fd:${.2+i*.25}s">${tFlip(c, 1.4+i*.35)}</span>`).join('')}</div>`],
+    ['Vier vragen over je kaarten', 'Rood of zwart, hoger of lager, binnen of buiten, en heb je de soort al. Goed: deel het rondenummer uit. Fout: drink het zelf.',
+      `<div class="tqs">${['1 · Rood of zwart?','2 · Hoger of lager?','3 · Binnen of buiten?','4 · Heb je de soort al?'].map((q,i) => `<span class="ru" style="--d:${.2+i*.45}s">${q}</span>`).join('')}</div><div class="trow">${tChip('Goed: uitdelen','',2.3)}${tChip('Fout: drinken','red',2.6)}</div>`],
+    ['De piramide', 'De host draait de kaarten om, van onder naar boven. Heb je dezelfde waarde, dan leg je hem en deel je uit: rij 1 is 1 slok, de top 5.',
+      `<div class="tpyr">${[1,2,3,4,5].map(n => `<div class="trow"><small>×${6-n}</small>${Array.from({length:n}, (_, j) => n===5 && j===0 ? tFlip('S7', .8) : tBack()).join('')}</div>`).join('')}</div><div class="thand ru" style="--d:1.6s"><small>Jouw hand</small>${cardHtml('H7','tc tglow')}</div>${tChip('Leg je 7: deel 1 uit','',2.4)}`],
+    ['De bus', 'Wie de meeste kaarten overhoudt, moet de bus in: zes kaarten, telkens hoger of lager. Fout is drinken en opnieuw beginnen.',
+      `<div class="trow tbus">${cardHtml('D5','tc')}${tFlip('C9', .8)}${tFlip('H11', 1.8)}${tFlip('S11', 2.8, 'tbad')}${tBack()}${tBack()}</div><div class="trow">${tChip(ic('up')+' Hoger','',.6)}${tChip(ic('up')+' Hoger','',1.6)}${tChip(ic('up')+' Hoger, maar gelijk','red',2.6)}</div>${tChip('Fout: drinken en opnieuw','red',3.4)}`]
+  ],
+  rad: [
+    ['Het rad kiest iemand', 'Het rad draait en wijst een speler aan.',
+      `${tWheel(1372.5, ['A','B','C','D','A','B','C','D'])}${tChip('B is aan de beurt','',3)}`],
+    ['Een opdracht', 'Die speler krijgt een opdracht uit de oude klassieker: flirt, of drama en chaos.',
+      `<div class="tdare"><div class="tdc back ru" style="--d:.2s"><span>Drama en chaos</span><i></i><i class="s"></i></div><div class="tdc ru" style="--d:.6s"><span>${ic('heart')} Flirt</span><i></i><i></i><i class="s"></i></div></div>`],
+    ['Doen of drinken', 'Doe je hem, tik dan op Gedaan en deel 1 slok uit. Weiger je of is de tijd om, dan drink je 2 slokken.',
+      `<div class="tbtns"><b class="g pi" style="--d:.3s">${ic('check')} Gedaan${tTap(1)}</b><b class="r pi" style="--d:.4s">${ic('beer')} Liever drinken${tTap(2.4)}</b></div><div class="trow">${tChip('Gedaan: deel 1 uit','',1.5)}${tChip('Geweigerd: 2 slokken','red',2.9)}</div>`]
+  ],
+  wof: [
+    ['Een stelling', 'Er verschijnt een spannende stelling. Iedereen kiest stiekem JA of NEE.',
+      `<div class="tq ru" style="--d:.1s">Heb je ooit iemand jaloers proberen te maken?</div><div class="tbtns"><b class="g pi" style="--d:.8s">JA</b><b class="r pi" style="--d:.9s">NEE</b></div>`],
+    ['Niemand ziet je antwoord', 'Je kiest op je eigen telefoon. Pas als iedereen gekozen heeft, komt de onthulling.',
+      `<div class="trow">${[0,1,2,3].map(i => tPh(i, `<span class="tlock pi" style="--d:${1+i*.35}s">${ic('lock')}</span>`, .2+i*.15)).join('')}</div>`],
+    ['De onthulling', 'Wie bij de kleinste groep hoort, krijgt een strafpunt en een slok. Is het precies gelijk, dan krijgt niemand straf.',
+      `<div class="tres"><div class="tbarr"><small>JA</small><span><i class="g" style="--w:75%;--d:.4s"></i></span><b>3</b></div><div class="tbarr"><small>NEE</small><span><i class="r" style="--w:25%;--d:.6s"></i></span><b>1</b></div></div><div class="trow">${tA(3,'pi tlose',1.4)}${tChip('Strafpunt en 1 slok','red',1.8)}</div>`]
+  ],
+  dow: [
+    ['Doen of waarheid', 'Wie aan de beurt is, kiest DOEN of WAARHEID. De host kiest vooraf Normaal of Spicy.',
+      `<div class="tseg pi" style="--d:.1s"><span class="on">Normaal</span><span>Spicy</span></div><div class="tbtns big"><b class="g pi" style="--d:.4s">DOEN${tTap(1.6)}</b><b class="b pi" style="--d:.5s">WAARHEID</b></div>`],
+    ['Niet te vaak waarheid', 'Twee keer achter elkaar waarheid gekozen? Dan moet je de volgende beurt doen.',
+      `<div class="trow">${tChip('Waarheid','dim',.3)}${tChip('Waarheid','dim',.8)}</div><div class="tbtns big"><b class="g pi tglowb" style="--d:1.3s;--k:2s">DOEN</b><b class="b pi tlocked" style="--d:1.4s;--k:1.9s">${ic('lock')} WAARHEID</b></div>`],
+    ['Soms kiest het rad', 'Bij sommige opdrachten kiest een rad iemand van het andere geslacht. Bij een paar kies je zelf.',
+      `<div class="trow wide thop">${tA(0)}${tA(1)}${tA(2)}${tA(3)}<i class="thl"></i></div>${tChip('Of kies zelf','',3)}`],
+    ['Voltooid of overslaan', 'Na de vraag of opdracht tik je op VOLTOOID of OVERSLAAN. Overslaan kost slokken en een strafpunt. Hoe pittiger, hoe meer.',
+      `<div class="tdc ru" style="--d:.1s"><span>DOEN</span><i></i><i class="s"></i><em>Overslaan: 3 slokken</em></div><div class="tbtns"><b class="g pi" style="--d:.5s">VOLTOOID</b><b class="r pi" style="--d:.6s">OVERSLAAN${tTap(1.6)}</b></div><div class="trow">${tChip('3 slokken','red',2.2)}${tChip('+1 strafpunt','red',2.5)}</div>`]
+  ],
+  mini: [
+    ['Elke ronde een ander spel', 'Een rekenrace, een vlaggenquiz, verboden woord en nog veel meer. Elk spel legt zichzelf uit op het scherm.',
+      `<div class="ttiles">${['stopwatch','flag','dice','question','target','shuffle'].map((n,i) => `<span class="${i===4 ? 'last' : ''}" style="--d:${.2+i*.3}s">${ic(n)}</span>`).join('')}</div>`],
+    ['Snel, slim of goed onthouden', 'Bij het ene spel wint de snelste vinger, bij het andere het beste antwoord.',
+      `<div class="tgo" style="--d:1.2s"><span class="w">Wacht</span><span class="n">Tik</span>${tTap(1.6)}</div><div class="tlist"><span class="ru" style="--d:2.1s">${tA(3)} 0,28 s</span><span class="ru" style="--d:2.3s">${tA(1)} 0,41 s</span><span class="ru" style="--d:2.5s">${tA(0)} 0,77 s</span></div>`],
+    ['Wie verliest, drinkt', 'De verliezer drinkt meestal 2 slokken. Wie wint of het snelst goed is, mag vaak uitdelen.',
+      `<div class="tsplit"><div class="tgrp ru" style="--d:.2s">${tA(3)}${tChip('Deelt uit','',1)}</div><div class="tgrp ru tlosegrp" style="--d:.3s;--k:1.4s">${tA(0)}${tChip(ic('beer')+' Drinkt 2','red',1.6)}</div></div>`]
+  ],
+  boer: [
+    ['Iedereen een geheime rol', 'Je krijgt stiekem een rol: Teller, Boer of Boerin, of Burger. Tik op je kaart en laat niemand meekijken.',
+      `<div class="trow">${[['Teller','target'],['Boer','beer'],['Burger','cheers'],['Burger','cheers']].map(([r,n],i) => `<span class="trole" style="--d:${.6+i*.45}s"><span class="f ${r==='Boer' ? 'gold' : ''}">${ic(n)}<small>${r}</small></span><span class="pc back tc cov"></span></span>`).join('')}</div>`],
+    ['De Teller kijkt weg', 'De Teller draait zich om. De Boer of Boerin heeft nu een paar seconden (standaard 15) om ongemerkt te drinken.',
+      `<div class="trow wide">${tA(0,'taway')}<span class="tsecret">${tA(1)}<i class="tsip">${ic('beer')}</i></span>${tA(2)}${tA(3)}</div><div class="trow">${tChip('A kijkt weg','dim',.9)}<div class="ttimer"><i></i><b>15</b></div>${tChip('B drinkt stiekem','',1.4)}</div>`],
+    ['Wie was het?', 'De Teller kijkt weer en wijst één speler aan.',
+      `<div class="trow wide">${tA(0,'tteller')}<span class="tpick">${tA(1)}${tTap(1.2)}</span>${tA(2)}${tA(3)}</div>${tChip('Teller wijst B aan','',1.8)}`],
+    ['De kaarten gaan open', 'Goed geraden: een punt voor de Teller. Fout of te laat: een strafpunt en 2 slokken voor de Teller, en een punt voor de drinker.',
+      `<div class="trow">${[['Teller','target'],['Boer','beer'],['Burger','cheers'],['Burger','cheers']].map(([r,n],i) => `<span class="trole" style="--d:${.3+i*.2}s"><span class="f ${r==='Boer' ? 'gold' : ''}">${ic(n)}<small>${r}</small></span><span class="pc back tc cov"></span></span>`).join('')}</div><div class="trow">${tChip('Goed: punt voor de Teller','',1.6)}${tChip('Fout: 2 slokken','red',2.2)}</div>`]
+  ]
+};
+function tutHtml(k){
+  const st = TUTS[k]; if(!st) return '';
+  const n = st.length;
+  return `<div class="tut" data-k="${k}" data-n="${n}">
+    <div class="tprog">${st.map(() => '<i><b></b></i>').join('')}</div>
+    <div class="tstage">${st.map((s,i) => `<div class="st" data-i="${i}" aria-hidden="true">${s[2]}</div>`).join('')}
+      <button class="tz l" data-tut="-1" aria-label="Vorige stap"></button><button class="tz r" data-tut="1" aria-label="Volgende stap"></button></div>
+    <div class="tcap">${st.map((s,i) => `<div class="cp" data-i="${i}"><small>Stap ${i+1} van ${n}</small><h4>${s[0]}</h4><p>${s[1]}</p></div>`).join('')}</div>
+    <div class="tnav"><button class="tnb" data-tut="-1"><span class="arw">${ic('up')}</span> Vorige</button><button class="tnb nx" data-tut="1">Volgende <span class="arw">${ic('up')}</span></button></div>
+  </div>`;
+}
+const TUT = {el:null, k:null, i:0, t:null};
+const TUT_MS = 7500;
+function tutInit(){
+  const el = document.querySelector('#menu .tut');
+  if(!el){ clearTimeout(TUT.t); TUT.el = null; return; }
+  if(TUT.el===el) return;
+  if(TUT.k!==el.dataset.k) TUT.i = 0;
+  TUT.el = el; TUT.k = el.dataset.k; tutGo(TUT.i);
+}
+function tutGo(i){
+  const el = TUT.el; if(!el || !document.body.contains(el)) return;
+  const n = +el.dataset.n; i = (i + n) % n; TUT.i = i;
+  el.querySelectorAll('.st, .cp').forEach(x => { x.classList.remove('on'); if(+x.dataset.i===i){ void x.offsetWidth; x.classList.add('on'); } });
+  el.querySelectorAll('.st').forEach(x => x.setAttribute('aria-hidden', +x.dataset.i===i ? 'false' : 'true'));
+  el.querySelectorAll('.tprog i').forEach((b, j) => { b.className = ''; void b.offsetWidth; b.className = j<i ? 'done' : j===i ? 'on' : ''; });
+  const nx = el.querySelector('.tnb.nx'); if(nx) nx.innerHTML = i===n-1 ? `${ic('refresh')} Nog een keer` : `Volgende <span class="arw">${ic('up')}</span>`;
+  const pv = el.querySelector('.tnb:not(.nx)'); if(pv) pv.disabled = i===0;
+  clearTimeout(TUT.t);
+  if(i<n-1 && !matchMedia('(prefers-reduced-motion: reduce)').matches) TUT.t = setTimeout(() => tutGo(TUT.i + 1), TUT_MS);
+}
+function tutStep(d){ if(!TUT.el) return; const n = +TUT.el.dataset.n; if(d<0 && TUT.i===0) return; tutGo(d>0 && TUT.i===n-1 ? 0 : TUT.i + d); }
+
 function viewRules(k){
   const R = RULES[k], M = MODES[k]; if(!R || !M) return '';
   const list = a => `<ul class="rlist">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   return `<div class="sheetbg"><div class="sheet rules" role="dialog" aria-label="Speluitleg">
     <div class="rtop"><span class="gart ${M.cover ? 'photo' : ''}" style="--tone:${M.tone}"><img src="img/${M.cover ? 'cover-'+k : M.art}.webp" alt=""></span><div><small>Speluitleg</small><h2>${M.l}</h2></div></div>
+    ${tutHtml(k)}
+    <h3 class="rall">Alles op een rij</h3>
     <h3>Wat is het doel?</h3><p>${esc(R.doel)}</p>
     <h3>Wat heb je nodig?</h3>${list(R.nodig)}
     <h3>Hoe werkt het?</h3><ol class="rlist">${R.hoe.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
@@ -3455,6 +3759,7 @@ function boerLobby(){
     `<p class="hint">Minimaal 4 spelers. Elke ronde is iemand anders de Teller.</p>`;
 }
 function viewMenu(){
+  if(ui.menu && ui.rules && !(role && S)) return viewRules(ui.rules);
   if(!ui.menu || !role || !S){ ui.rules = null; return ''; }
   if(ui.rules) return viewRules(ui.rules);
   const host = role==='host', inGame = ['play','result','sum'].includes(S.phase);
@@ -3726,6 +4031,7 @@ const A = {
 
 document.addEventListener('click', e => {
   if(e.target.classList && e.target.classList.contains('sheetbg')){ ui.menu = false; render(); return; }
+  const tb = e.target.closest('[data-tut]'); if(tb){ sfx('tap'); tutStep(+tb.dataset.tut); return; }
   const inMenu = !!e.target.closest('#menu');
   const el = e.target.closest('[data-a]');
   if(!el || el.disabled) return;

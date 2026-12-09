@@ -19,6 +19,7 @@ Vragen toevoegen kan altijd onderaan een lijst in `vragen-extra.js`. Geen vraag 
 
 1. **Catalogus.** Voeg een regel toe aan `MODES` met `l` (naam), `d` (één zin), `e` (lijn-icoon), `cat` (een categorie uit `CATS`), `art` (3D-plaatje als terugval), `tone` (donkere tint achter de cover) en eventueel `tag` en `cover:1`. De kaart verschijnt dan vanzelf op het beginscherm en in de lobby.
 2. **Speluitleg.** Voeg een regel toe aan `RULES` met `doel`, `nodig`, `hoe`, `verlies` en `kort`. Beschrijf alleen wat de app echt doet. De knop "Hoe werkt …?" en het menu-item verschijnen automatisch.
+   Voeg ook een uitleg met animatie toe aan `TUTS`: 3 tot 5 stappen van `[titel, tekst, scène]`. Houd de tekst kort en leesbaar (één of twee zinnen) en bouw de scène met de bouwstenen `tA`, `tChip`, `tTap`, `tFlip`, `tPh` en de klassen `pi` (ploppen) en `ru` (omhoog schuiven) met een vertraging in `--d`. Het spel verschijnt dan vanzelf in de rij "Hoe werkt het?" op het beginscherm.
 3. **Instellingen.** Zet standaardwaarden in `hostCreate` (`S.set`) en een terugval in `hostResume`. Toon de knoppen in `viewLobby`, net als `boerLobby()`. Verwerk ze in `A.set`.
 4. **Ronde starten.** Geef in `pickType` het type terug en maak in `startRound` de ronde aan, net als `makeBoer`. Roep `bucket(naam, tekst)` aan, zodat de ronde in "Alles wat er gebeurd is" komt.
 5. **Tijd en fases.** Een spel met fases krijgt een tick-functie die in de host-lus wordt aangeroepen (zie `boerTick`). Geef `1` terug als je iets hebt gedaan, `2` als er niets te doen was.
