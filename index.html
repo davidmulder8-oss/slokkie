@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#16121f">
+<meta name="theme-color" content="#141311">
 <link rel="icon" type="image/png" href="icon-512.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Slokkie: het drankspel dat iedereen op de eigen telefoon speelt.">
 <title>Slokkie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#16121f;--card:#221b30;--card2:#2d2440;--line:#3c3156;--cream:#fff4d6;--ink:#16121f;
@@ -508,6 +508,300 @@ body.dowspicy #kiss{display:block}
 @media (prefers-reduced-motion: reduce){#kiss span{animation:none;opacity:.18;bottom:var(--b)}.dowmode.spicy.on,.reel{animation:none}.reel{transform:translateY(var(--to))}}
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 64px);transform:translateX(-50%);background:var(--cream);color:var(--ink);font-weight:800;padding:12px 18px;border-radius:14px;z-index:20;max-width:calc(100% - 32px);box-shadow:0 8px 24px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s}
 #toast.show{opacity:1}
+/* ================= Premium laag: nachtelijke bar ================= */
+:root{
+  --bg:#141311;--card:#1c1a18;--card2:#262421;--line:rgba(239,233,222,.09);
+  --cream:#efe9de;--ink:#141311;--txt:#efe9de;--mute:#aaa398;--mute2:#8a847a;
+  --red:#e5484d;--green:#4cc38a;--yellow:#f2a541;--acc:#f2a541;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+html,body{background:var(--bg)!important}
+body{background-image:none!important;background-color:var(--bg)!important}
+body.spice{background:#161011!important}
+body.dowspicy{background:#150e12!important}
+body *{font-family:"Figtree",system-ui,-apple-system,sans-serif!important}
+body :not(.spinner):not(.cf):not(.reel):not(.wheel):not(#kiss>span){animation-timing-function:var(--ease)!important}
+/* koppen en cijfers: één familie, gewicht 600, tabulair */
+.disp,h2,.q,.me b,.me .big,.dare .txt,.kname,.etitle,.pz-row .nm,.bigword,.wofq,.dc-q,.fact,.verdict,.dowturn .disp,.sumtop .t,.sumtop .n,
+.tapbtn,.bigopt,.dowbtn,.yn button,.numgrid button,.word,.hint-c b,.pc,.pcard,.dl .n,.erow .num,.erow .rk,.award b,.hs,.hn,.profcard b,
+.waitbox b,.stamp,.si,.split,.dowres,.cdown,.reveal-c .cd,.bigreveal .n,.vote b,.vs,.wheel b,.prow .x,.tnum,.bigcode,.mode b,.dowmode b,
+.dc-kind,.dowhead .disp,.pz-row .n,.me .big,.mine .n,.inp.code,.codechip span{font-weight:600!important;font-variant-numeric:tabular-nums}
+h3,.lbl,.klbl,.award small,.bigreveal small,.erow.th,.tag,.dowhead p{text-transform:none!important;letter-spacing:0!important}
+svg.ic{width:18px!important;height:18px!important;flex:0 0 auto;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;filter:none!important;margin:0!important;transform:none!important;animation:none!important}
+img.art{display:block;object-fit:contain;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}
+
+/* bovenbalk met het viltje */
+#top{background:rgba(20,19,17,.9)!important;border-bottom:1px solid var(--line)}
+.topin{padding:10px var(--sr) 10px var(--sl)!important}
+.codechip{background:var(--card2)!important;color:var(--txt)!important;border:1px solid var(--line)!important;min-height:40px!important;height:40px;border-radius:10px!important;font-size:15px!important;letter-spacing:.14em!important;padding:0 12px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.net{width:8px!important;height:8px!important;box-shadow:none!important;background:var(--mute2)!important}
+.net.ok{background:var(--green)!important}
+.rnd{font-size:14px!important;font-weight:500!important;color:var(--mute)!important}
+.sndbtn{width:40px!important;height:40px!important;background:transparent!important;border:1px solid var(--line)!important;border-radius:10px!important;color:var(--mute)!important}
+.mine{position:relative;width:44px;height:44px;min-height:44px!important;padding:0!important;border-radius:50%!important;background:#1f1c19!important;
+  box-shadow:0 0 0 1px rgba(242,165,65,.4),inset 0 0 0 4px #1f1c19,inset 0 0 0 5px rgba(242,165,65,.22);display:flex!important;align-items:center;justify-content:center;gap:0!important;transition:box-shadow .3s var(--ease)}
+.mine .n{font-size:16px;color:var(--acc);line-height:1}
+.mine svg.ic{position:absolute;right:-6px;bottom:-4px;width:18px!important;height:18px!important;padding:2px;background:var(--bg);border-radius:50%;color:var(--mute)}
+.mine.bump{box-shadow:0 0 0 2px var(--acc),inset 0 0 0 4px #1f1c19,inset 0 0 0 5px rgba(242,165,65,.4)}
+
+/* algemene tekst */
+h2{font-size:22px!important;margin:28px 0 12px!important;letter-spacing:-.01em}
+h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!important;margin:28px 0 10px!important}
+.lbl{font-size:14px!important;font-weight:500!important;color:var(--mute)!important;margin-bottom:8px!important}
+.sub,.hint{color:var(--mute)!important}
+.hint{font-size:13px!important;line-height:1.5}
+.tag{color:var(--mute)!important;font-weight:500!important;margin:12px 0 28px!important}
+.foot{color:var(--mute2)!important;font-size:13px!important}
+.note{color:var(--txt)!important;font-weight:500!important}
+.pre{color:var(--mute)!important;font-weight:500!important}
+.count{color:var(--mute2)!important;font-weight:500!important;font-size:14px!important}
+.pending{color:var(--acc)!important;font-weight:500!important}
+.pending svg.ic,.empty svg.ic{width:16px!important;height:16px!important}
+
+/* knoppen */
+.btn{min-height:52px!important;border-radius:12px!important;font-size:16px!important;font-weight:600!important;gap:10px!important;box-shadow:none;transition:background-color .15s var(--ease),transform .15s var(--ease),border-color .15s var(--ease)!important}
+.btn:active{transform:scale(.98)!important}
+.btn.cream{background:var(--cream)!important;color:var(--ink)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)!important}
+.btn.cream:active{box-shadow:none!important}
+.btn.ghost{background:var(--card)!important;border:1px solid var(--line)!important;color:var(--txt)!important}
+.btn.red{background:#3a1d1e!important;color:#ffb3b5!important;box-shadow:inset 0 0 0 1px rgba(229,72,77,.35)!important}
+.btn.green{background:#173226!important;color:#8fe0b6!important;box-shadow:inset 0 0 0 1px rgba(76,195,138,.35)!important}
+.btn.stop{background:transparent!important;border:1px solid var(--line)!important;color:var(--mute)!important}
+.btn.sq{color:var(--mute)!important}
+.btn.pulse{animation:none!important}
+.mini{background:var(--card2)!important;border:1px solid var(--line)!important;border-radius:8px!important;font-weight:500!important;font-size:14px!important;color:var(--txt)!important;min-height:36px!important}
+.link{color:var(--mute)!important;text-decoration:none!important;font-weight:500!important;font-size:14px!important}
+#bar{background:linear-gradient(rgba(20,19,17,0),var(--bg) 32%)!important}
+
+/* velden en vlakken */
+.inp{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:12px!important;min-height:52px!important;font-weight:500!important;font-size:17px!important;transition:border-color .15s var(--ease),box-shadow .15s var(--ease)}
+.inp:focus{border-color:rgba(242,165,65,.55)!important;box-shadow:0 0 0 3px rgba(242,165,65,.12)}
+.inp.code{font-size:26px!important;letter-spacing:.32em!important}
+.box{background:var(--card)!important;border:1px solid var(--line);border-radius:16px!important;padding:16px!important}
+.box .inp{background:var(--bg)!important}
+.or{color:var(--mute2)!important;font-weight:500!important;font-size:14px}
+.profcard{background:var(--card)!important;border:1px solid var(--line);border-radius:16px!important}
+.profcard b{font-size:17px!important}
+.codecard{background:var(--card)!important;color:var(--txt)!important;border:1px solid var(--line);border-radius:20px!important;padding:20px 16px!important}
+.codecard .lbl{color:var(--mute)!important;margin:0!important}
+.bigcode{letter-spacing:.2em!important;color:var(--cream)!important;font-size:clamp(48px,15vw,64px)!important}
+.codecard p{color:var(--mute)!important;font-weight:500!important}
+.qr{border-radius:12px!important}
+.chip{background:var(--card)!important;border:1px solid var(--line)!important;font-weight:500!important;font-size:15px!important;min-height:44px!important}
+.chip.self{box-shadow:inset 0 0 0 1px rgba(242,165,65,.55)!important}
+.chip.anim{animation:popin .35s var(--ease) both!important}
+.tog{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:12px!important;font-weight:500!important;font-size:16px!important;min-height:56px!important}
+.tog small{color:var(--mute)!important;font-weight:400!important}
+.tog svg.ic{color:var(--mute);margin-right:8px!important}
+.sw{background:#3a3632!important}
+.tog.on .sw{background:var(--acc)!important}
+.seg{gap:8px!important}
+.seg button{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:10px!important;font-weight:500!important;min-height:48px!important;color:var(--txt)!important;transition:background-color .15s var(--ease),color .15s var(--ease)}
+.seg button.on{background:var(--cream)!important;color:var(--ink)!important;border-color:transparent!important}
+.summary{background:var(--card)!important;border:1px solid var(--line)}
+.summary b{color:var(--txt)!important}
+.waitbox{background:var(--card)!important;border:1px solid var(--line);border-radius:16px!important}
+.waitbox b{font-size:18px!important}
+.waitbox span{color:var(--mute)!important}
+.spinner{width:28px!important;height:28px!important;border:2px solid var(--card2)!important;border-top-color:var(--acc)!important}
+.banner{background:#3a1d1e!important;color:#ffb3b5!important;border:1px solid rgba(229,72,77,.35)}
+.err{background:#2a1a1b!important;color:#ffb3b5!important;border:1px solid rgba(229,72,77,.3);font-weight:500!important}
+.avpick{color:var(--txt)!important;font-weight:500!important}
+.pbtn{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:12px!important;font-weight:500!important}
+.logo img.lg{animation:none!important}
+.logo .fl{display:none!important}
+
+/* rondes */
+.pill{background:transparent!important;border:1px solid var(--line)!important;border-radius:8px!important;font-size:13px!important;font-weight:500!important;color:var(--mute)!important;padding:6px 10px!important;box-shadow:none!important;gap:8px!important}
+.pill svg.ic{width:16px!important;height:16px!important}
+.tnum{font-size:20px!important;color:var(--txt)}
+.tnum.urgent{color:var(--red)!important;animation:none!important}
+.tbar{height:4px!important;background:var(--card2)!important}
+.tbar i{background:var(--acc)!important}
+.tbar i.urgent{background:var(--red)!important}
+.q{font-size:clamp(22px,6.2vw,28px)!important;line-height:1.25!important;letter-spacing:-.01em}
+.tile{box-shadow:none!important;border-radius:14px!important;font-weight:600!important;transition:transform .15s var(--ease)}
+.tile:active{transform:scale(.98)!important}
+.k0{background:#c43d4b!important}.k1{background:#2f6fca!important}.k2{background:#bf8a24!important}.k3{background:#2f8a46!important}
+.bigopt{box-shadow:none!important;border-radius:16px!important;font-size:21px!important;min-height:88px!important;transition:transform .15s var(--ease)}
+.bigopt:active{transform:scale(.98)!important}
+.bigopt svg.ic{width:22px!important;height:22px!important;margin-right:8px!important}
+.o-red{background:#b93a45!important}.o-green{background:#2c8550!important}.o-org{background:#c27a2c!important}.o-blue{background:#2f6fca!important}
+.o-black{background:#24221f!important;border:1px solid rgba(239,233,222,.14)!important}
+.vs{color:var(--mute2)!important}
+.tapbtn{font-size:30px!important;box-shadow:none!important}
+.tapbtn.wait{background:#3a1d1e!important;color:#ffb3b5!important;box-shadow:inset 0 0 0 1px rgba(229,72,77,.4)!important}
+.tapbtn.go{background:var(--green)!important;color:var(--ink)!important;animation:popin .2s var(--ease) both!important}
+.tapbtn.done{background:var(--card)!important;color:var(--mute)!important}
+.dare{background:var(--cream)!important;border-radius:20px!important}
+.dare .tagl{background:var(--ink)!important;color:var(--cream)!important;font-weight:500!important;display:inline-flex;gap:6px;align-items:center}
+.dare .tagl svg.ic{width:14px!important;height:14px!important}
+.turn{font-weight:600!important}
+.wheel{border-color:var(--cream)!important;box-shadow:0 16px 36px rgba(0,0,0,.45)!important}
+.hub{background:var(--cream)!important}
+.hub img.art{width:70%;height:70%;filter:none}
+.pointer{filter:none!important}
+
+/* uitslag */
+.me{background:var(--card)!important;color:var(--txt)!important;border:1px solid var(--line);border-radius:16px!important;padding:16px!important}
+.me .row{gap:16px!important}
+.me .big{width:64px;height:64px;min-width:64px!important;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px!important;background:#1f1c19;color:var(--acc);
+  box-shadow:0 0 0 1px rgba(242,165,65,.4),inset 0 0 0 4px #1f1c19,inset 0 0 0 5px rgba(242,165,65,.22)}
+.me.green .big{color:var(--green);box-shadow:0 0 0 1px rgba(76,195,138,.4),inset 0 0 0 4px #1f1c19,inset 0 0 0 5px rgba(76,195,138,.22)}
+.me .big img.art{width:44px;height:44px}
+.me b{font-size:18px!important}
+.me small{color:var(--mute)!important;opacity:1!important}
+.givebtn{background:var(--card2)!important;color:var(--txt)!important;border:1px solid var(--line)!important;border-radius:10px!important;font-weight:500!important}
+.bars,.dl .row,.empty,.hist details,.award,.erow:not(.th),.busnote,.hint-c,.summary{border:1px solid var(--line)}
+.bars,.dl .row,.empty,.hist details,.award,.erow:not(.th),.busnote,.hint-c{background:var(--card)!important}
+.dl .n{color:var(--acc)!important}
+.barrow.hi .bl{color:var(--acc)!important}
+.empty{color:var(--mute)!important;font-weight:500!important}
+.sumtop{background:var(--card)!important;color:var(--txt)!important;border:1px solid var(--line);border-radius:20px!important;padding:24px 16px!important}
+.sumtop .n img.art{width:72px;height:72px;margin:0 auto}
+.sumtop small{color:var(--mute)!important;opacity:1!important;font-weight:500!important}
+.coaster{width:96px;height:96px;margin:0 auto 12px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#1f1c19;color:var(--acc);
+  box-shadow:0 0 0 1px rgba(242,165,65,.45),inset 0 0 0 6px #1f1c19,inset 0 0 0 7px rgba(242,165,65,.25),0 12px 30px rgba(0,0,0,.35)}
+.coaster b{font-size:36px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums}
+.coaster small{font-size:12px;color:var(--mute)!important;margin-top:2px}
+.pz-row{background:var(--card)!important;color:var(--txt)!important;border:1px solid var(--line)}
+.pz-row .n{color:var(--acc)!important}
+
+/* eindstand */
+.king{background:var(--card)!important;color:var(--txt)!important;border:1px solid var(--line);border-radius:20px!important}
+.king .av{border-color:var(--acc)!important}
+.kcrown img.art{width:56px;height:56px;margin:-8px auto 0}
+.crown img.art{width:72px;height:72px;margin:0 auto}
+.klbl{color:var(--acc)!important;font-weight:500!important;font-size:14px!important}
+.ksub{color:var(--mute)!important;font-weight:500!important}
+.erow.first{background:var(--cream)!important;color:var(--ink)!important}
+.erow .num.g{color:var(--acc)!important}
+.erow.first .num.g{color:#8a5a12!important}
+.erow .rk{color:var(--mute2)!important}
+.award small{color:var(--mute)!important;font-weight:500!important}
+.award .ae svg.ic{width:20px!important;height:20px!important;color:var(--acc)}
+.hs{color:var(--acc)!important}
+.hs svg.ic{width:14px!important;height:14px!important}
+.hn{background:var(--card2)!important}
+
+/* Bussen-kaarten */
+.pc.back{background:url(img/beer.webp) center/46% no-repeat,repeating-linear-gradient(45deg,#2a2622 0 6px,#221f1c 6px 12px)!important;border:2px solid #4a443c!important}
+.pc.hl{outline:2px solid var(--acc)!important}
+
+/* minigames */
+.numgrid button{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:none!important;border-radius:12px!important}
+.numgrid button:active{background:var(--cream)!important;color:var(--ink)!important}
+.bigreveal .n{color:var(--acc)!important;text-shadow:none!important}
+.word{background:var(--card2)!important;color:var(--txt)!important;border:1px solid var(--line)}
+.bigword{background:#2a1a1b!important;color:#ffb3b5!important;box-shadow:inset 0 0 0 1px rgba(229,72,77,.35)!important}
+.bigword svg.ic{width:.8em!important;height:.8em!important}
+.bigword.cream{background:var(--cream)!important;color:var(--ink)!important;box-shadow:none!important}
+.hint-c b{color:var(--acc)!important}
+.hint-c.anim{box-shadow:inset 0 0 0 1px rgba(242,165,65,.5)!important}
+.used span,.tagx{background:var(--card2)!important;color:var(--txt)!important;border:1px solid var(--line)!important}
+.used span.okg{background:#173226!important;color:#8fe0b6!important}
+.rps button{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+.rpsrev div{background:var(--card)!important;border:1px solid var(--line)}
+.rpsrev div.out{background:#2a1a1b!important;box-shadow:inset 0 0 0 1px rgba(229,72,77,.4)!important}
+.fact{box-shadow:none!important}
+.verdict.t{background:#173226!important;color:#8fe0b6!important}
+.verdict.f{background:#3a1d1e!important;color:#ffb3b5!important}
+.cdown{background:var(--card)!important;box-shadow:0 0 0 1px var(--line)!important}
+.cdown span{animation:none!important}
+.waitpad{background:var(--card)!important;border:1px dashed rgba(239,233,222,.16)!important;color:var(--mute)!important}
+
+/* Wel of Niet */
+.wofq{background:var(--card)!important;border:1px solid rgba(229,72,77,.28)!important;box-shadow:none!important}
+.wofq .tagl{background:rgba(229,72,77,.14)!important;color:#ff9a9d!important;font-weight:500!important;letter-spacing:0!important}
+.wofq .tagl svg.ic{width:14px!important;height:14px!important}
+.yn button{box-shadow:none!important;font-size:28px!important;border-radius:18px!important}
+.yn .ja{background:#c2482f!important}
+.yn .nee{background:var(--card2)!important;box-shadow:inset 0 0 0 1px rgba(239,233,222,.14)!important}
+.yn button.sel{box-shadow:0 0 0 2px var(--cream)!important;transform:scale(1.02)!important;animation:none!important}
+.yn button.dim{opacity:.3!important;transform:scale(.97)!important}
+.split .ja{background:#c2482f!important}
+.split .nee{background:#3a3632!important}
+.minor{animation:none!important;background:var(--red)!important;font-weight:600!important}
+.vote{background:var(--card)!important;border:1px solid var(--line)}
+.vote.min{box-shadow:inset 0 0 0 1px rgba(229,72,77,.6)!important;background:#221819!important}
+.vote.ja b{color:#f08a6c!important}
+.vote.nee b{color:var(--mute)!important}
+.reveal-c .cd{text-shadow:none!important;color:var(--acc)!important;animation:none!important}
+
+/* Doen of Waarheid */
+.dowhead{background:var(--card)!important;border:1px solid var(--line);box-shadow:none!important}
+.dowmode{border:1px solid var(--line)!important}
+.dowmode.normaal{background:var(--card)!important}
+.dowmode.spicy{background:#1d1416!important}
+.dowmode.on{border-color:var(--acc)!important;transform:none!important}
+.dowmode.spicy.on{animation:none!important;border-color:var(--red)!important}
+.age{background:rgba(229,72,77,.16)!important;color:#ff9a9d!important;font-weight:500!important}
+.dowbtn{box-shadow:none!important;border-radius:18px!important}
+.dowbtn.doen{background:#c2482f!important}
+.dowbtn.waar{background:var(--card2)!important;box-shadow:inset 0 0 0 1px rgba(239,233,222,.14)!important}
+.dowbtn svg.ic{width:24px!important;height:24px!important}
+.dowturn .av{box-shadow:0 0 0 2px var(--acc)!important;animation:none!important}
+.dowcard{box-shadow:0 12px 32px rgba(0,0,0,.35)!important}
+.dowcard.spicy{background:#1f1517!important;border:1px solid rgba(229,72,77,.3)!important}
+.dowcard .dc-kind{background:var(--ink)!important;color:var(--cream)!important;letter-spacing:.04em}
+.dowcard.spicy .dc-kind{background:rgba(229,72,77,.18)!important;color:#ff9a9d!important}
+.dc-heat{background:rgba(242,165,65,.14)!important;color:#a8691a!important;gap:2px!important}
+.dc-heat svg.ic{width:14px!important;height:14px!important}
+.dowcard.spicy .dc-heat{color:var(--acc)!important}
+.dc-heat.max{background:var(--acc)!important;color:var(--ink)!important;animation:none!important}
+.lockmsg{background:rgba(242,165,65,.1)!important;color:var(--acc)!important}
+.dowres.ok{background:#173226!important;color:#8fe0b6!important}
+.dowres.ko{background:#3a1d1e!important;color:#ffb3b5!important}
+.dowres svg.ic{width:20px!important;height:20px!important}
+.slot-win{box-shadow:0 0 0 1px var(--line),0 12px 30px rgba(0,0,0,.4)!important}
+.stamp{animation:stampin .32s var(--ease) both!important}
+#kiss span{filter:none!important;animation-name:kissup2!important;animation-duration:calc(var(--t) * 1.6)!important}
+
+/* menu */
+.sheet{background:var(--card)!important;border-top:1px solid var(--line)}
+.sheet .btn{background:var(--card2)!important;border:1px solid var(--line)!important;color:var(--txt)!important}
+.sheet .btn svg.ic{color:var(--mute)}
+
+/* effecten rustiger */
+.flash{background:rgba(229,72,77,.1)!important}
+.bub{color:var(--acc)!important;text-shadow:none!important;font-size:24px!important;font-weight:600!important}
+.bub svg.ic{width:20px!important;height:20px!important}
+img.cf{width:26px!important;height:26px!important}
+
+/* catalogus met spelvormen */
+.shelf{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--sl);margin:0 calc(var(--sr) * -1) 0 calc(var(--sl) * -1);padding:4px var(--sr) 8px var(--sl);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.shelf::-webkit-scrollbar{display:none}
+.shelf .gcard{flex:0 0 152px}
+.ggrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gcard{position:relative;display:flex;flex-direction:column;gap:10px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 6px 12px;color:var(--txt);scroll-snap-align:start;transition:border-color .15s var(--ease),background-color .15s var(--ease),transform .15s var(--ease)}
+.gcard:active{transform:scale(.98)}
+.gart{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;border-radius:11px;background:var(--tone);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.05)}
+.gart:before{content:"";position:absolute;inset:0;background:radial-gradient(110% 80% at 50% 12%,rgba(255,240,215,.11),transparent 62%),linear-gradient(rgba(0,0,0,0) 55%,rgba(0,0,0,.32))}
+.gart img{position:relative;width:58%;height:auto;transform:rotate(-6deg);filter:drop-shadow(0 12px 14px rgba(0,0,0,.5))}
+.gtxt{padding:0 8px;display:flex;flex-direction:column;gap:4px}
+.gtxt b{font-size:15px;font-weight:600;line-height:1.2}
+.gtxt small{font-size:12.5px;color:var(--mute);line-height:1.35}
+.gcard.on{border-color:var(--acc);background:#211d18}
+.gtick{position:absolute;top:12px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--acc);color:var(--ink);display:none;align-items:center;justify-content:center}
+.gcard.on .gtick{display:flex}
+.gtick svg.ic{width:14px!important;height:14px!important;stroke-width:2.4}
+.gtag{position:absolute;top:12px;left:12px;font-size:11px;font-weight:600;color:var(--cream);background:rgba(20,19,17,.66);border-radius:6px;padding:2px 6px}
+.gcat{font-size:13px;color:var(--mute2);margin:20px 0 8px;font-weight:500}
+.gcat:first-of-type{margin-top:0}
+.more{font-size:13px;color:var(--mute2);text-align:center;margin:20px 0 0}
+.gender{font-size:12px;color:var(--mute2);font-weight:500}
+
+/* animaties: rustig, één curve, niets dat blijft bewegen */
+@keyframes popin{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+@keyframes flipin{from{opacity:0;transform:perspective(600px) rotateY(70deg)}to{opacity:1;transform:none}}
+@keyframes shake{0%,100%{transform:none}30%{transform:translateX(-4px)}60%{transform:translateX(3px)}}
+@keyframes stampin{from{opacity:0;transform:translate(-50%,-50%) rotate(-12deg) scale(1.15)}to{opacity:1;transform:translate(-50%,-50%) rotate(-12deg)}}
+@keyframes kissup2{0%{transform:translateY(0) rotate(-8deg);opacity:0}15%{opacity:.14}85%{opacity:.1}100%{transform:translateY(-118vh) rotate(8deg);opacity:0}}
+#app.enter>*{animation-duration:.4s!important}
+.mode.on .e .ic,.kcrown .ic,.crown .ic,.kcrown img,.crown img,.tapbtn.go{animation-iteration-count:1!important}
+@media (prefers-reduced-motion: reduce){#kiss{display:none!important}}
 </style>
 </head>
 <body>
@@ -607,8 +901,11 @@ const av = (id, cls='') => {
   if(src && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src)) return `<img class="av ${cls}" alt="" src="${src}" style="border-color:${p?p.color:'#777'}">`;
   return `<i class="av ${cls}" style="background:${p?p.color:'#777'}">${ini(p?p.name:'?')}</i>`;
 };
-const DRV = '🚗';
-const ic = (n, cls='') => `<img class="ic ${cls}" src="img/${n}.webp" alt="" draggable="false">`;
+const ICONS = {"beer":"<path d=\"M17 11h1a3 3 0 0 1 0 6h-1\"/><path d=\"M9 12v6\"/><path d=\"M13 12v6\"/><path d=\"M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z\"/><path d=\"M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","cross":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","question":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","thumbup":"<path d=\"M7 10v12\"/><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"/>","thumbdown":"<path d=\"M17 14V2\"/><path d=\"M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","trophy":"<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"/><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"/><path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"/><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"/>","star":"<path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/>","fire":"<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>","skull":"<circle cx=\"9\" cy=\"12\" r=\"1\"/><circle cx=\"15\" cy=\"12\" r=\"1\"/><path d=\"M8 20v2h8v-2\"/><path d=\"m12.5 17-.5-1-.5 1h1z\"/><path d=\"M16 20a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20\"/>","dice":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 8h.01\"/><path d=\"M8 8h.01\"/><path d=\"M8 16h.01\"/><path d=\"M16 16h.01\"/><path d=\"M12 12h.01\"/>","ace":"<path d=\"M5 9c-1.5 1.5-3 3.2-3 5.5A5.5 5.5 0 0 0 7.5 20c1.8 0 3-.5 4.5-2 1.5 1.5 2.7 2 4.5 2a5.5 5.5 0 0 0 5.5-5.5c0-2.3-1.5-4-3-5.5l-7-7-7 7Z\"/><path d=\"M12 18v4\"/>","cards":"<rect x=\"3\" y=\"7\" width=\"13\" height=\"15\" rx=\"2\"/><path d=\"M8 3h11a2 2 0 0 1 2 2v13\"/>","stopwatch":"<path d=\"M10 2h4\"/><path d=\"m12 14 3-3\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","gauge":"<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>","flag":"<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\"/><path d=\"M4 22v-7\"/>","crown":"<path d=\"M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.29l4.27-3.66a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.66a1 1 0 0 0 1.52-.29z\"/><path d=\"M5 21h14\"/>","lock":"<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","unlock":"<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 9.9-1\"/>","gear":"<path d=\"M4 6h10\"/><path d=\"M18 6h2\"/><path d=\"M4 12h4\"/><path d=\"M12 12h8\"/><path d=\"M4 18h12\"/><path d=\"M20 18h0\"/><circle cx=\"16\" cy=\"6\" r=\"2\"/><circle cx=\"10\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/>","sound":"<path d=\"M11 4.7a.7.7 0 0 0-1.2-.5L6.41 7.59A1.4 1.4 0 0 1 5.42 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.42a1.4 1.4 0 0 1 1 .41l3.38 3.39A.7.7 0 0 0 11 19.3z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.36 18.36a9 9 0 0 0 0-12.73\"/>","mute":"<path d=\"M11 4.7a.7.7 0 0 0-1.2-.5L6.41 7.59A1.4 1.4 0 0 1 5.42 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.42a1.4 1.4 0 0 1 1 .41l3.38 3.39A.7.7 0 0 0 11 19.3z\"/><path d=\"m22 9-6 6\"/><path d=\"m16 9 6 6\"/>","shuffle":"<path d=\"m18 14 4 4-4 4\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 18h1.97a4 4 0 0 0 3.3-1.7l5.45-8.6a4 4 0 0 1 3.3-1.7H22\"/><path d=\"M2 6h1.97a4 4 0 0 1 3.6 2.2\"/><path d=\"M22 18h-6.04a4 4 0 0 1-3.3-1.8l-.36-.45\"/>","home":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","exit":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/>","refresh":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","party":"<path d=\"M5.8 11.3 2 22l10.7-3.79\"/><path d=\"M4 3h.01\"/><path d=\"M22 8h.01\"/><path d=\"M15 2h.01\"/><path d=\"M22 20h.01\"/><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\"/><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\"/>","cheers":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>","shots":"<path d=\"M5.12 4.1A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .99 1.1L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-1.99-1.79z\"/><path d=\"M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0\"/>","car":"<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/><circle cx=\"7\" cy=\"17\" r=\"2\"/><path d=\"M9 17h6\"/><circle cx=\"17\" cy=\"17\" r=\"2\"/>","camera":"<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","heart":"<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/>","bus":"<path d=\"M8 6v6\"/><path d=\"M15 6v6\"/><path d=\"M2 12h19.6\"/><path d=\"M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/><path d=\"M9 18h5\"/><circle cx=\"16\" cy=\"18\" r=\"2\"/>","up":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","down":"<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>","zip":"<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>"};
+// lijn-icoon in de tekstkleur; de 3D-afbeeldingen (art) zijn voor de grote momenten
+const ic = (n, cls='') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.info}</svg>`;
+const art = (n, cls='') => `<img class="art ${cls}" src="img/${n}.webp" alt="" draggable="false">`;
+const DRV = ic('car');
 // rijmodus: alcoholvrij, max 4 slokken per ronde (max 10 in totaal bij Bussen)
 function capLeft(id){
   const p = P(id); if(!p || !p.drive) return Infinity;
@@ -625,13 +922,15 @@ const TYPES = {
   wheel: {l:'Slokkenrad', e:ic('dice')}
 };
 const MODES = {
-  classic:{l:'Slokkie', d:'Kahoot-rondes: quiz, stemmen, tik-race en meer', e:ic('cheers')},
-  mini:   {l:'Minigames', d:'10 partyspellen: reactie, raden, geheugen en meer', e:ic('star')},
-  wof:    {l:'Wel of Niet 🔥', d:'Durf jij eerlijk antwoord te geven?', e:ic('fire')},
-  dow:    {l:'Doen of Waarheid', d:'Hoe goed durf jij je vrienden écht te leren kennen?', e:ic('target')},
-  rad:    {l:'Het Rad', d:'Het oude spel van Jesse: 100 flirt- en drama-opdrachten', e:ic('refresh')},
-  bus:    {l:'Bussen', d:'Het kaartspel: 4 vragen, de piramide en de bus', e:ic('cards')}
+  bus:    {l:'Bussen', d:'Het kaartspel: 4 vragen, de piramide en de bus', e:ic('cards'), cat:'klassiek', art:'cards', tone:'#173326'},
+  rad:    {l:'Het Rad', d:'Het oude spel van Jesse: 100 flirt- en drama-opdrachten', e:ic('target'), cat:'klassiek', art:'shots', tone:'#33181d'},
+  wof:    {l:'Wel of Niet', d:'Durf jij eerlijk antwoord te geven?', e:ic('fire'), cat:'eerlijk', art:'fire', tone:'#36190f'},
+  dow:    {l:'Doen of Waarheid', d:'Hoe goed durf jij je vrienden écht te leren kennen?', e:ic('question'), cat:'eerlijk', art:'target', tone:'#2a1a30', tag:'Ook spicy'},
+  mini:   {l:'Minigames', d:'10 partyspellen: reactie, raden, geheugen en meer', e:ic('dice'), cat:'party', art:'dice', tone:'#132a2c'},
+  classic:{l:'Slokkie', d:'Kahoot-rondes: quiz, stemmen, tik-race en meer', e:ic('cheers'), cat:'party', art:'cheers', tone:'#33250f'}
 };
+// nieuwe spelvormen: voeg ze toe aan MODES met een cat uit CATS, een art-plaatje en een tint
+const CATS = [['klassiek','Klassiekers'], ['eerlijk','Eerlijk en spannend'], ['party','Party']];
 const MINI = {
   snel:  {l:'Snelste vinger', e:ic('stopwatch'), d:'Wie het langzaamst tikt, verliest'},
   getal: {l:'Raad het getal', e:ic('dice'), d:'Wie er het verst naast zit, verliest'},
@@ -691,6 +990,9 @@ function tone(f, at, d, type, v, f2){
 }
 const SFX = {
   reveal(){ [392,494,587,784].forEach((f,i) => tone(f, i*.06, .5, 'sawtooth', .07)); tone(1568, .2, .5, 'sine', .1); },
+  tap(){ tone(1700, 0, .035, 'sine', .03, 1100); },
+  toggle(){ tone(950, 0, .05, 'triangle', .045); tone(1400, .03, .04, 'sine', .025); },
+  open(){ tone(520, 0, .14, 'sine', .05, 760); },
   round(){ [523,659,784].forEach((f,i) => tone(f, i*.07, .2, 'triangle', .13)); },
   drink(){ tone(240, 0, .38, 'sawtooth', .1, 110); tone(180, .1, .42, 'square', .05, 80); },
   safe(){ tone(784, 0, .14, 'sine', .14); tone(1175, .1, .3, 'sine', .14); },
@@ -950,7 +1252,7 @@ function addSips(id, n){
 function drink(res, id, n, why){
   const k = addSips(id, n);
   if(k>0) res.drinks.push({id, n:k, why});
-  else if(P(id) && P(id).drive && n>0) res.drinks.push({id, n:0, why:why+' (max bereikt, '+DRV+')'});
+  else if(P(id) && P(id).drive && n>0) res.drinks.push({id, n:0, why:why+' (max bereikt, rijdt)'});
   return k;
 }
 function resetCur(){ S.cur = {}; S.curG = {}; S.curS = {}; S.curP = {}; }
@@ -1079,7 +1381,7 @@ function endRound(){
       });
       if(best) G(best.id,3,'Snelste goede antwoord');
       res.q = r.q; res.bars = r.opts.map((o,i) => ({label:o, n:cnt[i], hi:i===r.ok, k:i}));
-      res.note = best ? `${nm(best.id)} was het snelst met het goede antwoord (${secs(best.t)})` : 'Niemand had het goed!';
+      res.note = best ? `${nm(best.id)} was het snelst met het goede antwoord (${secs(best.t)})` : 'Niemand had het goed';
       break;
     }
     case 'likely': {
@@ -1090,7 +1392,7 @@ function endRound(){
       else {
         const top = Object.keys(t).filter(id => t[id]===max);
         top.forEach(id => D(id, Math.min(max+1,4), `${max} ${max===1?'stem':'stemmen'}`));
-        res.note = top.length>1 ? 'Gelijkspel! Ze drinken allemaal.' : `${nm(top[0])} kreeg de meeste stemmen.`;
+        res.note = top.length>1 ? 'Gelijkspel. Ze drinken allemaal.' : `${nm(top[0])} kreeg de meeste stemmen.`;
       }
       res.q = r.q;
       res.bars = Object.keys(t).sort((a,b) => t[b]-t[a]).map(id => ({label:nm(id), n:t[id], hi:t[id]===max, color:(P(id)||{}).color, id}));
@@ -1100,7 +1402,7 @@ function endRound(){
       let wel=0, nooit=0;
       r.ids.forEach(id => { const a = A[id]; if(!a){ if(on(id)) D(id,1,'Geen antwoord'); return; } if(a.v===0){ wel++; D(id,1,'Wel gedaan'); } else nooit++; });
       res.q = r.q; res.bars = [{label:'Wel gedaan', n:wel, color:'#ff4d5e'}, {label:'Nooit gedaan', n:nooit, color:'#3ddc84'}];
-      res.note = wel ? `${wel} ${wel===1?'speler heeft':'spelers hebben'} het wel gedaan.` : 'Wat een heilige boontjes!';
+      res.note = wel ? `${wel} ${wel===1?'speler heeft':'spelers hebben'} het wel gedaan.` : 'Wat een heilige boontjes';
       break;
     }
     case 'tot': {
@@ -1122,22 +1424,22 @@ function endRound(){
       valid.sort((a,b) => a.t-b.t);
       if(valid.length){ G(valid[0].id,2,'Snelste tikker'); if(valid.length>1) D(valid[valid.length-1].id,2,'Laatste tikker'); }
       res.bars = valid.map((v,i) => ({label:nm(v.id), n:v.t, txt:secs(v.t), hi:i===0, color:(P(v.id)||{}).color}));
-      res.note = valid.length ? `${nm(valid[0].id)} was het snelst!` : 'Niemand tikte op tijd.';
+      res.note = valid.length ? `${nm(valid[0].id)} was het snelst` : 'Niemand tikte op tijd.';
       break;
     }
     case 'wheel': {
       const w = r.who; res.who = w; res.out = r.out;
-      if(r.out==='drink'){ D(w,2,'Het slokkenrad'); res.note = `Het rad wijst ${nm(w)} aan: drinken!`; }
+      if(r.out==='drink'){ D(w,2,'Het slokkenrad'); res.note = `Het rad wijst ${nm(w)} aan: drinken`; }
       else if(r.out==='give'){ G(w,3,'Het slokkenrad'); res.note = `${nm(w)} mag uitdelen.`; }
       else if(r.out==='buddy'){ D(w,2,'Drinkmaatje kiezen'); G(w,2,'Kies een drinkmaatje','buddy'); res.note = `${nm(w)} kiest een drinkmaatje. Jullie drinken allebei.`; }
-      else if(r.out==='all'){ r.ids.filter(on).forEach(id => D(id,1,'Het slokkenrad')); res.note = 'Het rad zegt: iedereen drinkt!'; }
+      else if(r.out==='all'){ r.ids.filter(on).forEach(id => D(id,1,'Het slokkenrad')); res.note = 'Het rad zegt: iedereen drinkt'; }
       else { G(w,1,'Veilig, deelt 1 uit'); res.note = `${nm(w)} is veilig en deelt 1 uit.`; }
       break;
     }
     case 'rad': {
       res.who = r.who; res.dare = r.dare; res.cat = r.cat; res.nr = r.nr; res.dec = r.dec || 'time';
-      if(r.dec==='done'){ G(r.who,1,'Opdracht uitgevoerd'); res.note = `${nm(r.who)} deed de opdracht!`; }
-      else { D(r.who, r.n, r.dec==='drink' ? 'Opdracht geweigerd' : 'Tijd om'); res.note = r.dec==='drink' ? `${nm(r.who)} durfde niet en drinkt.` : 'De tijd is om, dus drinken!'; }
+      if(r.dec==='done'){ G(r.who,1,'Opdracht uitgevoerd'); res.note = `${nm(r.who)} deed de opdracht`; }
+      else { D(r.who, r.n, r.dec==='drink' ? 'Opdracht geweigerd' : 'Tijd om'); res.note = r.dec==='drink' ? `${nm(r.who)} durfde niet en drinkt.` : 'De tijd is om, dus drinken'; }
       break;
     }
     case 'bq': {
@@ -1281,7 +1583,7 @@ function miniAnswer(id, m, r){
       if(v==='pass'){ r.out = {id, why:'Wist niets meer'}; endRound(); return; }
       if(typeof v!=='string') return;
       const w = v.trim().replace(/\s+/g,' ').slice(0,40); if(!norm(w)) return;
-      if(r.used.some(u => norm(u.w)===norm(w))){ r.msg = '"'+w+'" is al genoemd. Probeer iets anders!'; push(); return; }
+      if(r.used.some(u => norm(u.w)===norm(w))){ r.msg = '"'+w+'" is al genoemd. Probeer iets anders'; push(); return; }
       r.used.push({id, w}); r.msg = ''; nextTurn(r, 12000); push(); return;
     }
     case 'verb': {
@@ -1343,7 +1645,7 @@ function miniResult(r, res, D, G, on){
       if(!lose.length && valid.length>1) lose.push([valid[valid.length-1].id, r.type==='react' ? 'Langzaamste reactie' : 'Langzaamste vinger']);
       lose.forEach(([id,why]) => D(id, 2, why));
       res.bars = valid.map((v,i) => ({label:nm(v.id), n:v.t, txt:secs(v.t), hi:i===0, color:(P(v.id)||{}).color, id:v.id}));
-      res.note = lose.length ? lose.map(l => nm(l[0])).join(', ')+(lose.length>1 ? ' verliezen.' : ' verliest.') : (valid.length ? nm(valid[0].id)+' was het snelst!' : 'Niemand tikte.');
+      res.note = lose.length ? lose.map(l => nm(l[0])).join(', ')+(lose.length>1 ? ' verliezen.' : ' verliest.') : (valid.length ? nm(valid[0].id)+' was het snelst' : 'Niemand tikte.');
       break;
     }
     case 'getal': {
@@ -1353,9 +1655,9 @@ function miniResult(r, res, D, G, on){
       const losers = rows.filter(x => x.d===max && rows.length>1).map(x => x.id);
       r.ids.forEach(id => { if(!A[id] && on(id)) D(id, 2, 'Niets geraden'); });
       losers.forEach(id => D(id, 2, max===1 ? 'Er 1 naast' : 'Er '+max+' naast'));
-      rows.filter(x => x.d===0).forEach(x => G(x.id, 2, 'Precies goed!'));
+      rows.filter(x => x.d===0).forEach(x => G(x.id, 2, 'Precies goed'));
       res.rows = rows.sort((a,b) => a.d-b.d);
-      res.note = losers.length>1 ? 'Gelijkspel: '+losers.map(nm).join(' en ')+' zaten er het verst naast.' : losers.length ? nm(losers[0])+' zat er het verst naast.' : rows.length ? 'Iedereen zat er even ver naast!' : 'Niemand heeft geraden.';
+      res.note = losers.length>1 ? 'Gelijkspel: '+losers.map(nm).join(' en ')+' zaten er het verst naast.' : losers.length ? nm(losers[0])+' zat er het verst naast.' : rows.length ? 'Iedereen zat er even ver naast' : 'Niemand heeft geraden.';
       break;
     }
     case 'cat': {
@@ -1366,8 +1668,8 @@ function miniResult(r, res, D, G, on){
     }
     case 'verb': {
       res.word = r.word; res.variant = r.variant; res.target = r.target;
-      if(r.out){ D(r.out.id, 2, 'Zei "'+r.word+'"'); res.out = r.out; res.note = nm(r.out.id)+' zei het verboden woord!'; }
-      else res.note = 'Niemand zei het woord. Knap!';
+      if(r.out){ D(r.out.id, 2, 'Zei "'+r.word+'"'); res.out = r.out; res.note = nm(r.out.id)+' zei het verboden woord'; }
+      else res.note = 'Niemand zei het woord. Knap';
       break;
     }
     case 'wbi': {
@@ -1396,12 +1698,12 @@ function miniResult(r, res, D, G, on){
       r.ids.forEach(id => { const a = A[id]; if(a && !a.ok) D(id, 1, 'Fout geraden'); else if(!a && on(id)) D(id, 1, 'Niets geraden'); });
       if(good.length) G(good[0], 2, 'Snelste goede antwoord');
       res.rows = r.ids.filter(id => A[id]).map(id => ({id, v:A[id].v, ok:A[id].ok}));
-      res.note = good.length ? nm(good[0])+' had het als eerste goed!' : 'Niemand had het goed.';
+      res.note = good.length ? nm(good[0])+' had het als eerste goed' : 'Niemand had het goed.';
       break;
     }
     case 'rps': {
       res.rounds = r.rounds; const w = r.alive.length===1 ? r.alive[0] : null; res.winner = w;
-      if(w){ r.ids.filter(id => id!==w && (on(id) || r.rounds.some(x => x.all.includes(id)))).forEach(id => D(id, 1, 'Verloren bij steen-papier-schaar')); G(w, 2, 'Winnaar'); res.note = nm(w)+' wint steen-papier-schaar!'; }
+      if(w){ r.ids.filter(id => id!==w && (on(id) || r.rounds.some(x => x.all.includes(id)))).forEach(id => D(id, 1, 'Verloren bij steen-papier-schaar')); G(w, 2, 'Winnaar'); res.note = nm(w)+' wint steen-papier-schaar'; }
       else res.note = 'Geen winnaar deze keer.';
       break;
     }
@@ -1415,7 +1717,7 @@ function miniResult(r, res, D, G, on){
         else if(on(id)) D(id, 1, 'Niets gekozen');
       });
       res.board = S.players.map(p => ({id:p.id, s:S.score[p.id]||0})).sort((a,b) => b.s-a.s);
-      res.note = ok ? ok+(ok===1?' speler had':' spelers hadden')+' het goed.' : 'Niemand had het goed!';
+      res.note = ok ? ok+(ok===1?' speler had':' spelers hadden')+' het goed.' : 'Niemand had het goed';
       break;
     }
     case 'wof': {
@@ -1770,12 +2072,12 @@ function fxState(){
       if(S.phase==='play') sfx('round');
       if(S.phase==='result' && S.res && S.res.type!=='pyr' && !S.res.drinks.some(d => d.id===myId && d.n>0)){ const w = S.res.revealAt ? Math.max(0, S.res.revealAt - hnow()) + 400 : 0; setTimeout(() => sfx('safe'), w); }
       if(S.phase==='sum' && !((S.cur||{})[myId])){ sfx('safe'); confetti(16); }
-      if(S.phase==='end'){ sfx('win'); confetti(70); }
+      if(S.phase==='end'){ sfx('win'); confetti(36); }
     }
     FX.k = k;
   }
   const rw = S.phase==='play' && S.bus && S.bus.ride && S.bus.ride.st==='win' ? 'w'+S.bus.ride.tries : '';
-  if(rw && rw!==FX.rw){ sfx('win'); confetti(50); } FX.rw = rw;
+  if(rw && rw!==FX.rw){ sfx('win'); confetti(28); } FX.rw = rw;
   const fl = S.bus ? S.bus.flip : 0; if(FX.fl!=null && fl>FX.fl) sfx('flip'); FX.fl = fl;
   if(S.phase==='lobby' && FX.n!=null && S.players.length>FX.n) sfx('join'); FX.n = S.players.length;
   if(p){ if(FX.g!=null && p.given>FX.g) sfx('give'); FX.g = p.given; }
@@ -1795,7 +2097,7 @@ const last = {top:null, app:null, bar:null, ov:null, menu:null};
 let tapT = null;
 function render(){
   const top = viewTop(), app = viewApp(), bar = viewBar();
-  if(top!==last.top){ $('#top').innerHTML = top; last.top = top; }
+  if(top!==last.top){ $('#top').innerHTML = top; last.top = top; tweenMine(); }
   if(app!==last.app){
     const ae = document.activeElement, keep = ae && ae.id && ae.tagName==='INPUT' && $('#app').contains(ae) ? [ae.id, ae.selectionStart, ae.selectionEnd] : null;
     $('#app').innerHTML = app; last.app = app; postApp();
@@ -1822,6 +2124,19 @@ function postApp(){
   const a = $('#app'), k = screenKey();
   if(k!==ui.sk){ ui.sk = k; a.classList.remove('enter'); void a.offsetWidth; a.classList.add('enter'); clearTimeout(ui.enT); ui.enT = setTimeout(() => a.classList.remove('enter'), 1200); }
   a.querySelectorAll('[data-anim]').forEach(el => { const x = el.dataset.anim; if(!ANIMS.has(x)){ ANIMS.add(x); el.classList.add('anim'); } });
+}
+// het getal op het viltje telt op naar de nieuwe stand
+function tweenMine(){
+  const el = $('.mine .n'); if(!el) return;
+  const to = +el.dataset.v, from = ui.mineShown==null ? to : ui.mineShown; ui.mineShown = to;
+  if(from===to) return;
+  const box = el.parentNode, t0 = performance.now();
+  el.textContent = from; box.classList.add('bump');
+  const iv = setInterval(() => {
+    const k = Math.min(1, (performance.now() - t0) / 600), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = Math.round(from + (to - from) * e);
+    if(k >= 1){ clearInterval(iv); box.classList.remove('bump'); }
+  }, 30);
 }
 function updateTimers(){
   document.querySelectorAll('[data-dl]').forEach(el => {
@@ -1853,7 +2168,7 @@ function viewTop(){
     <button class="codechip" data-a="codeTap" aria-label="Spelcode ${S.code}"><i class="net ${netOk?'ok':''}"></i><span class="disp">${S.code}</span></button>
     <div class="rnd">${rd}</div>
     <button class="sndbtn" data-a="menu" aria-label="Menu">${ic('gear')}</button>
-    <div class="mine" aria-label="Jouw slokken"><span class="disp">${p ? p.drunk - (S.phase==='result' && S.res && S.res.revealAt > hnow() ? ((S.cur||{})[myId]||0) : 0) : 0}</span>${p && p.drive ? DRV : ic('beer')}</div>
+    ${(() => { const n = p ? p.drunk - (S.phase==='result' && S.res && S.res.revealAt > hnow() ? ((S.cur||{})[myId]||0) : 0) : 0; return `<div class="mine" aria-label="Jouw slokken: ${n}"><b class="n" data-v="${n}">${n}</b>${p && p.drive ? DRV : ''}</div>`; })()}
   </div>`;
 }
 
@@ -1875,14 +2190,24 @@ function profAv(p, cls){
   if(p && p.avatar && okAvatar(p.avatar)) return `<img class="av ${cls||''}" alt="" src="${p.avatar}">`;
   return `<i class="av ${cls||''}" style="background:var(--cream)">${ini(p ? p.name : '?')}</i>`;
 }
+function gameCard(k, on, act){
+  const M = MODES[k];
+  return `<button class="gcard ${on ? 'on' : ''}" ${act} style="--tone:${M.tone}"><span class="gart"><img src="img/${M.art}.webp" alt="" loading="lazy"></span>${M.tag ? `<span class="gtag">${M.tag}</span>` : ''}<span class="gtick">${ic('check')}</span><span class="gtxt"><b>${M.l}</b><small>${M.d}</small></span></button>`;
+}
+function catalog(sel){
+  return CATS.map(([c, l]) => {
+    const ks = Object.keys(MODES).filter(k => MODES[k].cat===c);
+    return ks.length ? `<p class="gcat">${l}</p><div class="ggrid">${ks.map(k => gameCard(k, sel===k, `data-a="set" data-k="mode" data-v="${k}"`)).join('')}</div>` : '';
+  }).join('') + `<p class="more">Er komen nog meer spelvormen bij</p>`;
+}
 const floaties = () => [['beer','f1'],['shots','f2'],['cards','f3'],['dice','f4']].map(([n,c]) => `<img class="fl ${c}" src="img/${n}.webp" alt="" aria-hidden="true">`).join('');
 function viewAuth(){
   const ps = Object.values(profiles()).sort((a,b) => (b.used||0)-(a.used||0));
   const f = ui.form || (ui.form = {name:'', pass:'', avatar:''});
-  let h = `<section><h1 class="logo"><img class="lg" src="logo.webp" alt="Slokkie Slokkie" width="640" height="556">${floaties()}</h1><p class="tag">Het drankspel op ieders eigen telefoon</p>`;
+  let h = `<section><h1 class="logo"><img class="lg" src="logo.webp" alt="Slokkie Slokkie" width="640" height="556"></h1><p class="tag">Het drankspel op ieders eigen telefoon</p>`;
   if(ui.auth==='new'){
     h += `<h2>Profiel maken</h2>
-      <label class="avpick">${f.avatar ? `<img class="av xl" alt="" src="${f.avatar}">` : `<i class="av xl" style="background:var(--card2);color:var(--mute)">📷</i>`}<span>${f.avatar ? 'Andere foto' : 'Foto kiezen'}</span><input type="file" accept="image/*" data-file="new" hidden></label>
+      <label class="avpick">${f.avatar ? `<img class="av xl" alt="" src="${f.avatar}">` : `<i class="av xl" style="background:var(--card2);color:var(--mute)">${ic('camera')}</i>`}<span>${f.avatar ? 'Andere foto' : 'Foto kiezen'}</span><input type="file" accept="image/*" data-file="new" hidden></label>
       <label class="lbl" for="pname">Naam</label>
       <input id="pname" class="inp" maxlength="16" autocomplete="username" placeholder="Bijv. Sanne" value="${esc(f.name)}">
       <label class="lbl" for="ppass">Wachtwoord</label>
@@ -1911,7 +2236,7 @@ function viewHome(){
   if(!PROF) return viewAuth();
   const st = PROF.stats || {games:0, drunk:0, given:0};
   return `<section>
-    <h1 class="logo"><img class="lg" src="logo.webp" alt="Slokkie Slokkie" width="640" height="556">${floaties()}</h1>
+    <h1 class="logo"><img class="lg" src="logo.webp" alt="Slokkie Slokkie" width="640" height="556"></h1>
     <div class="profcard">
       <label class="avpick small">${profAv(PROF,'lg')}<input type="file" accept="image/*" data-file="me" hidden></label>
       <div class="pc-info"><b>${esc(PROF.name)}</b><small>${st.games} ${st.games===1?'potje':'potjes'} · ${st.drunk} gedronken · ${st.given} uitgedeeld</small></div>
@@ -1925,6 +2250,9 @@ function viewHome(){
     <div class="or">of</div>
     <button class="btn ghost" data-a="create">${ic('party')} Nieuw spel maken</button>
     ${ui.err ? `<p class="err">${esc(ui.err)}</p>` : ''}
+    <h3>Spelvormen</h3>
+    <div class="shelf">${Object.keys(MODES).map(k => gameCard(k, false, `data-a="createWith" data-v="${k}"`)).join('')}</div>
+    <p class="hint">Tik op een spelvorm om er meteen een spel mee te starten</p>
     <p class="hint center">Tik op je foto om hem te wijzigen.</p>
     <button class="link" data-a="delProfile">Profiel verwijderen</button>
     <p class="foot">18+ Drink onbewust</p>
@@ -1954,7 +2282,7 @@ function viewLobby(){
   <div style="height:12px"></div>
   <button class="tog ${p && p.drive ? 'on' : ''}" data-a="drive"><span>${DRV} Ik moet nog rijden<small>Je drinkt alleen fris of water. Max 4 slokken per ronde, bij Bussen max 10 in totaal.</small></span><i class="sw"></i></button>`;
   if(host){
-    h += `<h3>Spelvorm</h3><div class="modes">${Object.keys(MODES).map(k => `<button class="mode ${S.mode===k?'on':''}" data-a="set" data-k="mode" data-v="${k}"><span class="e">${MODES[k].e}</span><span><b>${MODES[k].l}</b><small>${MODES[k].d}</small></span></button>`).join('')}</div>`;
+    h += `<h3>Spelvorm</h3>` + catalog(S.mode) + `<h3>${MODES[S.mode].l}: instellingen</h3>`;
     if(S.mode==='dow') h += dowLobby(true) + `<p class="hint">Wie twee keer achter elkaar waarheid kiest, moet daarna doen. Overslaan kost 1 tot 12 slokken, afhankelijk van hoe pittig de vraag is, plus een strafpunt.</p>`;
     if(S.mode!=='bus') h += `<h3>${S.mode==='wof' ? 'Aantal vragen' : S.mode==='dow' ? 'Aantal beurten' : 'Aantal rondes'}</h3><div class="seg">${(S.mode==='wof' ? [10,15,20] : [10,15,20,30]).map(n => `<button class="${s.rounds===n?'on':''}" data-a="set" data-k="rounds" data-v="${n}">${n}</button>`).join('')}</div>`;
     h += `<h3>Intensiteit</h3><div class="seg">${[['rustig','Rustig'],['normal','Normaal'],['pittig','Pittig']].map(([k,l]) => `<button class="${s.intensity===k?'on':''}" data-a="set" data-k="intensity" data-v="${k}">${l}</button>`).join('')}</div>
@@ -1963,7 +2291,7 @@ function viewLobby(){
     if(S.mode==='wof') h += `<p class="hint">${MV.welOfNiet.length} spannende stellingen over relaties, geheimen en vriendschap. Iedereen kiest stiekem JA of NEE. De minderheid krijgt een strafpunt (${sip(1)} ${sl(sip(1))}). Bij gelijke verdeling niemand. Geen vraag komt twee keer.</p>`;
     if(S.mode==='classic') h += `<h3>Rondetypes</h3>${Object.keys(TYPES).map(k => `<button class="tog ${s.types[k]?'on':''}" data-a="set" data-k="type" data-v="${k}"><span>${TYPES[k].e} ${TYPES[k].l}</span><i class="sw"></i></button>`).join('')}`;
     if(S.mode==='rad') h += `<h3>Opdrachten</h3>
-      <button class="tog ${s.rad.flirt?'on':''}" data-a="set" data-k="rad" data-v="flirt"><span>💋 Flirt<small>Opdracht 1 t/m 50</small></span><i class="sw"></i></button>
+      <button class="tog ${s.rad.flirt?'on':''}" data-a="set" data-k="rad" data-v="flirt"><span>${ic('heart')} Flirt<small>Opdracht 1 t/m 50</small></span><i class="sw"></i></button>
       <button class="tog ${s.rad.drama?'on':''}" data-a="set" data-k="rad" data-v="drama"><span>${ic('fire')} Drama & chaos<small>Opdracht 51 t/m 100</small></span><i class="sw"></i></button>
       <p class="hint">Het rad kiest een speler. Doe de opdracht, of drink ${sip(2)} ${sl(sip(2))}. Wie de opdracht doet, deelt ${sip(1)} uit.</p>`;
     if(S.mode==='bus') h += `<p class="hint">Ronde 1 t/m 4: goed geraden is het rondenummer uitdelen, fout is het zelf drinken. Daarna de piramide, en wie de meeste kaarten overhoudt moet de bus in.</p>`;
@@ -1972,7 +2300,7 @@ function viewLobby(){
     const M = MODES[S.mode];
     if(S.mode==='dow') h += dowLobby(false);
     h += `<h3>Instellingen</h3><div class="summary">
-      Spelvorm: <b>${M.e} ${M.l}${S.mode==='dow' ? (s.dow==='spicy' ? ' · Spicy 🔥' : ' · Normaal') : ''}</b><br>
+      Spelvorm: <b>${M.l}${S.mode==='dow' ? (s.dow==='spicy' ? ' · Spicy' : ' · Normaal') : ''}</b><br>
       ${S.mode!=='bus' ? `Rondes: <b>${s.rounds}</b><br>` : ''}
       Intensiteit: <b>${{rustig:'Rustig',normal:'Normaal',pittig:'Pittig'}[s.intensity]}</b>
     </div>
@@ -2000,7 +2328,7 @@ function countLine(r){
   return `<p class="count">${done}/${elig.length} gekozen</p>`;
 }
 function waitBox(title, extra){
-  return `<div class="waitbox"><div class="spinner"></div><b>${title || 'Antwoord binnen!'}</b><span>${extra || 'Wachten op de rest…'}</span></div>`;
+  return `<div class="waitbox"><div class="spinner"></div><b>${title || 'Antwoord binnen'}</b><span>${extra || 'Wachten op de rest…'}</span></div>`;
 }
 function wheelHtml(ids, who, start){
   const n = Math.max(1, ids.length), seg = 360/n;
@@ -2011,7 +2339,7 @@ function wheelHtml(ids, who, start){
   return `<div class="wheelwrap"><div class="pointer"></div>
     <div class="wheel" style="--end:${end}deg;background:conic-gradient(${grad});animation-delay:-${Math.round(el/100)*100}ms">
       ${ids.map((id,k) => `<span style="transform:rotate(${(k+0.5)*seg}deg)"><b>${ini(nm(id))}</b></span>`).join('')}
-    </div><div class="hub">${ic('beer')}</div></div>`;
+    </div><div class="hub">${art('beer')}</div></div>`;
 }
 
 function viewPlay(){
@@ -2034,20 +2362,20 @@ function viewPlay(){
     else h += `<div class="tiles">${r.opts.map((o,i) => `<button class="tile k${i}" data-a="ans" data-v="${i}">${SHAPES[i]}<span>${esc(o)}</span></button>`).join('')}</div>`;
   } else if(r.type==='likely'){
     h += `<p class="pre">Wie is het meest waarschijnlijk om…</p><div class="q">${esc(r.q)}?</div>`;
-    if(mine) h += waitBox('Gestemd!', `Je stemde op ${esc(nm(mine.v))}. Wachten op de rest…`);
+    if(mine) h += waitBox('Gestemd', `Je stemde op ${esc(nm(mine.v))}. Wachten op de rest…`);
     else h += `<div class="pgrid">${r.ids.map(id => `<button class="pbtn" data-a="ans" data-v="${id}">${av(id)}<span>${esc(nm(id))}</span></button>`).join('')}</div>`;
   } else if(r.type==='never'){
     h += `<p class="pre">Ik heb nog nooit…</p><div class="q">${esc(r.q)}</div>`;
-    if(mine) h += waitBox(mine.v===0 ? 'Wel gedaan '+ic('beer') : 'Nooit gedaan 😇');
-    else h += `<div class="two"><button class="bigopt o-red" data-a="ans" data-v="0">${ic('beer')} Wel gedaan</button><button class="bigopt o-green" data-a="ans" data-v="1">😇 Nooit gedaan</button></div>`;
+    if(mine) h += waitBox(mine.v===0 ? 'Wel gedaan' : 'Nooit gedaan');
+    else h += `<div class="two"><button class="bigopt o-red" data-a="ans" data-v="0">${ic('beer')} Wel gedaan</button><button class="bigopt o-green" data-a="ans" data-v="1">${ic('check')} Nooit gedaan</button></div>`;
   } else if(r.type==='tot'){
     h += `<div class="q center" style="margin-top:20px">Dit of dat?</div>`;
     if(mine) h += waitBox(esc(r.opts[mine.v]), 'De kleinste groep drinkt. Wachten op de rest…');
     else h += `<div class="two"><button class="bigopt o-org" data-a="ans" data-v="0">${esc(r.opts[0])}</button><div class="vs">of</div><button class="bigopt o-blue" data-a="ans" data-v="1">${esc(r.opts[1])}</button></div>`;
   } else if(r.type==='tap'){
     const go = hnow() >= r.goAt;
-    if(mine) h += `<button class="tapbtn done">${mine.early ? 'Te vroeg! 😬' : 'Getikt! ⚡'}</button>`;
-    else h += `<button class="tapbtn ${go?'go':'wait'}" data-tap="1">${go ? 'TIK!' : 'Wacht…'}</button>`;
+    if(mine) h += `<button class="tapbtn done">${mine.early ? 'Te vroeg' : 'Getikt'}</button>`;
+    else h += `<button class="tapbtn ${go?'go':'wait'}" data-tap="1">${go ? 'TIK' : 'Wacht…'}</button>`;
     h += `<p class="sub center">Tik zodra de knop groen wordt. Te vroeg is 1 slok, de laatste drinkt 2.</p>`;
   }
   return h + countLine(r);
@@ -2057,8 +2385,8 @@ function viewRad(r){
   const isMe = r.who===myId, host = role==='host';
   if(r.stage==='spin') return head(ic('refresh')+' Het Rad', {}) + wheelHtml(r.ids, r.who, r.t0) + `<p class="count">Wie is er aan de beurt…</p>`;
   let h = head(ic('refresh')+' Het Rad', r, r.ts);
-  h += `<div class="dare"><span class="tagl">${r.cat==='Flirt'?'💋':ic('fire')} ${esc(r.cat)} · #${r.nr}</span><div class="txt">${esc(r.dare)}</div></div>`;
-  h += `<div class="turn">${av(r.who)}<span>${isMe ? 'Jij bent aan de beurt!' : esc(nm(r.who))+' is aan de beurt'}</span></div>`;
+  h += `<div class="dare"><span class="tagl">${ic(r.cat==='Flirt' ? 'heart' : 'fire')} ${esc(r.cat)} · #${r.nr}</span><div class="txt">${esc(r.dare)}</div></div>`;
+  h += `<div class="turn">${av(r.who)}<span>${isMe ? 'Jij bent aan de beurt' : esc(nm(r.who))+' is aan de beurt'}</span></div>`;
   const n = sip(r.n);
   if(isMe || host){
     if(!isMe) h += `<p class="sub">Als host kun je kiezen namens ${esc(nm(r.who))}:</p>`;
@@ -2072,7 +2400,7 @@ function viewBusQ(r){
   const inR = r.ids.includes(myId), mine = inR ? myAns() : null;
   const n = sip(r.q);
   let h = head(`${ic('cards')} Bussen · vraag ${r.q}/4`, r);
-  if(!inR) return h + waitBox('Je kijkt mee', 'Dit potje Bussen was al begonnen. Volgende keer doe je mee!');
+  if(!inR) return h + waitBox('Je kijkt mee', 'Dit potje Bussen was al begonnen. Volgende keer doe je mee');
   const hand = B.hands[myId] || [];
   h += `<div class="hand">${hand.map(x => cardHtml(x.c)).join('')}<div class="pc next">?</div></div>`;
   h += `<div class="q center">${Q.t}</div><p class="sub center">${Q.h}<br>Goed: deel ${n} uit · Fout: drink ${n}</p>`;
@@ -2106,8 +2434,8 @@ function viewPyr(){
 function viewRide(){
   const B = S.bus, R = B.ride, drv = B.driver;
   const isDrv = drv===myId, canAct = isDrv || role==='host';
-  let h = `<div class="rhead"><span class="pill">🚌 De bus</span><span class="pill">Poging ${R.tries}</span></div>`;
-  h += `<div class="q center" style="margin-top:18px">${isDrv ? 'Jij moet de bus in!' : esc(nm(drv))+' moet de bus in!'}</div>`;
+  let h = `<div class="rhead"><span class="pill">${ic('bus')} De bus</span><span class="pill">Poging ${R.tries}</span></div>`;
+  h += `<div class="q center" style="margin-top:18px">${isDrv ? 'Jij moet de bus in' : esc(nm(drv))+' moet de bus in'}</div>`;
   h += `<div class="busrow">${R.cards.map((c,i) => {
     const open = i < R.pos || R.st==='win' || (R.st==='fail' && i===R.pos);
     const cur = R.st==='guess' && i===R.pos;
@@ -2117,13 +2445,13 @@ function viewRide(){
     h += `<p class="sub center">Is kaart ${R.pos} hoger of lager dan ${cardName(R.cards[R.pos-1])}? Gelijk is fout. Fout kost ${sip(R.pos)} ${sl(sip(R.pos))} en je begint opnieuw.</p>`;
     if(canAct){
       if(!isDrv) h += `<p class="sub center">Als host kun je kiezen namens ${esc(nm(drv))}.</p>`;
-      h += `<div class="two" style="grid-template-columns:1fr 1fr"><button class="bigopt o-org" data-a="ans" data-v="hoger">⬆ Hoger</button><button class="bigopt o-blue" data-a="ans" data-v="lager">⬇ Lager</button></div>`;
+      h += `<div class="two" style="grid-template-columns:1fr 1fr"><button class="bigopt o-org" data-a="ans" data-v="hoger">${ic('up')} Hoger</button><button class="bigopt o-blue" data-a="ans" data-v="lager">${ic('down')} Lager</button></div>`;
     } else h += waitBox(`${esc(nm(drv))} raadt kaart ${R.pos}…`, 'Duimen maar.');
   } else if(R.st==='fail'){
-    h += `<div class="me red"><div class="row"><div class="big">${R.fail.n}</div><div><b>${isDrv ? sl(R.fail.n)+' drinken' : esc(nm(drv))+' drinkt'}</b><small>${R.fail.capped ? DRV+' Rijmodus: maximum van 10 bereikt. ' : ''}Fout bij kaart ${R.fail.pos}: ${cardName(R.cards[R.fail.pos])}. Terug naar het begin!</small></div></div></div>`;
+    h += `<div class="me red"><div class="row"><div class="big">${R.fail.n}</div><div><b>${isDrv ? sl(R.fail.n)+' drinken' : esc(nm(drv))+' drinkt'}</b><small>${R.fail.capped ? DRV+' Rijmodus: maximum van 10 bereikt. ' : ''}Fout bij kaart ${R.fail.pos}: ${cardName(R.cards[R.fail.pos])}. Terug naar het begin</small></div></div></div>`;
     if(canAct) h += `<button class="btn cream" data-a="ans" data-v="again">Opnieuw beginnen</button>`;
   } else {
-    h += `<div class="me green"><div class="row"><div class="big">${ic('party')}</div><div><b>${isDrv ? 'Je bent uit de bus!' : esc(nm(drv))+' is uit de bus!'}</b><small>Na ${R.tries} ${R.tries===1?'poging':'pogingen'} en ${R.total} ${sl(R.total)}.</small></div></div></div>`;
+    h += `<div class="me green"><div class="row"><div class="big">${art('party')}</div><div><b>${isDrv ? 'Je bent uit de bus' : esc(nm(drv))+' is uit de bus'}</b><small>Na ${R.tries} ${R.tries===1?'poging':'pogingen'} en ${R.total} ${sl(R.total)}.</small></div></div></div>`;
   }
   h += `<h3>Kaarten over na de piramide</h3><div class="chips">${B.ids.filter(id => P(id)).map(id => `<span class="chip">${av(id)}${esc(nm(id))} · ${(B.hands[id]||[]).filter(x => !x.u).length}</span>`).join('')}</div>`;
   return h;
@@ -2142,13 +2470,13 @@ function personal(res, onlyGive){
     const g = open[0], left = open.reduce((s,x) => s+x.left, 0);
     const others = S.players.filter(p => p.id!==myId);
     const buddy = g.mode==='buddy';
-    h += `<div class="me yellow"><div class="row"><div class="big">${buddy ? ic('cheers') : left}</div><div><b>${buddy ? 'Kies een drinkmaatje' : sl(left)+' uitdelen'}</b><small>${esc(g.why)} · ${buddy ? `jullie drinken allebei ${g.n}` : 'tik op een speler voor elke slok'}</small></div></div>
+    h += `<div class="me yellow"><div class="row"><div class="big">${buddy ? art('cheers') : left}</div><div><b>${buddy ? 'Kies een drinkmaatje' : sl(left)+' uitdelen'}</b><small>${esc(g.why)} · ${buddy ? `jullie drinken allebei ${g.n}` : 'tik op een speler voor elke slok'}</small></div></div>
       <div class="givegrid">${others.map(p => capLeft(p.id)<=0 ? `<button class="givebtn" disabled>${av(p.id)}<span>${esc(p.name)}<small>${DRV} max bereikt</small></span></button>` : `<button class="givebtn" data-a="give" data-id="${p.id}">${av(p.id)}<span>${esc(p.name)}${p.drive?' '+DRV:''}</span></button>`).join('')}</div></div>`;
   } else if(done.length && !n){
     const g = done[0];
-    h += `<div class="me yellow"><div class="row"><div class="big">✓</div><div><b>${g.mode==='buddy' ? 'Drinkmaatje gekozen' : 'Uitgedeeld!'}</b><small>${esc(g.why)}</small></div></div></div>`;
+    h += `<div class="me yellow"><div class="row"><div class="big">✓</div><div><b>${g.mode==='buddy' ? 'Drinkmaatje gekozen' : 'Uitgedeeld'}</b><small>${esc(g.why)}</small></div></div></div>`;
   } else if(!n && !onlyGive){
-    h += `<div class="me green"><div class="row"><div class="big">${ic('thumbup')}</div><div><b>Je bent veilig</b><small>Geen slokken voor jou deze ronde.</small></div></div></div>`;
+    h += `<div class="me green"><div class="row"><div class="big">${art('thumbup')}</div><div><b>Je bent veilig</b><small>Geen slokken voor jou deze ronde.</small></div></div></div>`;
   }
   return h;
 }
@@ -2190,14 +2518,14 @@ function viewResult(){
     return h + `<h3>${res.type==='wof' ? 'Strafpunten deze vraag' : 'Wie drinkt er'}</h3>` + drinkList(res);
   }
   if(res.type==='rad'){
-    h += `<div class="dare"><span class="tagl">${res.cat==='Flirt'?'💋':ic('fire')} ${esc(res.cat)} · #${res.nr}</span><div class="txt">${esc(res.dare)}</div></div>`;
+    h += `<div class="dare"><span class="tagl">${ic(res.cat==='Flirt' ? 'heart' : 'fire')} ${esc(res.cat)} · #${res.nr}</span><div class="txt">${esc(res.dare)}</div></div>`;
   } else if(res.type==='quiz') h += `<div class="q">${esc(res.q)}</div>`;
   else if(res.type==='likely') h += `<p class="pre">Wie is het meest waarschijnlijk om…</p><div class="q">${esc(res.q)}?</div>`;
   else if(res.type==='never') h += `<p class="pre">Ik heb nog nooit…</p><div class="q">${esc(res.q)}</div>`;
   else if(res.type==='tot') h += `<div class="q">${esc(res.q)}</div>`;
   else if(res.type==='bq' && res.cards[myId]){
     const c = res.cards[myId];
-    h += `<div class="hand" style="margin-top:16px">${cardHtml(c.c,'big','bq'+S.r.t0)}</div><p class="center ${c.ok?'ok':'ko'}">${c.ok ? 'Goed geraden!' : c.v==null ? 'Geen antwoord gegeven' : 'Fout geraden'}</p>`;
+    h += `<div class="hand" style="margin-top:16px">${cardHtml(c.c,'big','bq'+S.r.t0)}</div><p class="center ${c.ok?'ok':'ko'}">${c.ok ? 'Goed geraden' : c.v==null ? 'Geen antwoord gegeven' : 'Fout geraden'}</p>`;
   } else if(res.type==='wheel'){
     const map = {drink:ic('beer')+' Drinken', give:ic('star')+' Uitdelen', buddy:ic('cheers')+' Drinkmaatje', all:ic('shots')+' Iedereen drinkt', safe:ic('thumbup')+' Veilig'};
     h += `<div class="turn" style="margin-top:16px">${av(res.who)}<span>${esc(nm(res.who))}: ${map[res.out]}</span></div>`;
@@ -2223,10 +2551,10 @@ function viewEnd(){
   const total = rows.reduce((t,p) => t+p.drunk, 0);
   let h = '';
   if(king && king.drunk){
-    h += `<div class="king">${av(king.id,'xl')}<div class="kcrown">${ic('crown')}</div>
+    h += `<div class="king">${av(king.id,'xl')}<div class="kcrown">${art('crown')}</div>
       <div class="klbl">Slokkoning${king.drive ? ' '+DRV : ''}</div><div class="kname">${esc(king.name)}</div>
       <div class="ksub">${king.drunk} ${sl(king.drunk)} gedronken${rows[1] && rows[1].drunk===king.drunk ? ' (gedeeld met '+esc(rows[1].name)+')' : ''}</div></div>`;
-  } else h += `<div class="crown">${ic('trophy')}</div><div class="etitle">Eindstand</div>`;
+  } else h += `<div class="crown">${art('trophy')}</div><div class="etitle">Eindstand</div>`;
   // prijzen
   const aw = [];
   const giver = S.players.slice().sort((a,b) => b.given-a.given)[0];
@@ -2239,7 +2567,7 @@ function viewEnd(){
   h += `<div class="awards">${aw.map(a => `<div class="award"><span class="ae">${a[0]}</span><small>${a[1]}</small><b>${a[2]}</b><span class="as">${a[3]}</span></div>`).join('')}</div>`;
   if(S.mode==='bus' && S.bus && S.bus.ride){
     const R = S.bus.ride;
-    h += `<div class="busnote">🚌 ${esc(nm(S.bus.driver))} ${R.st==='win' ? `is uit de bus na ${R.tries} ${R.tries===1?'poging':'pogingen'} (${R.total} ${sl(R.total)})` : `zat nog in de bus (${R.total} ${sl(R.total)})`}</div>`;
+    h += `<div class="busnote">${ic('bus')} ${esc(nm(S.bus.driver))} ${R.st==='win' ? `is uit de bus na ${R.tries} ${R.tries===1?'poging':'pogingen'} (${R.total} ${sl(R.total)})` : `zat nog in de bus (${R.total} ${sl(R.total)})`}</div>`;
   }
   h += `<h3>Eindstand</h3><div class="etab"><div class="erow th"><span>#</span><span>Speler</span><span class="center">Gedronken</span><span class="center">${['wof','dow'].includes(S.mode) ? 'Straf­punten' : 'Uitgedeeld'}</span></div>
     ${rows.map((p,i) => `<div class="erow ${i===0 && p.drunk ? 'first' : ''}"><span class="rk">${i+1}</span><span class="who">${av(p.id)}${esc(p.name)}${p.drive?' '+DRV:''}</span><span class="num">${p.drunk}</span><span class="num g">${['wof','dow'].includes(S.mode) ? ((S.pen||{})[p.id]||0) : p.given}</span></div>`).join('')}</div>`;
@@ -2260,8 +2588,8 @@ function viewSum(){
   const rows = Object.entries(d).filter(x => x[1]>0 && P(x[0])).sort((a,b) => b[1]-a[1]);
   const mine = d[myId] || 0, others = rows.filter(x => x[0]!==myId);
   let h = `<div class="rhead"><span class="pill">${ic('cards')} ${esc(c.label || 'Bussen')}</span><span class="pill">Overzicht</span></div>`;
-  if(mine) h += `<div class="sumtop red" data-anim="sum-${S.gid}-${c.n}-${c.label}"><div class="n disp">${ic('beer')}${mine}</div><div class="t">Jij moet ${mine} ${sl(mine)} nemen!</div><small>${(P(myId)||{}).drive ? DRV+' Rijmodus staat aan' : 'Proost!'}</small></div>`;
-  else h += `<div class="sumtop green" data-anim="sum-${S.gid}-${c.n}-${c.label}"><div class="n">${ic('thumbup')}</div><div class="t">Jij hoeft niks te drinken</div><small>${rows.length ? 'Maar deze mensen wel:' : 'Deze ronde drinkt niemand.'}</small></div>`;
+  if(mine) h += `<div class="sumtop red" data-anim="sum-${S.gid}-${c.n}-${c.label}"><div class="coaster"><b>${mine}</b><small>${sl(mine)}</small></div><div class="t">Jij moet ${mine} ${sl(mine)} nemen</div><small>${(P(myId)||{}).drive ? DRV+' Rijmodus staat aan' : 'Proost'}</small></div>`;
+  else h += `<div class="sumtop green" data-anim="sum-${S.gid}-${c.n}-${c.label}"><div class="n">${art('thumbup')}</div><div class="t">Jij hoeft niks te drinken</div><small>${rows.length ? 'Maar deze mensen wel:' : 'Deze ronde drinkt niemand.'}</small></div>`;
   if(S.res && S.res.gives){ if(S.res.gives.some(g => g.id===myId && g.left>0)) h += personal(S.res, true); h += pendingOthers(S.res); }
   if(others.length) h += `<h3>${mine ? 'Ook drinken' : 'Wie moet er drinken'}</h3><div class="pz-list">${others.map(([id,n]) => `<div class="pz-row">${av(id,'lg')}<span class="nm">${esc(nm(id))}${(P(id)||{}).drive?' '+DRV:''}</span><span class="n disp">${n}</span></div>`).join('')}</div>`;
   if(role!=='host') h += waitBox('Even drinken', 'De host gaat zo verder.');
@@ -2276,7 +2604,7 @@ function inBox(id, ph, action, max){
 function timerHead(label, dl, tot, extra){
   return `<div class="rhead"><span class="pill">${label}</span>${extra||''}<span class="tnum disp" data-dl="${dl}"></span></div><div class="tbar"><i data-dl="${dl}" data-tot="${tot}"></i></div>`;
 }
-function turnLine(id){ return `<div class="turn">${av(id)}<span>${id===myId ? 'Jij bent aan de beurt!' : esc(nm(id))+' is aan de beurt'}</span></div>`; }
+function turnLine(id){ return `<div class="turn">${av(id)}<span>${id===myId ? 'Jij bent aan de beurt' : esc(nm(id))+' is aan de beurt'}</span></div>`; }
 function usedList(list, rev){
   const l = rev ? list.slice().reverse() : list;
   return `<div class="used">${l.map(u => `<span class="${u.ok ? 'okg' : ''}">${u.w!=null ? esc(u.w) : (u.g ? esc(u.g) : '(geen gok)')} <small>· ${esc(nm(u.id))}</small></span>`).join('')}</div>`;
@@ -2293,25 +2621,25 @@ function viewMini(r){
       if(r.stage==='ready'){
         const el = eligible(r), n = el.filter(id => r.ready[id]).length;
         h = head(label, r) + `<div class="q center" style="margin-top:18px">Vinger klaar?</div><p class="sub center">Als iedereen klaar is, komt er na 2 tot 7 seconden een signaal. Wie het langzaamst tikt, verliest.</p>`;
-        h += r.ready[myId] ? waitBox('Jij bent klaar!', 'Wachten tot iedereen klaar is…') : `<button class="btn cream pulse" data-a="ready">${ic('thumbup')} Ik ben klaar</button>`;
+        h += r.ready[myId] ? waitBox('Jij bent klaar', 'Wachten tot iedereen klaar is…') : `<button class="btn cream pulse" data-a="ready">${ic('thumbup')} Ik ben klaar</button>`;
         return h + `<h3>Klaar (${n}/${el.length})</h3><div class="chips">${r.ids.map(id => `<span class="chip ${r.ready[id] ? '' : 'off'}">${av(id)}${esc(nm(id))}${r.ready[id] ? ' ✓' : ''}</span>`).join('')}</div>`;
       }
       const go = T >= r.goAt;
       h = head(label, {});
-      if(mine) h += `<button class="tapbtn done">${mine.early ? 'Te vroeg!' : 'Getikt!'}</button>`;
-      else h += `<button class="tapbtn ${go ? 'go' : 'wait'}" data-tap="1">${go ? 'NU!' : 'Wacht…'}</button>`;
+      if(mine) h += `<button class="tapbtn done">${mine.early ? 'Te vroeg' : 'Getikt'}</button>`;
+      else h += `<button class="tapbtn ${go ? 'go' : 'wait'}" data-tap="1">${go ? 'NU' : 'Wacht…'}</button>`;
       return h + `<p class="sub center">Tik zodra de knop groen wordt. Te vroeg tikken is ook verliezen.</p>` + countLine(r);
     }
     case 'react': {
       h = head(label, {});
-      if(mine) return h + `<button class="tapbtn done">${mine.early ? 'Te vroeg!' : 'Getikt!'}</button>` + countLine(r);
-      if(T < r.cd) return h + `<div class="cdown"><span data-dl="${r.cd}"></span></div><p class="sub center">Maak je klaar. Tik zodra het scherm van kleur verandert!</p>`;
-      if(T < r.goAt) return h + `<div class="waitpad" data-tap="1">Wacht op de kleur…</div><p class="sub center">Nog niet tikken!</p>`;
-      return h + `<div class="react" data-tap="1" style="background:${r.col}">TIK!</div>`;
+      if(mine) return h + `<button class="tapbtn done">${mine.early ? 'Te vroeg' : 'Getikt'}</button>` + countLine(r);
+      if(T < r.cd) return h + `<div class="cdown"><span data-dl="${r.cd}"></span></div><p class="sub center">Maak je klaar. Tik zodra het scherm van kleur verandert</p>`;
+      if(T < r.goAt) return h + `<div class="waitpad" data-tap="1">Wacht op de kleur…</div><p class="sub center">Nog niet tikken</p>`;
+      return h + `<div class="react" data-tap="1" style="background:${r.col}">TIK</div>`;
     }
     case 'getal': {
       h = head(label, r) + `<div class="q center" style="margin-top:14px">Welk getal tussen 1 en 20?</div><p class="sub center">Wie er het verst naast zit, verliest. Precies goed? Dan mag je uitdelen.</p>`;
-      if(mine) h += `<div class="bigreveal"><div class="n disp">${esc(mine.v)}</div><small>jouw gok</small></div>` + waitBox('Gok binnen!');
+      if(mine) h += `<div class="bigreveal"><div class="n disp">${esc(mine.v)}</div><small>jouw gok</small></div>` + waitBox('Gok binnen');
       else h += `<div class="numgrid">${Array.from({length:20}, (_,i) => `<button data-a="ans" data-v="${i+1}">${i+1}</button>`).join('')}</div>`;
       return h + countLine(r);
     }
@@ -2328,12 +2656,12 @@ function viewMini(r){
     case 'verb': {
       h = head(label, {});
       const sp = r.variant==='speler';
-      if(sp && r.target===myId) return h + `<div class="bigword">🤐 ? ? ?</div><div class="q center">Er is een verboden woord voor jou!</div><p class="sub center">De rest probeert jou dat woord te laten zeggen. Let goed op je woorden.</p>`;
+      if(sp && r.target===myId) return h + `<div class="bigword">${ic('lock')} ? ? ?</div><div class="q center">Er is een verboden woord voor jou</div><p class="sub center">De rest probeert jou dat woord te laten zeggen. Let goed op je woorden.</p>`;
       h += `<p class="pre center">${sp ? 'Het verboden woord voor '+esc(nm(r.target)) : 'Het verboden woord is'}</p><div class="bigword">${ic('mute')} ${esc(r.word)}</div>`;
       h += `<p class="sub center">${sp ? 'Laat '+esc(nm(r.target))+' dit woord zeggen zonder dat het opvalt. '+esc(nm(r.target))+' ziet het woord niet.' : 'Niemand mag dit woord zeggen. Praat gewoon verder… Wie het zegt, verliest.'}</p>`;
-      if(sp) h += `<button class="btn red" data-a="said" data-id="${r.target}">${ic('cross')} ${esc(nm(r.target))} zei het!</button>`;
+      if(sp) h += `<button class="btn red" data-a="said" data-id="${r.target}">${ic('cross')} ${esc(nm(r.target))} zei het</button>`;
       else if(ui.verbPick===rkey()) h += `<h3>Wie zei het?</h3><div class="pgrid">${r.ids.map(id => `<button class="pbtn" data-a="said" data-id="${id}">${av(id)}<span>${esc(nm(id))}</span></button>`).join('')}</div><button class="link" data-a="verbPick">Annuleren</button>`;
-      else h += `<button class="btn red" data-a="verbPick">${ic('cross')} Iemand zei het!</button>`;
+      else h += `<button class="btn red" data-a="verbPick">${ic('cross')} Iemand zei het</button>`;
       return h;
     }
     case 'wbi': {
@@ -2346,9 +2674,9 @@ function viewMini(r){
       return h;
     }
     case 'mem': {
-      if(r.stage==='show') return head(label, r) + `<div class="q center" style="margin-top:12px">Onthoud deze woorden!</div><div class="wordgrid">${r.words.map((w,i) => `<div class="word" style="animation-delay:${i*.05}s">${esc(w)}</div>`).join('')}</div>`;
+      if(r.stage==='show') return head(label, r) + `<div class="q center" style="margin-top:12px">Onthoud deze woorden</div><div class="wordgrid">${r.words.map((w,i) => `<div class="word" style="animation-delay:${i*.05}s">${esc(w)}</div>`).join('')}</div>`;
       h = head(label, r, r.ts);
-      if(mine) return h + waitBox('Ingeleverd!', `Je hebt ${mine.v.length} ${mine.v.length===1 ? 'woord' : 'woorden'} ingevuld. Wachten op de rest…`) + countLine(r);
+      if(mine) return h + waitBox('Ingeleverd', `Je hebt ${mine.v.length} ${mine.v.length===1 ? 'woord' : 'woorden'} ingevuld. Wachten op de rest…`) + countLine(r);
       const list = ui.mem[rkey()] || [];
       h += `<div class="q center" style="margin-top:12px">Welke woorden weet je nog?</div>` + inBox('memin', 'Typ een woord…', 'memAdd', 40);
       h += list.length ? `<div class="used">${list.map((w,i) => `<button class="tagx" data-a="memDel" data-i="${i}">${esc(w)} ✕</button>`).join('')}</div>` : `<p class="sub center">Typ een woord en druk op enter. Meerdere woorden tegelijk mag ook.</p>`;
@@ -2356,19 +2684,19 @@ function viewMini(r){
     }
     case 'emo': {
       h = head(label, r) + `<div class="center" style="margin-top:12px"><span class="pill">${esc(r.c)}</span></div><div class="emo">${esc(r.e)}</div>`;
-      h += mine ? waitBox('Gok binnen!', 'Jij zei: '+esc(mine.v)) : inBox('emoin', 'Wat is het?', 'sendText', 60);
+      h += mine ? waitBox('Gok binnen', 'Jij zei: '+esc(mine.v)) : inBox('emoin', 'Wat is het?', 'sendText', 60);
       return h + countLine(r);
     }
     case 'rps': {
       h = `<div class="rhead"><span class="pill">${label}</span><span class="pill">Worp ${r.sub}</span>${r.stage==='pick' ? `<span class="tnum disp" data-dl="${r.dl}"></span>` : ''}</div>`;
       if(r.stage==='show'){
         const L = r.rounds[r.rounds.length-1];
-        h += `<div class="q center" style="margin-top:16px">${L.out.length ? (L.out.length===1 ? esc(nm(L.out[0]))+' ligt eruit!' : L.out.length+' spelers liggen eruit!') : 'Gelijkspel, nog een keer!'}</div>`;
-        return h + `<div class="rpsrev">${L.all.map((id,i) => `<div class="${L.out.includes(id) ? 'out' : ''}" style="animation-delay:${i*.12}s"><span>${L.picks[id]!=null ? RPS[L.picks[id]][0] : '💤'}</span>${esc(nm(id))}</div>`).join('')}</div>`;
+        h += `<div class="q center" style="margin-top:16px">${L.out.length ? (L.out.length===1 ? esc(nm(L.out[0]))+' ligt eruit' : L.out.length+' spelers liggen eruit') : 'Gelijkspel, nog een keer'}</div>`;
+        return h + `<div class="rpsrev">${L.all.map((id,i) => `<div class="${L.out.includes(id) ? 'out' : ''}" style="animation-delay:${i*.12}s"><span>${L.picks[id]!=null ? RPS[L.picks[id]][0] : '–'}</span>${esc(nm(id))}</div>`).join('')}</div>`;
       }
       if(!r.alive.includes(myId)) h += waitBox('Je ligt eruit', 'Kijk maar wie er wint…');
       else if(mine) h += waitBox(`${RPS[mine.v][0]} ${RPS[mine.v][1]}`, 'Wachten op de rest…');
-      else h += `<div class="q center" style="margin-top:14px">Kies!</div><div class="rps">${RPS.map((x,i) => `<button data-a="ans" data-v="${i}"><span>${x[0]}</span>${x[1]}</button>`).join('')}</div>`;
+      else h += `<div class="q center" style="margin-top:14px">Kies</div><div class="rps">${RPS.map((x,i) => `<button data-a="ans" data-v="${i}"><span>${x[0]}</span>${x[1]}</button>`).join('')}</div>`;
       return h + `<h3>Nog in het spel (${r.alive.length})</h3><div class="chips">${r.alive.map(id => `<span class="chip">${av(id)}${esc(nm(id))}${r.ans[id] ? ' ✓' : ''}</span>`).join('')}</div>`;
     }
     case 'wnw': {
@@ -2390,7 +2718,7 @@ function miniResView(res){
   switch(res.type){
     case 'snel': case 'react': return `<h3>Reactietijden</h3>` + (res.bars.length ? barsHtml(res.bars) : `<div class="empty">Niemand tikte op tijd</div>`);
     case 'getal': return `<div class="bigreveal"><small>Het getal was</small><div class="n disp">${res.num}</div></div><h3>Gokken</h3>` +
-      (res.rows.length ? rows(res.rows, x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>${x.d===0 ? 'Precies goed!' : x.d+' ernaast'}</small></div><div class="n" style="color:var(--cream)">${x.v}</div></div>`) : `<div class="empty">Niemand heeft geraden</div>`);
+      (res.rows.length ? rows(res.rows, x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>${x.d===0 ? 'Precies goed' : x.d+' ernaast'}</small></div><div class="n" style="color:var(--cream)">${x.v}</div></div>`) : `<div class="empty">Niemand heeft geraden</div>`);
     case 'cat': return `<p class="pre center">Categorie</p><div class="q center">${esc(res.cat)}</div><h3>Genoemd (${res.used.length})</h3>` + (res.used.length ? usedList(res.used) : `<div class="empty">Niets genoemd</div>`);
     case 'verb': return `<p class="pre center">Het verboden woord was</p><div class="bigword">${ic('mute')} ${esc(res.word)}</div>` +
       (res.out ? `<div class="turn">${av(res.out.id)}<span>${esc(nm(res.out.id))} zei het${res.out.by && res.out.by!==res.out.id ? ' (gemeld door '+esc(nm(res.out.by))+')' : ''}</span></div>` : '');
@@ -2400,9 +2728,9 @@ function miniResView(res){
       rows(res.rows, x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>${esc(x.hit.join(', ') || 'geen enkele')}</small></div><div class="n" style="color:var(--cream)">${x.ok}</div></div>`);
     case 'emo': return `<div class="center" style="margin-top:12px"><span class="pill">${esc(res.c)}</span></div><div class="emo">${esc(res.e)}</div><div class="verdict t">${esc(res.a)}</div>` +
       (res.rows.length ? `<h3>Gokken</h3>` + rows(res.rows, x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>${esc(x.v)}</small></div><span class="${x.ok ? 'ok' : 'ko'}">${x.ok ? '✓' : '✗'}</span></div>`) : '');
-    case 'rps': return (res.winner ? `<div class="turn" style="margin-top:14px">${av(res.winner,'lg')}<span>${esc(nm(res.winner))} wint! ${ic('trophy')}</span></div>` : '') + `<h3>Alle worpen</h3>` +
-      rows(res.rounds, (x,i) => `<div class="row"><div class="nm">Worp ${i+1}<small>${x.all.map(id => (x.picks[id]!=null ? RPS[x.picks[id]][0] : '💤')+' '+esc(nm(id))).join(' · ')}</small></div><span class="${x.out.length ? 'ko' : 'ok'}" style="font-size:14px;text-align:right">${x.out.length ? x.out.map(id => esc(nm(id))).join(', ')+' eruit' : 'gelijk'}</span></div>`);
-    case 'wnw': return `<div class="fact">${esc(res.f)}</div><div class="verdict ${res.w ? 't' : 'f'}">${res.w ? 'Waar!' : 'Niet waar!'}</div><p class="sub">${esc(res.x)}</p><h3>Scorebord waar of niet waar</h3>` +
+    case 'rps': return (res.winner ? `<div class="turn" style="margin-top:14px">${av(res.winner,'lg')}<span>${esc(nm(res.winner))} wint ${ic('trophy')}</span></div>` : '') + `<h3>Alle worpen</h3>` +
+      rows(res.rounds, (x,i) => `<div class="row"><div class="nm">Worp ${i+1}<small>${x.all.map(id => (x.picks[id]!=null ? RPS[x.picks[id]][0] : '–')+' '+esc(nm(id))).join(' · ')}</small></div><span class="${x.out.length ? 'ko' : 'ok'}" style="font-size:14px;text-align:right">${x.out.length ? x.out.map(id => esc(nm(id))).join(', ')+' eruit' : 'gelijk'}</span></div>`);
+    case 'wnw': return `<div class="fact">${esc(res.f)}</div><div class="verdict ${res.w ? 't' : 'f'}">${res.w ? 'Waar' : 'Niet waar'}</div><p class="sub">${esc(res.x)}</p><h3>Scorebord waar of niet waar</h3>` +
       rows(res.board, x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}</div><div class="n" style="color:var(--green)">${x.s}</div></div>`);
     case 'wof': {
       if(res.revealAt && hnow() < res.revealAt) return `<div class="wofq"><span class="tagl">${ic('fire')} Spice Edition</span><div>${esc(res.q)}</div></div><div class="reveal-c"><p class="pre">Iedereen heeft gekozen. De onthulling over…</p><div class="cd disp" data-dl="${res.revealAt}"></div></div>`;
@@ -2433,37 +2761,37 @@ function viewMenu(){
 }
 
 /* ---------- Doen of Waarheid: schermen ---------- */
-const GENL = {boy:'👦 Jongen', girl:'👧 Meisje'};
-const gIcon = g => g==='boy' ? ' 👦' : g==='girl' ? ' 👧' : '';
+const GENL = {boy:'Jongen', girl:'Meisje'};
+const gIcon = g => g==='boy' ? ' <span class="gender">jongen</span>' : g==='girl' ? ' <span class="gender">meisje</span>' : '';
 function dowCardHtml(r){
   const stamp = r.stage==='skip' ? `<div class="stamp">OVERGESLAGEN</div>` : r.stage==='done' ? `<div class="stamp ok">VOLTOOID</div>` : '';
   return `<div class="dowcard ${r.spicy ? 'spicy' : ''} ${r.kind} ${r.stage==='skip' ? 'skipped' : ''}" data-anim="dc${r.t0}">
-    <div class="dc-top"><span class="dc-kind">${r.kind==='doen' ? 'DOEN' : 'WAARHEID'}</span>${r.cost ? `<span class="dc-heat ${r.cost>12 ? 'max' : ''}" title="Overslaan kost ${r.cost} ${sl(r.cost)}">${'🔥'.repeat(r.cost<=3 ? 1 : r.cost<=6 ? 2 : r.cost<=9 ? 3 : r.cost<=12 ? 4 : 5)}<b>${r.cost}</b></span>` : ''}</div>
+    <div class="dc-top"><span class="dc-kind">${r.kind==='doen' ? 'DOEN' : 'WAARHEID'}</span>${r.cost ? `<span class="dc-heat ${r.cost>12 ? 'max' : ''}" title="Overslaan kost ${r.cost} ${sl(r.cost)}">${ic('fire').repeat(r.cost<=3 ? 1 : r.cost<=6 ? 2 : r.cost<=9 ? 3 : r.cost<=12 ? 4 : 5)}<b>${r.cost}</b></span>` : ''}</div>
     <div class="dc-who">${av(r.who)}<b>${esc(nm(r.who))}</b>${r.target ? `<span class="dc-with">met</span>${av(r.target)}<b>${esc(nm(r.target))}</b>` : ''}</div>
     <div class="dc-q">${esc(r.q)}</div>${stamp}</div>`;
 }
 function viewDow(r){
   const who = r.who, isMe = who===myId, can = isMe || role==='host';
-  let h = `<div class="rhead"><span class="pill">${ic('target')} ${r.spicy ? 'Spicy 🔥' : 'Normaal'}</span><span class="pill">Beurt ${S.n}/${S.total}</span></div>`;
+  let h = `<div class="rhead"><span class="pill">${ic('target')} ${r.spicy ? 'Spicy' : 'Normaal'}</span><span class="pill">Beurt ${S.n}/${S.total}</span></div>`;
   if(r.stage==='choose'){
-    h += `<div class="dowturn">${av(who,'xl')}<div class="disp">${isMe ? 'Jij bent aan de beurt!' : esc(nm(who))+' is aan de beurt'}</div></div>`;
+    h += `<div class="dowturn">${av(who,'xl')}<div class="disp">${isMe ? 'Jij bent aan de beurt' : esc(nm(who))+' is aan de beurt'}</div></div>`;
     if(can){
       if(!isMe) h += `<p class="sub center">Als host kun je kiezen namens ${esc(nm(who))}.</p>`;
       h += `<div class="dowpick"><button class="dowbtn doen" data-a="ans" data-v="doen">${ic('fire')}DOEN</button><button class="dowbtn waar" ${r.lock ? 'disabled' : 'data-a="ans" data-v="waarheid"'}>${ic(r.lock ? 'lock' : 'question')}WAARHEID</button></div>`;
-      if(r.lock) h += `<p class="lockmsg">${ic('lock')}<span>${isMe ? 'Je koos' : esc(nm(who))+' koos'} twee keer achter elkaar waarheid. Nu is het doen!</span></p>`;
-    } else h += waitBox(esc(nm(who))+' kiest…', r.lock ? 'Waarheid zit op slot, dus het wordt doen!' : 'Doen of waarheid?');
+      if(r.lock) h += `<p class="lockmsg">${ic('lock')}<span>${isMe ? 'Je koos' : esc(nm(who))+' koos'} twee keer achter elkaar waarheid. Nu is het doen</span></p>`;
+    } else h += waitBox(esc(nm(who))+' kiest…', r.lock ? 'Waarheid zit op slot, dus het wordt doen' : 'Doen of waarheid?');
     return h;
   }
   if(r.stage==='pick'){
-    h += `<div class="dowturn" style="margin-bottom:6px"><div class="disp" style="font-size:22px">${isMe ? 'Jij kiest doen!' : esc(nm(who))+' kiest doen!'}</div></div>`;
+    h += `<div class="dowturn" style="margin-bottom:6px"><div class="disp" style="font-size:22px">${isMe ? 'Jij kiest doen' : esc(nm(who))+' kiest doen'}</div></div>`;
     h += `<div class="dowcard ${r.spicy ? 'spicy' : ''} doen" data-anim="dk${r.t0}"><div class="dc-top"><span class="dc-kind">DOEN</span></div><div class="dc-q">${esc(r.q)}</div></div>`;
     if(can) h += `<h3>${isMe ? 'Wie vind jij het knapst?' : 'Kies namens '+esc(nm(who))}</h3><div class="pgrid">${r.pool.map(id => `<button class="pbtn" data-a="dowPick" data-id="${id}">${av(id)}<span>${esc(nm(id))}</span></button>`).join('')}</div>${r.opp ? '' : '<p class="hint">Er is niemand van het andere geslacht online, dus je kiest uit iedereen.</p>'}`;
-    else h += waitBox(esc(nm(who))+' kiest de knapste persoon…', 'Spannend!');
+    else h += waitBox(esc(nm(who))+' kiest de knapste persoon…', 'Spannend');
     return h;
   }
   if(r.stage==='wheel'){
     const el = Math.max(0, Math.min(2600, hnow() - r.ts));
-    return h + `<div class="dowturn" style="margin-bottom:0"><div class="disp" style="font-size:22px">${esc(nm(who))} kiest doen!</div></div>
+    return h + `<div class="dowturn" style="margin-bottom:0"><div class="disp" style="font-size:22px">${esc(nm(who))} kiest doen</div></div>
       <div class="slot"><div class="slot-win"><div class="reel" style="--to:-${(r.reel.length-1)*72}px;animation-delay:-${Math.round(el/100)*100}ms">${r.reel.map(id => `<div class="si">${av(id)}<span>${esc(nm(id))}</span></div>`).join('')}</div></div>
       <p>${r.opp ? 'Het rad kiest iemand van het andere geslacht…' : 'Het rad kiest een speler…'}</p></div>`;
   }
@@ -2471,7 +2799,7 @@ function viewDow(r){
   if(r.stage==='card'){
     if(can) h += `<div class="dowact"><button class="btn green" data-a="ans" data-v="done">${ic('check')} VOLTOOID</button><button class="btn red" data-a="ans" data-v="skip">${ic('cross')} OVERSLAAN (${r.cost || dowCost(2)})</button></div><p class="sub center">Overslaan kost ${r.cost || dowCost(2)} ${sl(r.cost || dowCost(2))} en een strafpunt. Hoe pittiger, hoe meer slokken.</p>`;
     else h += waitBox(r.target===myId ? 'Jij doet mee met '+esc(nm(who))+'!' : 'Wachten op '+esc(nm(who))+'…', 'Voltooid of overgeslagen?');
-  } else if(r.stage==='done') h += `<div class="dowres ok">${ic('thumbup')} Voltooid! Op naar de volgende beurt.</div>`;
+  } else if(r.stage==='done') h += `<div class="dowres ok">${ic('thumbup')} Voltooid. Op naar de volgende beurt.</div>`;
   else h += `<div class="dowres ko">${ic('beer')} ${esc(nm(who))} sloeg over: ${r.pen ? '+'+r.pen+' '+sl(r.pen) : DRV+' maximum bereikt'} en een strafpunt</div>`;
   return h;
 }
@@ -2479,8 +2807,8 @@ function dowLobby(host){
   const s = S.set, p = P(myId);
   let h = `<div class="dowhead"><div class="disp">DOEN OF WAARHEID</div><p>Hoe goed durf jij je vrienden écht te leren kennen?</p></div>`;
   if(host) h += `<div class="dowmodes">
-      <button class="dowmode normaal ${s.dow!=='spicy' ? 'on' : ''}" data-a="set" data-k="dow" data-v="normaal"><b>NORMAAL</b><small>Persoonlijk, confronterend en soms behoorlijk ongemakkelijk.</small></button>
-      <button class="dowmode spicy ${s.dow==='spicy' ? 'on' : ''}" data-a="set" data-k="dow" data-v="spicy"><i class="age">18+</i><b>SPICY 🔥</b><small>Geen makkelijke vragen. Geheimen, relaties en ongemakkelijke opdrachten.</small></button>
+      <button class="dowmode normaal ${s.dow!=='spicy' ? 'on' : ''}" data-a="set" data-k="dow" data-v="normaal"><b>Normaal</b><small>Persoonlijk, confronterend en soms behoorlijk ongemakkelijk.</small></button>
+      <button class="dowmode spicy ${s.dow==='spicy' ? 'on' : ''}" data-a="set" data-k="dow" data-v="spicy"><i class="age">18+</i><b>Spicy</b><small>Geen makkelijke vragen. Geheimen, relaties en ongemakkelijke opdrachten.</small></button>
     </div>`;
   h += `<h3>Ik ben</h3><div class="seg">${['boy','girl'].map(g => `<button class="${p && p.g===g ? 'on' : ''}" data-a="gender" data-v="${g}">${GENL[g]}</button>`).join('')}</div>`;
   const miss = S.players.filter(q => q.on && !q.g);
@@ -2533,6 +2861,7 @@ const A = {
     if(ui.joinCode.length!==4){ ui.err = 'Vul een code van 4 letters in.'; render(); return; }
     ui.err = ''; C.wasIn = false; clientJoin(ui.joinCode);
   },
+  createWith(d){ if(!PROF || !MODES[d.v]) return; ui.err = ''; hostCreate(); if(S){ S.mode = d.v; if(d.v==='wof' && S.set.rounds>20) S.set.rounds = 20; push(); } },
   create(){ if(!PROF) return; ui.err = ''; hostCreate(); },
   // profielen
   newProfile(){ ui.auth = 'new'; ui.form = {name:'', pass:'', avatar:'', gender:''}; ui.err = ''; render(); },
@@ -2550,7 +2879,7 @@ const A = {
       const p = {id, name, salt, hash:await hashPw(pass, salt), avatar:f.avatar || '', gender:f.gender, token:rid(12), drive:false, stats:{games:0, drunk:0, given:0}, counted:[], used:Date.now()};
       ps[id] = p; saveProfiles(ps);
       ui.auth = null; ui.form = null; ui.err = ''; setProfile(p); render();
-      toast('Welkom, '+name+'!');
+      toast('Welkom, '+name);
     }catch(e){ ui.err = 'Profiel maken lukte niet in deze browser.'; render(); }
   },
   async doLogin(){
@@ -2569,7 +2898,7 @@ const A = {
   leave(){ if(confirm('Weet je zeker dat je het spel wilt verlaten?')) leave(); },
   leaveNow(){ leave(); },
   codeTap(){ if(role==='player') A.leave(); else if(S) toast('Spelcode: '+S.code); },
-  share(){ if(navigator.share) navigator.share({title:'Slokkie', text:'Doe mee met Slokkie! Code: '+S.code, url:joinUrl()}).catch(() => {}); },
+  share(){ if(navigator.share) navigator.share({title:'Slokkie', text:'Doe mee met Slokkie. Code: '+S.code, url:joinUrl()}).catch(() => {}); },
   copy(){ try{ navigator.clipboard.writeText(joinUrl()).then(() => toast('Link gekopieerd')); }catch(e){ toast(joinUrl()); } },
   drive(){ const p = P(myId); const on = !(p && p.drive); updateProfile(q => q.drive = on); act({t:'drive', on}); },
   ans(d){
@@ -2682,6 +3011,7 @@ document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]');
   if(!el || el.disabled) return;
   const f = A[el.dataset.a];
+  if(f){ const a = el.dataset.a; sfx(a==='menu' ? 'open' : (a==='set' || a==='drive' || a==='gender' || a==='formGender') ? 'toggle' : 'tap'); }
   if(inMenu && el.dataset.a!=='menuClose' && el.dataset.a!=='sound'){ ui.menu = false; render(); }
   if(f){ e.preventDefault(); f(el.dataset, el); }
   wake();
