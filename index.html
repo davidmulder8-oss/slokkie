@@ -814,6 +814,60 @@ img.cf{width:26px!important;height:26px!important}
 .gart.photo:before{display:none}
 .gart.photo:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);background:linear-gradient(rgba(0,0,0,0) 62%,rgba(0,0,0,.28))}
 .shelf .gcard{flex-basis:144px}
+
+/* Boer en Boerinnen */
+.bcard{position:relative;display:block;width:min(72vw,260px);aspect-ratio:5/7;margin:16px auto 20px;border:0;padding:0;background:none;perspective:1000px;cursor:pointer}
+.bface{position:absolute;inset:0;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:20px;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .6s var(--ease);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.bback{background:#16130f;border:1px solid rgba(201,162,90,.45);box-shadow:inset 0 0 0 6px #16130f,inset 0 0 0 7px rgba(201,162,90,.3),0 18px 40px rgba(0,0,0,.45)}
+.bback img{width:44%;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.5))}
+.bback small{color:var(--mute);font-size:13px;font-weight:500}
+.bfront{background:var(--cream);color:var(--ink);transform:rotateY(180deg)}
+.bfront.gold{background:#1a1610;color:var(--cream);box-shadow:inset 0 0 0 2px #c9a25a,0 18px 40px rgba(0,0,0,.45)}
+.bfront b{font-size:28px;font-weight:600;letter-spacing:-.01em}
+.bfront.gold b{color:#e3c27e}
+.bfront span{font-size:15px;line-height:1.45;font-weight:500}
+.bfront small{font-size:12px;opacity:.6;font-weight:500}
+.bcard.open .bback{transform:rotateY(-180deg)}
+.bcard.open .bfront{transform:rotateY(0)}
+.bstage{text-align:center;padding:32px 8px 8px}
+.bstage p{color:var(--mute);font-weight:500;margin:8px 0}
+.bbig{font-size:clamp(28px,8vw,36px);font-weight:600;letter-spacing:-.02em;margin:8px 0}
+.btimer{display:block;font-size:72px;font-weight:600;color:var(--acc);line-height:1.1;font-variant-numeric:tabular-nums}
+.bring{width:168px;height:168px;margin:8px auto 16px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 1px rgba(242,165,65,.4),inset 0 0 0 8px var(--bg),inset 0 0 0 9px rgba(242,165,65,.22)}
+.bdark{position:fixed;inset:0;z-index:30;background:#050505;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#5c574f}
+.bdark b{font-size:32px;font-weight:600}
+.bdark span{font-size:20px;font-variant-numeric:tabular-nums}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.bmini{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-align:center;animation:flipin .55s var(--ease) both}
+.bmini b{font-size:15px;font-weight:600}
+.bmini small{font-size:12px;color:var(--mute)}
+.bmini.gold{background:#1a1610;border-color:#c9a25a}
+.bmini.gold small{color:#e3c27e}
+.bmini.picked{box-shadow:inset 0 0 0 2px var(--cream)}
+
+/* speluitleg */
+.sheet.rules{max-height:88vh;overflow-y:auto;gap:0;padding-top:20px}
+.sheet.rules h3{margin:20px 0 8px!important}
+.sheet.rules p{margin:0;color:var(--txt);line-height:1.5}
+.sheet.rules .btn{margin-top:20px;justify-content:center!important;background:var(--cream)!important;color:var(--ink)!important}
+.rtop{display:flex;align-items:center;gap:12px}
+.rtop .gart{width:64px;flex:0 0 64px;border-radius:12px}
+.rtop small{color:var(--mute);font-size:13px}
+.rtop h2{margin:2px 0 0!important;font-size:22px!important}
+.rlist{margin:0;padding-left:20px;display:grid;gap:6px;line-height:1.45;color:var(--txt)}
+.rlist li::marker{color:var(--acc)}
+.rkort{display:grid;gap:6px}
+.rkort span{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-weight:500}
+.rulesbtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:48px;margin-top:12px;border-radius:12px;background:transparent;border:1px solid var(--line);color:var(--txt);font-weight:500;font-size:15px}
+.rulesbtn svg.ic{color:var(--acc)}
+
+/* nieuwe minigames */
+.qopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.qopts button{min-height:72px;border-radius:14px;background:var(--card);border:1px solid var(--line);color:var(--txt);font-size:20px;font-weight:600;transition:transform .15s var(--ease),background-color .15s var(--ease)}
+.qopts button:active{transform:scale(.98);background:var(--card2)}
+.qbig{text-align:center;font-size:clamp(44px,14vw,64px);font-weight:600;margin:24px 0 8px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stroop{text-align:center;font-size:clamp(48px,16vw,72px);font-weight:700;margin:24px 0 4px;letter-spacing:.02em}
+.flag{text-align:center;font-size:clamp(88px,30vw,128px);line-height:1.1;margin:16px 0 4px}
 </style>
 </head>
 <body>
@@ -831,6 +885,7 @@ img.cf{width:26px!important;height:26px!important}
 <script src="vragen.js"></script>
 <script src="minigames.js"></script>
 <script src="doenofwaarheid.js"></script>
+<script src="vragen-extra.js"></script>
 <script>
 (function(){
 'use strict';
@@ -918,10 +973,10 @@ const ICONS = {"beer":"<path d=\"M17 11h1a3 3 0 0 1 0 6h-1\"/><path d=\"M9 12v6\
 const ic = (n, cls='') => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONS[n] || ICONS.info}</svg>`;
 const art = (n, cls='') => `<img class="art ${cls}" src="img/${n}.webp" alt="" draggable="false">`;
 const DRV = ic('car');
-// rijmodus: alcoholvrij, max 4 slokken per ronde (max 10 in totaal bij Bussen)
+// "Ik moet nog rijden": rustig aan. Max 4 slokken per ronde; in de piramide van Bussen max 10 over de hele piramide
 function capLeft(id){
   const p = P(id); if(!p || !p.drive) return Infinity;
-  if(S.mode==='bus') return Math.max(0, 10 - p.drunk);
+  if(S.mode==='bus' && S.bus && S.bus.stage==='pyr') return Math.max(0, 10 - ((S.bus.pyrDrunk || {})[id] || 0));
   return Math.max(0, 4 - ((S.cur && S.cur[id]) || 0));
 }
 
@@ -934,15 +989,16 @@ const TYPES = {
   wheel: {l:'Slokkenrad', e:ic('dice')}
 };
 const MODES = {
+  boer:   {l:'Boer en Boerinnen', d:'Psychologisch drankspel: wie dronk er stiekem? Ontmasker de geheime drinker', e:ic('ace'), cat:'origineel', art:'ace', tone:'#1d1913', tag:'Min. 4 spelers'},
   bus:    {l:'Bussen', d:'Het kaartspel: 4 vragen, de piramide en de bus', e:ic('cards'), cat:'klassiek', art:'cards', tone:'#173326', cover:1},
-  rad:    {l:'Het Rad', d:'Het oude spel van Jesse: 100 flirt- en drama-opdrachten', e:ic('target'), cat:'klassiek', art:'shots', tone:'#33181d', cover:1},
+  rad:    {l:'Het Rad', d:'De oude klassieker. Het rad draait, wijst iemand aan en die doet de opdracht of drinkt', e:ic('target'), cat:'klassiek', art:'shots', tone:'#33181d', cover:1},
   wof:    {l:'Wel of Niet', d:'Durf jij eerlijk antwoord te geven?', e:ic('fire'), cat:'eerlijk', art:'fire', tone:'#36190f', cover:1},
   dow:    {l:'Doen of Waarheid', d:'Hoe goed durf jij je vrienden écht te leren kennen?', e:ic('question'), cat:'eerlijk', art:'target', tone:'#2a1a30', tag:'Ook spicy', cover:1},
   mini:   {l:'Minigames', d:'10 partyspellen: reactie, raden, geheugen en meer', e:ic('dice'), cat:'party', art:'dice', tone:'#132a2c', cover:1},
   classic:{l:'Slokkie', d:'Kahoot-rondes: quiz, stemmen, tik-race en meer', e:ic('cheers'), cat:'party', art:'cheers', tone:'#33250f', cover:1}
 };
 // nieuwe spelvormen: voeg ze toe aan MODES met een cat uit CATS, een art-plaatje en een tint
-const CATS = [['klassiek','Klassiekers'], ['eerlijk','Eerlijk en spannend'], ['party','Party']];
+const CATS = [['origineel','Slokkie Originals'], ['klassiek','Klassiekers'], ['eerlijk','Eerlijk en spannend'], ['party','Party']];
 const MINI = {
   snel:  {l:'Snelste vinger', e:ic('stopwatch'), d:'Wie het langzaamst tikt, verliest'},
   getal: {l:'Raad het getal', e:ic('dice'), d:'Wie er het verst naast zit, verliest'},
@@ -953,7 +1009,11 @@ const MINI = {
   emo:   {l:'Emoji-raadsel', e:ic('party'), d:'Films, series, personen, plaatsen en liedjes'},
   rps:   {l:'Steen-papier-schaar', e:ic('shuffle'), d:'Tot er één winnaar overblijft'},
   wnw:   {l:'Waar of niet waar', e:ic('check'), d:'Feitjes raden, met scorebord'},
-  react: {l:'Reactietest', e:ic('gauge'), d:'Tik zodra het scherm van kleur verandert'}
+  react: {l:'Reactietest', e:ic('gauge'), d:'Tik zodra het scherm van kleur verandert'},
+  reken: {l:'Rekenrace', e:ic('stopwatch'), d:'Los de som op, de snelste goede wint'},
+  stroop:{l:'Kleurtest', e:ic('target'), d:'Tik op de kleur van de letters, niet op het woord'},
+  vlag:  {l:'Vlaggenquiz', e:ic('flag'), d:'Van welk land is deze vlag?'},
+  schat: {l:'Schatten', e:ic('question'), d:'Wie er het verst naast zit, drinkt'}
 };
 const WOF = {l:'Wel of Niet', e:ic('fire')};
 const allMini = () => Object.fromEntries(Object.keys(MINI).map(k => [k,1]));
@@ -1198,7 +1258,7 @@ function hostLoopStart(){
     if(S.phase==='play' && S.r){
       const r = S.r;
       if(r.type==='rad' && r.stage==='spin' && now>=r.dl){ r.stage='dare'; r.ts=now; r.dl=now+60000; push(); return; }
-      const mt = MINI[r.type] ? miniTick(r, now) : r.type==='dow' ? dowTick(r, now) : 0;
+      const mt = MINI[r.type] ? miniTick(r, now) : r.type==='dow' ? dowTick(r, now) : r.type==='boer' ? boerTick(r, now) : 0;
       if(mt===1) return;
       if(mt===2){ if(ch || now - H.lastPush > 4000) push(); return; }
       if(r.dl && now>=r.dl && !['pyr','ride'].includes(r.type)){ endRound(); return; }
@@ -1210,7 +1270,7 @@ function hostLoopStart(){
 
 function hostCreate(){
   S = { code:genCode(), mode:'classic', phase:'lobby',
-        set:{ rounds:15, intensity:'normal', types:{quiz:1,likely:1,never:1,tot:1,tap:1,wheel:1}, rad:{flirt:1,drama:1}, mini:allMini(), dow:'normaal' },
+        set:{ rounds:15, intensity:'normal', types:{quiz:1,likely:1,never:1,tot:1,tap:1,wheel:1}, rad:{flirt:1,drama:1}, mini:allMini(), dow:'normaal', boer:{n:'auto', inzet:'slokken', tijd:15} },
         players:[], n:0, total:15, r:null, res:null, bus:null, seq:0 };
   H.tokens = {}; H.decks = {}; H.seen = {}; H.fresh = true; AVS = {};
   role = 'host'; offset = 0;
@@ -1219,7 +1279,7 @@ function hostCreate(){
   hostNet(); hostRelay(); hostLoopStart(); push();
 }
 function hostResume(saved){
-  S = saved.S; if(S.set && !S.set.mini) S.set.mini = allMini(); if(S.set && !S.set.dow) S.set.dow = 'normaal'; H.tokens = saved.tokens || {}; H.decks = saved.decks || {}; H.seen = {}; H.fresh = false;
+  S = saved.S; if(S.set && !S.set.mini) S.set.mini = allMini(); if(S.set && !S.set.dow) S.set.dow = 'normaal'; if(S.set && !S.set.boer) S.set.boer = {n:'auto', inzet:'slokken', tijd:15}; H.tokens = saved.tokens || {}; H.decks = saved.decks || {}; H.seen = {}; H.fresh = false;
   AVS = saved.avs || {};
   role = 'host'; offset = 0;
   myId = H.tokens[TOKEN] || addPlayer(TOKEN, me.name, me.drive, me.gender);
@@ -1259,6 +1319,7 @@ function addSips(id, n){
   n = Math.min(n, capLeft(id)); if(n<=0) return 0;
   p.drunk += n;
   S.cur = S.cur || {}; S.cur[id] = (S.cur[id]||0) + n;
+  if(S.mode==='bus' && S.bus && S.bus.stage==='pyr'){ S.bus.pyrDrunk = S.bus.pyrDrunk || {}; S.bus.pyrDrunk[id] = (S.bus.pyrDrunk[id]||0) + n; }
   return n;
 }
 function drink(res, id, n, why){
@@ -1275,7 +1336,7 @@ function archive(){
 }
 function goEnd(){ archive(); S.phase = 'end'; push(); }
 function allIn(r){
-  if(!r || !['quiz','likely','never','tot','tap','bq','getal','emo','wnw','wof','mem','snel','react'].includes(r.type)) return false;
+  if(!r || !['quiz','likely','never','tot','tap','bq','getal','emo','wnw','wof','mem','snel','react','reken','stroop','vlag','schat'].includes(r.type)) return false;
   const elig = r.ids.filter(id => { const p = P(id); return p && p.on; });
   return elig.length>0 && elig.every(id => r.ans[id]);
 }
@@ -1283,7 +1344,7 @@ function allIn(r){
 function hostStart(){
   S.players.forEach(p => { p.drunk = 0; p.given = 0; });
   S.n = 0; S.r = null; S.res = null; S.bus = null; S.last = null;
-  S.hist = []; S.cm = null; resetCur(); S.gid = rid(4); S.score = {}; S.pen = {}; S.tstreak = {}; S.dowIdx = Math.floor(Math.random()*Math.max(1, S.players.length)) - 1;
+  S.hist = []; S.cm = null; resetCur(); S.gid = rid(4); S.score = {}; S.pen = {}; S.boerIdx = Math.floor(Math.random()*Math.max(1, S.players.length)) - 1; S.tstreak = {}; S.dowIdx = Math.floor(Math.random()*Math.max(1, S.players.length)) - 1;
   if(S.mode==='bus') busStart();
   else { S.total = S.mode==='wof' ? Math.min(S.set.rounds, MV.welOfNiet.length || 20) : S.set.rounds; nextRound(); }
 }
@@ -1297,6 +1358,7 @@ function pickType(){
   if(S.mode==='rad') return 'rad';
   if(S.mode==='wof') return 'wof';
   if(S.mode==='dow') return 'dow';
+  if(S.mode==='boer') return 'boer';
   const mini = S.mode==='mini', src = mini ? (S.set.mini || allMini()) : S.set.types;
   let types = Object.keys(mini ? MINI : TYPES).filter(k => src[k]);
   if(!types.length) types = [mini ? 'getal' : 'quiz'];
@@ -1312,6 +1374,11 @@ function startRound(type){
     S.r = {type:'rad', ids, ans:{}, who:pick(ids), dare:d.t, cat:d.c, nr:d.nr, n:2, stage:'spin', t0, dl:t0+4300};
     bucket('Het Rad', d.t);
     S.phase = 'play'; push(); return;
+  }
+  if(type==='boer'){
+    const r = makeBoer(ids, t0);
+    bucket('Boer en Boerinnen', '');
+    S.r = r; S.phase = 'play'; push(); return;
   }
   if(type==='dow'){
     const r = makeDow(ids, t0);
@@ -1347,6 +1414,7 @@ function onAnswer(id, m){
     endRound(); return;
   }
   if(r.type==='dow'){ dowAnswer(id, m, r); return; }
+  if(r.type==='boer'){ boerAnswer(id, m, r); return; }
   if(MINI[r.type] || r.type==='wof'){ miniAnswer(id, m, r); return; }
   if(r.type==='ride'){ if((id===S.bus.driver || id===myId)) rideAct(m.v); return; }
   if(!r.ids || !r.ids.includes(id) || r.ans[id]) return;
@@ -1468,7 +1536,7 @@ function endRound(){
       });
       break;
     }
-    default: miniResult(r, res, D, G, on);
+    default: if(r.type==='boer') boerResult(r, res, D, G, on); else miniResult(r, res, D, G, on);
   }
   if(S.players.length<2) res.gives.forEach(g => g.left = 0);
   if(S.cm){ S.cm.note = res.note || ''; if(r.type==='rad') S.cm.who = r.who; }
@@ -1522,12 +1590,14 @@ function makeMini(type, ids, t0){
   else if(type==='rps'){ r.alive = ids.slice(); r.sub = 1; r.stage = 'pick'; r.dl = t0 + 15000; r.rounds = []; }
   else if(type==='wnw'){ const q = draw('wnw', MV.waarNiet); r.f = q.f; r.w = q.w; r.x = q.x; r.dl = t0 + 20000; }
   else if(type==='wof'){ r.q = draw('wof', MV.welOfNiet); r.dl = t0 + 45000; }
+  else if(['reken','stroop','vlag'].includes(type)) makeQuick(type, r);
+  else if(type==='schat'){ const q = draw('schat', MV.schatten || []); r.q = q.q; r.a = q.a; r.u = q.u; r.dl = t0 + 30000; }
   return r;
 }
 function miniText(r){
   return {snel:'Wie tikt het langzaamst?', react:'Tik als het scherm van kleur verandert', getal:'Raad het getal tussen 1 en 20 (het was '+r.num+')',
     cat:r.cat, verb:'Verboden woord: '+r.word, wbi:r.n, mem:'Onthoud 10 woorden', emo:r.e+' · '+r.c, rps:'Tot er één winnaar over is',
-    wnw:r.f, wof:r.q}[r.type] || '';
+    wnw:r.f, wof:r.q, reken:'Rekenrace', stroop:'Kleurtest', vlag:'Vlaggenquiz', schat:r.q}[r.type] || '';
 }
 
 /* 1 = afgehandeld (gepusht of afgelopen), 2 = niets gedaan maar geen standaard-deadline, 0 = standaard */
@@ -1576,6 +1646,8 @@ function miniAnswer(id, m, r){
       break;
     }
     case 'getal': { const n = Math.round(Number(v)); if(r.ans[id] || !(n>=1 && n<=20)) return; r.ans[id] = {v:n}; break; }
+    case 'reken': case 'stroop': case 'vlag': { if(r.ans[id] || ![0,1,2,3].includes(v)) return; r.ans[id] = {v, t:Date.now()-r.t0}; break; }
+    case 'schat': { if(r.ans[id]) return; const n = parseNum(v); if(!isFinite(n)) return; r.ans[id] = {v:n}; break; }
     case 'wnw': case 'wof': { if(r.ans[id] || (v!==0 && v!==1)) return; r.ans[id] = {v, t:Date.now()-r.t0}; break; }
     case 'emo': {
       if(r.ans[id] || typeof v!=='string') return;
@@ -1704,6 +1776,8 @@ function miniResult(r, res, D, G, on){
       res.rows = rows.sort((a,b) => b.ok-a.ok);
       break;
     }
+    case 'reken': case 'stroop': case 'vlag': quickResult(r, res, D, G, on); break;
+    case 'schat': schatResult(r, res, D, G, on); break;
     case 'emo': {
       res.e = r.e; res.c = r.c; res.a = r.a;
       const good = r.ids.filter(id => A[id] && A[id].ok).sort((a,b) => A[a].t - A[b].t);
@@ -1832,6 +1906,126 @@ function dowTick(r, now){
   return 2;
 }
 
+/* ---------- Boer en Boerinnen (Slokkie Original) ---------- */
+const BOER = {l:'Boer en Boerinnen', e:ic('ace')};
+const boerCfg = () => Object.assign({n:'auto', inzet:'slokken', tijd:15}, S.set.boer || {});
+function boerCount(n){
+  const c = boerCfg(); let k = c.n==='auto' ? (n>=8 ? 2 : 1) : +c.n;
+  return Math.max(1, Math.min(k, n - 2));
+}
+const boerWord = id => (P(id) || {}).g==='girl' ? 'Boerin' : 'Boer';
+function boerRole(r, id){ return id===r.teller ? 'Teller' : r.boeren.includes(id) ? boerWord(id) : 'Burger'; }
+function boerActie(inzet){
+  return inzet==='water' ? 'een slok water te nemen' : inzet==='punten' ? 'een slok van je drankje te nemen, alcoholvrij mag ook' : 'je drankje te drinken';
+}
+function boerNextTeller(){
+  const list = S.players; let i = S.boerIdx==null ? -1 : S.boerIdx;
+  for(let k=0;k<list.length;k++){ i = (i+1) % list.length; if(list[i].on){ S.boerIdx = i; return list[i].id; } }
+  return list[0].id;
+}
+function makeBoer(ids, t0){
+  const c = boerCfg(), teller = boerNextTeller();
+  const rest = shuffle(ids.filter(id => id!==teller));
+  return {type:'boer', ids, ans:{}, t0, teller, boeren:rest.slice(0, boerCount(ids.length)), seen:{}, stage:'deal', until:t0 + 60000, inzet:c.inzet, tijd:+c.tijd || 15};
+}
+function boerAdvance(r){
+  const now = Date.now();
+  if(r.stage==='deal'){ r.stage = 'eyes'; r.until = now + 4000; }
+  else if(r.stage==='eyes'){ r.stage = 'drink'; r.until = now + r.tijd*1000; }
+  else if(r.stage==='drink'){ r.stage = 'guess'; r.until = now + 60000; }
+  r.ts = now; push();
+}
+function boerTick(r, now){
+  if(r.stage==='deal'){
+    const el = r.ids.filter(id => { const p = P(id); return p && p.on; });
+    if(now>=r.until || (el.length && el.every(id => r.seen[id]))){ boerAdvance(r); return 1; }
+    return 2;
+  }
+  if((r.stage==='eyes' || r.stage==='drink') && now>=r.until){ boerAdvance(r); return 1; }
+  if(r.stage==='guess' && now>=r.until){ endRound(); return 1; }
+  return 2;
+}
+function boerAnswer(id, m, r){
+  if(!r.ids.includes(id) && id!==myId) return;
+  if(r.stage==='deal' && m.v==='seen'){ r.seen[id] = 1; const el = r.ids.filter(x => { const p = P(x); return p && p.on; }); if(el.every(x => r.seen[x])) boerAdvance(r); else push(); return; }
+  if(r.stage==='guess' && m.v==='pick'){
+    const tellerOff = !(P(r.teller) && P(r.teller).on);
+    if(id!==r.teller && !(id===myId && tellerOff)) return;
+    if(!r.ids.includes(m.who) || m.who===r.teller) return;
+    r.pick = m.who; endRound();
+  }
+}
+function boerResult(r, res, D, G, on){
+  res.mini = true; res.teller = r.teller; res.boeren = r.boeren.slice(); res.pick = r.pick || null; res.inzet = r.inzet;
+  res.roles = r.ids.map(id => ({id, role:boerRole(r, id)}));
+  S.score = S.score || {}; S.pen = S.pen || {}; S.curS = S.curS || {}; S.curP = S.curP || {};
+  const point = (map, cur, id) => { map[id] = (map[id]||0) + 1; cur[id] = (cur[id]||0) + 1; };
+  const ok = !!r.pick && r.boeren.includes(r.pick);
+  res.ok = ok;
+  if(ok){
+    point(S.score, S.curS, r.teller);
+    res.note = nm(r.teller)+' had het goed: '+nm(r.pick)+' was de '+boerWord(r.pick)+'.';
+  } else {
+    point(S.pen, S.curP, r.teller);
+    if(r.inzet!=='punten') D(r.teller, 2, r.pick ? 'Verkeerd aangewezen' : 'Niemand aangewezen');
+    r.boeren.forEach(id => point(S.score, S.curS, id));
+    res.note = r.pick ? nm(r.pick)+' was een Burger. '+r.boeren.map(id => nm(id)).join(' en ')+(r.boeren.length>1 ? ' komen' : ' komt')+' ermee weg.' : 'De Teller koos niemand. '+r.boeren.map(id => nm(id)).join(' en ')+(r.boeren.length>1 ? ' komen' : ' komt')+' ermee weg.';
+  }
+  res.board = S.players.map(p => ({id:p.id, s:S.score[p.id]||0, p:S.pen[p.id]||0})).sort((a,b) => b.s-a.s || a.p-b.p);
+  res.revealAt = Date.now() + 3000;
+}
+
+/* ---------- nieuwe minigames: rekenrace, kleurtest, vlaggenquiz, schatten ---------- */
+const KLEUREN = [['Rood','#e5484d'],['Groen','#4cc38a'],['Blauw','#4c8ef7'],['Geel','#f2c94c'],['Paars','#a78bfa'],['Oranje','#f2994a']];
+function makeQuick(type, r){
+  if(type==='reken'){
+    const op = pick(['+','-','x']); let a, b, x;
+    if(op==='+'){ a = 12 + Math.floor(Math.random()*78); b = 12 + Math.floor(Math.random()*78); x = a + b; }
+    else if(op==='-'){ a = 40 + Math.floor(Math.random()*60); b = 11 + Math.floor(Math.random()*29); x = a - b; }
+    else { a = 3 + Math.floor(Math.random()*10); b = 3 + Math.floor(Math.random()*10); x = a * b; }
+    const opts = new Set([x]); const d = [1,2,10,-1,-2,-10,3,11,-11];
+    while(opts.size < 4){ const y = x + pick(d); if(y > 0) opts.add(y); }
+    r.q = a+' '+(op==='x' ? '×' : op)+' '+b; r.opts = shuffle([...opts]).map(String); r.ok = r.opts.indexOf(String(x));
+  } else if(type==='stroop'){
+    const w = Math.floor(Math.random()*KLEUREN.length); let ink = w;
+    while(ink===w) ink = Math.floor(Math.random()*KLEUREN.length);
+    const opts = new Set([ink, w]); while(opts.size < 4) opts.add(Math.floor(Math.random()*KLEUREN.length));
+    const o = shuffle([...opts]); r.word = w; r.ink = ink; r.opts = o.map(i => KLEUREN[i][0]); r.ok = o.indexOf(ink);
+  } else if(type==='vlag'){
+    const list = MV.vlaggen || []; const f = draw('vlag', list);
+    const opts = new Set([f[1]]); while(opts.size < 4) opts.add(pick(list)[1]);
+    r.flag = f[0]; r.opts = shuffle([...opts]); r.ok = r.opts.indexOf(f[1]);
+  }
+  r.dl = r.t0 + 15000;
+  return r;
+}
+// snel en goed: fout of niets is 1 slok, de snelste goede deelt 2 uit
+function quickResult(r, res, D, G, on){
+  const A = r.ans || {};
+  const good = r.ids.filter(id => A[id] && A[id].v===r.ok).sort((a,b) => A[a].t - A[b].t);
+  r.ids.forEach(id => { const a = A[id]; if(a && a.v!==r.ok) D(id, 1, 'Fout'); else if(!a && on(id)) D(id, 1, 'Te laat'); });
+  if(good.length) G(good[0], 2, 'Snelste goede antwoord');
+  res.answer = r.opts[r.ok]; res.q = r.q; res.flag = r.flag; res.word = r.word; res.ink = r.ink;
+  res.rows = r.ids.filter(id => A[id]).map(id => ({id, v:r.opts[A[id].v], ok:A[id].v===r.ok, t:A[id].t})).sort((a,b) => (b.ok - a.ok) || (a.t - b.t));
+  res.note = good.length ? nm(good[0])+' was het snelst met het goede antwoord.' : 'Niemand had het goed.';
+}
+function parseNum(v){ const s = String(v).replace(/\s|\./g, '').replace(',', '.'); const n = Number(s); return isFinite(n) ? n : NaN; }
+function schatResult(r, res, D, G, on){
+  const A = r.ans || {};
+  const rows = r.ids.filter(id => A[id]).map(id => ({id, v:A[id].v, d:Math.abs(A[id].v - r.a) / Math.max(1, Math.abs(r.a))}));
+  r.ids.forEach(id => { if(!A[id] && on(id)) D(id, 2, 'Niets geschat'); });
+  if(rows.length > 1){
+    const max = Math.max(...rows.map(x => x.d)), min = Math.min(...rows.map(x => x.d));
+    if(max !== min){
+      rows.filter(x => x.d===max).forEach(x => D(x.id, 2, 'Er het verst naast'));
+      const best = rows.filter(x => x.d===min); if(best.length===1) G(best[0].id, 2, 'Het dichtst bij');
+    }
+  }
+  res.q = r.q; res.a = r.a; res.u = r.u; res.rows = rows.sort((a,b) => a.d - b.d);
+  res.note = rows.length ? nm(res.rows[0].id)+' zat het dichtst bij.' : 'Niemand heeft geschat.';
+}
+const fmtNum = n => Number(n).toLocaleString('nl-NL');
+
 /* ---------- Bussen ---------- */
 const ROWSTART = [0,5,9,12,14];
 const rowOf = i => i<5 ? 1 : i<9 ? 2 : i<12 ? 3 : i<14 ? 4 : 5;
@@ -1859,7 +2053,7 @@ function busCheck(q, prev, c, v){
 function busPyramid(){
   const B = S.bus; B.stage = 'pyr';
   if(B.deck.length<15) B.deck = newDeck(1).concat(B.deck);
-  B.pyr = B.deck.splice(-15); B.flip = 0; B.sumRow = 0;
+  B.pyr = B.deck.splice(-15); B.flip = 0; B.sumRow = 0; B.pyrDrunk = {};
   S.n = 5; bucket('Piramide · rij 1', 'Kaarten in rij 1 tellen 1 slok');
   S.r = {type:'pyr', t0:Date.now()}; S.res = null; S.phase = 'play'; push();
 }
@@ -2292,11 +2486,12 @@ function viewLobby(){
   <div class="chips">${S.players.map(q => `<button class="chip ${q.on?'':'off'} ${q.id===myId?'self':''}" data-anim="pl-${S.code}-${q.id}" ${host && q.id!==myId ? `data-a="kick" data-id="${q.id}"` : ''}>${av(q.id)}${esc(q.name)}${q.drive?' '+DRV:''}${S.mode==='dow' ? gIcon(q.g) : ''}</button>`).join('')}</div>
   ${host && S.players.length>1 ? `<p class="hint">Tik op een speler om die uit het spel te halen.</p>` : ''}
   <div style="height:12px"></div>
-  <button class="tog ${p && p.drive ? 'on' : ''}" data-a="drive"><span>${DRV} Ik moet nog rijden<small>Je drinkt alleen fris of water. Max 4 slokken per ronde, bij Bussen max 10 in totaal.</small></span><i class="sw"></i></button>`;
+  <button class="tog ${p && p.drive ? 'on' : ''}" data-a="drive"><span>${DRV} Ik moet nog rijden<small>Rustig aan: max 4 slokken per ronde, in de piramide van Bussen max 10. Moet je echt nog rijden? Drink dan fris.</small></span><i class="sw"></i></button>`;
   if(host){
-    h += `<h3>Spelvorm</h3>` + catalog(S.mode) + `<h3>${MODES[S.mode].l}: instellingen</h3>`;
+    h += `<h3>Spelvorm</h3>` + catalog(S.mode) + `<h3>${MODES[S.mode].l}: instellingen</h3>` + (RULES[S.mode] ? `<button class="rulesbtn" data-a="rules" data-v="${S.mode}">${ic('info')} Hoe werkt ${MODES[S.mode].l}?</button>` : '');
+    if(S.mode==='boer') h += boerLobby();
     if(S.mode==='dow') h += dowLobby(true) + `<p class="hint">Wie twee keer achter elkaar waarheid kiest, moet daarna doen. Overslaan kost 1 tot 12 slokken, afhankelijk van hoe pittig de vraag is, plus een strafpunt.</p>`;
-    if(S.mode!=='bus') h += `<h3>${S.mode==='wof' ? 'Aantal vragen' : S.mode==='dow' ? 'Aantal beurten' : 'Aantal rondes'}</h3><div class="seg">${(S.mode==='wof' ? [10,15,20] : [10,15,20,30]).map(n => `<button class="${s.rounds===n?'on':''}" data-a="set" data-k="rounds" data-v="${n}">${n}</button>`).join('')}</div>`;
+    if(S.mode!=='bus') h += `<h3>${S.mode==='wof' ? 'Aantal vragen' : S.mode==='dow' ? 'Aantal beurten' : 'Aantal rondes'}</h3><div class="seg">${[10,15,20,30].map(n => `<button class="${s.rounds===n?'on':''}" data-a="set" data-k="rounds" data-v="${n}">${n}</button>`).join('')}</div>`;
     h += `<h3>Intensiteit</h3><div class="seg">${[['rustig','Rustig'],['normal','Normaal'],['pittig','Pittig']].map(([k,l]) => `<button class="${s.intensity===k?'on':''}" data-a="set" data-k="intensity" data-v="${k}">${l}</button>`).join('')}</div>
       <p class="hint">${s.intensity==='rustig' ? 'Alle slokken gehalveerd, minimaal 1.' : s.intensity==='pittig' ? 'Overal 1 slok extra.' : 'De standaard slokken.'}</p>`;
     if(S.mode==='mini') h += `<h3>Minigames</h3>${Object.keys(MINI).map(k => `<button class="tog ${(s.mini||{})[k]?'on':''}" data-a="set" data-k="mini" data-v="${k}"><span>${MINI[k].e} ${MINI[k].l}<small>${MINI[k].d}</small></span><i class="sw"></i></button>`).join('')}<p class="hint">Bij elke minigame drinkt de verliezer. Bij een gelijke uitslag drinken alle verliezers.</p>`;
@@ -2311,6 +2506,7 @@ function viewLobby(){
   } else {
     const M = MODES[S.mode];
     if(S.mode==='dow') h += dowLobby(false);
+    if(RULES[S.mode]) h += `<button class="rulesbtn" data-a="rules" data-v="${S.mode}">${ic('info')} Hoe werkt ${MODES[S.mode].l}?</button>`;
     h += `<h3>Instellingen</h3><div class="summary">
       Spelvorm: <b>${M.l}${S.mode==='dow' ? (s.dow==='spicy' ? ' · Spicy' : ' · Normaal') : ''}</b><br>
       ${S.mode!=='bus' ? `Rondes: <b>${s.rounds}</b><br>` : ''}
@@ -2361,6 +2557,7 @@ function viewPlay(){
   if(r.type==='rad') return viewRad(r);
   if(r.type==='bq') return viewBusQ(r);
   if(r.type==='dow') return viewDow(r);
+  if(r.type==='boer') return viewBoer(r);
   if(MINI[r.type] || r.type==='wof') return viewMini(r);
   const T = TYPES[r.type];
   const inR = r.ids.includes(myId);
@@ -2460,7 +2657,7 @@ function viewRide(){
       h += `<div class="two" style="grid-template-columns:1fr 1fr"><button class="bigopt o-org" data-a="ans" data-v="hoger">${ic('up')} Hoger</button><button class="bigopt o-blue" data-a="ans" data-v="lager">${ic('down')} Lager</button></div>`;
     } else h += waitBox(`${esc(nm(drv))} raadt kaart ${R.pos}…`, 'Duimen maar.');
   } else if(R.st==='fail'){
-    h += `<div class="me red"><div class="row"><div class="big">${R.fail.n}</div><div><b>${isDrv ? sl(R.fail.n)+' drinken' : esc(nm(drv))+' drinkt'}</b><small>${R.fail.capped ? DRV+' Rijmodus: maximum van 10 bereikt. ' : ''}Fout bij kaart ${R.fail.pos}: ${cardName(R.cards[R.fail.pos])}. Terug naar het begin</small></div></div></div>`;
+    h += `<div class="me red"><div class="row"><div class="big">${R.fail.n}</div><div><b>${isDrv ? sl(R.fail.n)+' drinken' : esc(nm(drv))+' drinkt'}</b><small>${R.fail.capped ? DRV+' Rustig aan: maximum bereikt. ' : ''}Fout bij kaart ${R.fail.pos}: ${cardName(R.cards[R.fail.pos])}. Terug naar het begin</small></div></div></div>`;
     if(canAct) h += `<button class="btn cream" data-a="ans" data-v="again">Opnieuw beginnen</button>`;
   } else {
     h += `<div class="me green"><div class="row"><div class="big">${art('party')}</div><div><b>${isDrv ? 'Je bent uit de bus' : esc(nm(drv))+' is uit de bus'}</b><small>Na ${R.tries} ${R.tries===1?'poging':'pogingen'} en ${R.total} ${sl(R.total)}.</small></div></div></div>`;
@@ -2522,7 +2719,7 @@ function viewResult(){
   if(res.mini){
     const bodyH = miniResView(res);
     if(res.revealAt && hnow() < res.revealAt) return h + bodyH;
-    const first = ['wof','getal','emo','wnw','verb','wbi'].includes(res.type);
+    const first = ['wof','getal','emo','wnw','verb','wbi','boer','schat','reken','stroop','vlag'].includes(res.type);
     if(first) h += bodyH;
     if(res.note) h += `<p class="note">${esc(res.note)}</p>`;
     h += personal(res, false) + pendingOthers(res);
@@ -2581,8 +2778,8 @@ function viewEnd(){
     const R = S.bus.ride;
     h += `<div class="busnote">${ic('bus')} ${esc(nm(S.bus.driver))} ${R.st==='win' ? `is uit de bus na ${R.tries} ${R.tries===1?'poging':'pogingen'} (${R.total} ${sl(R.total)})` : `zat nog in de bus (${R.total} ${sl(R.total)})`}</div>`;
   }
-  h += `<h3>Eindstand</h3><div class="etab"><div class="erow th"><span>#</span><span>Speler</span><span class="center">Gedronken</span><span class="center">${['wof','dow'].includes(S.mode) ? 'Straf­punten' : 'Uitgedeeld'}</span></div>
-    ${rows.map((p,i) => `<div class="erow ${i===0 && p.drunk ? 'first' : ''}"><span class="rk">${i+1}</span><span class="who">${av(p.id)}${esc(p.name)}${p.drive?' '+DRV:''}</span><span class="num">${p.drunk}</span><span class="num g">${['wof','dow'].includes(S.mode) ? ((S.pen||{})[p.id]||0) : p.given}</span></div>`).join('')}</div>`;
+  h += `<h3>Eindstand</h3><div class="etab"><div class="erow th"><span>#</span><span>Speler</span><span class="center">Gedronken</span><span class="center">${S.mode==='boer' ? 'Punten' : ['wof','dow'].includes(S.mode) ? 'Straf­punten' : 'Uitgedeeld'}</span></div>
+    ${rows.map((p,i) => `<div class="erow ${i===0 && p.drunk ? 'first' : ''}"><span class="rk">${i+1}</span><span class="who">${av(p.id)}${esc(p.name)}${p.drive?' '+DRV:''}</span><span class="num">${p.drunk}</span><span class="num g">${S.mode==='boer' ? ((S.score||{})[p.id]||0) : ['wof','dow'].includes(S.mode) ? ((S.pen||{})[p.id]||0) : p.given}</span></div>`).join('')}</div>`;
   if(hist.length){
     h += `<h3>Alles wat er gebeurd is</h3><div class="hist">${hist.map(e => {
       const d = Object.entries(e.d||{}).filter(x => x[1]>0).sort((a,b) => b[1]-a[1]);
@@ -2611,7 +2808,7 @@ function viewSum(){
 const RPS = [['✊','Steen'],['✋','Papier'],['✌️','Schaar']];
 function inBox(id, ph, action, max){
   const k = id+'|'+rkey();
-  return `<div class="inrow"><input id="${id}" class="inp" data-keep="${k}" data-enter="${action}" maxlength="${max||40}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="${ph}" value="${esc(ui.val[k]||'')}"><button class="btn cream" data-a="${action}" data-in="${id}" aria-label="Versturen">${ic('check')}</button></div>`;
+  return `<div class="inrow"><input id="${id}" class="inp" data-keep="${k}" data-enter="${action}" maxlength="${max||40}" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="${ph}" ${id==='schatin' ? 'inputmode="decimal"' : ''} value="${esc(ui.val[k]||'')}"><button class="btn cream" data-a="${action}" data-in="${id}" aria-label="Versturen">${ic('check')}</button></div>`;
 }
 function timerHead(label, dl, tot, extra){
   return `<div class="rhead"><span class="pill">${label}</span>${extra||''}<span class="tnum disp" data-dl="${dl}"></span></div><div class="tbar"><i data-dl="${dl}" data-tot="${tot}"></i></div>`;
@@ -2621,7 +2818,7 @@ function usedList(list, rev){
   const l = rev ? list.slice().reverse() : list;
   return `<div class="used">${l.map(u => `<span class="${u.ok ? 'okg' : ''}">${u.w!=null ? esc(u.w) : (u.g ? esc(u.g) : '(geen gok)')} <small>· ${esc(nm(u.id))}</small></span>`).join('')}</div>`;
 }
-function modeInfo(t){ return t==='wof' ? WOF : MINI[t]; }
+function modeInfo(t){ return t==='wof' ? WOF : t==='boer' ? BOER : MINI[t]; }
 
 function viewMini(r){
   const M = modeInfo(r.type), label = `${M.e} ${M.l}`;
@@ -2694,6 +2891,19 @@ function viewMini(r){
       h += list.length ? `<div class="used">${list.map((w,i) => `<button class="tagx" data-a="memDel" data-i="${i}">${esc(w)} ✕</button>`).join('')}</div>` : `<p class="sub center">Typ een woord en druk op enter. Meerdere woorden tegelijk mag ook.</p>`;
       return h + `<button class="btn cream" data-a="memSend" ${list.length ? '' : 'disabled'}>${ic('check')} Inleveren (${list.length})</button>` + countLine(r);
     }
+    case 'reken': case 'stroop': case 'vlag': {
+      h = head(label, r);
+      if(r.type==='reken') h += `<div class="qbig">${esc(r.q)} = ?</div>`;
+      else if(r.type==='stroop') h += `<div class="stroop" style="color:${KLEUREN[r.ink][1]}">${KLEUREN[r.word][0].toUpperCase()}</div><p class="sub center">Tik op de kleur van de letters, niet op het woord</p>`;
+      else h += `<div class="flag">${r.flag}</div><p class="sub center">Van welk land is deze vlag?</p>`;
+      h += mine ? waitBox('Antwoord binnen', 'Jij koos: '+esc(r.opts[mine.v])) : `<div class="qopts">${r.opts.map((o,i) => `<button data-a="ans" data-v="${i}">${esc(o)}</button>`).join('')}</div>`;
+      return h + countLine(r);
+    }
+    case 'schat': {
+      h = head(label, r) + `<div class="q center" style="margin-top:16px">${esc(r.q)}</div><p class="sub center">Typ je schatting${r.u ? ' in '+esc(r.u) : ''}. Wie er het verst naast zit, drinkt.</p>`;
+      h += mine ? waitBox('Schatting binnen', 'Jij zei: '+esc(fmtNum(mine.v))) : inBox('schatin', 'Jouw schatting', 'sendText', 12);
+      return h + countLine(r);
+    }
     case 'emo': {
       h = head(label, r) + `<div class="center" style="margin-top:12px"><span class="pill">${esc(r.c)}</span></div><div class="emo">${esc(r.e)}</div>`;
       h += mine ? waitBox('Gok binnen', 'Jij zei: '+esc(mine.v)) : inBox('emoin', 'Wat is het?', 'sendText', 60);
@@ -2744,6 +2954,11 @@ function miniResView(res){
       rows(res.rounds, (x,i) => `<div class="row"><div class="nm">Worp ${i+1}<small>${x.all.map(id => (x.picks[id]!=null ? RPS[x.picks[id]][0] : '–')+' '+esc(nm(id))).join(' · ')}</small></div><span class="${x.out.length ? 'ko' : 'ok'}" style="font-size:14px;text-align:right">${x.out.length ? x.out.map(id => esc(nm(id))).join(', ')+' eruit' : 'gelijk'}</span></div>`);
     case 'wnw': return `<div class="fact">${esc(res.f)}</div><div class="verdict ${res.w ? 't' : 'f'}">${res.w ? 'Waar' : 'Niet waar'}</div><p class="sub">${esc(res.x)}</p><h3>Scorebord waar of niet waar</h3>` +
       rows(res.board, x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}</div><div class="n" style="color:var(--green)">${x.s}</div></div>`);
+    case 'boer': return boerResView(res);
+    case 'reken': case 'stroop': case 'vlag': return (res.flag ? `<div class="flag">${res.flag}</div>` : res.q ? `<div class="qbig">${esc(res.q)}</div>` : `<div class="stroop" style="color:${KLEUREN[res.ink][1]}">${KLEUREN[res.word][0].toUpperCase()}</div>`) + `<div class="verdict t">${esc(res.answer)}</div>` +
+      (res.rows.length ? `<h3>Antwoorden</h3>` + rows(res.rows, x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>${esc(x.v)} · ${secs(x.t)}</small></div><span class="${x.ok ? 'ok' : 'ko'}">${x.ok ? '✓' : '✗'}</span></div>`) : '');
+    case 'schat': return `<div class="q center" style="margin-top:12px">${esc(res.q)}</div><div class="bigreveal"><small>Het antwoord</small><div class="n disp">${fmtNum(res.a)}</div><small>${esc(res.u)}</small></div>` +
+      (res.rows.length ? `<h3>Schattingen</h3>` + rows(res.rows, x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>${Math.round(x.d*100)}% ernaast</small></div><div class="n" style="color:var(--cream)">${fmtNum(x.v)}</div></div>`) : '');
     case 'wof': {
       if(res.revealAt && hnow() < res.revealAt) return `<div class="wofq"><span class="tagl">${ic('fire')} Spice Edition</span><div>${esc(res.q)}</div></div><div class="reveal-c"><p class="pre">Iedereen heeft gekozen. De onthulling over…</p><div class="cd disp" data-dl="${res.revealAt}"></div></div>`;
       const n = res.ja.length + res.nee.length, pj = n ? Math.round(res.ja.length/n*100) : 0, pn = n ? 100 - pj : 0;
@@ -2758,10 +2973,139 @@ function miniResView(res){
   return '';
 }
 
+/* ---------- Boer en Boerinnen: schermen ---------- */
+function boerRoleCard(r, id){
+  const role = boerRole(r, id), isBoer = role==='Boer' || role==='Boerin';
+  const txt = role==='Teller' ? 'Jij moet de geheime drinker ontmaskeren. Zo meteen kijk je weg. Daarna wijs je één speler aan.'
+    : isBoer ? `Jij bent de geheime drinker. Zo meteen heb je ${r.tijd} seconden om ongemerkt ${boerActie(r.inzet)}. Laat niets merken.`
+    : 'Je hebt geen speciale rol. Doe normaal, of juist een beetje verdacht, en zet de Teller op het verkeerde been.';
+  const open = ui.boerOpen===rkey();
+  return `<button class="bcard ${open ? 'open' : ''}" data-a="boerFlip" aria-label="Je rol">
+    <span class="bface bback"><img src="logo.webp?v=2" alt=""><small>Tik om je rol te bekijken</small></span>
+    <span class="bface bfront ${isBoer ? 'gold' : ''}"><small>Jouw rol</small><b>${role==='Teller' ? 'De Teller' : isBoer ? 'De '+role : 'Burger'}</b><span>${txt}</span><small>Tik om de kaart weer om te draaien</small></span>
+  </button>`;
+}
+function viewBoer(r){
+  const isT = r.teller===myId, inR = r.ids.includes(myId), host = role==='host';
+  let h = `<div class="rhead"><span class="pill">${ic('ace')} Boer en Boerinnen</span><span class="pill">Ronde ${S.n}/${S.total}</span></div>`;
+  if(!inR) return h + waitBox('Je kijkt mee', 'Volgende ronde doe je mee.');
+  if(r.stage==='deal'){
+    const el = r.ids.filter(id => { const p = P(id); return p && p.on; }), n = el.filter(id => r.seen[id]).length;
+    h += `<p class="sub center" style="margin-top:16px">Bekijk je geheime rol. Laat niemand meekijken.</p>` + boerRoleCard(r, myId);
+    h += r.seen[myId] ? waitBox('Rol gezien', `Wachten op de rest (${n}/${el.length})`) : `<button class="btn cream" data-a="ans" data-v="seen">${ic('check')} Ik heb mijn rol gezien</button><p class="count">${n}/${el.length} klaar</p>`;
+    return h;
+  }
+  if(r.stage==='eyes'){
+    if(isT) return h + `<div class="bstage"><div class="bbig">Draai je om</div><p>Sluit je ogen of kijk de andere kant op. De geheime fase begint over</p><div class="btimer disp" data-dl="${r.until}"></div></div>`;
+    return h + `<div class="bstage"><p>${esc(nm(r.teller))} is de Teller</p><div class="bbig">De Teller draait zich om</div><p>De geheime fase begint over</p><div class="btimer disp" data-dl="${r.until}"></div></div>`;
+  }
+  if(r.stage==='drink'){
+    if(isT) return h + `<div class="bdark"><b>Niet kijken</b><span class="disp" data-dl="${r.until}"></span></div>`;
+    const isBoer = r.boeren.includes(myId);
+    return h + `<div class="bstage"><div class="bring"><span class="btimer disp" data-dl="${r.until}"></span></div><div class="bbig">Stil</div><p>${isBoer ? 'Jij bent de geheime drinker. Nu ongemerkt '+({water:'een slok water nemen', punten:'een slok van je drankje nemen'}[r.inzet] || 'je drankje drinken')+'.' : 'Doe gewoon normaal. Of juist een beetje verdacht.'}</p></div>`;
+  }
+  if(r.stage==='guess'){
+    const tellerOff = !(P(r.teller) && P(r.teller).on);
+    if(isT || (host && tellerOff)){
+      const opts = r.ids.filter(id => id!==r.teller);
+      return h + `<div class="q center" style="margin-top:16px">Wie is de geheime drinker?</div><p class="sub center">${r.boeren.length>1 ? 'Er zijn '+r.boeren.length+' geheime drinkers. Wijs er één aan.' : 'Wijs één speler aan.'}${!isT ? ' De Teller is offline, dus jij kiest als host.' : ''}</p>
+        <div class="pgrid">${opts.map(id => `<button class="pbtn" data-a="boerPick" data-id="${id}">${av(id)}<span>${esc(nm(id))}</span></button>`).join('')}</div>
+        <p class="count"><span data-dl="${r.until}"></span> seconden</p>`;
+    }
+    return h + `<div class="bstage"><div class="bbig">${esc(nm(r.teller))} kiest</div><p>Wie heeft er stiekem gedronken? Houd je gezicht in de plooi.</p><div class="btimer disp" data-dl="${r.until}"></div></div>`;
+  }
+  return h;
+}
+function boerResView(res){
+  if(res.revealAt && hnow() < res.revealAt) return `<div class="bstage"><p>${res.pick ? esc(nm(res.teller))+' wijst '+esc(nm(res.pick))+' aan' : 'De tijd is om'}</p><div class="bbig">De ontmaskering</div><div class="btimer disp" data-dl="${res.revealAt}"></div></div>`;
+  let h = `<div class="verdict ${res.ok ? 't' : 'f'}">${res.ok ? 'Ontmaskerd' : 'Ontsnapt'}</div>`;
+  h += `<div class="bgrid">${res.roles.map((x,i) => { const gold = x.role==='Boer' || x.role==='Boerin';
+    return `<div class="bmini ${gold ? 'gold' : ''} ${res.pick===x.id ? 'picked' : ''}" style="animation-delay:${.1+i*.09}s">${av(x.id)}<b>${esc(nm(x.id))}</b><small>${x.role}${res.pick===x.id ? ' · aangewezen' : ''}</small></div>`; }).join('')}</div>`;
+  h += `<h3>Stand</h3><div class="dl">${res.board.map(x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>${x.p} ${x.p===1 ? 'strafpunt' : 'strafpunten'}</small></div><div class="n" style="color:var(--acc)">${x.s}</div></div>`).join('')}</div>`;
+  return h;
+}
+
+/* ---------- speluitleg per spelvorm: doel, nodig, hoe, verliezen, kort ---------- */
+const RULES = {
+  boer: {
+    doel: 'Eén speler is stiekem de Boer of Boerin en drinkt ongemerkt. De Teller moet raden wie dat was. Raadt de Teller goed, dan is de drinker ontmaskerd. Raadt de Teller fout, dan komt de drinker ermee weg.',
+    nodig: ['Minimaal 4 spelers, ieder met een eigen telefoon', 'Een drankje per speler, alcoholvrij mag ook'],
+    hoe: ['Iedereen krijgt een geheime rol: Teller, Boer of Boerin, of Burger.', 'Tik op je kaart om je rol te zien. Laat niemand meekijken en tik op Ik heb mijn rol gezien.', 'De Teller draait zich om of sluit de ogen.', 'De Boer of Boerin heeft nu een paar seconden (standaard 15) om ongemerkt te drinken. De Burgers doen normaal, of juist een beetje verdacht.', 'De Teller kijkt weer en wijst één speler aan.', 'De kaarten gaan open en je ziet wie wat was.', 'Elke ronde is iemand anders de Teller.'],
+    verlies: ['Wijst de Teller de verkeerde aan, of niemand binnen de tijd, dan krijgt de Teller een strafpunt en 2 slokken.', 'Bij de inzet Punten zijn er geen slokken, alleen strafpunten.', 'Een geheime drinker die niet wordt ontmaskerd, krijgt een punt.', 'Raadt de Teller goed, dan krijgt de Teller een punt.'],
+    kort: ['Bekijk stiekem je rol', 'Teller kijkt weg, de Boer of Boerin drinkt ongemerkt', 'Teller wijst één speler aan', 'Fout geraden: strafpunt voor de Teller']
+  },
+  bus: {
+    doel: 'Raad je kaarten goed en kom zonder kleerscheuren door de piramide. Wie aan het eind de meeste kaarten overhoudt, moet de bus in.',
+    nodig: ['2 of meer spelers, ieder met een eigen telefoon', 'De kaarten deelt de app'],
+    hoe: ['Ronde 1: rood of zwart?', 'Ronde 2: hoger of lager dan je eerste kaart? Gelijk is fout.', 'Ronde 3: binnen of buiten je eerste twee kaarten? Gelijk is fout.', 'Ronde 4: heb je de soort al, ja of nee?', 'Goed geraden: deel zoveel slokken uit als het rondenummer. Fout: drink ze zelf.', 'Daarna de piramide: de host draait 15 kaarten om, van onder naar boven. Heb je dezelfde waarde in je hand, dan leg je hem en deel je slokken uit: rij 1 is 1 slok, de top is 5.', 'Wie daarna de meeste kaarten over heeft, moet de bus in: zes kaarten op een rij, telkens hoger of lager raden.'],
+    verlies: ['Fout geraden in ronde 1 tot 4: je drinkt het rondenummer.', 'In de bus: fout bij kaart 1 tot 5 kost zoveel slokken als die kaart, en je begint opnieuw.', 'Uitgedeelde slokken drink je natuurlijk ook.'],
+    kort: ['Vier vragen over je eigen kaarten', 'Goed: uitdelen, fout: drinken', 'Piramide: leg je kaarten en deel uit', 'Meeste kaarten over: de bus in']
+  },
+  rad: {
+    doel: 'Het rad kiest steeds iemand die een opdracht krijgt. Doe de opdracht en deel uit, of weiger en drink.',
+    nodig: ['2 of meer spelers, ieder met een eigen telefoon'],
+    hoe: ['Het rad draait en wijst een speler aan.', 'Die speler krijgt een opdracht: flirt of drama en chaos.', 'Doe je hem, tik dan op Gedaan. Wil je niet, tik dan op Liever drinken.', 'De host kan namens de speler kiezen.'],
+    verlies: ['Opdracht geweigerd of de tijd is om: je drinkt 2 slokken.', 'Opdracht gedaan: je deelt 1 slok uit.'],
+    kort: ['Het rad kiest iemand', 'Doe de opdracht of drink 2', 'Gedaan: deel 1 uit']
+  },
+  wof: {
+    doel: 'Iedereen antwoordt eerlijk en stiekem JA of NEE op een spannende stelling. Wie bij de minderheid hoort, krijgt een strafpunt.',
+    nodig: ['2 of meer spelers, ieder met een eigen telefoon'],
+    hoe: ['Er verschijnt een stelling, zoals: Heb je ooit iemand jaloers proberen te maken?', 'Iedereen kiest JA of NEE. Niemand ziet je antwoord.', 'Als iedereen gekozen heeft, volgt de onthulling met de verdeling.', 'Geen vraag komt twee keer.'],
+    verlies: ['Hoor je bij de kleinste groep, dan krijg je een strafpunt en een slok.', 'Geen antwoord gegeven telt ook als strafpunt.', 'Is het precies gelijk, dan krijgt niemand straf.'],
+    kort: ['Kies stiekem JA of NEE', 'Minderheid krijgt een strafpunt', 'Gelijk: niemand straf']
+  },
+  dow: {
+    doel: 'Om de beurt kies je doen of waarheid. Durf je de vraag of opdracht niet aan, dan sla je over en drink je.',
+    nodig: ['2 of meer spelers, ieder met een eigen telefoon', 'Iedereen kiest of hij jongen of meisje is, voor het rad'],
+    hoe: ['De host kiest Normaal of Spicy (18+).', 'Wie aan de beurt is, kiest DOEN of WAARHEID.', 'Twee keer achter elkaar waarheid gekozen? Dan moet je de volgende beurt doen.', 'Bij sommige opdrachten kiest een rad iemand van het andere geslacht, of kies je zelf.', 'Na de vraag of opdracht tik je op VOLTOOID of OVERSLAAN.'],
+    verlies: ['Overslaan kost slokken: hoe pittiger de kaart, hoe meer. Het aantal staat op de kaart.', 'Bij overslaan krijg je ook een strafpunt.'],
+    kort: ['Kies doen of waarheid', 'Na twee keer waarheid moet je doen', 'Overslaan: drinken en een strafpunt']
+  },
+  mini: {
+    doel: 'Elke ronde een ander partyspel. Bij elk spel verliest iemand, en die drinkt.',
+    nodig: ['2 of meer spelers, ieder met een eigen telefoon', 'Voor Verboden woord en Steen-papier-schaar liefst 3 of meer'],
+    hoe: ['De host kiest welke minigames meedoen.', 'Elke ronde start een willekeurig spel, met uitleg op het scherm.', 'Snelste vinger, Reactietest: tik zo snel mogelijk als het signaal komt.', 'Raad het getal, Schatten: wie er het verst naast zit, verliest.', 'Categorie-race: om de beurt iets noemen. Wie niets meer weet of te laat is, ligt eruit.', 'Verboden woord: wie het woord zegt, verliest.', 'Wie ben ik, Emoji-raadsel, Waar of niet waar, Vlaggenquiz, Rekenrace, Kleurtest: raad of kies het goede antwoord.', 'Geheugentest: onthoud 10 woorden in 15 seconden.', 'Steen-papier-schaar: tot er één winnaar over is.'],
+    verlies: ['Wie verliest, drinkt meestal 2 slokken. Bij een gelijke uitslag drinken alle verliezers.', 'Bij de snelle vragen kost een fout of geen antwoord 1 slok.', 'Wie wint of het snelst goed is, mag vaak uitdelen.'],
+    kort: ['Elke ronde een ander spel', 'Verliezer drinkt', 'Snelste of beste deelt uit']
+  },
+  classic: {
+    doel: 'Een quiz zoals Kahoot, met vragen, stemmen en snelheidsrondes. Fout of te traag is drinken, goed en snel is uitdelen.',
+    nodig: ['2 of meer spelers, ieder met een eigen telefoon'],
+    hoe: ['Quiz: kies het goede antwoord. De snelste goede deelt uit.', 'Wie is het meest waarschijnlijk: stem op iemand. Wie de meeste stemmen krijgt, drinkt.', 'Ik heb nog nooit: heb je het wel gedaan, dan drink je.', 'Dit of dat: de kleinste groep drinkt.', 'Tik-race: tik zodra de knop groen wordt.', 'Slokkenrad: het rad beslist wie wat doet.'],
+    verlies: ['Fout of geen antwoord bij de quiz: 2 slokken.', 'Te vroeg tikken bij de tik-race: 1 slok, de laatste drinkt 2.', 'Meeste stemmen of kleinste groep: drinken.'],
+    kort: ['Antwoord op je telefoon', 'Fout of traag: drinken', 'Goed en snel: uitdelen']
+  }
+};
+function viewRules(k){
+  const R = RULES[k], M = MODES[k]; if(!R || !M) return '';
+  const list = a => `<ul class="rlist">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
+  return `<div class="sheetbg"><div class="sheet rules" role="dialog" aria-label="Speluitleg">
+    <div class="rtop"><span class="gart ${M.cover ? 'photo' : ''}" style="--tone:${M.tone}"><img src="img/${M.cover ? 'cover-'+k : M.art}.webp" alt=""></span><div><small>Speluitleg</small><h2>${M.l}</h2></div></div>
+    <h3>Wat is het doel?</h3><p>${esc(R.doel)}</p>
+    <h3>Wat heb je nodig?</h3>${list(R.nodig)}
+    <h3>Hoe werkt het?</h3><ol class="rlist">${R.hoe.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    <h3>Wanneer verlies je?</h3>${list(R.verlies)}
+    <h3>In het kort</h3><div class="rkort">${R.kort.map(x => `<span>${esc(x)}</span>`).join('')}</div>
+    <button class="btn cream" data-a="menuClose">Begrepen</button>
+  </div></div>`;
+}
+
+function boerLobby(){
+  const c = boerCfg();
+  const seg = (k, opts) => `<div class="seg">${opts.map(([v,l]) => `<button class="${String(c[k])===String(v) ? 'on' : ''}" data-a="set" data-k="boer" data-f="${k}" data-v="${v}">${l}</button>`).join('')}</div>`;
+  return `<h3>Geheime drinkers per ronde</h3>` + seg('n', [['auto','Automatisch'],['1','1'],['2','2'],['3','3']]) +
+    `<h3>Inzet</h3>` + seg('inzet', [['slokken','Slokken'],['water','Water'],['punten','Punten']]) +
+    `<p class="hint">${c.inzet==='punten' ? 'Alleen punten en strafpunten. Niemand hoeft te drinken.' : c.inzet==='water' ? 'De geheime drinker neemt een slok water. Strafslokken mogen ook water zijn.' : 'De geheime drinker drinkt van zijn of haar drankje. Alcoholvrij mag altijd.'}</p>` +
+    `<h3>Geheime tijd</h3>` + seg('tijd', [['10','10 sec'],['15','15 sec'],['20','20 sec']]) +
+    `<p class="hint">Minimaal 4 spelers. Elke ronde is iemand anders de Teller.</p>`;
+}
 function viewMenu(){
-  if(!ui.menu || !role || !S) return '';
+  if(!ui.menu || !role || !S){ ui.rules = null; return ''; }
+  if(ui.rules) return viewRules(ui.rules);
   const host = role==='host', inGame = ['play','result','sum'].includes(S.phase);
   let h = `<div class="sheetbg"><div class="sheet" role="dialog" aria-label="Menu"><h3>Menu</h3>`;
+  if(RULES[S.mode]) h += `<button class="btn" data-a="rules" data-v="${S.mode}">${ic('info')} Speluitleg: ${MODES[S.mode].l}</button>`;
   h += `<button class="btn" data-a="sound">${ic(SND.on ? 'sound' : 'mute')} Geluid ${SND.on ? 'uit' : 'aan'}zetten</button>`;
   if(host){
     if(['play','result'].includes(S.phase) && S.r && S.mode!=='bus') h += `<button class="btn" data-a="restart">${ic('refresh')} Ronde opnieuw starten</button>`;
@@ -2838,6 +3182,7 @@ function viewBar(){
     else if(r.type==='ride') prim = S.bus.ride.st==='win' ? ['sum','Overzicht'] : null;
     else if(r.type==='rad' && r.stage==='dare') prim = null;
     else if(r.type==='dow') prim = null;
+    else if(r.type==='boer') prim = r.stage==='deal' ? ['boerNext','Start de geheime fase'] : null;
     else if(r.type==='cat') prim = r.used.length ? ['catReject','Laatste antwoord afkeuren'] : ['stopTime','Stop de ronde'];
     else if(r.type==='verb') prim = ['stopTime','Niemand zei het'];
     else if(['wbi','rps'].includes(r.type)) prim = ['stopTime','Stop de ronde'];
@@ -2935,6 +3280,7 @@ const A = {
     const v = inp.value.trim(); if(!v) return;
     ui.val[inp.dataset.keep] = ''; inp.value = '';
     if(S.r && S.r.type==='emo') ui.sent = {k:rkey(), v};
+    if(S.r && S.r.type==='schat') ui.sent = {k:rkey(), v:parseNum(v)};
     act({t:'answer', v}); render();
     const again = document.getElementById(inp.id); if(again) again.focus();
   },
@@ -2956,6 +3302,10 @@ const A = {
     if(!confirm('"'+u.w+'" van '+nm(u.id)+' afkeuren? Dan ligt '+nm(u.id)+' eruit.')) return;
     S.r.out = {id:u.id, why:'"'+u.w+'" werd afgekeurd'}; endRound();
   },
+  boerFlip(){ ui.boerOpen = ui.boerOpen===rkey() ? null : rkey(); render(); },
+  boerPick(d){ if(confirm('Weet je het zeker? Je wijst '+nm(d.id)+' aan.')) act({t:'answer', v:'pick', who:d.id}); },
+  boerNext(){ if(isHost() && S.r && S.r.type==='boer' && S.r.stage==='deal') boerAdvance(S.r); },
+  rules(d){ ui.rules = d.v || S.mode; ui.menu = true; render(); },
   restart(){ if(isHost() && confirm('Deze ronde opnieuw starten? De slokken van deze ronde vervallen.')) restartRound(); },
   toLobby(){ if(isHost() && confirm('Terug naar de lobby? Het huidige spel stopt en de stand wordt gewist.')) A.again(true); },
   menu(){ ui.menu = !ui.menu; render(); },
@@ -2970,6 +3320,7 @@ const A = {
     else if(d.k==='intensity') s.intensity = d.v;
     else if(d.k==='type'){ s.types[d.v] = s.types[d.v] ? 0 : 1; if(!Object.values(s.types).some(Boolean)){ s.types[d.v] = 1; toast('Kies minstens één rondetype'); } }
     else if(d.k==='mini'){ s.mini = s.mini || allMini(); s.mini[d.v] = s.mini[d.v] ? 0 : 1; if(!Object.values(s.mini).some(Boolean)){ s.mini[d.v] = 1; toast('Kies minstens één minigame'); } }
+    else if(d.k==='boer'){ s.boer = Object.assign(boerCfg(), {[d.f]: d.v}); }
     else if(d.k==='dow'){ s.dow = d.v==='spicy' ? 'spicy' : 'normaal'; }
     else if(d.k==='rad'){ s.rad[d.v] = s.rad[d.v] ? 0 : 1; if(!s.rad.flirt && !s.rad.drama){ s.rad[d.v] = 1; toast('Kies minstens één soort'); } }
     push();
@@ -2983,6 +3334,7 @@ const A = {
   },
   start(){
     if(!isHost() || S.phase!=='lobby') return;
+    if(S.mode==='boer' && S.players.filter(p => p.on).length < 4){ toast('Boer en Boerinnen speel je met minimaal 4 spelers'); return; }
     if(S.mode==='dow'){ const miss = S.players.filter(p => p.on && !p.g); if(miss.length){ toast(miss.map(p => p.name).join(', ')+' moet nog jongen of meisje kiezen'); return; } }
     wake(); hostStart();
   },
@@ -3024,7 +3376,7 @@ document.addEventListener('click', e => {
   if(!el || el.disabled) return;
   const f = A[el.dataset.a];
   if(f){ const a = el.dataset.a; sfx(a==='menu' ? 'open' : (a==='set' || a==='drive' || a==='gender' || a==='formGender') ? 'toggle' : 'tap'); }
-  if(inMenu && el.dataset.a!=='menuClose' && el.dataset.a!=='sound'){ ui.menu = false; render(); }
+  if(inMenu && el.dataset.a!=='menuClose' && el.dataset.a!=='sound' && el.dataset.a!=='rules'){ ui.menu = false; render(); }
   if(f){ e.preventDefault(); f(el.dataset, el); }
   wake();
 });

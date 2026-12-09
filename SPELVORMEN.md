@@ -1,0 +1,53 @@
+# Nieuwe spelvorm toevoegen aan Slokkie
+
+Slokkie is één pagina (`index.html`) met losse databestanden. Iedereen speelt op de eigen telefoon. De host houdt de stand bij en stuurt die naar alle spelers. Een spelvorm bestaat daarom altijd uit dezelfde onderdelen: een kaart in de catalogus, een speluitleg, de regels bij de host en de schermen bij de spelers.
+
+## Bestanden
+
+| Bestand | Wat erin staat |
+| --- | --- |
+| `index.html` | Alle code, stijl en schermen |
+| `vragen.js` | Quiz, stemmen, ik heb nog nooit, dit of dat, Het Rad |
+| `minigames.js` | Minigames en Wel of Niet |
+| `doenofwaarheid.js` | Doen of Waarheid, Normaal en Spicy |
+| `vragen-extra.js` | Extra vragen voor alle lijsten, vlaggen en schatvragen |
+| `img/cover-<naam>.webp` | Foto-cover per spelvorm, staand |
+
+Vragen toevoegen kan altijd onderaan een lijst in `vragen-extra.js`. Geen vraag komt in een sessie twee keer voor. Pas als een lijst op is, wordt hij opnieuw geschud.
+
+## Stappen voor een nieuwe spelvorm
+
+1. **Catalogus.** Voeg een regel toe aan `MODES` met `l` (naam), `d` (één zin), `e` (lijn-icoon), `cat` (een categorie uit `CATS`), `art` (3D-plaatje als terugval), `tone` (donkere tint achter de cover) en eventueel `tag` en `cover:1`. De kaart verschijnt dan vanzelf op het beginscherm en in de lobby.
+2. **Speluitleg.** Voeg een regel toe aan `RULES` met `doel`, `nodig`, `hoe`, `verlies` en `kort`. Beschrijf alleen wat de app echt doet. De knop "Hoe werkt …?" en het menu-item verschijnen automatisch.
+3. **Instellingen.** Zet standaardwaarden in `hostCreate` (`S.set`) en een terugval in `hostResume`. Toon de knoppen in `viewLobby`, net als `boerLobby()`. Verwerk ze in `A.set`.
+4. **Ronde starten.** Geef in `pickType` het type terug en maak in `startRound` de ronde aan, net als `makeBoer`. Roep `bucket(naam, tekst)` aan, zodat de ronde in "Alles wat er gebeurd is" komt.
+5. **Tijd en fases.** Een spel met fases krijgt een tick-functie die in de host-lus wordt aangeroepen (zie `boerTick`). Geef `1` terug als je iets hebt gedaan, `2` als er niets te doen was.
+6. **Antwoorden.** Spelers sturen `act({t:'answer', v, ...})`. Verwerk dat in een eigen functie die `onAnswer` aanroept (zie `boerAnswer`). Controleer altijd of de speler mag antwoorden.
+7. **Uitslag.** In `endRound` komt de uitslag. Gebruik `D(id, n, reden)` voor drinken (houdt rekening met intensiteit en "Ik moet nog rijden") en `G(id, n, reden)` voor uitdelen. Zet `res.mini = true` om het algemene uitslagscherm te gebruiken, en `res.revealAt` voor een onthulling met aftelling.
+8. **Schermen.** Maak een `view<Naam>(r)` voor tijdens het spel en een case in `miniResView` voor de uitslag. Gebruik `head()`, `waitBox()`, `countLine()` en `inBox()`.
+9. **Eindstand.** Kies in `viewEnd` welke tweede kolom past: uitgedeeld, strafpunten of punten.
+
+## Regels voor het ontwerp
+
+- Warm donkergrijs met amber als enige accent. Geen verlopen, gloed of emoji in knoppen en labels.
+- Lijn-iconen via `ic('naam')`. De 3D-plaatjes via `art('naam')` alleen voor grote momenten.
+- Geen uitroeptekens in de interface. Korte zinnen, geen punt achter knoppen of labels.
+- Animaties met de vaste curve `var(--ease)`. Niets dat blijft bewegen.
+- Telefoon eerst: alles moet werken op een scherm van 375 pixels breed.
+
+## Cover maken
+
+Gebruik deze prompt in ChatGPT en vervang het onderwerp. Lever een staande afbeelding aan en zet hem als `img/cover-<naam>.webp`.
+
+```
+One portrait image, 3:4, no text. Premium late-night bar style: a single hero object in glossy 3D,
+lit by warm amber bar light from the upper left, soft realistic shadows, subtle gold accents,
+deep almost black background with a faint <kleur> tint, softly vignetted. Subject: <onderwerp>.
+```
+
+## Testen
+
+1. Start een lokale server in deze map en open `?net=local` in meerdere tabbladen. Elk tabblad is een speler.
+2. Maak in elk tabblad een profiel en doe mee met de code van de host.
+3. Speel de spelvorm helemaal uit tot de eindstand en kijk in de console of er fouten zijn.
+4. Test ook: een speler die wegvalt, "Ik moet nog rijden" aan, en "Ronde opnieuw starten" in het menu.
