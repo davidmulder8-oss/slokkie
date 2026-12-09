@@ -807,6 +807,13 @@ img.cf{width:26px!important;height:26px!important}
 .logo{display:flex;flex-direction:column;align-items:center;gap:12px;margin:24px auto 0!important}
 .logo img.lg{width:112px!important;height:auto;filter:drop-shadow(0 14px 24px rgba(0,0,0,.5))!important;transform:rotate(-4deg)}
 .logo .wm{font-size:30px;font-weight:600;letter-spacing:-.02em;color:var(--cream);line-height:1}
+
+/* foto-covers van de spelvormen */
+.gart.photo{aspect-ratio:4/5;background:#0c0b0a}
+.gart.photo img{width:100%;height:100%;object-fit:cover;transform:none;filter:none}
+.gart.photo:before{display:none}
+.gart.photo:after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06);background:linear-gradient(rgba(0,0,0,0) 62%,rgba(0,0,0,.28))}
+.shelf .gcard{flex-basis:144px}
 </style>
 </head>
 <body>
@@ -927,12 +934,12 @@ const TYPES = {
   wheel: {l:'Slokkenrad', e:ic('dice')}
 };
 const MODES = {
-  bus:    {l:'Bussen', d:'Het kaartspel: 4 vragen, de piramide en de bus', e:ic('cards'), cat:'klassiek', art:'cards', tone:'#173326'},
-  rad:    {l:'Het Rad', d:'Het oude spel van Jesse: 100 flirt- en drama-opdrachten', e:ic('target'), cat:'klassiek', art:'shots', tone:'#33181d'},
-  wof:    {l:'Wel of Niet', d:'Durf jij eerlijk antwoord te geven?', e:ic('fire'), cat:'eerlijk', art:'fire', tone:'#36190f'},
-  dow:    {l:'Doen of Waarheid', d:'Hoe goed durf jij je vrienden écht te leren kennen?', e:ic('question'), cat:'eerlijk', art:'target', tone:'#2a1a30', tag:'Ook spicy'},
-  mini:   {l:'Minigames', d:'10 partyspellen: reactie, raden, geheugen en meer', e:ic('dice'), cat:'party', art:'dice', tone:'#132a2c'},
-  classic:{l:'Slokkie', d:'Kahoot-rondes: quiz, stemmen, tik-race en meer', e:ic('cheers'), cat:'party', art:'cheers', tone:'#33250f'}
+  bus:    {l:'Bussen', d:'Het kaartspel: 4 vragen, de piramide en de bus', e:ic('cards'), cat:'klassiek', art:'cards', tone:'#173326', cover:1},
+  rad:    {l:'Het Rad', d:'Het oude spel van Jesse: 100 flirt- en drama-opdrachten', e:ic('target'), cat:'klassiek', art:'shots', tone:'#33181d', cover:1},
+  wof:    {l:'Wel of Niet', d:'Durf jij eerlijk antwoord te geven?', e:ic('fire'), cat:'eerlijk', art:'fire', tone:'#36190f', cover:1},
+  dow:    {l:'Doen of Waarheid', d:'Hoe goed durf jij je vrienden écht te leren kennen?', e:ic('question'), cat:'eerlijk', art:'target', tone:'#2a1a30', tag:'Ook spicy', cover:1},
+  mini:   {l:'Minigames', d:'10 partyspellen: reactie, raden, geheugen en meer', e:ic('dice'), cat:'party', art:'dice', tone:'#132a2c', cover:1},
+  classic:{l:'Slokkie', d:'Kahoot-rondes: quiz, stemmen, tik-race en meer', e:ic('cheers'), cat:'party', art:'cheers', tone:'#33250f', cover:1}
 };
 // nieuwe spelvormen: voeg ze toe aan MODES met een cat uit CATS, een art-plaatje en een tint
 const CATS = [['klassiek','Klassiekers'], ['eerlijk','Eerlijk en spannend'], ['party','Party']];
@@ -2197,7 +2204,7 @@ function profAv(p, cls){
 }
 function gameCard(k, on, act){
   const M = MODES[k];
-  return `<button class="gcard ${on ? 'on' : ''}" ${act} style="--tone:${M.tone}"><span class="gart"><img src="img/${M.art}.webp" alt="" loading="lazy"></span>${M.tag ? `<span class="gtag">${M.tag}</span>` : ''}<span class="gtick">${ic('check')}</span><span class="gtxt"><b>${M.l}</b><small>${M.d}</small></span></button>`;
+  return `<button class="gcard ${on ? 'on' : ''}" ${act} style="--tone:${M.tone}"><span class="gart ${M.cover ? 'photo' : ''}"><img src="img/${M.cover ? 'cover-'+k : M.art}.webp" alt="" loading="lazy"></span>${M.tag ? `<span class="gtag">${M.tag}</span>` : ''}<span class="gtick">${ic('check')}</span><span class="gtxt"><b>${M.l}</b><small>${M.d}</small></span></button>`;
 }
 function catalog(sel){
   return CATS.map(([c, l]) => {
