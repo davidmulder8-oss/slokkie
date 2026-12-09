@@ -35,6 +35,16 @@ Vragen toevoegen kan altijd onderaan een lijst in `vragen-extra.js`. Geen vraag 
 - Animaties met de vaste curve `var(--ease)`. Niets dat blijft bewegen.
 - Telefoon eerst: alles moet werken op een scherm van 375 pixels breed.
 
+## Effecten
+
+Elk moment heeft een eigen animatie. Gebruik die in een nieuwe spelvorm in plaats van iets nieuws te verzinnen:
+
+- `fxRound(titel, ondertitel)` bij een nieuwe ronde (gaat vanzelf via `fxState`, de tekst komt uit `roundTitle`)
+- `hit(n)` toont het glas dat leegloopt en het aantal slokken dat naar je viltje vliegt (gaat vanzelf als je slokken krijgt)
+- `fxSafe('Veilig')`, `fxGive(x, y)`, `fxGo()`, `fxTick(el)`, `fxJoin()`, `fxReveal()`, `fxWin()`, `fxBus()`
+- Knoppen krijgen vanzelf een rimpeling vanaf je vinger
+- Alles staat in de laag `#fx` en wordt overgeslagen als iemand minder beweging heeft ingesteld
+
 ## Speelkaarten
 
 - Een spel met kaarten gebruikt één kaartspel van 52. Trek altijd via een functie zoals `busDraw`, die van de pot pakt en een kaart die al op tafel ligt overslaat.

@@ -520,7 +520,7 @@ body{background-image:none!important;background-color:var(--bg)!important}
 body.spice{background:#161011!important}
 body.dowspicy{background:#150e12!important}
 body *{font-family:"Figtree",system-ui,-apple-system,sans-serif!important}
-body :not(.spinner):not(.cf):not(.reel):not(.wheel):not(#kiss>span){animation-timing-function:var(--ease)!important}
+body :not(.spinner):not(.cf):not(.reel):not(.wheel):not(#kiss>span):not(#fx *):not(.flyc *){animation-timing-function:var(--ease)!important}
 /* koppen en cijfers: één familie, gewicht 600, tabulair */
 .disp,h2,.q,.me b,.me .big,.dare .txt,.kname,.etitle,.pz-row .nm,.bigword,.wofq,.dc-q,.fact,.verdict,.dowturn .disp,.sumtop .t,.sumtop .n,
 .tapbtn,.bigopt,.dowbtn,.yn button,.numgrid button,.word,.hint-c b,.pc,.pcard,.dl .n,.erow .num,.erow .rk,.award b,.hs,.hn,.profcard b,
@@ -683,6 +683,94 @@ h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!importan
 .hs{color:var(--acc)!important}
 .hs svg.ic{width:14px!important;height:14px!important}
 .hn{background:var(--card2)!important}
+
+/* effecten */
+#fx{position:fixed;inset:0;pointer-events:none;z-index:85}
+.fx{position:fixed;inset:0;pointer-events:none}
+.spk{position:absolute;left:50%;top:50%;width:3px;height:12px;margin:-6px 0 0 -1.5px;border-radius:2px;background:var(--acc);transform:rotate(var(--a)) translateY(0);opacity:0;animation:spk .6s var(--ease) forwards}
+@keyframes spk{0%{opacity:1;transform:rotate(var(--a)) translateY(-10px) scaleY(1.4)}100%{opacity:0;transform:rotate(var(--a)) translateY(calc(var(--d) * -1)) scaleY(.3)}}
+/* nieuwe ronde */
+.fx.round{display:grid;place-items:center;background:rgba(20,19,17,.78);animation:rbg 1.25s var(--ease) both}
+@keyframes rbg{0%{opacity:0}18%{opacity:1}72%{opacity:1}100%{opacity:0}}
+.fx.round .ri{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 24px}
+.fx.round b{font:800 clamp(44px,14vw,72px)/1 "Figtree",system-ui,sans-serif;letter-spacing:-.03em;color:var(--cream);animation:rin 1.25s var(--ease) both}
+.fx.round small{font-size:15px;font-weight:600;color:var(--acc);max-width:300px;animation:rin 1.25s .05s var(--ease) both}
+.fx.round .ln{display:block;height:2px;width:160px;margin-top:10px;background:var(--acc);border-radius:2px;transform-origin:50% 50%;animation:rln 1.25s var(--ease) both}
+@keyframes rin{0%{opacity:0;transform:translateY(22px)}22%{opacity:1;transform:none}70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-14px)}}
+@keyframes rln{0%{transform:scaleX(0)}30%{transform:scaleX(1)}70%{transform:scaleX(1);opacity:1}100%{transform:scaleX(0);opacity:0}}
+/* drinken */
+.fx.drink{display:grid;place-items:center;grid-template-rows:auto auto;align-content:center;gap:2px}
+.fx.drink .vig{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(20,19,17,.72) 30%,rgba(90,24,28,.85));animation:vig 1.6s ease-out both}
+@keyframes vig{0%{opacity:0}14%{opacity:1}70%{opacity:1}100%{opacity:0}}
+.fx.drink .dg{width:104px;animation:dg 1.6s var(--ease) both;transform-origin:50% 90%}
+.fx.drink .glass{display:block;width:100%;filter:drop-shadow(0 14px 24px rgba(0,0,0,.5))}
+@keyframes dg{0%{opacity:0;transform:translateY(30px) scale(.7)}16%{opacity:1;transform:none}34%{transform:rotate(0)}64%{transform:rotate(-38deg) translate(-6px,-6px)}84%{opacity:1;transform:rotate(-38deg) translate(-6px,-6px)}100%{opacity:0;transform:rotate(-20deg) translateY(10px) scale(.9)}}
+.fx.drink .beer,.fx.drink .foam{animation:drain 1.6s ease-in-out both}
+@keyframes drain{0%,32%{transform:translateY(0)}78%,100%{transform:translateY(78px)}}
+.fx.drink .foam circle{fill:#fff8ea}
+.fx.drink .bb{fill:#fff8ea;opacity:.8;animation:bb 1s linear infinite}
+.fx.drink .bb.b2{animation-delay:.3s}.fx.drink .bb.b3{animation-delay:.6s}
+@keyframes bb{from{transform:translateY(0)}to{transform:translateY(-50px);opacity:0}}
+.fx.drink .dn{font:800 56px/1 "Figtree",system-ui,sans-serif;color:var(--cream);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:8px}
+.fx.drink .dl{font-size:14px;font-weight:600;color:#ffb3b5;animation:vig 1.4s ease-out both}
+.mine.gulp{animation:gulp .5s var(--ease)}
+@keyframes gulp{0%{transform:scale(1)}35%{transform:scale(1.25)}100%{transform:scale(1)}}
+/* veilig */
+.fx.safe{display:grid;place-items:center}
+.fx.safe .sf{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px 28px;border-radius:20px;background:#1c1a18;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),0 20px 40px rgba(0,0,0,.4);animation:sfin 1.45s var(--ease) both}
+.fx.safe svg{width:72px;height:72px;overflow:visible}
+.fx.safe .c{fill:none;stroke:#8fd6a8;stroke-width:3;stroke-dasharray:176;stroke-dashoffset:176;animation:draw .5s .05s var(--ease) forwards;transform:rotate(-90deg);transform-origin:50% 50%}
+.fx.safe .k{fill:none;stroke:#8fd6a8;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:draw .35s .38s var(--ease) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.fx.safe b{font-size:17px;font-weight:700;color:var(--cream)}
+.fx.safe .spk{top:58px}
+@keyframes sfin{0%{opacity:0;transform:scale(.85)}14%{opacity:1;transform:none}78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-10px)}}
+/* uitdelen */
+.fx.give .drop{position:fixed;width:20px;height:26px;color:var(--acc);filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}
+.fx.give .drop svg{width:100%;height:100%;fill:currentColor}
+.fx.give .gv{position:fixed;transform:translate(-50%,-50%);font:800 22px/1 "Figtree",system-ui,sans-serif;color:var(--acc);animation:gv .9s var(--ease) both}
+@keyframes gv{0%{opacity:0;transform:translate(-50%,-30%)}30%{opacity:1;transform:translate(-50%,-110%)}100%{opacity:0;transform:translate(-50%,-190%)}}
+/* startsignaal */
+.fx.go .ring{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:3px solid var(--acc);animation:ring .9s var(--ease) both}
+.fx.go .r2{animation-delay:.1s;border-color:var(--cream)}.fx.go .r3{animation-delay:.2s}
+@keyframes ring{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(5)}}
+/* timer */
+.fx.tick i{position:fixed;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid var(--red,#e5484d);animation:tk .65s var(--ease) both}
+@keyframes tk{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(2.2)}}
+/* binnenkomen */
+.fx.join i{position:fixed;border-radius:999px;box-shadow:0 0 0 2px var(--acc);animation:jn .85s var(--ease) both}
+@keyframes jn{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.35,1.9)}}
+/* onthulling */
+.fx.reveal .glow{position:absolute;left:50%;top:45%;width:240px;height:240px;margin:-120px 0 0 -120px;border-radius:50%;background:radial-gradient(circle,rgba(255,248,234,.55),rgba(242,165,65,.18) 45%,transparent 70%);animation:glw 1.1s var(--ease) both}
+@keyframes glw{0%{opacity:0;transform:scale(.3)}25%{opacity:1}100%{opacity:0;transform:scale(2.6)}}
+.fx.reveal .rays,.fx.win .rays{position:absolute;left:50%;top:45%;width:160vmax;height:160vmax;margin:-80vmax 0 0 -80vmax;border-radius:50%;background:repeating-conic-gradient(from 0deg,rgba(242,165,65,.13) 0 6deg,transparent 6deg 20deg);-webkit-mask:radial-gradient(circle,#000 8%,transparent 55%);mask:radial-gradient(circle,#000 8%,transparent 55%)}
+.fx.reveal .rays{animation:rays 1.1s var(--ease) both}
+.fx.win .rays{animation:rays 3.1s var(--ease) both}
+@keyframes rays{0%{opacity:0;transform:scale(.4) rotate(0)}20%{opacity:1}100%{opacity:0;transform:scale(1) rotate(50deg)}}
+/* uit de bus */
+.fx.busfx{display:grid;place-items:center;align-content:center;gap:14px;background:rgba(20,19,17,.74);animation:rbg 2.2s ease-out both}
+.fx.busfx .road{position:relative;width:100%;height:70px;overflow:hidden}
+.fx.busfx .road::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:2px;background:repeating-linear-gradient(90deg,rgba(239,233,222,.25) 0 18px,transparent 18px 34px);animation:rd 2.2s linear both}
+@keyframes rd{0%{opacity:0}15%,80%{opacity:1}100%{opacity:0}}
+.fx.busfx .bus{position:absolute;bottom:8px;left:0;width:64px;height:64px;color:var(--cream);animation:drive 2.1s cubic-bezier(.5,0,.3,1) both}
+.fx.busfx .bus svg.ic{width:64px!important;height:64px!important;stroke-width:1.6;animation:bump .22s ease-in-out infinite alternate}
+@keyframes bump{to{transform:translateY(-2px)}}
+@keyframes drive{0%{transform:translateX(-90px)}100%{transform:translateX(calc(100vw + 30px))}}
+.fx.busfx .puff{position:absolute;left:-6px;bottom:6px;width:12px;height:12px;border-radius:50%;background:rgba(239,233,222,.35);animation:puff .7s ease-out infinite}
+.fx.busfx .p2{animation-delay:.23s}.fx.busfx .p3{animation-delay:.46s}
+@keyframes puff{0%{opacity:.8;transform:scale(.4)}100%{opacity:0;transform:translate(-26px,-10px) scale(1.6)}}
+.fx.busfx b{font:800 28px/1 "Figtree",system-ui,sans-serif;color:var(--cream);animation:rin 2.2s var(--ease) both}
+/* knoppen */
+.fx.press{position:fixed;inset:auto;overflow:hidden}
+.fx.press i{position:absolute;border-radius:50%;background:rgba(255,255,255,.16);transform:translate(-50%,-50%) scale(0);animation:prs .6s var(--ease) forwards}
+.fx.press i.dk{background:rgba(20,19,17,.14)}
+@keyframes prs{0%{opacity:1;transform:translate(-50%,-50%) scale(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+/* confetti */
+.cf{width:7px!important;height:13px!important;border-radius:2px!important;animation:fall var(--t) cubic-bezier(.3,.6,.5,1) forwards,flut var(--fl) ease-in-out infinite alternate!important}
+.cf.long{width:5px!important;height:18px!important}
+.cf.dot{width:8px!important;height:8px!important;border-radius:50%!important}
+@keyframes flut{from{scale:1 1}to{scale:.25 1}}
+@media (prefers-reduced-motion: reduce){#fx{display:none}}
 
 /* Bussen-kaarten */
 .pc{font-family:"Figtree",system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.02em;border-radius:9px;background:linear-gradient(165deg,#fffdf8 0%,#f4ede0 100%)!important;color:#1b1917!important;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 14px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.4)!important;overflow:hidden}
@@ -1114,13 +1202,14 @@ const SFX = {
 };
 function sfx(k){ if(!SND.on) return; const c = ac(); if(!c || c.state!=='running') return; try{ SFX[k](); }catch(e){} }
 
-const CF = ['beer','star','party','cheers','shots','crown'];
+const CFC = ['#f2a541','#efe9de','#d4a24c','#f6d28b','#b8833a','#fff8ea'];
 function confetti(n){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   for(let i=0;i<n;i++){
-    const img = i % 3 === 0, e = document.createElement(img ? 'img' : 'i');
-    if(img){ e.src = 'img/'+pick(CF)+'.webp'; e.alt = ''; } else e.style.background = pick(COLORS);
-    e.className = 'cf';
+    const e = document.createElement('i');
+    e.style.background = pick(CFC);
+    e.className = 'cf' + (i % 4 === 0 ? ' dot' : i % 3 === 0 ? ' long' : '');
+    e.style.setProperty('--fl', (0.5 + Math.random()*0.7)+'s');
     e.style.left = (Math.random()*100)+'vw';
     e.style.setProperty('--x', (Math.random()*180-90)+'px');
     e.style.setProperty('--r', (Math.random()*900-450)+'deg');
@@ -1131,10 +1220,134 @@ function confetti(n){
 }
 function hit(n){
   const a = $('#app'); a.classList.remove('hit'); void a.offsetWidth; a.classList.add('hit'); setTimeout(() => a.classList.remove('hit'), 550);
-  const f = document.createElement('div'); f.className = 'flash'; document.body.appendChild(f); setTimeout(() => f.remove(), 750);
-  const m = $('.mine');
-  if(m){ const r = m.getBoundingClientRect(), b = document.createElement('div'); b.className = 'bub'; b.innerHTML = '+'+n+' '+ic('beer');
-    b.style.left = Math.min(innerWidth-50, r.left + r.width/2)+'px'; b.style.top = r.bottom+'px'; document.body.appendChild(b); setTimeout(() => b.remove(), 1400); }
+  fxDrink(n);
+}
+
+/* ================= Effecten: elk moment een eigen animatie ================= */
+let fxN = 0;
+function fxLayer(){ let d = document.getElementById('fx'); if(!d){ d = document.createElement('div'); d.id = 'fx'; document.body.appendChild(d); } return d; }
+function fxEl(cls, html, ms){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return null;
+  const e = document.createElement('div'); e.className = 'fx ' + cls; e.innerHTML = html || '';
+  fxLayer().appendChild(e); setTimeout(() => e.remove(), ms); return e;
+}
+const rnd = (a, b) => a + Math.random()*(b - a);
+// vonkjes die vanuit een punt wegschieten
+function sparks(host, n, color, dist){
+  for(let i=0;i<n;i++){
+    const sp = document.createElement('i'); sp.className = 'spk';
+    const ang = (i / n) * 360 + rnd(-8, 8);
+    sp.style.setProperty('--a', ang+'deg'); sp.style.setProperty('--d', (dist * rnd(.8, 1.15))+'px');
+    if(color) sp.style.background = color;
+    host.appendChild(sp);
+  }
+}
+
+// nieuwe ronde: dunne lijn schiet open, rondenummer en spelnaam schuiven erdoor
+function fxRound(big, small){
+  fxEl('round', `<div class="ri"><small>${esc(small || '')}</small><b>${esc(big)}</b><i class="ln"></i></div>`, 1300);
+}
+
+// drinken: een glas kantelt en loopt leeg, het aantal slokken vliegt naar je viltje
+function fxDrink(n){
+  const id = 'gc' + (++fxN);
+  const glass = `<svg class="glass" viewBox="0 0 90 110" aria-hidden="true">
+    <defs><clipPath id="${id}"><path d="M16 14h50l-6 82a6 6 0 0 1-6 5H28a6 6 0 0 1-6-5z"/></clipPath></defs>
+    <g clip-path="url(#${id})"><g class="beer"><rect x="0" y="30" width="90" height="90" fill="#f2a541"/><rect x="0" y="30" width="90" height="10" fill="#f6d28b"/>
+      <circle class="bb" cx="34" cy="90" r="2.2"/><circle class="bb b2" cx="48" cy="96" r="1.6"/><circle class="bb b3" cx="56" cy="84" r="2"/></g>
+      <g class="foam"><circle cx="22" cy="28" r="9"/><circle cx="36" cy="24" r="11"/><circle cx="52" cy="26" r="10"/><circle cx="64" cy="29" r="8"/></g></g>
+    <path d="M16 14h50l-6 82a6 6 0 0 1-6 5H28a6 6 0 0 1-6-5z" fill="none" stroke="#efe9de" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M64 36h8a10 10 0 0 1 10 10v14a10 10 0 0 1-10 10h-10" fill="none" stroke="#efe9de" stroke-width="3" stroke-linecap="round"/></svg>`;
+  const e = fxEl('drink', `<div class="vig"></div><div class="dg">${glass}</div><b class="dn">+${n}</b><small class="dl">${n===1 ? 'slok' : 'slokken'}</small>`, 1900);
+  if(!e) return;
+  const num = e.querySelector('.dn'), m = $('.mine');
+  if(m && num.animate){
+    const r = m.getBoundingClientRect(), q = num.getBoundingClientRect();
+    const dx = (r.left + r.width/2) - (q.left + q.width/2), dy = (r.top + r.height/2) - (q.top + q.height/2);
+    num.animate([
+      {transform:'translate(0,0) scale(.4)', opacity:0},
+      {transform:'translate(0,0) scale(1.12)', opacity:1, offset:.18},
+      {transform:'translate(0,0) scale(1)', opacity:1, offset:.55},
+      {transform:`translate(${dx}px,${dy}px) scale(.25)`, opacity:.9, offset:.92},
+      {transform:`translate(${dx}px,${dy}px) scale(.2)`, opacity:0}
+    ].map(f => Object.assign(f, {easing:'cubic-bezier(.22,1,.36,1)'})), {duration:1700, easing:'linear', fill:'both'});
+    setTimeout(() => { const mm = $('.mine'); if(mm){ mm.classList.remove('gulp'); void mm.offsetWidth; mm.classList.add('gulp'); } }, 1560);
+  }
+}
+
+// veilig: een cirkel tekent zichzelf, dan het vinkje, dan vonkjes
+function fxSafe(label){
+  const e = fxEl('safe', `<div class="sf"><svg viewBox="0 0 64 64" aria-hidden="true"><circle class="c" cx="32" cy="32" r="28"/><path class="k" d="M20 33l8 8 16-17"/></svg><b>${esc(label || 'Veilig')}</b></div>`, 1500);
+  if(e) setTimeout(() => sparks(e.querySelector('.sf'), 10, '#8fd6a8', 70), 380);
+}
+
+// uitdelen: een slok schiet vanaf je vinger omhoog naar de ander
+function fxGive(x, y){
+  if(x==null){ x = innerWidth/2; y = innerHeight*.6; }
+  const e = fxEl('give', '', 1100); if(!e) return;
+  for(let i=0;i<3;i++){
+    const d = document.createElement('i'); d.className = 'drop';
+    d.innerHTML = '<svg viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1C10 1 2 11 2 16.5a8 8 0 0 0 16 0C18 11 10 1 10 1z"/></svg>';
+    d.style.left = x+'px'; d.style.top = y+'px'; e.appendChild(d);
+    const dx = rnd(-70, 70), up = rnd(140, 220);
+    d.animate([
+      {transform:'translate(-50%,-50%) scale(.3)', opacity:0},
+      {transform:`translate(calc(-50% + ${dx*.5}px), calc(-50% - ${up*.7}px)) scale(1)`, opacity:1, offset:.45},
+      {transform:`translate(calc(-50% + ${dx}px), calc(-50% - ${up}px)) scale(.6)`, opacity:0}
+    ], {duration:820, delay:i*90, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'});
+  }
+  const b = document.createElement('b'); b.className = 'gv'; b.textContent = '+1'; b.style.left = x+'px'; b.style.top = y+'px'; e.appendChild(b);
+}
+
+// startsignaal: schokgolf vanuit het midden
+function fxGo(){ fxEl('go', '<i class="ring"></i><i class="ring r2"></i><i class="ring r3"></i>', 1000); }
+
+// laatste seconden: een ring tikt weg rond de timer
+function fxTick(el){
+  if(!el) return; const r = el.getBoundingClientRect(); if(!r.width) return;
+  const e = fxEl('tick', '<i></i>', 700); if(!e) return;
+  const i = e.firstChild; i.style.left = (r.left + r.width/2)+'px'; i.style.top = (r.top + r.height/2)+'px';
+}
+
+// iemand komt binnen: rimpeling rond zijn naam
+function fxJoin(){
+  const chips = document.querySelectorAll('#app .chips .chip'); const c = chips[chips.length - 1]; if(!c) return;
+  const r = c.getBoundingClientRect(); const e = fxEl('join', '<i></i>', 900); if(!e) return;
+  const i = e.firstChild; i.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`;
+}
+
+// onthulling: lichtbundel vanuit het midden
+function fxReveal(){ const e = fxEl('reveal', '<i class="glow"></i><i class="rays"></i>', 1200); }
+
+// winnaar: stralen achter het scherm en gouden confetti
+function fxWin(){ fxEl('win', '<i class="rays"></i>', 3200); confetti(42); }
+
+// uit de bus: de bus rijdt het scherm over
+function fxBus(){
+  const e = fxEl('busfx', `<div class="road"><div class="bus">${ic('bus')}<i class="puff"></i><i class="puff p2"></i><i class="puff p3"></i></div></div><b>Uit de bus</b>`, 2300);
+  confetti(24);
+}
+
+// knoppen: een rimpeling vanaf je vinger, binnen de vorm van de knop
+function fxPress(btn, x, y){
+  const r = btn.getBoundingClientRect(); if(!r.width) return;
+  const e = fxEl('press', '<i></i>', 650); if(!e) return;
+  e.style.cssText = `left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;border-radius:${getComputedStyle(btn).borderRadius}`;
+  const i = e.firstChild, size = Math.max(r.width, r.height) * 2.2;
+  i.style.cssText = `left:${x - r.left}px;top:${y - r.top}px;width:${size}px;height:${size}px`;
+  if(btn.matches('.btn.cream, .btn.green, .bigopt, .chip.self')) i.classList.add('dk');
+}
+function roundTitle(){
+  const r = S.r || {};
+  if(S.mode==='bus'){
+    const st = S.bus && S.bus.stage;
+    if(st==='guess') return ['Vraag '+S.n, (BUSQ[S.n-1] || {}).t || 'Bussen'];
+    if(st==='pyr') return ['Rij '+Math.max(1, S.n-4), 'De piramide'];
+    return ['De bus', S.bus && S.bus.driver ? nm(S.bus.driver)+' moet erin' : ''];
+  }
+  const lab = (TYPES[r.type] || MINI[r.type] || {}).l || (MODES[S.mode] || {}).l || '';
+  const word = S.mode==='wof' ? 'Vraag' : S.mode==='dow' ? 'Beurt' : 'Ronde';
+  return [word+' '+S.n, S.mode==='dow' && r.who ? nm(r.who) : lab];
 }
 function toast(t){ const el=$('#toast'); el.textContent=t; el.classList.add('show'); clearTimeout(toast.t); toast.t=setTimeout(()=>el.classList.remove('show'), 2600); }
 
@@ -2325,18 +2538,23 @@ function fxState(){
   const p = P(myId), k = S.phase+'|'+rkey();
   if(k!==FX.k){
     if(FX.k){
-      if(S.phase==='play') sfx('round');
-      if(S.phase==='result' && S.res && S.res.type!=='pyr' && !S.res.drinks.some(d => d.id===myId && d.n>0)){ const w = S.res.revealAt ? Math.max(0, S.res.revealAt - hnow()) + 400 : 0; setTimeout(() => sfx('safe'), w); }
-      if(S.phase==='sum' && !((S.cur||{})[myId])){ sfx('safe'); confetti(16); }
-      if(S.phase==='end'){ sfx('win'); confetti(36); }
+      if(S.phase==='play'){
+        sfx('round');
+        const rid = (S.r ? S.r.t0 : 0)+'|'+S.n+'|'+(S.bus ? S.bus.stage : '');
+        if(rid!==FX.rid){ const [b, sm] = roundTitle(); fxRound(b, sm); }
+      }
+      if(S.phase==='result' && S.res && S.res.type!=='pyr' && !S.res.drinks.some(d => d.id===myId && d.n>0)){ const w = S.res.revealAt ? Math.max(0, S.res.revealAt - hnow()) + 400 : 0; setTimeout(() => { sfx('safe'); fxSafe('Veilig'); }, w); }
+      if(S.phase==='sum' && !((S.cur||{})[myId])){ sfx('safe'); fxSafe('Niks drinken'); confetti(16); }
+      if(S.phase==='end'){ sfx('win'); fxWin(); }
     }
     FX.k = k;
   }
+  if(S.phase==='play') FX.rid = (S.r ? S.r.t0 : 0)+'|'+S.n+'|'+(S.bus ? S.bus.stage : '');
   const rw = S.phase==='play' && S.bus && S.bus.ride && S.bus.ride.st==='win' ? 'w'+S.bus.ride.tries : '';
-  if(rw && rw!==FX.rw){ sfx('win'); confetti(28); } FX.rw = rw;
+  if(rw && rw!==FX.rw){ sfx('win'); fxBus(); } FX.rw = rw;
   const fl = S.bus ? S.bus.flip : 0; if(FX.fl!=null && fl>FX.fl) sfx('flip'); FX.fl = fl;
-  if(S.phase==='lobby' && FX.n!=null && S.players.length>FX.n) sfx('join'); FX.n = S.players.length;
-  if(p){ if(FX.g!=null && p.given>FX.g) sfx('give'); FX.g = p.given; }
+  if(S.phase==='lobby' && FX.n!=null && S.players.length>FX.n){ sfx('join'); setTimeout(fxJoin, 60); } FX.n = S.players.length;
+  if(p){ if(FX.g!=null && p.given>FX.g){ sfx('give'); fxGive(ui.tapX, ui.tapY); } FX.g = p.given; }
 }
 function checkVib(){
   const p = P(myId); if(!p) return;
@@ -2362,8 +2580,8 @@ function render(){
   const mh = viewMenu(); if(mh!==last.menu){ $('#menu').innerHTML = mh; last.menu = mh; }
   document.body.classList.toggle('spice', !!(role && S && S.mode==='wof' && S.phase!=='lobby'));
   document.body.classList.toggle('dowspicy', !!(role && S && S.mode==='dow' && S.set && S.set.dow==='spicy'));
-  if(S && S.phase==='play' && S.r && S.r.goAt && hnow()>=S.r.goAt && ui.goK!==S.r.t0+'|'+S.r.goAt){ ui.goK = S.r.t0+'|'+S.r.goAt; if(hnow()-S.r.goAt < 1500) sfx('go'); }
-  if(S && S.phase==='result' && S.res && S.res.revealAt && hnow()>=S.res.revealAt && ui.revK!==S.res.revealAt){ ui.revK = S.res.revealAt; if(hnow()-S.res.revealAt < 1500){ sfx('reveal'); confetti(18); } }
+  if(S && S.phase==='play' && S.r && S.r.goAt && hnow()>=S.r.goAt && ui.goK!==S.r.t0+'|'+S.r.goAt){ ui.goK = S.r.t0+'|'+S.r.goAt; if(hnow()-S.r.goAt < 1500){ sfx('go'); fxGo(); } }
+  if(S && S.phase==='result' && S.res && S.res.revealAt && hnow()>=S.res.revealAt && ui.revK!==S.res.revealAt){ ui.revK = S.res.revealAt; if(hnow()-S.res.revealAt < 1500){ sfx('reveal'); fxReveal(); confetti(14); } }
   if(bar!==last.bar){ $('#bar').innerHTML = bar; last.bar = bar; document.body.classList.toggle('hasbar', !!bar); }
   updateTimers();
   clearTimeout(tapT);
@@ -2480,7 +2698,7 @@ function updateTimers(){
   document.querySelectorAll('[data-dl]').forEach(el => {
     const rem = Math.max(0, +el.dataset.dl - hnow());
     if(el.dataset.tot) el.style.width = Math.min(100, rem / +el.dataset.tot * 100) + '%';
-    else { const sec = Math.ceil(rem/1000); el.textContent = sec; if(sec<=3 && sec>0 && el.dataset.tk!=String(sec)){ el.dataset.tk = sec; sfx('tick'); } }
+    else { const sec = Math.ceil(rem/1000); el.textContent = sec; if(sec<=3 && sec>0 && el.dataset.tk!=String(sec)){ el.dataset.tk = sec; sfx('tick'); fxTick(el); } }
     el.classList.toggle('urgent', rem>0 && rem<=5000);
   });
 }
@@ -3518,6 +3736,9 @@ document.addEventListener('click', e => {
   wake();
 });
 document.addEventListener('pointerdown', e => {
+  ui.tapX = e.clientX; ui.tapY = e.clientY;
+  const b = e.target.closest('button, .btn, [data-a]');
+  if(b && !b.disabled && !b.closest('#menu .sheetbg') && !b.matches('[data-tap]')) fxPress(b, e.clientX, e.clientY);
   const el = e.target.closest('[data-tap]');
   if(el){ e.preventDefault(); A.tap(); }
 });
