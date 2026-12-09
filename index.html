@@ -685,8 +685,44 @@ h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!importan
 .hn{background:var(--card2)!important}
 
 /* Bussen-kaarten */
-.pc.back{background:url(img/beer.webp) center/46% no-repeat,repeating-linear-gradient(45deg,#2a2622 0 6px,#221f1c 6px 12px)!important;border:2px solid #4a443c!important}
-.pc.hl{outline:2px solid var(--acc)!important}
+.pc{font-family:"Figtree",system-ui,sans-serif!important;font-weight:800!important;letter-spacing:-.02em;border-radius:9px;background:linear-gradient(165deg,#fffdf8 0%,#f4ede0 100%)!important;color:#1b1917!important;box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 6px 14px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.4)!important;overflow:hidden}
+.pc>b{font-weight:800}
+.pc .ci{font-family:"Figtree",system-ui,sans-serif!important;font-weight:800!important}
+.pc.r{color:#c8283a!important}
+.pc.face{background:linear-gradient(165deg,#fffdf8 0%,#f3e6c8 100%)!important;box-shadow:inset 0 0 0 3px #fffdf8,inset 0 0 0 4px #d4a24c,0 6px 14px rgba(0,0,0,.35)!important}
+.pc.back{background:radial-gradient(circle at 50% 50%,rgba(242,165,65,.16) 0 22%,transparent 23%),repeating-linear-gradient(45deg,#1e1c19 0 5px,#252220 5px 10px)!important;border:0!important;box-shadow:inset 0 0 0 2px #141311,inset 0 0 0 3px rgba(212,162,76,.75),0 6px 14px rgba(0,0,0,.35)!important}
+.pc.back::after{content:"S";position:absolute;inset:0;display:grid;place-items:center;font:800 min(26px,.9em)/1 "Figtree",system-ui,sans-serif;color:#d4a24c;letter-spacing:0}
+.pc.big.back::after{font-size:40px}
+.pc.next{box-shadow:none!important;background:rgba(255,255,255,.03)!important;border:1.5px dashed rgba(239,233,222,.22)!important;color:var(--mute)!important}
+.pc.hl{outline:2px solid var(--acc)!important;outline-offset:2px;box-shadow:0 0 0 6px rgba(242,165,65,.14),0 10px 24px rgba(0,0,0,.45)!important}
+.pc.used{opacity:.25;filter:grayscale(1)}
+.pc.hit{animation:hitpc .5s var(--ease)}
+@keyframes hitpc{0%{transform:scale(1)}35%{transform:scale(1.16)}100%{transform:scale(1)}}
+.pc.shine::before{content:"";position:absolute;inset:-20% -60%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);transform:translateX(-70%);animation:shine .8s var(--ease) both;pointer-events:none;z-index:2}
+@keyframes shine{to{transform:translateX(70%)}}
+.flyc{position:fixed;z-index:90;pointer-events:none;transform-style:preserve-3d;perspective:none;will-change:transform}
+.flyc>.pc{position:absolute!important;inset:0;width:100%!important;height:100%!important;margin:0!important;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 16px 30px rgba(0,0,0,.5)!important}
+.flyc>.pc.b{transform:rotateY(180deg)}
+.flyc>.pc.f{transform:rotateY(0deg)}
+/* de pot */
+.pot{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 auto}
+.pot .stack{position:relative;width:44px;height:62px}
+.pot .stack .pc{position:absolute;inset:0;width:100%!important;height:100%!important;font-size:16px}
+.pot .stack i.pc:nth-child(1){transform:translate(-4px,4px) rotate(-6deg)}
+.pot .stack i.pc:nth-child(2){transform:translate(-2px,2px) rotate(-3deg)}
+.pot.empty .stack .pc{opacity:.15}
+.pot small{font-size:11px;color:var(--mute);font-weight:600;display:flex;gap:4px;align-items:baseline;font-variant-numeric:tabular-nums}
+.pot small b{color:var(--txt);font-weight:700}
+.table{display:flex;align-items:center;gap:16px;margin:12px 0 4px;padding:14px 16px;border-radius:16px;background:radial-gradient(120% 140% at 50% 0%,#1d3a2b 0%,#14281e 70%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 10px 30px rgba(0,0,0,.25)}
+.table .hand{flex:1;margin:0;justify-content:flex-start;flex-wrap:nowrap;overflow:visible}
+.table.deal{justify-content:center}
+.table.deal .hand{flex:0 0 auto}
+.ridebox{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:16px;padding:14px 8px 10px;border-radius:18px;background:radial-gradient(120% 120% at 50% 0%,#1d3a2b 0%,#13251c 75%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 12px 34px rgba(0,0,0,.3)}
+.ridebox .busrow{background:none!important;box-shadow:none!important;padding:0!important;margin:0!important;width:100%}
+.pyr{position:relative;padding:16px 8px 12px;border-radius:18px;background:radial-gradient(120% 120% at 50% 0%,#1d3a2b 0%,#13251c 75%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 12px 34px rgba(0,0,0,.3)}
+.pyr .pot{position:absolute;top:14px;right:14px}
+.pyr .pot .stack{width:38px;height:53px}
+@media (max-width:380px){.table .hand .pc:not(.big){width:44px;height:62px;font-size:18px}.table{gap:12px;padding:12px}}
 
 /* minigames */
 .numgrid button{background:var(--card)!important;border:1px solid var(--line)!important;box-shadow:none!important;border-radius:12px!important}
@@ -994,7 +1030,7 @@ const MODES = {
   rad:    {l:'Het Rad', d:'De oude klassieker. Het rad draait, wijst iemand aan en die doet de opdracht of drinkt', e:ic('target'), cat:'klassiek', art:'shots', tone:'#33181d', cover:1},
   wof:    {l:'Wel of Niet', d:'Durf jij eerlijk antwoord te geven?', e:ic('fire'), cat:'eerlijk', art:'fire', tone:'#36190f', cover:1},
   dow:    {l:'Doen of Waarheid', d:'Hoe goed durf jij je vrienden écht te leren kennen?', e:ic('question'), cat:'eerlijk', art:'target', tone:'#2a1a30', tag:'Ook spicy', cover:1},
-  mini:   {l:'Minigames', d:'10 partyspellen: reactie, raden, geheugen en meer', e:ic('dice'), cat:'party', art:'dice', tone:'#132a2c', cover:1},
+  mini:   {l:'Minigames', d:'14 partyspellen: reactie, raden, rekenen, vlaggen en meer', e:ic('dice'), cat:'party', art:'dice', tone:'#132a2c', cover:1},
   classic:{l:'Slokkie', d:'Kahoot-rondes: quiz, stemmen, tik-race en meer', e:ic('cheers'), cat:'party', art:'cheers', tone:'#33250f', cover:1}
 };
 // nieuwe spelvormen: voeg ze toe aan MODES met een cat uit CATS, een art-plaatje en een tint
@@ -1036,10 +1072,11 @@ const cv = c => +c.slice(1), cs = c => c[0];
 const isRed = c => cs(c)==='H' || cs(c)==='D';
 const VAL = v => ({11:'J',12:'Q',13:'K',14:'A'})[v] || String(v);
 const newDeck = (n=1) => { const d=[]; for(let k=0;k<n;k++) for(const s of 'HDSC') for(let v=2;v<=14;v++) d.push(s+v); return shuffle(d); };
-const cardHtml = (c, cls='', ak='') => { const A = ak ? ` data-anim="${ak}"` : '';
+const cardHtml = (c, cls='', ak='', dl='') => { const A = (ak ? ` data-anim="${ak}"` : '') + (dl ? ` data-from="${dl.split(':')[0]}" data-deal="${dl.slice(dl.indexOf(':')+1)}"` : '');
   if(!c) return `<div class="pc back ${cls}"${A}></div>`;
   const v = VAL(cv(c)), y = SYM[cs(c)], ci = `<i class="ci">${v}<small>${y}</small></i>`;
   return `<div class="pc ${isRed(c)?'r':''} ${cv(c)>10 && cv(c)<14 ? 'face' : ''} ${cls}"${A}>${ci}<b>${v}</b><span>${y}</span>${ci.replace('ci','ci br')}</div>`; };
+const potHtml = (n, lbl='Pot') => `<div class="pot ${n ? '' : 'empty'}"><div class="stack">${n>2 ? '<i class="pc back"></i>' : ''}${n>1 ? '<i class="pc back"></i>' : ''}<div class="pc back top"></div></div><small>${lbl}<b>${n}</b></small></div>`;
 const cardName = c => `${VAL(cv(c))}${SYM[cs(c)]}`;
 
 const sip = n => { const i = S && S.set ? S.set.intensity : 'normal'; return i==='rustig' ? Math.max(1, Math.round(n/2)) : i==='pittig' ? n+1 : n; };
@@ -1525,8 +1562,8 @@ function endRound(){
     case 'bq': {
       const B = S.bus; res.cards = {}; res.q = r.q;
       r.ids.forEach(id => {
-        if(!B.deck.length) B.deck = newDeck(1);
-        const c = B.deck.pop(); const hand = B.hands[id] || (B.hands[id] = []);
+        const c = busDraw(B); if(!c) return;
+        const hand = B.hands[id] || (B.hands[id] = []);
         const a = A[id];
         const ok = a ? busCheck(r.q, hand.map(h => h.c), c, a.v) : false;
         hand.push({c, u:0});
@@ -2029,10 +2066,22 @@ const fmtNum = n => Number(n).toLocaleString('nl-NL');
 /* ---------- Bussen ---------- */
 const ROWSTART = [0,5,9,12,14];
 const rowOf = i => i<5 ? 1 : i<9 ? 2 : i<12 ? 3 : i<14 ? 4 : 5;
+// Bussen speel je met één kaartspel van 52: elke kaart bestaat maar één keer.
+// Een nieuwe kaart komt altijd van de pot. Ligt die kaart toch al op tafel, dan gaat hij weg en pak je de volgende van de pot.
+const BUS_MAX = 9;   // 9 spelers x 4 kaarten + 15 voor de piramide = 51
+function busInPlay(B){ const u = new Set((B.pyr || []).filter(Boolean)); Object.values(B.hands || {}).forEach(h => h.forEach(x => u.add(x.c))); return u; }
+function busDraw(B){
+  const used = busInPlay(B);
+  for(let k=0;k<200;k++){
+    if(!B.deck.length){ B.deck = shuffle(newDeck(1).filter(c => !used.has(c))); if(!B.deck.length) return null; }
+    const c = B.deck.pop();
+    if(!used.has(c)) return c;
+  }
+  return null;
+}
 function busStart(){
-  const ids = active().map(p => p.id);
-  const decks = Math.max(1, Math.ceil((ids.length*4 + 15) / 52));
-  S.bus = {stage:'guess', deck:newDeck(decks), hands:{}, ids, pyr:[], flip:0, driver:null, ride:null};
+  const ids = active().map(p => p.id).slice(0, BUS_MAX);
+  S.bus = {stage:'guess', deck:newDeck(1), hands:{}, ids, pyr:[], flip:0, driver:null, ride:null};
   ids.forEach(id => S.bus.hands[id] = []);
   S.total = 4; busQuestion(1);
 }
@@ -2052,13 +2101,13 @@ function busCheck(q, prev, c, v){
 }
 function busPyramid(){
   const B = S.bus; B.stage = 'pyr';
-  if(B.deck.length<15) B.deck = newDeck(1).concat(B.deck);
-  B.pyr = B.deck.splice(-15); B.flip = 0; B.sumRow = 0; B.pyrDrunk = {};
+  B.pyr = []; for(let k=0;k<15;k++){ const c = busDraw(B); if(c) B.pyr.push(c); }
+  B.flip = 0; B.sumRow = 0; B.pyrDrunk = {};
   S.n = 5; bucket('Piramide · rij 1', 'Kaarten in rij 1 tellen 1 slok');
   S.r = {type:'pyr', t0:Date.now()}; S.res = null; S.phase = 'play'; push();
 }
 function busFlip(){
-  const B = S.bus; if(!B || B.flip>=15) return;
+  const B = S.bus; if(!B || B.flip>=Math.min(15, B.pyr.length)) return;
   const i = B.flip++; const c = B.pyr[i]; const row = rowOf(i); const x = cv(c);
   const prev = S.res;
   const res = {type:'pyr', c, row, drinks:[], gives:(prev && prev.gives ? prev.gives.filter(g => g.left>0) : []), laid:[]};
@@ -2097,8 +2146,9 @@ function busAfterSum(){
 }
 function rideDeal(){
   const R = S.bus.ride;
-  if(R.deck.length<6) R.deck = newDeck(1);
-  R.cards = R.deck.splice(-6); R.pos = 1; R.st = 'guess'; R.fail = null;
+  const prev = R.cards || [];
+  if(R.deck.length<6) R.deck = shuffle(newDeck(1).filter(c => !prev.includes(c))).concat(R.deck);
+  R.cards = []; while(R.cards.length<6 && R.deck.length){ const c = R.deck.pop(); if(!R.cards.includes(c)) R.cards.push(c); } R.pos = 1; R.st = 'guess'; R.fail = null;
 }
 function rideAct(v){
   const R = S.bus && S.bus.ride; if(!R) return;
@@ -2330,7 +2380,89 @@ function postApp(){
   const a = $('#app'), k = screenKey();
   if(k!==ui.sk){ ui.sk = k; a.classList.remove('enter'); void a.offsetWidth; a.classList.add('enter'); clearTimeout(ui.enT); ui.enT = setTimeout(() => a.classList.remove('enter'), 1200); }
   a.querySelectorAll('[data-anim]').forEach(el => { const x = el.dataset.anim; if(!ANIMS.has(x)){ ANIMS.add(x); el.classList.add('anim'); } });
+  cardFx(a);
 }
+/* kaarten: van de pot pakken, omdraaien en op hun plek leggen */
+const DEALT = new Set(), FLYING = new Map();
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function cardFx(a){
+  const pot = a.querySelector('.pot .top');
+  // ander scherm: kaarten die nergens meer heen kunnen, stoppen meteen
+  FLYING.forEach((an, k) => { if(!a.querySelector(`[data-deal="${k}"]`)) an.cancel(); });
+  const fresh = [];
+  a.querySelectorAll('[data-deal]').forEach(el => {
+    const k = el.dataset.deal;
+    if(FLYING.has(k)){ el.style.visibility = 'hidden'; return; }
+    if(DEALT.has(k)) return;
+    DEALT.add(k); fresh.push(el);
+  });
+  const lays = [...a.querySelectorAll('[data-lay]')].filter(el => !DEALT.has(el.dataset.lay));
+  lays.forEach(el => DEALT.add(el.dataset.lay));
+  if(calm()) return;
+  // een hele stapel tegelijk (piramide) gaat sneller dan losse kaarten
+  const gap = fresh.length > 6 ? 75 : 140;
+  fresh.forEach((el, i) => flyCard(el, el.dataset.from==='pot' ? pot : null, i*gap));
+  const target = a.querySelector('.pyr .pc.hl');
+  if(target) lays.forEach((el, i) => layCard(el, target, 650 + i*160));
+}
+// zelfde kaart als in de app, maar los op het scherm, met dezelfde maten
+function cloneCard(el){
+  const c = el.cloneNode(true);
+  c.removeAttribute('data-deal'); c.removeAttribute('data-from'); c.removeAttribute('data-lay'); c.removeAttribute('data-anim');
+  c.classList.remove('anim', 'hl', 'used'); c.style.visibility = '';
+  const src = [el, ...el.querySelectorAll('*')], dst = [c, ...c.querySelectorAll('*')];
+  src.forEach((e, i) => { const cs = getComputedStyle(e); dst[i].style.fontSize = cs.fontSize; dst[i].style.display = cs.display; });
+  return c;
+}
+function flyCard(el, from, delay){
+  const to = el.getBoundingClientRect(); if(!to.width) return;
+  const fr = from ? from.getBoundingClientRect() : to;
+  const k = el.dataset.deal, faceUp = !el.classList.contains('back');
+  const fly = document.createElement('div'); fly.className = 'flyc';
+  fly.style.cssText = `left:${to.left}px;top:${to.top}px;width:${to.width}px;height:${to.height}px`;
+  const front = cloneCard(el); front.classList.add('f');
+  const back = document.createElement('div'); back.className = 'pc back b'; back.style.borderRadius = getComputedStyle(el).borderRadius;
+  fly.append(front, back);
+  document.body.appendChild(fly);
+  el.style.visibility = 'hidden';
+  const dx = (fr.left + fr.width/2) - (to.left + to.width/2), dy = (fr.top + fr.height/2) - (to.top + to.height/2), sc = fr.width / to.width;
+  const spin = faceUp ? 180 : 0, tilt = (Math.random()*10 - 5).toFixed(1);
+  const frames = from ? [
+    {transform:`perspective(700px) translate(${dx}px,${dy}px) scale(${sc}) rotateY(${spin}deg) rotate(0deg)`},
+    {transform:`perspective(700px) translate(${dx*.45}px,${dy*.45 - 26}px) scale(${Math.max(sc, 1)*1.18}) rotateY(${spin/2}deg) rotate(${tilt}deg)`, offset:.5},
+    {transform:'perspective(700px) translate(0,0) scale(1) rotateY(0deg) rotate(0deg)'}
+  ] : [
+    {transform:'perspective(700px) translateY(0) scale(1) rotateY(180deg)'},
+    {transform:'perspective(700px) translateY(-14px) scale(1.28) rotateY(90deg)', offset:.45},
+    {transform:'perspective(700px) translateY(0) scale(1) rotateY(0deg)'}
+  ];
+  setTimeout(() => { if(FLYING.get(k)===an) { sfx('flip'); buzz(6); } }, delay);
+  const an = fly.animate(frames, {duration: from ? 620 : 560, delay, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'});
+  FLYING.set(k, an);
+  const done = () => {
+    FLYING.delete(k); fly.remove();
+    document.querySelectorAll(`[data-deal="${k}"]`).forEach(e => { e.style.visibility = ''; if(faceUp){ e.classList.remove('shine'); void e.offsetWidth; e.classList.add('shine'); } });
+  };
+  an.onfinish = done; an.oncancel = done;
+}
+// jouw kaart vliegt naar de kaart in de piramide en verdwijnt erin
+function layCard(el, target, delay){
+  const fr = el.getBoundingClientRect(), to = target.getBoundingClientRect(); if(!fr.width || !to.width) return;
+  const fly = document.createElement('div'); fly.className = 'flyc';
+  fly.style.cssText = `left:${fr.left}px;top:${fr.top}px;width:${fr.width}px;height:${fr.height}px`;
+  const c = cloneCard(el); c.classList.add('f'); fly.append(c); document.body.appendChild(fly);
+  const dx = (to.left + to.width/2) - (fr.left + fr.width/2), dy = (to.top + to.height/2) - (fr.top + fr.height/2), sc = to.width / fr.width;
+  setTimeout(() => { sfx('give'); buzz(12); }, delay + 520);
+  const an = fly.animate([
+    {transform:'translate(0,0) scale(1) rotate(0deg)', opacity:1},
+    {transform:`translate(${dx*.5}px,${dy*.5 - 40}px) scale(1.25) rotate(-8deg)`, opacity:1, offset:.5},
+    {transform:`translate(${dx}px,${dy}px) scale(${sc}) rotate(0deg)`, opacity:1, offset:.9},
+    {transform:`translate(${dx}px,${dy}px) scale(${sc*.9})`, opacity:0}
+  ], {duration:640, delay, easing:'cubic-bezier(.22,1,.36,1)', fill:'both'});
+  const done = () => { fly.remove(); const t = document.querySelector('.pyr .pc.hl'); if(t){ t.classList.remove('hit'); void t.offsetWidth; t.classList.add('hit'); } };
+  an.onfinish = done; an.oncancel = done;
+}
+function buzz(ms){ try{ if(SND.on && navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
 // het getal op het viltje telt op naar de nieuwe stand
 function tweenMine(){
   const el = $('.mine .n'); if(!el) return;
@@ -2611,7 +2743,7 @@ function viewBusQ(r){
   let h = head(`${ic('cards')} Bussen · vraag ${r.q}/4`, r);
   if(!inR) return h + waitBox('Je kijkt mee', 'Dit potje Bussen was al begonnen. Volgende keer doe je mee');
   const hand = B.hands[myId] || [];
-  h += `<div class="hand">${hand.map(x => cardHtml(x.c)).join('')}<div class="pc next">?</div></div>`;
+  h += `<div class="table">${potHtml(B.deck.length)}<div class="hand">${hand.map(x => cardHtml(x.c)).join('')}<div class="pc next">?</div></div></div>`;
   h += `<div class="q center">${Q.t}</div><p class="sub center">${Q.h}<br>Goed: deel ${n} uit · Fout: drink ${n}</p>`;
   if(mine) h += waitBox(esc(Q.o[mine.v]), 'Wachten tot iedereen gekozen heeft…');
   else h += `<div class="two">${Q.o.map((o,i) => `<button class="bigopt ${Q.c[i]}" data-a="ans" data-v="${i}">${o}</button>`).join('')}</div>`;
@@ -2621,10 +2753,10 @@ function viewBusQ(r){
 function viewPyr(){
   const B = S.bus, res = S.res;
   let h = `<div class="rhead"><span class="pill">${ic('ace')} De piramide</span><span class="pill">${B.flip}/15</span></div>`;
-  h += `<div class="pyr">${[4,3,2,1,0].map(row => {
+  h += `<div class="pyr">${potHtml(B.deck.length)}${[4,3,2,1,0].map(row => {
     const start = ROWSTART[row], size = 5-row;
     let cards = '';
-    for(let i=start;i<start+size;i++) cards += i < B.flip ? cardHtml(B.pyr[i], i===B.flip-1 ? 'hl' : '', 'py'+S.gid+i) : cardHtml(null);
+    for(let i=start;i<start+size;i++) cards += !B.pyr[i] ? '' : i < B.flip ? cardHtml(B.pyr[i], i===B.flip-1 ? 'hl' : '', '', 'self:pf'+S.gid+i) : cardHtml(null, '', '', 'pot:pd'+S.gid+i);
     return `<div class="prow"><span class="x">×${row+1}</span>${cards}</div>`;
   }).join('')}</div>`;
   if(!res) h += `<p class="sub center">De host draait de kaarten één voor één om, van onder naar boven. Heb je dezelfde waarde in je hand? Dan deel je slokken uit: rij 1 is 1 slok, de top is 5.</p>`;
@@ -2635,7 +2767,10 @@ function viewPyr(){
     if(res.drinks.length) h += `<h3>Wie drinkt er</h3>` + drinkList(res);
   }
   const hand = B.hands[myId];
-  if(hand) h += `<h3>Jouw kaarten</h3><div class="hand">${hand.map(x => cardHtml(x.c, x.u ? 'used' : '')).join('')}</div>`;
+  if(hand){
+    const lay = res && res.laid.some(l => l.id===myId) ? cv(res.c) : 0;
+    h += `<h3>Jouw kaarten</h3><div class="hand">${hand.map(x => { const k = x.u && cv(x.c)===lay ? ` data-lay="ly${S.gid}${B.flip}${x.c}"` : ''; return cardHtml(x.c, x.u ? 'used' : '').replace('<div class="pc', '<div'+k+' class="pc'); }).join('')}</div>`;
+  }
   h += `<h3>Kaarten over</h3><div class="chips">${B.ids.filter(id => P(id)).map(id => `<span class="chip">${av(id)}${esc(nm(id))} · ${(B.hands[id]||[]).filter(x => !x.u).length}</span>`).join('')}</div>`;
   return h;
 }
@@ -2645,11 +2780,12 @@ function viewRide(){
   const isDrv = drv===myId, canAct = isDrv || role==='host';
   let h = `<div class="rhead"><span class="pill">${ic('bus')} De bus</span><span class="pill">Poging ${R.tries}</span></div>`;
   h += `<div class="q center" style="margin-top:18px">${isDrv ? 'Jij moet de bus in' : esc(nm(drv))+' moet de bus in'}</div>`;
-  h += `<div class="busrow">${R.cards.map((c,i) => {
+  h += `<div class="ridebox">${potHtml(R.deck.length)}<div class="busrow">${R.cards.map((c,i) => {
     const open = i < R.pos || R.st==='win' || (R.st==='fail' && i===R.pos);
     const cur = R.st==='guess' && i===R.pos;
-    return `<div class="slot ${cur?'cur':''}">${cardHtml(open ? c : null, (R.st==='fail' && i===R.pos) ? 'hl' : '', open ? 'rd'+S.gid+R.tries+'-'+i : '')}<span>${i===0 ? 'start' : sip(i)}</span></div>`;
-  }).join('')}</div>`;
+    const dl = i===0 ? 'pot:rs'+S.gid+R.tries : open ? 'self:ro'+S.gid+R.tries+'-'+i : 'pot:rb'+S.gid+R.tries+'-'+i;
+    return `<div class="slot ${cur?'cur':''}">${cardHtml(open ? c : null, (R.st==='fail' && i===R.pos) ? 'hl' : '', '', dl)}<span>${i===0 ? 'start' : sip(i)}</span></div>`;
+  }).join('')}</div></div>`;
   if(R.st==='guess'){
     h += `<p class="sub center">Is kaart ${R.pos} hoger of lager dan ${cardName(R.cards[R.pos-1])}? Gelijk is fout. Fout kost ${sip(R.pos)} ${sl(sip(R.pos))} en je begint opnieuw.</p>`;
     if(canAct){
@@ -2734,7 +2870,7 @@ function viewResult(){
   else if(res.type==='tot') h += `<div class="q">${esc(res.q)}</div>`;
   else if(res.type==='bq' && res.cards[myId]){
     const c = res.cards[myId];
-    h += `<div class="hand" style="margin-top:16px">${cardHtml(c.c,'big','bq'+S.r.t0)}</div><p class="center ${c.ok?'ok':'ko'}">${c.ok ? 'Goed geraden' : c.v==null ? 'Geen antwoord gegeven' : 'Fout geraden'}</p>`;
+    h += `<div class="table deal">${potHtml(S.bus ? S.bus.deck.length : 0)}<div class="hand">${cardHtml(c.c,'big','','pot:bq'+S.r.t0)}</div></div><p class="center ${c.ok?'ok':'ko'}">${c.ok ? 'Goed geraden' : c.v==null ? 'Geen antwoord gegeven' : 'Fout geraden'}</p>`;
   } else if(res.type==='wheel'){
     const map = {drink:ic('beer')+' Drinken', give:ic('star')+' Uitdelen', buddy:ic('cheers')+' Drinkmaatje', all:ic('shots')+' Iedereen drinkt', safe:ic('thumbup')+' Veilig'};
     h += `<div class="turn" style="margin-top:16px">${av(res.who)}<span>${esc(nm(res.who))}: ${map[res.out]}</span></div>`;
@@ -3036,7 +3172,7 @@ const RULES = {
   },
   bus: {
     doel: 'Raad je kaarten goed en kom zonder kleerscheuren door de piramide. Wie aan het eind de meeste kaarten overhoudt, moet de bus in.',
-    nodig: ['2 of meer spelers, ieder met een eigen telefoon', 'De kaarten deelt de app'],
+    nodig: ['2 tot 9 spelers, ieder met een eigen telefoon', 'Eén kaartspel van 52: de app deelt, elke kaart zit er maar één keer in'],
     hoe: ['Ronde 1: rood of zwart?', 'Ronde 2: hoger of lager dan je eerste kaart? Gelijk is fout.', 'Ronde 3: binnen of buiten je eerste twee kaarten? Gelijk is fout.', 'Ronde 4: heb je de soort al, ja of nee?', 'Goed geraden: deel zoveel slokken uit als het rondenummer. Fout: drink ze zelf.', 'Daarna de piramide: de host draait 15 kaarten om, van onder naar boven. Heb je dezelfde waarde in je hand, dan leg je hem en deel je slokken uit: rij 1 is 1 slok, de top is 5.', 'Wie daarna de meeste kaarten over heeft, moet de bus in: zes kaarten op een rij, telkens hoger of lager raden.'],
     verlies: ['Fout geraden in ronde 1 tot 4: je drinkt het rondenummer.', 'In de bus: fout bij kaart 1 tot 5 kost zoveel slokken als die kaart, en je begint opnieuw.', 'Uitgedeelde slokken drink je natuurlijk ook.'],
     kort: ['Vier vragen over je eigen kaarten', 'Goed: uitdelen, fout: drinken', 'Piramide: leg je kaarten en deel uit', 'Meeste kaarten over: de bus in']
@@ -3335,6 +3471,7 @@ const A = {
   start(){
     if(!isHost() || S.phase!=='lobby') return;
     if(S.mode==='boer' && S.players.filter(p => p.on).length < 4){ toast('Boer en Boerinnen speel je met minimaal 4 spelers'); return; }
+    if(S.mode==='bus' && S.players.filter(p => p.on).length > BUS_MAX){ toast('Bussen speel je met één kaartspel, dus met maximaal '+BUS_MAX+' spelers'); return; }
     if(S.mode==='dow'){ const miss = S.players.filter(p => p.on && !p.g); if(miss.length){ toast(miss.map(p => p.name).join(', ')+' moet nog jongen of meisje kiezen'); return; } }
     wake(); hostStart();
   },

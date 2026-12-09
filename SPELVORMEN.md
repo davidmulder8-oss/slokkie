@@ -35,6 +35,12 @@ Vragen toevoegen kan altijd onderaan een lijst in `vragen-extra.js`. Geen vraag 
 - Animaties met de vaste curve `var(--ease)`. Niets dat blijft bewegen.
 - Telefoon eerst: alles moet werken op een scherm van 375 pixels breed.
 
+## Speelkaarten
+
+- Een spel met kaarten gebruikt één kaartspel van 52. Trek altijd via een functie zoals `busDraw`, die van de pot pakt en een kaart die al op tafel ligt overslaat.
+- Laat de pot zien met `potHtml(aantal)`, op dezelfde speltafel als de kaarten.
+- Geef een kaart een vlucht mee met het vierde argument van `cardHtml`: `'pot:sleutel'` vliegt van de pot naar zijn plek en draait om, `'self:sleutel'` draait om op de plek zelf. De sleutel moet uniek zijn per kaart per moment, dan speelt de animatie maar één keer.
+
 ## Cover maken
 
 Gebruik deze prompt in ChatGPT en vervang het onderwerp. Lever een staande afbeelding aan en zet hem als `img/cover-<naam>.webp`.
