@@ -766,6 +766,22 @@ h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!importan
 .f5{transform:rotateY(-90deg) translateZ(calc(var(--ds) / 2))}
 .f3{transform:rotateX(90deg) translateZ(calc(var(--ds) / 2))}
 .f4{transform:rotateX(-90deg) translateZ(calc(var(--ds) / 2))}
+.bimg{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;user-select:none}
+.bc .bico{width:92%;aspect-ratio:1;border-radius:0;background:none;box-shadow:none;margin-top:-6%}
+.bc .bico .bimg{filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.45))}
+.bc small{margin-top:-8%;position:relative}
+.bc.corner .bico{width:96%}
+.bpic{flex:1 1 0;min-height:0;padding:4% 6% 0}
+.bc.prop em{flex:0 0 auto}
+.bpic .bimg{filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.35))}
+.bc.prop .bband{min-height:24%}
+.bdk span{background:linear-gradient(160deg,color-mix(in srgb,var(--c) 45%,#fff 55%),var(--c))!important}
+.bdk span .bimg{width:84%;height:auto;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35))}
+.bdh.pic>span{background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--c) 45%,transparent),transparent 70%);overflow:visible;width:46px;height:46px;flex-basis:46px}
+.bdh.pic>span .bimg{width:118%;height:118%;margin:-9%;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.bdinfo>.bimg{width:40px;height:40px;flex:0 0 40px}
+.bimg.bsm{display:inline-block;width:22px;height:22px;vertical-align:-6px}
+.bdhere .bimg.bsm{flex:0 0 22px}
 .bdzm{position:absolute;top:10px;right:10px;z-index:6;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(20,16,12,.65);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px)}
 .bdzm .ic{width:18px;height:18px}
 .bdhere{position:absolute;left:10px;bottom:10px;z-index:6;max-width:55%;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 8px;border-radius:12px;background:rgba(20,16,12,.7);color:#fff;font-size:13px;backdrop-filter:blur(6px);pointer-events:none}
@@ -2882,29 +2898,29 @@ const BD_SETS = {
   avond:{l:'Avond', c:'#d6407a'}, nacht:{l:'Nacht', c:'#6c4bd8'}
 };
 const BD_PROPS = {
-  1:{l:'Bruin café', set:'bruin', p:60, h:6, i:'beer'},
-  3:{l:'Café', set:'bruin', p:60, h:6, i:'cheers'},
-  7:{l:'Biergarten', set:'bier', p:100, h:10, i:'sun'},
-  9:{l:'Speciaalbiercafé', set:'bier', p:120, h:12, i:'goblet'},
-  14:{l:'Strandtent', set:'zon', p:140, h:14, i:'sun'},
-  16:{l:'Festivalterrein', set:'zon', p:160, h:16, i:'music'},
-  22:{l:'Cocktailbar', set:'avond', p:180, h:18, i:'shots'},
-  24:{l:'Wijnbar', set:'avond', p:200, h:20, i:'wine'},
-  31:{l:'Nachtclub', set:'nacht', p:240, h:24, i:'music'},
-  34:{l:'VIP-club', set:'nacht', p:280, h:28, i:'crown'}
+  1:{l:'Bruin café', g:'bruin', set:'bruin', p:60, h:6, i:'beer'},
+  3:{l:'Café', g:'cafe', set:'bruin', p:60, h:6, i:'cheers'},
+  7:{l:'Biergarten', g:'biergarten', set:'bier', p:100, h:10, i:'sun'},
+  9:{l:'Speciaalbiercafé', g:'speciaal', set:'bier', p:120, h:12, i:'goblet'},
+  14:{l:'Strandtent', g:'strand', set:'zon', p:140, h:14, i:'sun'},
+  16:{l:'Festivalterrein', g:'festival', set:'zon', p:160, h:16, i:'music'},
+  22:{l:'Cocktailbar', g:'cocktail', set:'avond', p:180, h:18, i:'shots'},
+  24:{l:'Wijnbar', g:'wijn', set:'avond', p:200, h:20, i:'wine'},
+  31:{l:'Nachtclub', g:'club', set:'nacht', p:240, h:24, i:'music'},
+  34:{l:'VIP-club', g:'vip', set:'nacht', p:280, h:28, i:'crown'}
 };
 const BD_T = {
-  start:  {l:'Start', c:'#2c8550', i:'flag', d:'Kom je langs, dan krijg je 50 munten startgeld. Met 5 trofeeën is Start de finish.'},
+  start:  {l:'Start', g:'start', c:'#2c8550', i:'flag', d:'Kom je langs, dan krijg je 50 munten startgeld. Met 5 trofeeën is Start de finish.'},
   prop:   {l:'Gebied', c:'#777', i:'home', d:'Koop het gebied, of betaal huur aan de eigenaar.'},
-  kans:   {l:'Kans', c:'#2f6fca', i:'question', d:'Trek een kanskaart. Meestal iets goeds.'},
-  drank:  {l:'Drank', c:'#c27a2c', i:'drink', d:'Trek een drankkaart met een vraag of uitdaging over jullie drankvoorraad.'},
-  duel:   {l:'Duel', c:'#b93a45', i:'target', d:'Daag iemand uit. De winnaar krijgt een trofee.'},
-  jackpot:{l:'Jackpot', c:'#d4a017', i:'star', d:'Trek een jackpotkaart met een grote beloning.'},
-  chaos:  {l:'Chaos', c:'#7a3fb0', i:'shuffle', d:'Trek een chaoskaart. Die raakt vaak iedereen.'},
-  jail:   {l:'Gevangenis', c:'#55504a', i:'lock', d:'Je zit vast. Ontsnap met een vrijkaart of een goed antwoord.'},
-  tele:   {l:'Teleport', c:'#1a9aa0', i:'bolt', d:'Kies een bestemming en flits erheen.'},
-  bonus:  {l:'Bonus', c:'#3aa35a', i:'gift', d:'Je krijgt een willekeurige bonus.'},
-  sabo:   {l:'Sabotage', c:'#8b2a2a', i:'skull', d:'Kies een sabotagekaart en zit een tegenstander dwars.'}
+  kans:   {l:'Kans', g:'kans', c:'#2f6fca', i:'question', d:'Trek een kanskaart. Meestal iets goeds.'},
+  drank:  {l:'Drank', g:'drank', c:'#c27a2c', i:'drink', d:'Trek een drankkaart met een vraag of uitdaging over jullie drankvoorraad.'},
+  duel:   {l:'Duel', g:'duel', c:'#b93a45', i:'target', d:'Daag iemand uit. De winnaar krijgt een trofee.'},
+  jackpot:{l:'Jackpot', g:'jackpot', c:'#d4a017', i:'star', d:'Trek een jackpotkaart met een grote beloning.'},
+  chaos:  {l:'Chaos', g:'chaos', c:'#7a3fb0', i:'shuffle', d:'Trek een chaoskaart. Die raakt vaak iedereen.'},
+  jail:   {l:'Gevangenis', g:'jail', c:'#55504a', i:'lock', d:'Je zit vast. Ontsnap met een vrijkaart of een goed antwoord.'},
+  tele:   {l:'Teleport', g:'tele', c:'#1a9aa0', i:'bolt', d:'Kies een bestemming en flits erheen.'},
+  bonus:  {l:'Bonus', g:'bonus', c:'#3aa35a', i:'gift', d:'Je krijgt een willekeurige bonus.'},
+  sabo:   {l:'Sabotage', g:'sabo', c:'#8b2a2a', i:'skull', d:'Kies een sabotagekaart en zit een tegenstander dwars.'}
 };
 const BD_DECKS = [['kans','Kans'], ['chaos','Chaos'], ['jackpot','Jackpot'], ['drank','Drank'], ['sabo','Sabotage']];
 // [rij, kolom] op een raster van 11 bij 11, Start rechtsonder, met de klok mee
@@ -3430,6 +3446,8 @@ const bdName = i => BD_BOARD[i]==='prop' ? BD_PROPS[i].l : BD_T[BD_BOARD[i]].l;
 const BDA = {done:new Set(), run:null, pos:{}, cam:null, css:'', dice:false, seen:0};
 const bdColor = id => (P(id) || {}).color || '#888';
 const bdSqColor = i => BD_BOARD[i]==='prop' ? BD_SETS[BD_PROPS[i].set].c : BD_T[BD_BOARD[i]].c;
+// 3D-plaatje van een vakje (index) of een soort vakje / kaartstapel (naam)
+function bdPic(x, cls=''){ const g = typeof x==='number' ? (BD_BOARD[x]==='prop' ? BD_PROPS[x].g : BD_T[BD_BOARD[x]].g) : BD_T[x].g; return `<img class="bimg ${cls}" src="img/bd-${g}.webp" alt="" draggable="false">`; }
 function bdSqIcon(i){
   const t = BD_BOARD[i];
   if(t==='prop') return BD_PROPS[i].i;
@@ -3479,15 +3497,15 @@ function viewBd(r){
     const [row, col] = bdXY(i), pr = B.props[i], corner = i % 10===0;
     let inner;
     if(t==='prop'){ const p0 = BD_PROPS[i];
-      inner = `<b class="bband">${esc(p0.l)}</b><span class="bpic">${ic(p0.i)}</span>` + (pr ? `<em class="bown2" style="--o:${bdColor(pr.o)}">${pr.l ? '★'.repeat(pr.l) : ini(nm(pr.o))}</em>` : `<em>${p0.p}</em>`) + (pr && pr.blk ? `<b class="bblk">${ic('lock')}</b>` : '');
-    } else inner = `<span class="bico">${ic(bdSqIcon(i))}</span><small>${esc(BD_T[t].l)}</small>`;
+      inner = `<b class="bband">${esc(p0.l)}</b><span class="bpic">${bdPic(i)}</span>` + (pr ? `<em class="bown2" style="--o:${bdColor(pr.o)}">${pr.l ? '★'.repeat(pr.l) : ini(nm(pr.o))}</em>` : `<em>${p0.p}</em>`) + (pr && pr.blk ? `<b class="bblk">${ic('lock')}</b>` : '');
+    } else inner = `<span class="bico">${bdPic(i)}</span><small>${esc(BD_T[t].l)}</small>`;
     return `<button class="bc ${t} ${corner ? 'corner' : ''} ${!anim && r.at===i && r.st!=='roll' ? 'land' : ''}" style="grid-area:${row+1}/${col+1};--c:${bdSqColor(i)}" data-a="bdcell" data-v="${i}" aria-label="${esc(bdName(i))}">${inner}</button>`;
   }).join('');
   const rolling = BDA.dice;
   const dice = rolling ? `<div class="bd3 roll">${cubeHtml(0, BDA.drot[0])}${cubeHtml(0, BDA.drot[1])}</div>` : r.dice ? `<div class="bd3">${cubeHtml(r.dice[0])}${cubeHtml(r.dice[1])}</div>` : `<div class="bd3 idle">${cubeHtml(5)}${cubeHtml(2)}</div>`;
   const hp = bdDispPos(r.who);
-  const hud = `<button class="bdzm" data-a="bdzoom" aria-label="${ui.bdAll ? 'Inzoomen' : 'Heel bord bekijken'}">${ic(ui.bdAll ? 'target' : 'scan')}</button><div class="bdhere" style="--c:${bdSqColor(hp)}"><i></i><b>${esc(bdName(hp))}</b></div>`;
-  const decks = BD_DECKS.map(([k, l]) => `<div class="bdk ${r.card && r.card.deck===k && !anim ? 'hot' : ''}" style="--c:${k==='drank' ? BD_T.drank.c : BD_T[k].c}"><span>${ic(BD_T[k].i)}</span><small>${l}</small></div>`).join('');
+  const hud = `<button class="bdzm" data-a="bdzoom" aria-label="${ui.bdAll ? 'Inzoomen' : 'Heel bord bekijken'}">${ic(ui.bdAll ? 'target' : 'scan')}</button><div class="bdhere" style="--c:${bdSqColor(hp)}">${bdPic(hp, 'bsm')}<b>${esc(bdName(hp))}</b></div>`;
+  const decks = BD_DECKS.map(([k, l]) => `<div class="bdk ${r.card && r.card.deck===k && !anim ? 'hot' : ''}" style="--c:${k==='drank' ? BD_T.drank.c : BD_T[k].c}"><span>${bdPic(k)}</span><small>${l}</small></div>`).join('');
   const mods = [B.happy ? 'Happy hour: dubbele huur' : '', B.dry ? 'Drooglegging: geen huur' : ''].filter(Boolean).join(' · ');
   const pawns = B.order.map(id => { const [x, y] = bdPawnXY(id), pl = P(id); return pl ? `<span class="pawn ${id===r.who ? 'act' : ''}" data-pw="${id}" style="left:${x}%;top:${y}%;z-index:${10 + Math.round(y)};--c:${pl.color}"><i class="psh"></i>${PAWN_SVG}${id===r.who ? '<b class="pmark"></b>' : ''}</span>` : ''; }).join('');
   h += `<div class="bview">${PAWN_DEFS}<div class="bboard" style="transform:${BDA.css || 'none'}">${cells}<div class="bmid"><b class="blogo">Slokkie</b><div class="bdks">${decks}</div><p class="bdround">Ronde ${B.round}/${B.max}${mods ? `<br><b>${mods}</b>` : ''}</p></div><div class="pawns">${pawns}</div></div>${dice}${hud}</div>`;
@@ -3502,7 +3520,7 @@ function bdCellInfo(i){
   const t = BD_BOARD[i], pr = S.bd.props[i];
   let txt = t==='prop' ? `${BD_SETS[BD_PROPS[i].set].l} · prijs ${BD_PROPS[i].p} · huur ${BD_PROPS[i].h}` : BD_T[t].d;
   if(pr) txt += ` · van ${esc(nm(pr.o))} (${BD_LVL[pr.l]}), huur nu ${bdRent(i)}${pr.blk ? ' · geblokkeerd' : ''}`;
-  return `<div class="bdinfo" style="--c:${bdSqColor(i)}">${ic(bdSqIcon(i))}<div><b>${esc(bdName(i))}</b><small>${txt}</small></div><button class="link" data-a="bdcell" data-v="x">Sluiten</button></div>`;
+  return `<div class="bdinfo" style="--c:${bdSqColor(i)}">${bdPic(i)}<div><b>${esc(bdName(i))}</b><small>${txt}</small></div><button class="link" data-a="bdcell" data-v="x">Sluiten</button></div>`;
 }
 function bdPropsList(){
   return `<div class="bdprops">${Object.keys(BD_SETS).map(s => `<div class="bdset"><p style="--c:${BD_SETS[s].c}"><i></i>${BD_SETS[s].l}</p>${Object.keys(BD_PROPS).filter(i => BD_PROPS[i].set===s).map(i => { const pr = S.bd.props[i];
@@ -3517,7 +3535,7 @@ function bdPanel(r){
   let h = `<div class="bdev ${r.ev ? 'pop' : ''}" style="--c:${col}">`;
   const notes = (r.notes || []).slice(0, -1).slice(-2);
   if(notes.length) h += `<div class="bdnotes">${notes.map(n => `<p><b>${esc(n.title)}</b> ${esc(n.text)}</p>`).join('')}</div>`;
-  if(r.ev) h += `<div class="bdh"><span>${ic(r.card && r.card.deck ? BD_T[r.card.deck].i : bdSqIcon(sq))}</span><div><small>${esc(bdName(sq))}</small><b>${esc(r.ev.title)}</b></div></div><p class="bdt ${r.ev.tone}">${esc(r.ev.text)}</p>`;
+  if(r.ev) h += `<div class="bdh pic"><span>${bdPic(r.card && r.card.deck ? r.card.deck : sq)}</span><div><small>${esc(bdName(sq))}</small><b>${esc(r.ev.title)}</b></div></div><p class="bdt ${r.ev.tone}">${esc(r.ev.text)}</p>`;
   const wait = t => `<p class="sub center">${t}</p>`;
   if(r.st==='roll'){
     h += `<div class="bdh"><span>${av(r.who)}</span><div><small>${r.extra ? 'Extra beurt' : 'Aan de beurt'}</small><b>${mine ? 'Jij bent aan de beurt' : who}</b></div></div>`;
@@ -3541,7 +3559,7 @@ function bdPanel(r){
   } else if(r.st==='pickSabo'){
     h += boss ? `<div class="bdcards">${r.sopts.map(ci => `<button class="bdcard sabo" data-a="ans" data-v="s:${ci}">${ic('skull')}<span>${esc(BD_CARDS.sabo[ci].t)}</span></button>`).join('')}</div>` : wait(who+' kiest een sabotagekaart.');
   } else if(r.st==='pickTele'){
-    h += boss ? bdChoice([...r.topts.map(i => [`g:${i}`, `${ic(bdSqIcon(i))} ${esc(bdName(i))}`]), ['g:r', ic('shuffle')+' Verrassing']]) : wait(who+' kiest een bestemming.');
+    h += boss ? bdChoice([...r.topts.map(i => [`g:${i}`, `${bdPic(i, 'bsm')} ${esc(bdName(i))}`]), ['g:r', ic('shuffle')+' Verrassing']]) : wait(who+' kiest een bestemming.');
   } else if(r.st==='ch'){
     h += bdChallengeView(r);
   } else if(r.st==='done'){
@@ -3610,7 +3628,7 @@ function bdAnimate(r, m){
   const put = (e, o) => { const [x, y] = bdPawnXY(o); e.style.left = x+'%'; e.style.top = y+'%'; e.style.zIndex = 10 + Math.round(y); };
   const place = id => { const el = pawn(id); if(el){ put(el, id); el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); }
     S.bd.order.forEach(o => { if(o!==id){ const e = pawn(o); if(e) put(e, o); } });
-    if(id===r.who){ const hb = q('.bdhere'), p = BDA.pos[id]; if(hb && p!=null){ hb.style.setProperty('--c', bdSqColor(p)); hb.querySelector('b').textContent = bdName(p); } } };
+    if(id===r.who){ const hb = q('.bdhere'), p = BDA.pos[id]; if(hb && p!=null){ hb.style.setProperty('--c', bdSqColor(p)); hb.querySelector('b').textContent = bdName(p); const im = hb.querySelector('img'); if(im) im.outerHTML = bdPic(p, 'bsm'); } } };
   const cam = c => { if(ui.bdAll) c = null; BDA.cam = c; const b = q('.bboard'); if(b) bdSetCam(b, c); };
   const walk = on => { const b = q('.bboard'); if(b) b.classList.toggle('walk', on); };
   const finish = () => { BDA.done.add(m.k); BDA.run = null; BDA.cam = null; BDA.dice = false; BDA.pos = {}; render(); const app = document.querySelector('#app'); if(app) bdFx(app); if(!BDA.run) bdScroll(); };
@@ -4998,7 +5016,7 @@ const TUTS = {
     ['Gebieden kopen', 'Cafés, clubs en festivals kun je kopen. Wie erop landt, betaalt jou huur. Een complete kleurset geeft dubbele huur en upgrades.',
       `<div class="trow"><span class="tprop pi" style="--c:#d6407a;--d:.2s">${ic('shots')}<b>Cocktailbar</b><small>180</small></span><span class="tprop pi" style="--c:#d6407a;--d:.5s">${ic('wine')}<b>Wijnbar</b><small>200</small></span></div><div class="trow">${tChip(ic('coin')+' Gekocht','',1)}${tChip('Set compleet: dubbele huur','',1.6)}</div>`],
     ['Kaarten trekken', 'Kans, Chaos, Jackpot, Drank en Sabotage: op die vakjes trek je een kaart van de stapels in het midden.',
-      `<div class="tdecks">${BD_DECKS.map(([k, l], i) => `<div class="bdk pi ${i===2 ? 'thop' : ''}" style="--c:${BD_T[k].c};--d:${.15 + i*.15}s"><span>${ic(BD_T[k].i)}</span><small>${l}</small></div>`).join('')}</div>${tChip('Jackpot! 150 munten','',1.6)}`],
+      `<div class="tdecks">${BD_DECKS.map(([k, l], i) => `<div class="bdk pi ${i===2 ? 'thop' : ''}" style="--c:${BD_T[k].c};--d:${.15 + i*.15}s"><span>${bdPic(k)}</span><small>${l}</small></div>`).join('')}</div>${tChip('Jackpot! 150 munten','',1.6)}`],
     ['Duels en trofeeën', 'Op een duelvakje daag je iemand uit voor een minigame. De winnaar krijgt een trofee. Per rondje kun je er maximaal 2 halen.',
       `<div class="trow">${tA(0,'pi',.1)}${tChip('Duel','red',.5)}${tA(1,'pi',.3)}</div><div class="trow">${tChip('Quiz · dobbelduel · snelste vinger','',1)}</div><div class="trow">${tChip(ic('trophy')+' A wint een trofee','',1.7)}</div>`],
     ['De finish', 'Met 5 trofeeën ga je naar Start. Daar speel je de finale. Win je die, dan ben jij de kampioen.',
