@@ -937,6 +937,18 @@ h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!importan
 .bspk.out{animation:bspkout .3s ease-in forwards}
 @keyframes bspkin{from{opacity:0;transform:translate(-50%,-80%) scale(.4)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}
 @keyframes bspkout{to{opacity:0;transform:translate(-50%,-120%) scale(.8)}}
+.figpop{position:absolute;left:4%;bottom:0;z-index:12;display:flex;align-items:flex-end;gap:2px;pointer-events:none;animation:figin .5s cubic-bezier(.2,1.4,.4,1) both}
+.figpop img{height:min(46vw,190px);width:auto;filter:drop-shadow(0 10px 14px rgba(0,0,0,.55))}
+.figpop p{margin:0 0 min(30vw,120px);padding:8px 11px;max-width:min(44vw,180px);border-radius:14px 14px 14px 4px;background:#fff;color:#1b1626;font:800 13px/1.25 "Figtree",system-ui,sans-serif;box-shadow:0 6px 16px rgba(0,0,0,.45);animation:bub .4s .25s cubic-bezier(.2,1.6,.4,1) both;transform-origin:0 100%}
+.figpop.out{animation:figout .35s ease-in forwards}
+@keyframes figin{from{transform:translateY(105%) rotate(-6deg)}to{transform:none}}
+@keyframes figout{to{transform:translateY(110%);opacity:0}}
+.npcp.fig{flex:0 0 64px;height:84px;background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--c) 40%,#1b1814),#1b1814 70%);overflow:visible}
+.npcp.fig{flex:0 0 70px!important;height:92px!important;align-items:end}
+.npcp.fig img{width:auto!important;height:98px!important;max-width:none!important;margin-top:-10px;object-fit:contain;filter:drop-shadow(0 4px 6px rgba(0,0,0,.5))}
+.evh .bdevi.fig{background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--e) 45%,#1b1814),#1b1814 72%);overflow:hidden}
+.evh .bdevi.fig{display:flex;align-items:flex-end;justify-content:center;height:46px}
+.evh .bdevi.fig img{height:44px!important;width:auto!important;max-width:none!important;margin:0}
 .skids{position:absolute;inset:3px;pointer-events:none;z-index:1}
 .skid{position:absolute;width:10%;height:3.2%;transform:translate(-50%,-50%) rotate(var(--a));background:linear-gradient(transparent 0 8%,rgba(20,14,10,.7) 8% 30%,transparent 30% 70%,rgba(20,14,10,.7) 70% 92%,transparent 92%);border-radius:40%;filter:blur(.4px);animation:skidfade 30s linear forwards}
 @keyframes skidfade{0%{opacity:.9}70%{opacity:.6}100%{opacity:0}}
@@ -3248,24 +3260,24 @@ const BD_HAND = {schild:{l:'Schild', i:'shield'}, vrij:{l:'Vrijkaart', i:'unlock
 // ---------- kroegen: elke horecaplek heeft een eigen gastheer met opdrachten ----------
 const BD_LOC = {bruin:'bar', cafe:'bar', biergarten:'bier', speciaal:'bier', cocktail:'cocktail', club:'club', vip:'club'};
 const BD_NPC = {
-  bar:{n:'De barman', i:'beer', c:'#9a6a3f',
+  bar:{n:'De barman', i:'beer', c:'#9a6a3f', fig:'barman',
     hi:['Nou, laat maar eens zien wat je kunt!', 'Wat mag het zijn? En kom niet aan met kraanwater.', 'Jij weer? Goed, ik heb een uitdaging voor je.', 'Hier weet de barman alles. Bewijs jij het tegendeel?'],
     opts:[['quiz', 'Win een drankquiz', '40 munten'], ['raad', 'Raad mijn bestelling', '40 munten'], ['indruk', 'Maak indruk op de barman', 'Barmankaart']],
     moods:[{t:'Jij hebt vorige keer je rekening niet betaald. Dat wordt een boete van 20 munten.', n:-20},
       {t:'Jij bent mijn favoriete klant. Hier, een barmankaart: je volgende huur is half.', card:'barman'},
       {t:'Je hebt een uitdaging van mij gewonnen, weet je nog? Hier zijn 30 munten bonus.', n:30}]},
-  club:{n:'De portier', i:'crown', c:'#6c4bd8',
-    hi:['Naam op de lijst?', 'Rustig aan. Eerst laten zien dat je hier thuishoort.', 'De DJ is los vanavond. Jij ook?', 'Achter mij zit de VIP-area. Verdien je plekje maar.'],
+  club:{n:'De bartender', i:'crown', c:'#6c4bd8', fig:'bartender',
+    hi:['Welkom in de club! Wat drink je, en wat kun je?', 'Rustig aan. Eerst laten zien dat je hier thuishoort.', 'De DJ is los vanavond. Jij ook?', 'Achter mij zit de VIP-area. Verdien je plekje maar.'],
     opts:[['dans', 'Win een dansbattle', '60 munten'], ['nummer', 'Raad de artiest', '40 munten'], ['cocktail', 'Cocktailquiz', '40 munten'], ['vip', 'Verdien VIP-status', 'VIP-pas']],
-    moods:[{t:'Vandaag niet. De portier laat je niet binnen, er gebeurt verder niets.'},
+    moods:[{t:'Vandaag niet. Ik schenk jou niks, er gebeurt verder niets.'},
       {t:'Jij staat op de lijst! Je krijgt een VIP-pas: je volgende huur is gratis.', card:'vip'},
       {t:'Clubbonus: de DJ roept je naam om. Je krijgt 30 munten.', n:30}]},
-  bier:{n:'De biertapper', i:'beer', c:'#e0892c',
+  bier:{n:'De biertapper', i:'beer', c:'#e0892c', fig:'barman',
     hi:['Prost! Wat weet jij eigenlijk van bier?', 'Een grote pul of eerst een vraag? Allebei goed.', 'Proef de sfeer maar. Ik heb een uitdaging.'],
     opts:[['bquiz', 'Bierquiz', '40 munten'], ['bherk', 'Bierherkenning', '40 munten'], ['bestel', 'Besteluitdaging', 'Bierkaart']],
     moods:[{t:'Speciale bierkaart van het huis: 40 munten en 1 reputatie.', n:40, rep:1},
       {t:'Je stoot een volle pul om. 15 munten voor de schade.', n:-15}]},
-  cocktail:{n:'De mixoloog', i:'shots', c:'#d6407a',
+  cocktail:{n:'De mixoloog', i:'shots', c:'#d6407a', fig:'bartender',
     hi:['Shaken of stirred? Eerst een vraag.', 'Mijn cocktails zijn kunst. Herken jij ze?', 'Achter deze bar gebeurt magie. Doe je mee?'],
     opts:[['cherk', 'Cocktailherkenning', '40 munten'], ['ingr', 'Ingrediëntenquiz', '40 munten'], ['mix', 'Mix-uitdaging', 'Cocktailkaart']],
     moods:[{t:'Speciale cocktailkaart: 40 munten en 1 reputatie.', n:40, rep:1},
@@ -3313,10 +3325,10 @@ function bdVote(r, label, q, subj, opts, then, extra){
 // ---------- willekeurige gebeurtenissen ----------
 // w is het gewicht (de kans), canta wordt apart ingepland (minstens 2 keer per spel)
 const BD_EV = {
-  canta:  {l:'De dronken Canta', i:'car', w:0, c:'#d9442b', d:'Een dronken Canta rijdt iemand van de baan, terug naar Start.'},
-  uber:   {l:'De Uber is er!', i:'car', w:4, c:'#f2c230', d:'Een gele Uber haalt iedereen op en zet iedereen af bij Start.'},
-  kots:   {l:'Kots-explosie', i:'skull', w:2, c:'#5fbf3a', d:'Iemand trekt het niet meer: 40 munten vliegen in de kotspot. Wie op Jackpot landt, wint de pot.'},
-  politie:{l:'Politiecontrole', i:'stopwatch', w:5, c:'#2f6fca', d:'Blaastest! Haal de opdracht, anders 2 rondes de cel in.'},
+  canta:  {l:'De dronken Canta', i:'car', w:0, fig:'gast', c:'#d9442b', d:'Een dronken Canta rijdt iemand van de baan, terug naar Start.'},
+  uber:   {l:'De Uber is er!', i:'car', w:4, fig:'gast', c:'#f2c230', d:'Een gele Uber haalt iedereen op en zet iedereen af bij Start.'},
+  kots:   {l:'Kots-explosie', i:'skull', w:2, fig:'gast', c:'#5fbf3a', d:'Iemand trekt het niet meer: 40 munten vliegen in de kotspot. Wie op Jackpot landt, wint de pot.'},
+  politie:{l:'Politiecontrole', i:'stopwatch', w:5, fig:'wout', c:'#2f6fca', d:'Blaastest! Haal de opdracht, anders 2 rondes de cel in.'},
   tocht:  {l:'Kroegentocht', i:'beer', w:5, c:'#9a6a3f', d:'Iedereen wordt naar een ander café gebracht.'},
   boos:   {l:'Barman boos', i:'thumbdown', w:6, c:'#b93a45', d:'De barman is boos: 30 munten boete.'},
   vipinv: {l:'VIP-uitnodiging', i:'crown', w:5, c:'#6c4bd8', d:'Gratis VIP-toegang: een VIP-pas, je volgende huur is gratis.'},
@@ -3374,6 +3386,7 @@ function bdCanta(r){
   path.forEach((i, k) => { if(k>4) B.skids.push({i, at:now + 1900 + k*140, d:path[Math.min(k+1, path.length-1)]}); });
   r.mvs.push({k:++B.seq, canta:{who, from, path}, at:now});
   bdNote(r, 'De dronken Canta!', `Toet toet! Een dronken Canta scheurt over het bord en rijdt ${nm(who)} van de baan. ${nm(who)} moet terug naar Start.`, 'bad');
+  Object.assign(r.ev, {ic:'car', evc:'#d9442b', rare:'Gegarandeerd', fig:'gast'});
   bdLog(`De dronken Canta ramde ${nm(who)} terug naar Start`);
   if(S.cm) S.cm.note = `De dronken Canta ramt ${nm(who)} terug naar Start`;
 }
@@ -3401,7 +3414,7 @@ function bdEvRun(r, id){
   B.evLast = id; B.evGap = 2;
   const back = me.jail ? 'jail' : 'roll';
   const ev = {id, who:[], d:{}}, mv = () => r.mvs.push({k:++B.seq, ev, at:Date.now()});
-  const note = (text, tone) => { bdNote(r, D.l, text, tone); r.ev.ic = D.i; r.ev.evc = D.c; r.ev.rare = bdRare(D.w); bdLog(D.l + ': ' + text); };
+  const note = (text, tone) => { bdNote(r, D.l, text, tone); r.ev.ic = D.i; r.ev.evc = D.c; r.ev.rare = bdRare(D.w); r.ev.fig = D.fig; bdLog(D.l + ': ' + text); };
   const money = (who, n) => { const k = n < 0 ? -bdPay(who, null, -n) : n; if(n > 0) bdGive(who, n); ev.who.push(who); ev.d[who] = k; return k; };
   if(id==='uber'){
     const riders = free.filter(x => bdP(x).pos!==0);
@@ -3462,7 +3475,7 @@ function bdNpcPick(r, o){
   else if(o==='bquiz') bdChallenge(r, bdQuiz('drank', 'bier'), [me], 'npc');
   else if(o==='bherk'){ const it = pick(BD_BEER); bdChallenge(r, bdMc('Bierherkenning', it[1], it[0], BD_BEER.map(x => x[0])), [me], 'npc'); }
   else if(o==='indruk') bdVote(r, 'Maak indruk op de barman', `${nm(me)}: vertel in 30 seconden je beste kroegverhaal of laat een bartruc zien.`, [me], ['Indruk gemaakt', 'Niet onder de indruk'], 'npc');
-  else if(o==='vip') bdVote(r, 'VIP-status', `${nm(me)}: overtuig de portier. Loop als een ster naar binnen en poseer 10 seconden voor de fotografen.`, [me], ['Welkom in de VIP', 'Niet op de lijst'], 'npc');
+  else if(o==='vip') bdVote(r, 'VIP-status', `${nm(me)}: overtuig de bartender. Loop als een ster naar binnen en poseer 10 seconden voor de fotografen.`, [me], ['Welkom in de VIP', 'Niet op de lijst'], 'npc');
   else if(o==='bestel') bdVote(r, 'Besteluitdaging', `${nm(me)}: bestel hardop in het Duits twee grote bier, een brezel en de rekening, zonder te haperen.`, [me], ['Gelukt', 'Mislukt'], 'npc');
   else if(o==='mix') bdVote(r, 'Mix-uitdaging', `${nm(me)}: bedenk in 30 seconden een eigen cocktail (alcoholvrij mag), geef hem een naam en verkoop hem aan de groep.`, [me], ['Lekker!', 'Niet bestellen'], 'npc');
   else if(o==='dans'){ const b = pick(bdOthers(me)); bdVote(r, 'Dansbattle', `Dans 20 seconden: ${nm(me)} tegen ${nm(b)}. Wie danste het best?`, [me, b], [nm(me), nm(b)], 'npc', {who2:[me, b]}); }
@@ -3796,7 +3809,8 @@ function bdResolve(r){
     if(ch.pass) bdNote(r, 'Blaastest gehaald', `${nm(w0)} mag doorrijden. Netjes!`, 'good');
     else {
       p.jail = 1; p.sit = 2; bdJump(r, [{who:w0, to:10}]);
-      bdNote(r, 'Blaastest gezakt', `${nm(w0)} gaat 2 rondes de cel in. Een vrijkaart helpt wel.`, 'bad'); bdLog(`${nm(w0)} zakt voor de blaastest`);
+      bdNote(r, 'Blaastest gezakt', `Steve-actie! ${nm(w0)} gaat 2 rondes de cel in. Een vrijkaart helpt wel.`, 'bad'); bdLog(`${nm(w0)} zakt voor de blaastest: Steve-actie`);
+      Object.assign(r.ev, {ic:'lock', evc:'#2f6fca', rare:'Steve-actie', fig:'gast'});
     }
     r.st = (!ch.pass && w0===r.who) ? 'done' : r.back || 'roll'; if(r.st==='jail' && !me.jail) r.st = 'roll';
   } else if(ch.then==='dans'){
@@ -4023,6 +4037,12 @@ function bdBubble(id, text, ms, tone){
   };
   requestAnimationFrame(step);
 }
+// poppetje dat in beeld springt met een tekstballon (plat over het bord)
+function bdFig(fx, fig, text, ms){
+  if(!fx) return; const e = document.createElement('div'); e.className = 'figpop';
+  e.innerHTML = `<img src="img/npc-${fig}.webp" alt=""><p>${esc(text)}</p>`; fx.appendChild(e);
+  setTimeout(() => e.classList.add('out'), ms || 2400); setTimeout(() => e.remove(), (ms || 2400) + 400);
+}
 function bdPending(r){ return (r.mvs||[]).some(m => !BDA.done.has(m.k)); }
 function viewBd(r){
   const B = S.bd; if(!B) return '';
@@ -4074,7 +4094,7 @@ function bdPanel(r){
   let h = `<div class="bdev ${r.ev ? 'pop' : ''}" style="--c:${col}">`;
   const notes = (r.notes || []).slice(0, -1).slice(-2);
   if(notes.length) h += `<div class="bdnotes">${notes.map(n => `<p><b>${esc(n.title)}</b> ${esc(n.text)}</p>`).join('')}</div>`;
-  if(r.ev && r.st!=='npc') h += r.ev.ic ? `<div class="bdh pic evh" style="--e:${r.ev.evc}"><span><b class="bdevi">${ic(r.ev.ic)}</b></span><div><small>Gebeurtenis · ${esc(r.ev.rare)}</small><b>${esc(r.ev.title)}</b></div></div><p class="bdt ${r.ev.tone}">${esc(r.ev.text)}</p>`
+  if(r.ev && r.st!=='npc') h += r.ev.ic ? `<div class="bdh pic evh" style="--e:${r.ev.evc}"><span>${r.ev.fig ? `<b class="bdevi fig"><img src="img/npc-${r.ev.fig}.webp" alt=""></b>` : `<b class="bdevi">${ic(r.ev.ic)}</b>`}</span><div><small>Gebeurtenis · ${esc(r.ev.rare)}</small><b>${esc(r.ev.title)}</b></div></div><p class="bdt ${r.ev.tone}">${esc(r.ev.text)}</p>`
     : `<div class="bdh pic"><span>${bdPic(r.card && r.card.deck ? r.card.deck : sq)}</span><div><small>${esc(bdName(sq))}</small><b>${esc(r.ev.title)}</b></div></div><p class="bdt ${r.ev.tone}">${esc(r.ev.text)}</p>`;
   const wait = t => `<p class="sub center">${t}</p>`;
   if(r.st==='roll'){
@@ -4082,7 +4102,7 @@ function bdPanel(r){
     h += boss ? `<button class="bigopt o-org wide" data-a="ans" data-v="roll">${ic('dice')} Gooi de dobbelstenen</button>${mine ? '' : wait('Als host kun je gooien namens '+who+'.')}` : wait(who+' gooit zo.');
   } else if(r.st==='npc' && r.npc){
     const n = r.npc, N = BD_NPC[n.k];
-    h += `<div class="npc" style="--c:${N.c}"><div class="npcp">${bdPic(n.pos)}<b>${ic(N.i)}</b></div><div class="npcb"><small>${esc(N.n)} · ${esc(BD_PROPS[n.pos].l)}</small><p>${esc(n.line)}</p></div></div>`;
+    h += `<div class="npc" style="--c:${N.c}"><div class="npcp fig"><img src="img/npc-${N.fig}.webp" alt=""><b>${ic(N.i)}</b></div><div class="npcb"><small>${esc(N.n)} · ${esc(BD_PROPS[n.pos].l)}</small><p>${esc(n.line)}</p></div></div>`;
     if(!boss) h += wait(who + ' praat met ' + N.n.toLowerCase() + '.');
     else if(n.mood) h += bdChoice([['n:ok', 'Verder', 'pri']]);
     else h += `<div class="bdch">${n.opts.map(o => { const x = N.opts.find(y => y[0]===o); return `<button class="btn npco" data-a="ans" data-v="n:${o}"><span>${esc(x[1])}</span><small>${esc(x[2])}</small></button>`; }).join('')}<button class="btn" data-a="ans" data-v="n:skip">Laat maar</button></div>`;
@@ -4168,7 +4188,12 @@ function bdFx(a){
     setTimeout(() => bdBubble(r.st==='proost' ? r.who : r.tgt, 'Proost!', 2600), 300); } }
   if(!BDA.run && r.notes && r.notes.length){ const n = r.notes[r.notes.length - 1], key = r.t0 + ':p' + r.notes.length;
     if(/^Blaastest (gehaald|gezakt)$/.test(n.title) && BDA.saidP!==key){ BDA.saidP = key; say(n.title.endsWith('gehaald') ? 'Netjes. U mag doorrijden.' : 'Helaas. U gaat mee naar het bureau. Twee rondes de cel in.', 'politie');
-      const sb = r.ch && r.ch.subj && r.ch.subj[0]; if(sb) setTimeout(() => bdBubble(sb, n.title.endsWith('gehaald') ? 'U mag doorrijden' : 'Mee naar het bureau!', 3000, 'blu'), 700); } }
+      const sb = r.ch && r.ch.subj && r.ch.subj[0]; if(sb) setTimeout(() => bdBubble(sb, n.title.endsWith('gehaald') ? 'U mag doorrijden' : 'Mee naar het bureau!', 3000, 'blu'), 700);
+      const vw = document.querySelector('#app .bview');
+      if(vw){ const fx = document.createElement('div'); fx.className = 'ctfx'; vw.appendChild(fx);
+        if(n.title.endsWith('gezakt')){ fx.innerHTML = '<div class="ctban blu"><b>STEVE-ACTIE!</b><small>' + esc(nm(sb)) + ' zakt voor de blaastest</small></div>'; bdFig(fx, 'gast', 'Ik had maar twee biertjes...', 2600); sfx('bad'); }
+        else bdFig(fx, 'wout', 'Netjes. U mag doorrijden.', 2200);
+        setTimeout(() => fx.remove(), 3200); } } }
   if(!BDA.run && r.st==='npc' && r.npc){ const key = r.t0 + ':' + r.npc.pos + ':' + r.npc.line; if(BDA.said!==key){ BDA.said = key; say(r.npc.line, r.npc.k); } }
   if(!BDA.run && r.npcSay){ const key = r.t0 + ':s' + r.npcSay.n; if(BDA.saidS!==key){ BDA.saidS = key; say(r.npcSay.t, r.npcSay.k); } }
   // snelste vinger: precies op tijd groen worden
@@ -4206,7 +4231,7 @@ function bdAnimate(r, m){
     const fx = document.createElement('div'); fx.className = 'ctfx'; view.appendChild(fx);
     const banner = (t1, t2, cls) => { const e = document.createElement('div'); e.className = 'ctban ' + (cls || ''); e.innerHTML = `<b>${t1}</b>${t2 ? `<small>${t2}</small>` : ''}`; fx.appendChild(e); return e; };
     fx.classList.add('alarm');
-    const b1 = banner('TOET TOET!', 'De dronken Canta komt eraan');
+    const b1 = banner('TOET TOET!', 'De dronken Canta komt eraan'); bdFig(fx, 'gast', 'Ik rij nog prima hoor!', 1500);
     cam({s:1.15, at:null, t:36}); sfx('siren'); sfx('canta');
     view.classList.remove('shake'); void view.offsetWidth; view.classList.add('shake');
     // 2. de auto
@@ -4261,7 +4286,7 @@ function bdAnimate(r, m){
       const from = E.from || {}, riders = Object.keys(from); riders.forEach(id => { BDA.pos[id] = from[id]; }); render();
       const L = q('.pawns'), fx2 = q('.bview'); if(!L || !fx2){ finish(); return; } fx2.appendChild(fx);
       fx.classList.add('alarm');
-      const b1 = banner('DE UBER IS ER!', 'Iedereen instappen!', 'yel');
+      const b1 = banner('DE UBER IS ER!', 'Iedereen instappen!', 'yel'); bdFig(fx, 'gast', 'Instappen allemaal, ik rij!', 1500);
       cam({s:.82, at:null, t:30}); sfx('honk');
       const car = bdCar(L, 'yellow'); car.el.classList.add('uber');
       const pts = [[118, bdXYp(0, 1)[1]]]; for(let i=0; i<=BD_N; i++) pts.push(bdXYp(i, 1)); pts.push([bdXYp(0, 1)[0] + 30, bdXYp(0, 1)[1]]);
@@ -4290,7 +4315,7 @@ function bdAnimate(r, m){
     }
     if(E.id==='kots'){
       const w = E.who[0], pos = bdP(w).pos;
-      fx.classList.add('alarm'); const b1 = banner('O NEE...', 'Iemand trekt het niet meer!', 'grn');
+      fx.classList.add('alarm'); const b1 = banner('O NEE...', 'Iemand trekt het niet meer!', 'grn'); bdFig(fx, 'gast', 'Ik voel me niet zo lekker...', 1500);
       cam({s:1.1, at:null, t:30}); sfx('uhoh');
       at(1600, () => { b1.classList.add('out'); fx.classList.remove('alarm'); cam({s:BD_ZOOM + .9, at:pos, t:12}); const e = pawn(w); if(e) e.classList.add('sick'); });
       at(2900, () => {
@@ -4307,7 +4332,7 @@ function bdAnimate(r, m){
     }
     if(E.id==='politie'){
       const w = E.who[0], pos = bdP(w).pos;
-      fx.classList.add('alarm'); const b1 = banner('POLITIECONTROLE!', 'Tijd voor een blaastest', 'blu'); say('Politie! Goedenavond. Tijd voor een blaastest, ' + nm(w) + '.', 'politie');
+      fx.classList.add('alarm'); const b1 = banner('POLITIECONTROLE!', 'Tijd voor een blaastest', 'blu'); bdFig(fx, 'wout', 'Goedenavond. Even blazen!', 1500); say('Politie! Goedenavond. Tijd voor een blaastest, ' + nm(w) + '.', 'politie');
       cam({s:.85, at:null, t:30}); sfx('police');
       const car = bdCar(layer, 'police'); const route = [...Array(8).keys()].map(k => bdXYp(pos - 7 + k, 1));
       car.go(route[0]); car.go(route[1]); car.go(route[0]);
