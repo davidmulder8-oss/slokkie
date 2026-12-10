@@ -782,26 +782,36 @@ h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!importan
 .bdinfo>.bimg{width:40px;height:40px;flex:0 0 40px}
 .bimg.bsm{display:inline-block;width:22px;height:22px;vertical-align:-6px}
 .bdhere .bimg.bsm{flex:0 0 22px}
-/* tegels onder de vakjes */
-.bboard .bc{background-color:transparent;background-position:center;background-size:100% 100%;background-repeat:no-repeat;box-shadow:none;border-radius:4px}
-.bboard .bc::before{display:none}
-.bboard .bc.start{background-image:url(img/bt-start.webp)}
-.bboard .bc.kans{background-image:url(img/bt-kans.webp)}
-.bboard .bc.drank{background-image:url(img/bt-drank.webp)}
-.bboard .bc.duel{background-image:url(img/bt-duel.webp)}
-.bboard .bc.jackpot{background-image:url(img/bt-jackpot.webp)}
-.bboard .bc.chaos{background-image:url(img/bt-chaos.webp)}
-.bboard .bc.jail{background-image:url(img/bt-jail.webp)}
-.bboard .bc.tele{background-image:url(img/bt-tele.webp)}
-.bboard .bc.bonus{background-image:url(img/bt-bonus.webp)}
-.bboard .bc.sabo{background-image:url(img/bt-sabo.webp)}
-.bboard .bc.prop{background-image:url(img/bt-prop.webp)}
-.bboard .bc.prop{background-color:transparent}
-.bboard .bc.prop .bband{width:auto;align-self:stretch;margin:8% 8% 0;border-radius:2px 2px 1px 1px;min-height:22%}
-.bboard .bc.prop em{margin-bottom:9%}
-.bboard .bc small{margin-bottom:4%}
-.bboard .bc.land{animation:bland2 1s ease-in-out 2}
-@keyframes bland2{50%{filter:brightness(1.25) drop-shadow(0 0 4px #fff)}}
+/* strak bord: overal dezelfde tegel */
+.bview{background:#141210!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important}
+.bboard{gap:2px!important;padding:4px!important;border-radius:12px!important;background:#1e2a22!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
+.bboard .bc{padding:0!important;justify-content:flex-start!important;gap:0!important;border-radius:4px!important;color:#2a2520!important;background:url(img/bt-prop.webp) center/100% 100% no-repeat transparent!important;box-shadow:none!important}
+.bboard .bc::before{display:none!important}
+.bboard .bc .bband{display:flex;align-items:center;justify-content:center;align-self:stretch;margin:8% 8% 0;min-height:22%;padding:1px .5px;border-radius:2px 2px 1px 1px;background:var(--c);color:#fff;font-size:3.2px;line-height:1.05;font-weight:800;text-align:center;overflow-wrap:anywhere;text-shadow:none}
+.bboard .bc .bpic{flex:1 1 0;min-height:0;width:100%;display:grid;place-items:center;padding:3% 10% 10%}
+.bboard .bc .bpic .bimg{filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.bboard .bc.prop .bpic{padding-bottom:2%}
+.bboard .bc.prop em{flex:0 0 auto;margin:0 0 9%;font-style:normal;font-size:3.2px;font-weight:800;color:#8a7a62;line-height:1}
+.bboard .bc.prop em.bown2{padding:.5px 1.5px;border-radius:1.5px;background:var(--o);color:#fff}
+.bboard .bc.land{animation:bland3 1s ease-in-out 2}
+@keyframes bland3{50%{filter:brightness(1.12) drop-shadow(0 0 3px var(--c))}}
+.blogo{font-size:20px!important;transform:none!important;letter-spacing:.06em;color:rgba(244,227,184,.75)!important;text-shadow:none!important}
+.bdk span{background:url(img/bt-prop.webp) center/100% 100% no-repeat!important;box-shadow:0 3px 6px rgba(0,0,0,.3)!important;border-radius:6px;padding:12% 10%}
+.bdk span .bimg{width:100%!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.bdk small{color:rgba(255,255,255,.55)!important;font-weight:600!important}
+.bd3:not(.roll){opacity:0;transform:scale(.6);transition:opacity .5s .9s,transform .5s .9s,right .55s,bottom .55s}
+.bdhere{left:10px!important;top:10px!important;bottom:auto!important}
+.skids{position:absolute;inset:3px;pointer-events:none;z-index:1}
+.skid{position:absolute;width:10%;height:3.2%;transform:translate(-50%,-50%) rotate(var(--a));background:linear-gradient(transparent 0 8%,rgba(20,14,10,.7) 8% 30%,transparent 30% 70%,rgba(20,14,10,.7) 70% 92%,transparent 92%);border-radius:40%;filter:blur(.4px);animation:skidfade 30s linear forwards}
+@keyframes skidfade{0%{opacity:.9}70%{opacity:.6}100%{opacity:0}}
+.canta{position:absolute;width:11%;aspect-ratio:64/44;z-index:200;transform:translate(-50%,-60%) rotate(var(--r,0deg)) scaleX(var(--f,1));transition:left .17s linear,top .17s linear,opacity .3s;opacity:0}
+.canta.on{opacity:1}
+.canta.gone{opacity:0}
+.canta svg{display:block;width:100%;height:100%;overflow:visible;animation:cwob .22s ease-in-out infinite alternate}
+@keyframes cwob{from{transform:rotate(-7deg) translateY(0)}to{transform:rotate(5deg) translateY(-6%)}}
+.pawn.fly{transition:left .9s cubic-bezier(.3,.1,.3,1),top .9s cubic-bezier(.2,-.6,.4,1)!important}
+.pawn.fly .pb{animation:pfly .9s ease-out}
+@keyframes pfly{0%{transform:none}30%{transform:translateY(-120%) rotate(200deg) scale(1.3)}70%{transform:translateY(-60%) rotate(560deg) scale(1.15)}100%{transform:rotate(720deg)}}
 .bdzm{position:absolute;top:10px;right:10px;z-index:6;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(20,16,12,.65);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px)}
 .bdzm .ic{width:18px;height:18px}
 .bdhere{position:absolute;left:10px;bottom:10px;z-index:6;max-width:55%;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 8px;border-radius:12px;background:rgba(20,16,12,.7);color:#fff;font-size:13px;backdrop-filter:blur(6px);pointer-events:none}
@@ -1689,6 +1699,15 @@ const SFX = {
   tick(){ tone(1400, 0, .05, 'square', .04); },
   join(){ tone(660, 0, .1, 'sine', .12); tone(990, .08, .16, 'sine', .12); },
   flip(){ tone(1600, 0, .05, 'triangle', .06, 700); },
+  canta(){
+    // toeter, dan een snel en rommelig hoempadeuntje met een brommende bas
+    tone(415, 0, .16, 'square', .1); tone(523, 0, .16, 'square', .07); tone(415, .22, .3, 'square', .1); tone(523, .22, .3, 'square', .07);
+    const mel = [784,880,988,784, 659,784,880,659, 587,659,740,587, 523,587,659,1047, 988,880,784,880, 988,1175,1319,1568];
+    mel.forEach((f, i) => tone(f * (1 + (Math.random() - .5) * .03), .6 + i*.1, .09, 'square', .055));
+    [131,196,147,220,131,196,175,262,196,247,131,196].forEach((f, i) => tone(f, .6 + i*.2, .16, 'sawtooth', .09));
+    for(let i=0;i<6;i++) tone(90 + i*15, .6 + i*.4, .12, 'square', .04, 60);
+  },
+  crash(){ tone(900, 0, .5, 'sawtooth', .12, 70); tone(300, .02, .35, 'square', .1, 40); tone(1800, .05, .6, 'sine', .06, 200); },
   win(){ [523,659,784,1047,880,1047,1319].forEach((f,i) => tone(f, i*.1, .24, 'triangle', .13)); }
 };
 function sfx(k){ if(!SND.on) return; const c = ac(); if(!c || c.state!=='running') return; try{ SFX[k](); }catch(e){} }
@@ -3088,9 +3107,33 @@ function bdTrophy(id){
   p.tr++; p.lapTr++; p.rep++; return true;
 }
 
+// de dronken Canta: minstens twee keer per spel, op een willekeurig moment
+function bdCantaPlan(max, n){
+  const r1 = 2 + Math.floor(Math.random()*3), r2 = Math.min(Math.max(r1 + 1, max - 1), r1 + 3 + Math.floor(Math.random()*4));
+  return [{round:Math.min(r1, max), ti:Math.floor(Math.random()*n)}, {round:Math.max(r2, Math.min(r1, max)), ti:Math.floor(Math.random()*n)}];
+}
+function bdCanta(r){
+  const B = S.bd, C = B.canta; if(!C) return;
+  B.skids = (B.skids || []).filter(k => Date.now() - k.at < 30000);
+  const due = C.plan.findIndex(x => !x.done && (B.round > x.round || (B.round===x.round && B.ti >= x.ti)));
+  if(due<0 && !(C.plan.every(x => x.done) && Math.random() < .03)) return;
+  const vics = B.order.filter(id => bdOn(id) && bdP(id).pos!==0);
+  if(!vics.length) return; // iedereen staat op Start: volgende beurt opnieuw proberen
+  if(due>=0) C.plan[due].done = 1;
+  const who = pick(vics), p = bdP(who), from = p.pos;
+  const path = []; for(let k=-4; k<=5; k++) path.push((from + k + BD_N) % BD_N);
+  p.pos = 0; p.jail = 0;
+  if(who===r.who && r.st==='jail') r.st = 'roll';
+  const now = Date.now();
+  path.forEach((i, k) => { if(k>3) B.skids.push({i, at:now + 1700 + k*170, d:path[Math.min(k+1, path.length-1)]}); });
+  r.mvs.push({k:++B.seq, canta:{who, from, path}, at:now});
+  bdNote(r, 'De dronken Canta!', `Toet toet! Een dronken Canta scheurt over het bord en rijdt ${nm(who)} van de baan. ${nm(who)} moet terug naar Start.`, 'bad');
+  bdLog(`De dronken Canta ramde ${nm(who)} terug naar Start`);
+  if(S.cm) S.cm.note = `De dronken Canta ramt ${nm(who)} terug naar Start`;
+}
 function bdStart(){
   const ids = S.players.filter(p => p.on).map(p => p.id), c = bdCfg();
-  S.bd = {p:{}, props:{}, order:shuffle(ids.slice()), ti:-1, round:0, max:c.rounds, happy:0, dry:0, log:[], seq:0, winner:null, why:''};
+  S.bd = {p:{}, props:{}, order:shuffle(ids.slice()), ti:-1, round:0, max:c.rounds, happy:0, dry:0, log:[], seq:0, winner:null, why:'', skids:[], canta:{plan:bdCantaPlan(c.rounds, ids.length)}};
   ids.forEach(id => S.bd.p[id] = {pos:0, coins:BD_START, tr:0, rep:0, cards:[], jail:0, lapTr:0, dbl:0});
   S.total = c.rounds;
   bdNext(false);
@@ -3106,6 +3149,7 @@ function bdNext(extra){
   }
   const who = B.order[B.ti], me = bdP(who);
   S.r = {type:'bd', t0:Date.now(), who, st:me.jail ? 'jail' : 'roll', extra:!!extra, mvs:[], notes:[]};
+  if(!extra) bdCanta(S.r);
   S.res = null; S.phase = 'play'; push();
 }
 function bdEndTurn(){
@@ -3485,8 +3529,8 @@ const BD_ZOOM = 2.5; // zo ver zoomt de camera standaard in
 function bdCamCss(cam){
   if(!cam || !cam.s || cam.s<=1.01) return 'scale(1) translate(0%,0%)';
   let cx = 50, cy = 50; if(cam.at!=null){ const [row, col] = bdXY(cam.at); cx = (col + .5) / 11 * 100; cy = (row + .5) / 11 * 100; }
-  // de pion staat altijd in het midden van beeld, ook in een hoek van het bord
-  const lim = 50, cl = v => Math.max(-lim, Math.min(lim, v));
+  // het bord vult altijd het hele beeld
+  const lim = 50 - 50 / cam.s, cl = v => Math.max(-lim, Math.min(lim, v));
   return `scale(${cam.s}) translate(${cl(50 - cx).toFixed(2)}%,${cl(50 - cy).toFixed(2)}%)`;
 }
 function bdCamFor(r){
@@ -3504,6 +3548,12 @@ const cubeHtml = (n, rot) => { const [x, y] = rot || DROT[n] || DROT[1]; return 
 // pion: een echt speelstuk
 const PAWN_SVG = `<svg class="pb" viewBox="0 0 40 56" aria-hidden="true"><ellipse class="pc" cx="20" cy="49" rx="15" ry="5.5"/><ellipse fill="url(#pgl)" cx="20" cy="49" rx="15" ry="5.5"/><path class="pc" d="M7 49c0-5 3-7 8-8l2.5-12c-3-1.5-4.5-3.5-3.5-6h12c1 2.5-.5 4.5-3.5 6L25 41c5 1 8 3 8 8z"/><path fill="url(#pgl)" d="M7 49c0-5 3-7 8-8l2.5-12c-3-1.5-4.5-3.5-3.5-6h12c1 2.5-.5 4.5-3.5 6L25 41c5 1 8 3 8 8z"/><ellipse class="pc" cx="20" cy="23.5" rx="9" ry="3"/><ellipse fill="url(#pgl)" cx="20" cy="23.5" rx="9" ry="3"/><circle class="pc" cx="20" cy="12.5" r="9.5"/><circle fill="url(#pgh)" cx="20" cy="12.5" r="9.5"/></svg>`;
 const PAWN_DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pgl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient><radialGradient id="pgh" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient></defs></svg>';
+// remspoor van vakje i richting vakje d
+function bdSkid(i, d, at){
+  const [r1, c1] = bdXY(i), [r2, c2] = bdXY(d), ang = Math.round(Math.atan2(r2 - r1, c2 - c1) * 180 / Math.PI);
+  return `<i class="skid" data-at="${at}" style="left:${(c1 + .5) / 11 * 100}%;top:${(r1 + .5) / 11 * 100}%;--a:${ang}deg"></i>`;
+}
+const CANTA_SVG = `<svg viewBox="0 0 64 44" aria-hidden="true"><ellipse cx="32" cy="40" rx="27" ry="3.5" fill="rgba(0,0,0,.35)"/><path d="M5 33V20c0-7 4-11 11-11.5L38 7.5c7-.3 11 3 14 9l6 3.5c2 1.2 3 3 3 5.5V33z" fill="#d9442b"/><path d="M5 33V20c0-7 4-11 11-11.5L38 7.5c7-.3 11 3 14 9l6 3.5c2 1.2 3 3 3 5.5V33z" fill="url(#cgl)"/><path d="M15 11.5l21-1c4.5-.2 7.5 1.8 9.5 6L15 17.5z" fill="#bfe3f2"/><path d="M15 11.5l8-.4-5 6.3H15z" fill="#fff" opacity=".6"/><path d="M30 11v6.3M30 19v13" stroke="#8a2a1a" stroke-width="1.2"/><rect x="33" y="21" width="5" height="1.6" rx=".8" fill="#8a2a1a"/><circle cx="58.5" cy="24" r="2.2" fill="#ffe27a"/><rect x="3" y="30" width="58" height="4" rx="2" fill="#3a3a3a"/><circle cx="16" cy="34" r="6" fill="#1d1d1d"/><circle cx="16" cy="34" r="2.6" fill="#aaa"/><circle cx="48" cy="34" r="6" fill="#1d1d1d"/><circle cx="48" cy="34" r="2.6" fill="#aaa"/><rect x="40" y="3" width="11" height="7" rx="1.5" fill="#fff" stroke="#c22" stroke-width="1.2"/><text x="45.5" y="8.6" font-size="5.6" font-weight="800" text-anchor="middle" fill="#c22" font-family="sans-serif">45</text><defs><linearGradient id="cgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".3"/></linearGradient></defs></svg>`;
 function bdPending(r){ return (r.mvs||[]).some(m => !BDA.done.has(m.k)); }
 function viewBd(r){
   const B = S.bd; if(!B) return '';
@@ -3518,7 +3568,7 @@ function viewBd(r){
     let inner;
     if(t==='prop'){ const p0 = BD_PROPS[i];
       inner = `<b class="bband">${esc(p0.l)}</b><span class="bpic">${bdPic(i)}</span>` + (pr ? `<em class="bown2" style="--o:${bdColor(pr.o)}">${pr.l ? '★'.repeat(pr.l) : ini(nm(pr.o))}</em>` : `<em>${p0.p}</em>`) + (pr && pr.blk ? `<b class="bblk">${ic('lock')}</b>` : '');
-    } else inner = `<span class="bico">${bdPic(i)}</span><small>${esc(BD_T[t].l)}</small>`;
+    } else inner = `<b class="bband">${esc(BD_T[t].l)}</b><span class="bpic">${bdPic(i)}</span>`;
     return `<button class="bc ${t} ${corner ? 'corner' : ''} ${!anim && r.at===i && r.st!=='roll' ? 'land' : ''}" style="grid-area:${row+1}/${col+1};--c:${bdSqColor(i)}" data-a="bdcell" data-v="${i}" aria-label="${esc(bdName(i))}">${inner}</button>`;
   }).join('');
   const rolling = BDA.dice;
@@ -3528,12 +3578,12 @@ function viewBd(r){
   const decks = BD_DECKS.map(([k, l]) => `<div class="bdk ${r.card && r.card.deck===k && !anim ? 'hot' : ''}" style="--c:${k==='drank' ? BD_T.drank.c : BD_T[k].c}"><span>${bdPic(k)}</span><small>${l}</small></div>`).join('');
   const mods = [B.happy ? 'Happy hour: dubbele huur' : '', B.dry ? 'Drooglegging: geen huur' : ''].filter(Boolean).join(' · ');
   const pawns = B.order.map(id => { const [x, y] = bdPawnXY(id), pl = P(id); return pl ? `<span class="pawn ${id===r.who ? 'act' : ''}" data-pw="${id}" style="left:${x}%;top:${y}%;z-index:${10 + Math.round(y)};--c:${pl.color}"><i class="psh"></i>${PAWN_SVG}${id===r.who ? '<b class="pmark"></b>' : ''}</span>` : ''; }).join('');
-  h += `<div class="bview">${PAWN_DEFS}<div class="bboard" style="transform:${BDA.css || 'none'}">${cells}<div class="bmid"><b class="blogo">Slokkie</b><div class="bdks">${decks}</div><p class="bdround">Ronde ${B.round}/${B.max}${mods ? `<br><b>${mods}</b>` : ''}</p></div><div class="pawns">${pawns}</div></div>${dice}${hud}</div>`;
+  h += `<div class="bview">${PAWN_DEFS}<div class="bboard" style="transform:${BDA.css || 'none'}">${cells}<div class="bmid"><b class="blogo">Slokkie</b><div class="bdks">${decks}</div><p class="bdround">Ronde ${B.round}/${B.max}${mods ? `<br><b>${mods}</b>` : ''}</p></div><div class="skids">${(B.skids||[]).filter(k => hnow() - k.at < 30000).map(k => bdSkid(k.i, k.d, k.at)).join('')}</div><div class="pawns">${pawns}</div></div>${dice}${hud}</div>`;
   h += `<div class="bdtabs"><button class="chip ${ui.bdTab==='props' ? 'on' : ''}" data-a="bdtab" data-v="props">${ic('home')} Eigendommen</button><button class="chip ${ui.bdTab==='log' ? 'on' : ''}" data-a="bdtab" data-v="log">${ic('info')} Verloop</button></div>`;
   if(ui.bdSel!=null) h += bdCellInfo(ui.bdSel);
   if(ui.bdTab==='props') h += bdPropsList();
   if(ui.bdTab==='log') h += `<div class="bdlog">${B.log.map(t => `<p>${esc(t)}</p>`).join('') || '<p>Nog niets gebeurd.</p>'}</div>`;
-  h += anim ? `<div class="bdev wait"><p>${r.dice ? `${esc(nm(r.who))} gooit ${r.dice[0]} en ${r.dice[1]}` : 'Even kijken...'}</p></div>` : bdPanel(r);
+  h += anim ? `<div class="bdev wait"><p>${(r.mvs||[]).some(m => m.canta && !BDA.done.has(m.k)) ? 'Toet toet! De dronken Canta komt eraan...' : r.dice ? `${esc(nm(r.who))} gooit ${r.dice[0]} en ${r.dice[1]}` : 'Even kijken...'}</p></div>` : bdPanel(r);
   return h;
 }
 function bdCellInfo(i){
@@ -3630,6 +3680,7 @@ function bdFx(a){
     const m = (r.mvs||[]).find(x => !BDA.done.has(x.k));
     if(m){ bdAnimate(r, m); return; }
   }
+  a.querySelectorAll('.skid[data-at]').forEach(e => { e.style.animationDelay = Math.min(0, -(hnow() - +e.dataset.at)) + 'ms'; });
   if(!BDA.run) bdSetCam(board, bdCamFor(r));
   // snelste vinger: precies op tijd groen worden
   if(r.st==='ch' && r.ch && r.ch.kind==='snel' && hnow() < r.ch.goAt){ clearTimeout(BDA.go); BDA.go = setTimeout(render, r.ch.goAt - hnow() + 30); }
@@ -3654,6 +3705,34 @@ function bdAnimate(r, m){
   const finish = () => { BDA.done.add(m.k); BDA.run = null; BDA.cam = null; BDA.dice = false; BDA.pos = {}; render(); const app = document.querySelector('#app'); if(app) bdFx(app); if(!BDA.run) bdScroll(); };
   if(calm()){ finish(); return; }
   let t = 0; const at = (ms, f) => setTimeout(f, ms);
+  if(m.canta){
+    const C = m.canta, vic = C.who, path = C.path;
+    BDA.pos[vic] = C.from; render();
+    walk(false); cam({s:BD_ZOOM - .5, at:C.from});
+    const layer = q('.pawns'), skl = q('.skids'); if(!layer){ finish(); return; }
+    const car = document.createElement('span'); car.className = 'canta'; car.innerHTML = CANTA_SVG; layer.appendChild(car);
+    const xy = i => { const [row, col] = bdXY(i); return [(col + .5) / 11 * 100, (row + .5) / 11 * 100]; };
+    const aim = (a, b) => { const [r1, c1] = bdXY(a), [r2, c2] = bdXY(b); const dx = c2 - c1, dy = r2 - r1; car.style.setProperty('--r', dy>0 ? '90deg' : dy<0 ? '-90deg' : '0deg'); car.style.setProperty('--f', dx<0 ? '-1' : '1'); };
+    const goTo = i => { const [x, y] = xy(i); car.style.left = x + '%'; car.style.top = y + '%'; };
+    goTo(path[0]); aim(path[0], path[1]); sfx('canta');
+    t = 1700; // eerst toeteren en aanrijden
+    at(300, () => car.classList.add('on'));
+    for(let k=1; k<path.length; k++){
+      t += 170;
+      at(t, () => {
+        aim(path[k-1], path[k]); goTo(path[k]); cam({s:BD_ZOOM - .5, at:path[k]});
+        if(k>3 && skl){ skl.insertAdjacentHTML('beforeend', bdSkid(path[k], path[Math.min(k+1, path.length-1)], hnow())); }
+        if(path[k]===C.from && k===4){
+          sfx('crash'); const pw = pawn(vic); if(pw) pw.classList.add('fly');
+          BDA.pos[vic] = 0; place(vic);
+        }
+      });
+    }
+    t += 260; at(t, () => car.classList.add('gone'));
+    t += 300; at(t, () => cam({s:BD_ZOOM, at:0}));
+    t += 1300; at(t, () => { car.remove(); finish(); });
+    return;
+  }
   if(m.jumps){
     m.jumps.forEach(j => { BDA.pos[j.who] = j.from; });
     render();
@@ -4935,7 +5014,7 @@ const RULES = {
   bord: {
     doel: 'Verzamel 5 trofeeën en haal daarna de finish op Start. Win de finale en je bent de kampioen.',
     nodig: ['2 tot 6 spelers, ieder met een eigen telefoon', 'Drankjes uit jullie eigen voorraad, die kies je in de lobby. Meedoen zonder alcohol kan altijd.'],
-    hoe: ['Om de beurt gooi je twee dobbelstenen. Je pion loopt vanzelf vakje voor vakje over het bord.', 'Gebieden zoals cafés en clubs kun je kopen. Wie erop landt, betaalt jou huur.', 'Heb je een complete kleurset, dan krijg je dubbele huur en kun je upgraden naar Bar, Club en VIP.', 'Kans, Chaos, Jackpot, Drank en Sabotage laten je een kaart trekken van de stapels in het midden.', 'Op Duel daag je iemand uit voor een minigame: quiz, waar of niet waar, dobbelduel, snelste vinger of drankenquiz. De winnaar krijgt een trofee.', 'Op Teleport kies je waar je heen flitst. Bonus geeft een cadeautje. In de Gevangenis zit je vast tot je een vraag goed hebt of een vrijkaart gebruikt.', 'Kom je langs Start, dan krijg je 50 munten. Per rondje over het bord verdien je maximaal 2 trofeeën.', 'Heb je 5 trofeeën en kom je bij Start, dan volgt de finale tegen de speler met de meeste trofeeën na jou.', 'Tik op een vakje voor uitleg. Onder het bord vind je alle eigendommen en het verloop.'],
+    hoe: ['Om de beurt gooi je twee dobbelstenen. Je pion loopt vanzelf vakje voor vakje over het bord.', 'Gebieden zoals cafés en clubs kun je kopen. Wie erop landt, betaalt jou huur.', 'Heb je een complete kleurset, dan krijg je dubbele huur en kun je upgraden naar Bar, Club en VIP.', 'Kans, Chaos, Jackpot, Drank en Sabotage laten je een kaart trekken van de stapels in het midden.', 'Op Duel daag je iemand uit voor een minigame: quiz, waar of niet waar, dobbelduel, snelste vinger of drankenquiz. De winnaar krijgt een trofee.', 'Op Teleport kies je waar je heen flitst. Bonus geeft een cadeautje. In de Gevangenis zit je vast tot je een vraag goed hebt of een vrijkaart gebruikt.', 'Kom je langs Start, dan krijg je 50 munten. Per rondje over het bord verdien je maximaal 2 trofeeën.', 'Heb je 5 trofeeën en kom je bij Start, dan volgt de finale tegen de speler met de meeste trofeeën na jou.', 'Pas op voor de dronken Canta! Minstens twee keer per spel scheurt hij over het bord. Wie hij raakt, moet terug naar Start.', 'Tik op een vakje voor uitleg. Onder het bord vind je alle eigendommen en het verloop.'],
     verlies: ['Huur, sabotage en verloren duels kosten munten. Onder 0 munten kom je niet.', 'Verlies je de finale, dan lever je een trofee in en moet je opnieuw naar de finish.', 'Haalt niemand de finish binnen het maximale aantal rondes, dan wint wie de meeste trofeeën heeft, daarna reputatie en munten.', 'Drinken is nooit verplicht. Bij drankkaarten kun je altijd overslaan of munten betalen.'],
     kort: ['Gooi, loop en koop gebieden', 'Win duels voor trofeeën', '5 trofeeën en dan naar Start', 'Win de finale']
   },
