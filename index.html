@@ -799,7 +799,27 @@ h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!importan
 .bdk span{background:url(img/bt-prop.webp) center/100% 100% no-repeat!important;box-shadow:0 3px 6px rgba(0,0,0,.3)!important;border-radius:6px;padding:12% 10%}
 .bdk span .bimg{width:100%!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 .bdk small{color:rgba(255,255,255,.55)!important;font-weight:600!important}
-.bd3:not(.roll){opacity:0;transform:scale(.6);transition:opacity .5s .9s,transform .5s .9s,right .55s,bottom .55s}
+.bview{perspective:760px;perspective-origin:50% 30%}
+.bview::after{content:'';position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 28%,rgba(0,0,0,.6));opacity:0;transition:opacity .45s}
+.bview.rolling::after{opacity:1}
+.bview.shake .bboard{animation:vshake .42s cubic-bezier(.3,.6,.4,1)}
+@keyframes vshake{0%,100%{translate:0 0}20%{translate:-5px 4px}40%{translate:5px -3px}60%{translate:-3px 2px}80%{translate:2px -1px}}
+.bd3{--ds:34px!important}
+.bd3.roll{transform:translate(50%,50%) scale(2.15)!important}
+.bd3.roll .dw{animation:dthrow2 1.3s cubic-bezier(.2,.7,.3,1) both!important}
+.bd3.roll .dw+.dw{animation-delay:.08s!important}
+@keyframes dthrow2{0%{transform:translate(-160%,320%) scale(.6)}35%{transform:translate(-20%,-90%) scale(1.15)}58%{transform:translate(0,0) scale(1)}70%{transform:translate(0,-28%)}82%{transform:translate(0,0)}90%{transform:translate(0,-8%)}100%{transform:none}}
+.bd3.land .dw{animation:dpop .45s cubic-bezier(.2,1.6,.4,1)!important}
+@keyframes dpop{0%{transform:scale(1.18,.82)}100%{transform:none}}
+.bd3::before{content:'';position:absolute;left:50%;top:78%;width:150%;height:40%;border:2px solid rgba(255,240,200,.8);border-radius:50%;transform:translate(-50%,-50%) scale(.2);opacity:0;pointer-events:none}
+.bd3.land::before{animation:dring .65s ease-out}
+@keyframes dring{0%{opacity:.9;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.25)}}
+.fc{box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),inset 0 -3px 5px rgba(0,0,0,.16),inset 0 3px 4px rgba(255,255,255,.9)!important}
+.bdsum{position:absolute;left:50%;bottom:118%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:1px;pointer-events:none;animation:sumpop .55s cubic-bezier(.2,1.6,.4,1) both}
+.bdsum b{display:grid;place-items:center;min-width:22px;height:22px;padding:0 5px;border-radius:11px;background:#f2b33d;color:#2a1c06;font-size:13px;font-weight:800;box-shadow:0 2px 6px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+.bdsum small{font-size:6.5px;font-weight:800;color:#ffe3a3;letter-spacing:.04em;text-shadow:0 1px 2px rgba(0,0,0,.6)}
+@keyframes sumpop{0%{opacity:0;transform:translate(-50%,40%) scale(.3)}100%{opacity:1;transform:translateX(-50%)}}
+.bd3:not(.roll){opacity:0;right:50%;bottom:50%;transform:translate(50%,50%) scale(1.5);transition:opacity .35s,transform .35s}
 .bdhere{left:10px!important;top:10px!important;bottom:auto!important}
 .skids{position:absolute;inset:3px;pointer-events:none;z-index:1}
 .skid{position:absolute;width:10%;height:3.2%;transform:translate(-50%,-50%) rotate(var(--a));background:linear-gradient(transparent 0 8%,rgba(20,14,10,.7) 8% 30%,transparent 30% 70%,rgba(20,14,10,.7) 70% 92%,transparent 92%);border-radius:40%;filter:blur(.4px);animation:skidfade 30s linear forwards}
@@ -3527,11 +3547,11 @@ function bdPawnXY(id){
 }
 const BD_ZOOM = 2.5; // zo ver zoomt de camera standaard in
 function bdCamCss(cam){
-  if(!cam || !cam.s || cam.s<=1.01) return 'scale(1) translate(0%,0%)';
+  if(!cam || !cam.s || cam.s<=1.01) return `rotateX(${(cam && cam.t) || 0}deg) scale(1) translate(0%,0%)`;
   let cx = 50, cy = 50; if(cam.at!=null){ const [row, col] = bdXY(cam.at); cx = (col + .5) / 11 * 100; cy = (row + .5) / 11 * 100; }
   // het bord vult altijd het hele beeld
   const lim = 50 - 50 / cam.s, cl = v => Math.max(-lim, Math.min(lim, v));
-  return `scale(${cam.s}) translate(${cl(50 - cx).toFixed(2)}%,${cl(50 - cy).toFixed(2)}%)`;
+  return `${cam.t ? `rotateX(${cam.t}deg) ` : 'rotateX(0deg) '}scale(${cam.s}) translate(${cl(50 - cx).toFixed(2)}%,${cl(50 - cy).toFixed(2)}%)`;
 }
 function bdCamFor(r){
   if(ui.bdAll) return null;
@@ -3747,17 +3767,25 @@ function bdAnimate(r, m){
   if(r.dk===m.k){
     // twee 3D-dobbelstenen worden over het bord gegooid en tollen uit op de echte worp
     BDA.drot = [0, 1].map(() => [45 + 90*Math.floor(Math.random()*4), 30 + 90*Math.floor(Math.random()*4)]);
-    BDA.dice = true; render(); cam({s:BD_ZOOM, at:path[0]}); sfx('dice');
+    BDA.dice = true; render();
+    const view = q('.bview'); if(view) view.classList.add('rolling');
+    cam({s:BD_ZOOM - .8, at:path[0], t:34}); sfx('dice');
     requestAnimationFrame(() => requestAnimationFrame(() => {
       document.querySelectorAll('#app .bd3 .cube').forEach((c, j) => { const [x, y] = DROT[r.dice[j]] || DROT[1]; c.classList.add('spin'); c.style.transform = `rotateX(${x + 720 + 360*j}deg) rotateY(${y + 1080 - 360*j}deg)`; });
     }));
-    t = 1300; at(t, () => { BDA.dice = false; const b = q('.bd3'); if(b) b.classList.remove('roll'); sfx('tap'); });
-    t += 500;
+    t = 1300; at(t, () => {
+      const b = q('.bd3'), v = q('.bview'), [d1, d2] = r.dice;
+      if(b){ b.classList.add('land'); b.insertAdjacentHTML('beforeend', `<div class="bdsum"><b>${d1 + d2}</b>${d1===d2 ? '<small>Dubbel!</small>' : ''}</div>`); }
+      if(v){ v.classList.remove('shake'); void v.offsetWidth; v.classList.add('shake'); }
+      sfx('crash'); cam({s:BD_ZOOM - .5, at:path[0], t:22});
+    });
+    t = 2350; at(t, () => { BDA.dice = false; const b = q('.bd3'), v = q('.bview'); if(b) b.classList.remove('roll', 'land'); if(v) v.classList.remove('rolling', 'shake'); cam({s:BD_ZOOM, at:path[0], t:14}); sfx('flip'); });
+    t += 450;
   } else { render(); cam({s:BD_ZOOM, at:path[0]}); t = 300; }
   at(t, () => walk(true));
   for(let i=1;i<path.length;i++){
     t += 260;
-    at(t, () => { BDA.pos[who] = path[i]; place(who); cam({s:BD_ZOOM, at:path[i]}); sfx('tap'); });
+    at(t, () => { BDA.pos[who] = path[i]; place(who); cam({s:BD_ZOOM, at:path[i], t:14}); sfx('tap'); });
   }
   t += 320; at(t, () => { walk(false); cam({s:BD_ZOOM + .6, at:path[path.length-1]}); sfx('flip'); });
   t += 800; at(t, finish);
