@@ -782,6 +782,26 @@ h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!importan
 .bdinfo>.bimg{width:40px;height:40px;flex:0 0 40px}
 .bimg.bsm{display:inline-block;width:22px;height:22px;vertical-align:-6px}
 .bdhere .bimg.bsm{flex:0 0 22px}
+/* tegels onder de vakjes */
+.bboard .bc{background-color:transparent;background-position:center;background-size:100% 100%;background-repeat:no-repeat;box-shadow:none;border-radius:4px}
+.bboard .bc::before{display:none}
+.bboard .bc.start{background-image:url(img/bt-start.webp)}
+.bboard .bc.kans{background-image:url(img/bt-kans.webp)}
+.bboard .bc.drank{background-image:url(img/bt-drank.webp)}
+.bboard .bc.duel{background-image:url(img/bt-duel.webp)}
+.bboard .bc.jackpot{background-image:url(img/bt-jackpot.webp)}
+.bboard .bc.chaos{background-image:url(img/bt-chaos.webp)}
+.bboard .bc.jail{background-image:url(img/bt-jail.webp)}
+.bboard .bc.tele{background-image:url(img/bt-tele.webp)}
+.bboard .bc.bonus{background-image:url(img/bt-bonus.webp)}
+.bboard .bc.sabo{background-image:url(img/bt-sabo.webp)}
+.bboard .bc.prop{background-image:url(img/bt-prop.webp)}
+.bboard .bc.prop{background-color:transparent}
+.bboard .bc.prop .bband{width:auto;align-self:stretch;margin:8% 8% 0;border-radius:2px 2px 1px 1px;min-height:22%}
+.bboard .bc.prop em{margin-bottom:9%}
+.bboard .bc small{margin-bottom:4%}
+.bboard .bc.land{animation:bland2 1s ease-in-out 2}
+@keyframes bland2{50%{filter:brightness(1.25) drop-shadow(0 0 4px #fff)}}
 .bdzm{position:absolute;top:10px;right:10px;z-index:6;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(20,16,12,.65);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px)}
 .bdzm .ic{width:18px;height:18px}
 .bdhere{position:absolute;left:10px;bottom:10px;z-index:6;max-width:55%;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 8px;border-radius:12px;background:rgba(20,16,12,.7);color:#fff;font-size:13px;backdrop-filter:blur(6px);pointer-events:none}
