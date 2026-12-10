@@ -949,6 +949,16 @@ h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!importan
 .evh .bdevi.fig{background:radial-gradient(circle at 50% 70%,color-mix(in srgb,var(--e) 45%,#1b1814),#1b1814 72%);overflow:hidden}
 .evh .bdevi.fig{display:flex;align-items:flex-end;justify-content:center;height:46px}
 .evh .bdevi.fig img{height:44px!important;width:auto!important;max-width:none!important;margin:0}
+.npc.big{position:relative;display:block;min-height:176px;margin:0 0 12px}
+.npc.big .npcp.fig{position:absolute!important;right:-8px;bottom:-6px;width:auto!important;height:auto!important;flex:none!important;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 38%,transparent),transparent)!important;border-radius:50%;z-index:1;transform-origin:50% 100%}
+.npc.big .npcp.fig img{height:186px!important;width:auto!important;max-width:none!important;margin:0!important;filter:drop-shadow(0 8px 12px rgba(0,0,0,.55))}
+.npc.big .npcp.fig>b{display:none}
+.npc.big .npcb{position:relative;z-index:2;width:64%;margin-top:18px;border-radius:16px 16px 4px 16px;box-shadow:0 8px 20px rgba(0,0,0,.35);transform-origin:100% 100%}
+.npc.big .npcb::after{content:'';position:absolute;right:-10px;bottom:10px;border:8px solid transparent;border-left:12px solid #f6f1e7;border-right:0}
+.npc.big .npcb b{display:block;font:900 17px/1.15 "Figtree",system-ui,sans-serif;margin:1px 0 4px;color:#1b1626}
+.npc.big.ev .npcb p{font-size:14px;font-weight:600}
+.npc.big.ev .npcb p::before,.npc.big.ev .npcb p::after{content:none}
+.npc.big .npcb p.bad{color:#a3241c}.npc.big .npcb p.good{color:#1f7a3e}
 .skids{position:absolute;inset:3px;pointer-events:none;z-index:1}
 .skid{position:absolute;width:10%;height:3.2%;transform:translate(-50%,-50%) rotate(var(--a));background:linear-gradient(transparent 0 8%,rgba(20,14,10,.7) 8% 30%,transparent 30% 70%,rgba(20,14,10,.7) 70% 92%,transparent 92%);border-radius:40%;filter:blur(.4px);animation:skidfade 30s linear forwards}
 @keyframes skidfade{0%{opacity:.9}70%{opacity:.6}100%{opacity:0}}
@@ -4094,7 +4104,8 @@ function bdPanel(r){
   let h = `<div class="bdev ${r.ev ? 'pop' : ''}" style="--c:${col}">`;
   const notes = (r.notes || []).slice(0, -1).slice(-2);
   if(notes.length) h += `<div class="bdnotes">${notes.map(n => `<p><b>${esc(n.title)}</b> ${esc(n.text)}</p>`).join('')}</div>`;
-  if(r.ev && r.st!=='npc') h += r.ev.ic ? `<div class="bdh pic evh" style="--e:${r.ev.evc}"><span>${r.ev.fig ? `<b class="bdevi fig"><img src="img/npc-${r.ev.fig}.webp" alt=""></b>` : `<b class="bdevi">${ic(r.ev.ic)}</b>`}</span><div><small>Gebeurtenis · ${esc(r.ev.rare)}</small><b>${esc(r.ev.title)}</b></div></div><p class="bdt ${r.ev.tone}">${esc(r.ev.text)}</p>`
+  if(r.ev && r.st!=='npc') h += r.ev.fig ? `<div class="npc big ev" style="--c:${r.ev.evc}"><div class="npcp fig"><img src="img/npc-${r.ev.fig}.webp" alt=""></div><div class="npcb"><small>Gebeurtenis · ${esc(r.ev.rare)}</small><b>${esc(r.ev.title)}</b><p class="${r.ev.tone}">${esc(r.ev.text)}</p></div></div>`
+    : r.ev.ic ? `<div class="bdh pic evh" style="--e:${r.ev.evc}"><span>${r.ev.fig ? `<b class="bdevi fig"><img src="img/npc-${r.ev.fig}.webp" alt=""></b>` : `<b class="bdevi">${ic(r.ev.ic)}</b>`}</span><div><small>Gebeurtenis · ${esc(r.ev.rare)}</small><b>${esc(r.ev.title)}</b></div></div><p class="bdt ${r.ev.tone}">${esc(r.ev.text)}</p>`
     : `<div class="bdh pic"><span>${bdPic(r.card && r.card.deck ? r.card.deck : sq)}</span><div><small>${esc(bdName(sq))}</small><b>${esc(r.ev.title)}</b></div></div><p class="bdt ${r.ev.tone}">${esc(r.ev.text)}</p>`;
   const wait = t => `<p class="sub center">${t}</p>`;
   if(r.st==='roll'){
@@ -4102,7 +4113,7 @@ function bdPanel(r){
     h += boss ? `<button class="bigopt o-org wide" data-a="ans" data-v="roll">${ic('dice')} Gooi de dobbelstenen</button>${mine ? '' : wait('Als host kun je gooien namens '+who+'.')}` : wait(who+' gooit zo.');
   } else if(r.st==='npc' && r.npc){
     const n = r.npc, N = BD_NPC[n.k];
-    h += `<div class="npc" style="--c:${N.c}"><div class="npcp fig"><img src="img/npc-${N.fig}.webp" alt=""><b>${ic(N.i)}</b></div><div class="npcb"><small>${esc(N.n)} · ${esc(BD_PROPS[n.pos].l)}</small><p>${esc(n.line)}</p></div></div>`;
+    h += `<div class="npc big" style="--c:${N.c}"><div class="npcp fig"><img src="img/npc-${N.fig}.webp" alt=""><b>${ic(N.i)}</b></div><div class="npcb"><small>${esc(N.n)} · ${esc(BD_PROPS[n.pos].l)}</small><p>${esc(n.line)}</p></div></div>`;
     if(!boss) h += wait(who + ' praat met ' + N.n.toLowerCase() + '.');
     else if(n.mood) h += bdChoice([['n:ok', 'Verder', 'pri']]);
     else h += `<div class="bdch">${n.opts.map(o => { const x = N.opts.find(y => y[0]===o); return `<button class="btn npco" data-a="ans" data-v="n:${o}"><span>${esc(x[1])}</span><small>${esc(x[2])}</small></button>`; }).join('')}<button class="btn" data-a="ans" data-v="n:skip">Laat maar</button></div>`;
