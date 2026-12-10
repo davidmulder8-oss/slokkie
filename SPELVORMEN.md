@@ -74,7 +74,7 @@ deep almost black background with a faint <kleur> tint, softly vignetted. Subjec
 - 16 kaarten uit één kaartspel in een vierkant, de vier hoeken liggen open (`VK_POS`, `VK_CORNERS`).
 - Volgorde staat in `VK_TURNS`: per zijde eerst de twee kaarten naast de hoeken (hoger of lager dan die hoek), de middelste altijd als laatste (binnen of buiten de twee ernaast). Gelijk is fout.
 - Je blijft aan de beurt tot je twee kaarten achter elkaar goed hebt, dan gaat de pot naar de volgende speler (`S.vk.cur`, `S.vk.streak`).
-- Fout: één slok per kaart die op dat moment open ligt, de net gedraaide kaart telt mee.
+- Fout: één slok per kaart die op dat moment open ligt, de net gedraaide kaart telt mee. Daarna komt er op elke open kaart een nieuwe kaart uit de pot (`vkRelay`, `S.vk.lay`).
 - In de lobby kies je 1, 2 of 3 vierkanten (`S.set.vk`), elk vierkant is 12 kaarten om te raden.
 
 ## Bier Roulette

@@ -698,41 +698,79 @@ h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!importan
 .bdtr{display:flex;gap:2px;margin-top:3px}
 .bdtr u{width:12px;height:4px;border-radius:2px;background:rgba(255,255,255,.12)}
 .bdtr u.on{background:#e2b52a}
-.bview{position:relative;width:100%;max-width:62vh;aspect-ratio:1;margin:0 auto;overflow:hidden;border-radius:18px;background:#0e1712;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-.bboard{position:absolute;inset:0;display:grid;grid-template:repeat(11,1fr)/repeat(11,1fr);gap:2px;padding:4px;transform-origin:50% 50%;transition:transform .55s cubic-bezier(.3,.7,.3,1);background:radial-gradient(120% 120% at 50% 40%,#1f3c2b,#11231a)}
-.bc{position:relative;min-width:0;min-height:0;margin:0;border:0;border-radius:5px;padding:1px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 80%,#fff 20%),var(--c));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;overflow:hidden;box-shadow:inset 0 -2px 0 rgba(0,0,0,.25);cursor:pointer}
-.bc .ic{width:50%!important;height:auto!important;aspect-ratio:1;max-width:18px;stroke-width:2.2}
-.bc small{font-size:4.3px;line-height:1;font-weight:800;text-align:center;white-space:nowrap;overflow:hidden;max-width:100%}
-.bc.prop{background:linear-gradient(#f6efe2,#e5dac7);color:#2a2520;box-shadow:inset 0 4px 0 var(--c),inset 0 -2px 0 rgba(0,0,0,.12)}
-.bc.corner .ic{max-width:24px}
-.bc.corner small{font-size:5px}
+.bview{position:relative;width:calc(100% + var(--sl) + var(--sr));aspect-ratio:1;margin:0 calc(-1 * var(--sr)) 0 calc(-1 * var(--sl));overflow:hidden;background:linear-gradient(135deg,#6b4628,#3d2715);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),inset 0 -6px 18px rgba(0,0,0,.4)}
+@media (min-width:600px){.bview{width:100%;margin:0;border-radius:18px}}
+.bboard{position:absolute;inset:6px;display:grid;grid-template:repeat(11,1fr)/repeat(11,1fr);gap:1.5px;padding:3px;border-radius:10px;transform-origin:50% 50%;transition:transform .6s cubic-bezier(.3,.7,.25,1);background:radial-gradient(90% 90% at 50% 45%,#2f6a45,#173a26 75%),#1d4a30;box-shadow:inset 0 0 0 2px #d9b26a,inset 0 0 0 3px #4a2f18}
+.bboard.walk{transition:transform .26s linear}
+.bc{position:relative;min-width:0;min-height:0;margin:0;border:0;border-radius:3px;padding:1px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5px;overflow:hidden;cursor:pointer;
+  background:radial-gradient(120% 90% at 30% 12%,color-mix(in srgb,var(--c) 55%,#fff 45%),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000 30%));
+  box-shadow:inset 0 0 0 .5px rgba(255,255,255,.35),inset 0 -1.5px 0 rgba(0,0,0,.28),0 1px 1.5px rgba(0,0,0,.45)}
+.bc::before{content:'';position:absolute;inset:0 0 55% 0;background:linear-gradient(rgba(255,255,255,.28),rgba(255,255,255,0));pointer-events:none}
+.bc .bico{display:grid;place-items:center;width:58%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.2);box-shadow:inset 0 0 0 .6px rgba(255,255,255,.55),0 1px 1px rgba(0,0,0,.25)}
+.bc .bico .ic{width:62%!important;height:auto!important;aspect-ratio:1;stroke-width:2.3}
+.bc small{font-size:3.6px;line-height:1;font-weight:800;letter-spacing:.02em;text-align:center;white-space:nowrap;overflow:hidden;max-width:100%;text-shadow:0 .5px 1px rgba(0,0,0,.6)}
+.bc.prop{background:linear-gradient(#fbf6ec,#e9dfcc);color:#2a2520;justify-content:flex-start;padding:0;box-shadow:inset 0 0 0 .5px rgba(0,0,0,.18),inset 0 -1.5px 0 rgba(0,0,0,.12),0 1px 1.5px rgba(0,0,0,.45)}
+.bc.prop::before{display:none}
+.bband{display:block;width:100%;padding:1px .5px;background:linear-gradient(color-mix(in srgb,var(--c) 80%,#fff 20%),var(--c));color:#fff;font-size:3.2px;line-height:1.05;font-weight:800;text-align:center;white-space:normal;overflow-wrap:anywhere;min-height:30%;display:flex;align-items:center;justify-content:center;text-shadow:0 .4px .8px rgba(0,0,0,.5)}
+.bpic{flex:1;display:grid;place-items:center;color:var(--c);width:100%}
+.bpic .ic{width:52%!important;height:auto!important;aspect-ratio:1;stroke-width:2.2}
+.bc.prop em{font-style:normal;font-size:3.4px;font-weight:800;color:#7a6a52;margin-bottom:1.5px;line-height:1}
+.bc.prop em.bown2{min-width:38%;padding:.6px 1.2px;border-radius:2px;background:var(--o);color:#fff;text-shadow:0 .4px .8px rgba(0,0,0,.5)}
+.bc.corner .bico{width:64%}
+.bc.corner small{font-size:4.2px}
 .bc.land{animation:bland 1s ease-in-out 2;z-index:1}
-@keyframes bland{50%{box-shadow:0 0 0 2px #fff,0 0 12px 3px var(--c)}}
+@keyframes bland{50%{box-shadow:0 0 0 1.5px #fff,0 0 8px 2px var(--c)}}
 .bown{position:absolute;right:1px;bottom:1px;width:6px;height:6px;border-radius:50%;box-shadow:0 0 0 1px #fff}
-.blv{position:absolute;left:1px;bottom:0;font-size:5px;color:#c27a2c;line-height:1}
-.bblk{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.5)}
-.bblk .ic{width:12px!important}
+.bblk{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.5);color:#fff}
+.bblk .ic{width:45%!important}
 .bmid{grid-area:2/2/11/11;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px}
+.blogo{font-family:var(--disp, inherit);font-size:26px;line-height:1;color:#f4e3b8;letter-spacing:.02em;text-shadow:0 2px 0 rgba(0,0,0,.35);transform:rotate(-6deg);opacity:.9}
 .bdks{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%}
 .bdk{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0}
 .bdk span{display:grid;place-items:center;width:100%;max-width:42px;aspect-ratio:5/7;border-radius:6px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 75%,#fff 25%),var(--c));box-shadow:2px 2px 0 rgba(0,0,0,.3),4px 4px 0 rgba(0,0,0,.18);color:#fff}
 .bdk .ic{width:55%!important;height:auto!important}
 .bdk small{font-size:8px;font-weight:700;color:rgba(255,255,255,.75);white-space:nowrap}
-.bdk.hot span{animation:bdhot .9s ease-in-out 2}
+.bdk.hot span{animation:bdhot .9s ease-in-out 3}
 @keyframes bdhot{50%{transform:translateY(-6px) rotate(-6deg);box-shadow:0 0 0 2px #fff,0 8px 18px rgba(0,0,0,.4)}}
-.bdice{display:flex;gap:10px}
-.bdice .die{width:40px;height:40px;padding:6px;border-radius:10px;margin:0}
-.bdice .die i{width:7px;height:7px}
-.bdice.idle{opacity:.4}
-.bdice.roll .die{animation:dtumble .36s linear infinite}
-.bdice.roll .die+.die{animation-direction:reverse}
-.bdice.land .die{animation:dland .45s cubic-bezier(.2,1.6,.4,1)}
 .bdround{margin:0;font-size:10px;color:rgba(255,255,255,.7);text-align:center}
 .bdround b{color:#ffcf6a}
-.pawns{position:absolute;inset:4px;pointer-events:none}
-.pawn{position:absolute;width:5.4%;aspect-ratio:1;margin:-2.7% 0 0 -2.7%;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--c) 55%,#fff 45%),var(--c) 62%);border:1.5px solid #fff;box-shadow:0 3px 5px rgba(0,0,0,.5);color:#fff;font-size:7px;font-weight:800;display:grid;place-items:center;transition:left .2s cubic-bezier(.3,.8,.4,1),top .2s cubic-bezier(.3,.8,.4,1);z-index:2}
-.pawn.act{z-index:3;animation:pbob 1.4s ease-in-out infinite}
-@keyframes pbob{50%{transform:translateY(-20%)}}
+.pawns{position:absolute;inset:3px;pointer-events:none}
+.pawn{position:absolute;width:5.4%;height:7.6%;transform:translate(-50%,-84%);transition:left .24s cubic-bezier(.3,.8,.4,1),top .24s cubic-bezier(.3,.8,.4,1)}
+.pawn .pb{position:absolute;inset:0;width:100%;height:100%;overflow:visible;transform-origin:50% 100%;filter:drop-shadow(0 .5px 0 rgba(0,0,0,.5))}
+.pawn .pc{fill:var(--c)}
+.pawn .psh{position:absolute;left:50%;bottom:-5%;width:95%;height:24%;transform:translateX(-50%);border-radius:50%;background:rgba(0,0,0,.45);filter:blur(1px)}
+.pawn.hop .pb{animation:phop .26s ease-out}
+.pawn.hop .psh{animation:pshd .26s ease-out}
+@keyframes phop{0%{transform:scale(1.1,.88)}45%{transform:translateY(-60%) scale(.94,1.08)}85%{transform:translateY(0) scale(1.12,.86)}100%{transform:none}}
+@keyframes pshd{45%{transform:translateX(-50%) scale(.5);opacity:.45}}
+.pawn.act .pmark{position:absolute;left:50%;top:-42%;width:46%;aspect-ratio:1.1;margin-left:-23%;background:#fff;clip-path:polygon(0 0,100% 0,50% 100%);filter:drop-shadow(0 1px 1px rgba(0,0,0,.5));animation:pmk 1s ease-in-out infinite}
+@keyframes pmk{50%{transform:translateY(-35%)}}
+.bd3{position:absolute;right:10px;bottom:10px;display:flex;gap:12px;z-index:5;pointer-events:none;--ds:30px;transition:right .55s cubic-bezier(.3,.8,.3,1),bottom .55s cubic-bezier(.3,.8,.3,1),transform .55s cubic-bezier(.3,.8,.3,1)}
+.bd3.roll{right:50%;bottom:50%;transform:translate(50%,50%) scale(1.9)}
+.bd3.idle{opacity:.7}
+.dw{position:relative;width:var(--ds);height:var(--ds);perspective:240px}
+.dw::after{content:'';position:absolute;left:8%;right:8%;bottom:-16%;height:20%;border-radius:50%;background:rgba(0,0,0,.45);filter:blur(2px)}
+.bd3.roll .dw{animation:dthrow 1.25s cubic-bezier(.2,.7,.3,1) both}
+.bd3.roll .dw+.dw{animation-delay:.06s}
+@keyframes dthrow{0%{transform:translate(-220%,180%)}45%{transform:translate(10%,-35%)}62%{transform:translate(0,0)}74%{transform:translate(0,-14%)}86%{transform:none}93%{transform:translate(0,-4%)}100%{transform:none}}
+.dtilt{position:relative;z-index:1;width:100%;height:100%;transform-style:preserve-3d;transform:rotateX(-22deg) rotateY(26deg)}
+.cube{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+.cube.spin{transition:transform 1.25s cubic-bezier(.12,.6,.22,1)}
+.fc{position:absolute;inset:0;border-radius:20%;background:radial-gradient(120% 120% at 30% 25%,#fffefa,#e9e0cf);box-shadow:inset 0 0 0 1px rgba(0,0,0,.06),inset 0 0 5px rgba(0,0,0,.14);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:14%;backface-visibility:hidden}
+.fc i{width:64%;aspect-ratio:1;border-radius:50%;place-self:center;background:#1b1917;opacity:0;box-shadow:inset 0 1px 1.5px rgba(0,0,0,.6)}
+.fc i.on{opacity:1}
+.fc.f1 i.on{background:#c8323c;width:80%}
+.f1{transform:translateZ(calc(var(--ds) / 2))}
+.f6{transform:rotateY(180deg) translateZ(calc(var(--ds) / 2))}
+.f2{transform:rotateY(90deg) translateZ(calc(var(--ds) / 2))}
+.f5{transform:rotateY(-90deg) translateZ(calc(var(--ds) / 2))}
+.f3{transform:rotateX(90deg) translateZ(calc(var(--ds) / 2))}
+.f4{transform:rotateX(-90deg) translateZ(calc(var(--ds) / 2))}
+.bdzm{position:absolute;top:10px;right:10px;z-index:6;width:40px;height:40px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(20,16,12,.65);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.bdzm .ic{width:18px;height:18px}
+.bdhere{position:absolute;left:10px;bottom:10px;z-index:6;max-width:55%;display:flex;align-items:center;gap:7px;padding:6px 11px 6px 8px;border-radius:12px;background:rgba(20,16,12,.7);color:#fff;font-size:13px;backdrop-filter:blur(6px);pointer-events:none}
+.bdhere i{width:10px;height:10px;flex:0 0 10px;border-radius:3px;background:var(--c)}
+.bdhere b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bdtabs{display:flex;gap:8px;justify-content:center;margin:10px 0 2px}
 .bdtabs .chip{min-height:36px!important;font-size:13px!important;padding:4px 12px!important}
 .bdtabs .chip.on{border-color:var(--acc)!important}
@@ -1492,6 +1530,7 @@ const av = (id, cls='') => {
 };
 const ICONS = {"beer":"<path d=\"M17 11h1a3 3 0 0 1 0 6h-1\"/><path d=\"M9 12v6\"/><path d=\"M13 12v6\"/><path d=\"M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z\"/><path d=\"M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","cross":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","question":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","thumbup":"<path d=\"M7 10v12\"/><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"/>","thumbdown":"<path d=\"M17 14V2\"/><path d=\"M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","trophy":"<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"/><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"/><path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"/><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"/>","star":"<path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/>","fire":"<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>","skull":"<circle cx=\"9\" cy=\"12\" r=\"1\"/><circle cx=\"15\" cy=\"12\" r=\"1\"/><path d=\"M8 20v2h8v-2\"/><path d=\"m12.5 17-.5-1-.5 1h1z\"/><path d=\"M16 20a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20\"/>","dice":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 8h.01\"/><path d=\"M8 8h.01\"/><path d=\"M8 16h.01\"/><path d=\"M16 16h.01\"/><path d=\"M12 12h.01\"/>","ace":"<path d=\"M5 9c-1.5 1.5-3 3.2-3 5.5A5.5 5.5 0 0 0 7.5 20c1.8 0 3-.5 4.5-2 1.5 1.5 2.7 2 4.5 2a5.5 5.5 0 0 0 5.5-5.5c0-2.3-1.5-4-3-5.5l-7-7-7 7Z\"/><path d=\"M12 18v4\"/>","cards":"<rect x=\"3\" y=\"7\" width=\"13\" height=\"15\" rx=\"2\"/><path d=\"M8 3h11a2 2 0 0 1 2 2v13\"/>","stopwatch":"<path d=\"M10 2h4\"/><path d=\"m12 14 3-3\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","gauge":"<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>","flag":"<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\"/><path d=\"M4 22v-7\"/>","crown":"<path d=\"M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.29l4.27-3.66a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.66a1 1 0 0 0 1.52-.29z\"/><path d=\"M5 21h14\"/>","lock":"<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","unlock":"<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 9.9-1\"/>","gear":"<path d=\"M4 6h10\"/><path d=\"M18 6h2\"/><path d=\"M4 12h4\"/><path d=\"M12 12h8\"/><path d=\"M4 18h12\"/><path d=\"M20 18h0\"/><circle cx=\"16\" cy=\"6\" r=\"2\"/><circle cx=\"10\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/>","sound":"<path d=\"M11 4.7a.7.7 0 0 0-1.2-.5L6.41 7.59A1.4 1.4 0 0 1 5.42 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.42a1.4 1.4 0 0 1 1 .41l3.38 3.39A.7.7 0 0 0 11 19.3z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.36 18.36a9 9 0 0 0 0-12.73\"/>","mute":"<path d=\"M11 4.7a.7.7 0 0 0-1.2-.5L6.41 7.59A1.4 1.4 0 0 1 5.42 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.42a1.4 1.4 0 0 1 1 .41l3.38 3.39A.7.7 0 0 0 11 19.3z\"/><path d=\"m22 9-6 6\"/><path d=\"m16 9 6 6\"/>","shuffle":"<path d=\"m18 14 4 4-4 4\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 18h1.97a4 4 0 0 0 3.3-1.7l5.45-8.6a4 4 0 0 1 3.3-1.7H22\"/><path d=\"M2 6h1.97a4 4 0 0 1 3.6 2.2\"/><path d=\"M22 18h-6.04a4 4 0 0 1-3.3-1.8l-.36-.45\"/>","home":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","exit":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/>","refresh":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","party":"<path d=\"M5.8 11.3 2 22l10.7-3.79\"/><path d=\"M4 3h.01\"/><path d=\"M22 8h.01\"/><path d=\"M15 2h.01\"/><path d=\"M22 20h.01\"/><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\"/><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\"/>","cheers":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>","shots":"<path d=\"M5.12 4.1A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .99 1.1L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-1.99-1.79z\"/><path d=\"M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0\"/>","car":"<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/><circle cx=\"7\" cy=\"17\" r=\"2\"/><path d=\"M9 17h6\"/><circle cx=\"17\" cy=\"17\" r=\"2\"/>","camera":"<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","heart":"<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/>","bus":"<path d=\"M8 6v6\"/><path d=\"M15 6v6\"/><path d=\"M2 12h19.6\"/><path d=\"M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/><path d=\"M9 18h5\"/><circle cx=\"16\" cy=\"18\" r=\"2\"/>","up":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","down":"<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>","zip":"<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>"};
 Object.assign(ICONS, {
+  scan:'<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
   coin:'<circle cx="12" cy="12" r="9"/><path d="M14.5 9.5c-.5-1-1.5-1.5-2.5-1.5-1.7 0-3 1-3 2.2s1.2 1.8 3 2.1c1.8.3 3 .9 3 2.2S13.7 16 12 16c-1.1 0-2.1-.5-2.6-1.5"/><path d="M12 6.5V8"/><path d="M12 16v1.5"/>',
   music:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
   bolt:'<path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/>',
@@ -1524,8 +1563,8 @@ const TYPES = {
   wheel: {l:'Slokkenrad', e:ic('dice')}
 };
 const MODES = {
-  vier:   {l:'Vier Kanten', d:'Een vierkant van kaarten. Fout is één slok per open kaart', e:ic('cards'), cat:'origineel', art:'cards', tone:'#16263a', tag:'Nieuw'},
   bord:   {l:'Slokkie Bordspel', d:'Gooi, koop cafés en clubs, win duels en verzamel 5 trofeeën', e:ic('dice'), cat:'origineel', art:'trophy', tone:'#1f2a1a', tag:'2 tot 6 spelers'},
+  vier:   {l:'Vier Kanten', d:'Een vierkant van kaarten. Fout is één slok per open kaart', e:ic('cards'), cat:'origineel', art:'cards', tone:'#16263a', tag:'Nieuw'},
   boer:   {l:'Boer en Boerinnen', d:'Psychologisch drankspel: wie dronk er stiekem? Ontmasker de geheime drinker', e:ic('ace'), cat:'origineel', art:'ace', tone:'#1d1913', tag:'Min. 4 spelers'},
   bus:    {l:'Bussen', d:'Het kaartspel: 4 vragen, de piramide en de bus', e:ic('cards'), cat:'klassiek', art:'cards', tone:'#173326', cover:1},
   br:     {l:'Bier Roulette', d:'Zes glazen en een dobbelsteen. Gooi je een vol glas, dan drink je het leeg', e:ic('dice'), cat:'origineel', art:'dice', tone:'#2e2410', tag:'Nieuw'},
@@ -3404,19 +3443,29 @@ function bdPawnXY(id){
   const off = n>1 ? [[-.22,-.2],[.22,-.2],[-.22,.2],[.22,.2],[0,-.3],[0,.3]][k % 6] : [0, 0];
   return [(col + .5 + off[0]) / 11 * 100, (row + .5 + off[1]) / 11 * 100];
 }
+const BD_ZOOM = 2.5; // zo ver zoomt de camera standaard in
 function bdCamCss(cam){
   if(!cam || !cam.s || cam.s<=1.01) return 'scale(1) translate(0%,0%)';
-  const [row, col] = bdXY(cam.at), cx = (col + .5) / 11 * 100, cy = (row + .5) / 11 * 100;
-  const lim = 50 - 50 / cam.s, cl = v => Math.max(-lim, Math.min(lim, v));
+  let cx = 50, cy = 50; if(cam.at!=null){ const [row, col] = bdXY(cam.at); cx = (col + .5) / 11 * 100; cy = (row + .5) / 11 * 100; }
+  // de pion staat altijd in het midden van beeld, ook in een hoek van het bord
+  const lim = 50, cl = v => Math.max(-lim, Math.min(lim, v));
   return `scale(${cam.s}) translate(${cl(50 - cx).toFixed(2)}%,${cl(50 - cy).toFixed(2)}%)`;
 }
 function bdCamFor(r){
+  if(ui.bdAll) return null;
   if(BDA.cam) return BDA.cam;
   if(!r) return null;
-  if(r.st==='roll' || r.st==='jail') return {s:1.7, at:bdP(r.who).pos};
-  if(['buy','up','proost','pickDuel','pickDeel','pickSabo','pickTarget','pickTele','deelWait'].includes(r.st) && r.at!=null) return {s:1.9, at:r.at};
-  return null;
+  // een kaart getrokken: even naar de stapels in het midden kijken
+  if(r.card && r.card.deck && r.st!=='roll') return {s:1.6, at:null};
+  if(r.at!=null && r.st!=='roll' && r.st!=='jail') return {s:BD_ZOOM + .3, at:r.at};
+  return {s:BD_ZOOM, at:bdP(r.who).pos};
 }
+// 3D-dobbelsteen: welke draaiing laat welk getal naar voren zien
+const DROT = {1:[0,0], 2:[0,-90], 3:[-90,0], 4:[90,0], 5:[0,90], 6:[0,180]};
+const cubeHtml = (n, rot) => { const [x, y] = rot || DROT[n] || DROT[1]; return `<div class="dw"><div class="dtilt"><div class="cube" style="transform:rotateX(${x}deg) rotateY(${y}deg)">${[1,6,2,5,3,4].map(f => `<div class="fc f${f}">${pips(f)}</div>`).join('')}</div></div></div>`; };
+// pion: een echt speelstuk
+const PAWN_SVG = `<svg class="pb" viewBox="0 0 40 56" aria-hidden="true"><ellipse class="pc" cx="20" cy="49" rx="15" ry="5.5"/><ellipse fill="url(#pgl)" cx="20" cy="49" rx="15" ry="5.5"/><path class="pc" d="M7 49c0-5 3-7 8-8l2.5-12c-3-1.5-4.5-3.5-3.5-6h12c1 2.5-.5 4.5-3.5 6L25 41c5 1 8 3 8 8z"/><path fill="url(#pgl)" d="M7 49c0-5 3-7 8-8l2.5-12c-3-1.5-4.5-3.5-3.5-6h12c1 2.5-.5 4.5-3.5 6L25 41c5 1 8 3 8 8z"/><ellipse class="pc" cx="20" cy="23.5" rx="9" ry="3"/><ellipse fill="url(#pgl)" cx="20" cy="23.5" rx="9" ry="3"/><circle class="pc" cx="20" cy="12.5" r="9.5"/><circle fill="url(#pgh)" cx="20" cy="12.5" r="9.5"/></svg>`;
+const PAWN_DEFS = '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="pgl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".4" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></linearGradient><radialGradient id="pgh" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".38"/></radialGradient></defs></svg>';
 function bdPending(r){ return (r.mvs||[]).some(m => !BDA.done.has(m.k)); }
 function viewBd(r){
   const B = S.bd; if(!B) return '';
@@ -3428,15 +3477,20 @@ function viewBd(r){
   // het bord
   const cells = BD_BOARD.map((t, i) => {
     const [row, col] = bdXY(i), pr = B.props[i], corner = i % 10===0;
-    const own = pr ? `<i class="bown" style="background:${bdColor(pr.o)}"></i>${pr.l ? `<b class="blv">${'★'.repeat(pr.l)}</b>` : ''}${pr.blk ? `<b class="bblk">${ic('lock')}</b>` : ''}` : '';
-    return `<button class="bc ${t} ${corner ? 'corner' : ''} ${!anim && r.at===i && r.st!=='roll' ? 'land' : ''}" style="grid-area:${row+1}/${col+1};--c:${bdSqColor(i)}" data-a="bdcell" data-v="${i}" aria-label="${esc(bdName(i))}">${ic(bdSqIcon(i))}<small>${esc(t==='prop' ? BD_PROPS[i].l : BD_T[t].l)}</small>${own}</button>`;
+    let inner;
+    if(t==='prop'){ const p0 = BD_PROPS[i];
+      inner = `<b class="bband">${esc(p0.l)}</b><span class="bpic">${ic(p0.i)}</span>` + (pr ? `<em class="bown2" style="--o:${bdColor(pr.o)}">${pr.l ? '★'.repeat(pr.l) : ini(nm(pr.o))}</em>` : `<em>${p0.p}</em>`) + (pr && pr.blk ? `<b class="bblk">${ic('lock')}</b>` : '');
+    } else inner = `<span class="bico">${ic(bdSqIcon(i))}</span><small>${esc(BD_T[t].l)}</small>`;
+    return `<button class="bc ${t} ${corner ? 'corner' : ''} ${!anim && r.at===i && r.st!=='roll' ? 'land' : ''}" style="grid-area:${row+1}/${col+1};--c:${bdSqColor(i)}" data-a="bdcell" data-v="${i}" aria-label="${esc(bdName(i))}">${inner}</button>`;
   }).join('');
   const rolling = BDA.dice;
-  const dice = r.dice ? `<div class="bdice ${rolling ? 'roll' : ''}">${dieHtml(rolling ? 1 + Math.floor(Math.random()*6) : r.dice[0])}${dieHtml(rolling ? 1 + Math.floor(Math.random()*6) : r.dice[1])}</div>` : `<div class="bdice idle">${dieHtml(5)}${dieHtml(2)}</div>`;
+  const dice = rolling ? `<div class="bd3 roll">${cubeHtml(0, BDA.drot[0])}${cubeHtml(0, BDA.drot[1])}</div>` : r.dice ? `<div class="bd3">${cubeHtml(r.dice[0])}${cubeHtml(r.dice[1])}</div>` : `<div class="bd3 idle">${cubeHtml(5)}${cubeHtml(2)}</div>`;
+  const hp = bdDispPos(r.who);
+  const hud = `<button class="bdzm" data-a="bdzoom" aria-label="${ui.bdAll ? 'Inzoomen' : 'Heel bord bekijken'}">${ic(ui.bdAll ? 'target' : 'scan')}</button><div class="bdhere" style="--c:${bdSqColor(hp)}"><i></i><b>${esc(bdName(hp))}</b></div>`;
   const decks = BD_DECKS.map(([k, l]) => `<div class="bdk ${r.card && r.card.deck===k && !anim ? 'hot' : ''}" style="--c:${k==='drank' ? BD_T.drank.c : BD_T[k].c}"><span>${ic(BD_T[k].i)}</span><small>${l}</small></div>`).join('');
   const mods = [B.happy ? 'Happy hour: dubbele huur' : '', B.dry ? 'Drooglegging: geen huur' : ''].filter(Boolean).join(' · ');
-  const pawns = B.order.map(id => { const [x, y] = bdPawnXY(id), pl = P(id); return pl ? `<span class="pawn ${id===r.who ? 'act' : ''}" data-pw="${id}" style="left:${x}%;top:${y}%;--c:${pl.color}">${ini(pl.name)}</span>` : ''; }).join('');
-  h += `<div class="bview"><div class="bboard" style="transform:${BDA.css || 'none'}">${cells}<div class="bmid"><div class="bdks">${decks}</div>${dice}<p class="bdround">Ronde ${B.round}/${B.max}${mods ? `<br><b>${mods}</b>` : ''}</p></div><div class="pawns">${pawns}</div></div></div>`;
+  const pawns = B.order.map(id => { const [x, y] = bdPawnXY(id), pl = P(id); return pl ? `<span class="pawn ${id===r.who ? 'act' : ''}" data-pw="${id}" style="left:${x}%;top:${y}%;z-index:${10 + Math.round(y)};--c:${pl.color}"><i class="psh"></i>${PAWN_SVG}${id===r.who ? '<b class="pmark"></b>' : ''}</span>` : ''; }).join('');
+  h += `<div class="bview">${PAWN_DEFS}<div class="bboard" style="transform:${BDA.css || 'none'}">${cells}<div class="bmid"><b class="blogo">Slokkie</b><div class="bdks">${decks}</div><p class="bdround">Ronde ${B.round}/${B.max}${mods ? `<br><b>${mods}</b>` : ''}</p></div><div class="pawns">${pawns}</div></div>${dice}${hud}</div>`;
   h += `<div class="bdtabs"><button class="chip ${ui.bdTab==='props' ? 'on' : ''}" data-a="bdtab" data-v="props">${ic('home')} Eigendommen</button><button class="chip ${ui.bdTab==='log' ? 'on' : ''}" data-a="bdtab" data-v="log">${ic('info')} Verloop</button></div>`;
   if(ui.bdSel!=null) h += bdCellInfo(ui.bdSel);
   if(ui.bdTab==='props') h += bdPropsList();
@@ -3553,34 +3607,43 @@ function bdAnimate(r, m){
   BDA.run = m.k;
   const q = sel => document.querySelector('#app '+sel);
   const pawn = id => q(`.pawn[data-pw="${id}"]`);
-  const place = id => { const el = pawn(id); if(el){ const [x, y] = bdPawnXY(id); el.style.left = x+'%'; el.style.top = y+'%'; } S.bd.order.forEach(o => { if(o!==id){ const e = pawn(o); if(e){ const [x2, y2] = bdPawnXY(o); e.style.left = x2+'%'; e.style.top = y2+'%'; } } }); };
-  const cam = c => { BDA.cam = c; const b = q('.bboard'); if(b) bdSetCam(b, c); };
+  const put = (e, o) => { const [x, y] = bdPawnXY(o); e.style.left = x+'%'; e.style.top = y+'%'; e.style.zIndex = 10 + Math.round(y); };
+  const place = id => { const el = pawn(id); if(el){ put(el, id); el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); }
+    S.bd.order.forEach(o => { if(o!==id){ const e = pawn(o); if(e) put(e, o); } });
+    if(id===r.who){ const hb = q('.bdhere'), p = BDA.pos[id]; if(hb && p!=null){ hb.style.setProperty('--c', bdSqColor(p)); hb.querySelector('b').textContent = bdName(p); } } };
+  const cam = c => { if(ui.bdAll) c = null; BDA.cam = c; const b = q('.bboard'); if(b) bdSetCam(b, c); };
+  const walk = on => { const b = q('.bboard'); if(b) b.classList.toggle('walk', on); };
   const finish = () => { BDA.done.add(m.k); BDA.run = null; BDA.cam = null; BDA.dice = false; BDA.pos = {}; render(); const app = document.querySelector('#app'); if(app) bdFx(app); if(!BDA.run) bdScroll(); };
   if(calm()){ finish(); return; }
   let t = 0; const at = (ms, f) => setTimeout(f, ms);
   if(m.jumps){
     m.jumps.forEach(j => { BDA.pos[j.who] = j.from; });
     render();
-    cam({s:1, at:0});
-    at(120, () => { m.jumps.forEach(j => { BDA.pos[j.who] = j.to; }); m.jumps.forEach(j => place(j.who)); sfx('flip'); });
-    if(m.jumps.length===1) at(500, () => cam({s:2, at:m.jumps[0].to}));
-    at(1100, finish);
+    cam({s:1.2, at:null});
+    at(450, () => { m.jumps.forEach(j => { BDA.pos[j.who] = j.to; }); m.jumps.forEach(j => place(j.who)); sfx('flip'); });
+    if(m.jumps.length===1) at(1000, () => cam({s:BD_ZOOM + .3, at:m.jumps[0].to}));
+    at(1700, finish);
     return;
   }
   const path = m.path, who = m.who;
   BDA.pos[who] = path[0];
   if(r.dk===m.k){
-    BDA.dice = true; render(); cam({s:1, at:path[0]}); sfx('dice');
-    const iv = setInterval(() => { document.querySelectorAll('#app .bdice .die').forEach(d => { d.innerHTML = pips(1 + Math.floor(Math.random()*6)); }); }, 90);
-    t = 950; at(t, () => { clearInterval(iv); BDA.dice = false; const ds = document.querySelectorAll('#app .bdice .die'); if(ds[0]) ds[0].innerHTML = pips(r.dice[0]); if(ds[1]) ds[1].innerHTML = pips(r.dice[1]); const bd = q('.bdice'); if(bd){ bd.classList.remove('roll'); bd.classList.add('land'); } });
-    t += 350;
-  } else { render(); cam({s:1.7, at:path[0]}); t = 300; }
+    // twee 3D-dobbelstenen worden over het bord gegooid en tollen uit op de echte worp
+    BDA.drot = [0, 1].map(() => [45 + 90*Math.floor(Math.random()*4), 30 + 90*Math.floor(Math.random()*4)]);
+    BDA.dice = true; render(); cam({s:BD_ZOOM, at:path[0]}); sfx('dice');
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.querySelectorAll('#app .bd3 .cube').forEach((c, j) => { const [x, y] = DROT[r.dice[j]] || DROT[1]; c.classList.add('spin'); c.style.transform = `rotateX(${x + 720 + 360*j}deg) rotateY(${y + 1080 - 360*j}deg)`; });
+    }));
+    t = 1300; at(t, () => { BDA.dice = false; const b = q('.bd3'); if(b) b.classList.remove('roll'); sfx('tap'); });
+    t += 500;
+  } else { render(); cam({s:BD_ZOOM, at:path[0]}); t = 300; }
+  at(t, () => walk(true));
   for(let i=1;i<path.length;i++){
-    t += 230;
-    at(t, () => { BDA.pos[who] = path[i]; place(who); cam({s:1.7, at:path[i]}); sfx('tap'); });
+    t += 260;
+    at(t, () => { BDA.pos[who] = path[i]; place(who); cam({s:BD_ZOOM, at:path[i]}); sfx('tap'); });
   }
-  t += 300; at(t, () => { cam({s:2.2, at:path[path.length-1]}); sfx('flip'); });
-  t += 650; at(t, finish);
+  t += 320; at(t, () => { walk(false); cam({s:BD_ZOOM + .6, at:path[path.length-1]}); sfx('flip'); });
+  t += 800; at(t, finish);
 }
 
 /* ---------- Vier Kanten ---------- */
@@ -3600,6 +3663,12 @@ function vkSquare(){
   V.sq++; V.deck = newDeck(1);
   V.cards = []; while(V.cards.length<16){ const c = V.deck.pop(); if(!V.cards.includes(c)) V.cards.push(c); }
   V.open = V.cards.map((c, i) => VK_CORNERS.includes(i));
+  V.lay = V.cards.map(() => 0);
+}
+// fout geraden: op elke open kaart komt een nieuwe kaart uit de pot
+function vkRelay(){
+  const V = S.vk;
+  V.open.forEach((o, i) => { if(!o) return; if(!V.deck.length) V.deck = newDeck(1); V.cards[i] = V.deck.pop(); V.lay[i] = (V.lay[i]||0) + 1; });
 }
 function vkNextPlayer(){
   const list = S.players; if(!list.length) return myId;
@@ -3613,6 +3682,7 @@ function vkTurn(){
   S.n++;
   const k = (S.n - 1) % 12;
   if(k===0) vkSquare();
+  else if(S.r && S.r.type==='vk' && S.r.ok===false) vkRelay();
   // je blijft aan de beurt tot je twee kaarten achter elkaar goed hebt, dan gaat de pot naar de volgende
   const V = S.vk, cp = V.cur && P(V.cur);
   if(!(cp && cp.on && V.streak < 2)){ V.cur = vkNextPlayer(); V.streak = 0; }
@@ -3653,7 +3723,8 @@ function viewVk(r){
     const open = V.open[i], tgt = i===r.pos, ref = r.ref.includes(i);
     const cls = (tgt && r.st==='shown' ? (r.ok ? 'vok' : 'vko') : '') + (ref && r.st==='guess' ? ' hl' : '');
     const corner = VK_CORNERS.includes(i);
-    const dl = open ? (corner ? `pot:vc${S.gid}${V.sq}-${i}` : `self:vf${S.gid}${V.sq}-${i}`) : `pot:vd${S.gid}${V.sq}-${i}`;
+    const lay = (V.lay && V.lay[i]) || 0;
+    const dl = open ? (lay ? `pot:vn${S.gid}${V.sq}-${i}-${lay}` : corner ? `pot:vc${S.gid}${V.sq}-${i}` : `self:vf${S.gid}${V.sq}-${i}`) : `pot:vd${S.gid}${V.sq}-${i}`;
     const card = cardHtml(open ? V.cards[i] : null, cls, '', dl);
     return `<div class="vcell ${tgt && r.st==='guess' ? 'tgt' : ''}" style="grid-area:${row+1}/${col+1}">${card}</div>`;
   }).join('');
@@ -3673,7 +3744,7 @@ function viewVk(r){
     } else h += waitBox(`${esc(nm(r.who))} is aan de beurt`, vkQuestion(r));
   } else if(!r.ok){
     const f = r.fail;
-    h += `<div class="me red"><div class="row"><div class="big">${f.n}</div><div><b>${isMe ? sl(f.n)+' drinken' : esc(nm(r.who))+' drinkt'}</b><small>${f.capped ? DRV+' Rustig aan: maximum bereikt. ' : ''}Er liggen ${f.open} kaarten open, dus ${f.open} ${sl(f.open)}. ${passTxt}.</small></div></div></div>`;
+    h += `<div class="me red"><div class="row"><div class="big">${f.n}</div><div><b>${isMe ? sl(f.n)+' drinken' : esc(nm(r.who))+' drinkt'}</b><small>${f.capped ? DRV+' Rustig aan: maximum bereikt. ' : ''}Er liggen ${f.open} kaarten open, dus ${f.open} ${sl(f.open)}. Daarna komen er nieuwe kaarten op de open kaarten. ${passTxt}.</small></div></div></div>`;
   } else {
     h += `<div class="me green"><div class="row"><div class="big">${ic('check')}</div><div><b>${isMe ? 'Goed geraden' : esc(nm(r.who))+' raadt goed'}</b><small>${r.v==='hoger' || r.v==='lager' ? (r.v==='hoger' ? 'Hoger' : 'Lager') : (r.v==='binnen' ? 'Binnen' : 'Buiten')}: ${cardName(V.cards[r.pos])}. ${passTxt}.</small></div></div></div>`;
   }
@@ -4848,7 +4919,7 @@ const RULES = {
     doel: 'Draai de kaarten van het vierkant goed om en voorkom dat je een fout maakt. Hoe meer kaarten er open liggen, hoe groter de straf.',
     nodig: ['2 of meer spelers, ieder met een eigen telefoon', 'Eén kaartspel: de app legt de kaarten'],
     hoe: ['De app legt 16 kaarten in een vierkant. Op iedere hoek ligt één open kaart, langs iedere zijde liggen drie dichte kaarten.', 'Om de beurt draai je kaarten om, zijde voor zijde met de klok mee.', 'Je blijft aan de beurt tot je twee kaarten achter elkaar goed hebt. Dan geef je de pot door aan de volgende speler.', 'Een kaart naast een hoek: raad hoger of lager dan die hoek. Gelijk is fout.', 'De middelste kaart van een zijde draai je altijd als laatste om. Raad of hij binnen of buiten de twee kaarten ernaast valt. Gelijk aan een van de twee is fout.', 'De host kan namens een speler kiezen.'],
-    verlies: ['Fout geraden: je neemt één slok voor iedere kaart die op dat moment open ligt. De kaart die je net omdraaide telt mee.', 'Na een fout begint je telling opnieuw en ga je zelf verder.', 'Let op: hoe meer kaarten er open liggen, hoe groter de straf bij een fout.'],
+    verlies: ['Fout geraden: je neemt één slok voor iedere kaart die op dat moment open ligt. De kaart die je net omdraaide telt mee.', 'Na een fout komen er nieuwe kaarten uit de pot op alle open kaarten. Je telling begint opnieuw en je gaat zelf verder.', 'Let op: hoe meer kaarten er open liggen, hoe groter de straf bij een fout.'],
     kort: ['Speel met een vierkant van kaarten', 'Twee achter elkaar goed: pot naar de volgende', 'Naast een hoek: hoger of lager. In het midden: binnen of buiten', 'Fout: één slok per open kaart']
   },
   rad: {
@@ -5345,6 +5416,7 @@ const A = {
   },
   skipGives(){ if(isHost() && S.res){ S.res.gives.forEach(g => g.left = 0); push(); } },
   flip(){ if(isHost()) busFlip(); },
+  bdzoom(){ ui.bdAll = !ui.bdAll; render(); },
   bdtab(d){ ui.bdTab = ui.bdTab===d.v ? null : d.v; render(); },
   bdcell(d){ ui.bdSel = d.v==='x' || ui.bdSel===+d.v ? null : +d.v; render(); },
   brNext(){ if(isHost() && S.r && S.r.type==='br' && S.r.st==='shown') brTurn(); },
