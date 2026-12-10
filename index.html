@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#141311">
 <link rel="icon" type="image/png" href="icon-512.png?v=2">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
-<meta name="description" content="Slokkie: het drankspel dat iedereen op de eigen telefoon speelt.">
+<meta name="description" content="Slokkie: voor de niet nuchtere avonden. Het drankspel dat iedereen op de eigen telefoon speelt.">
 <title>Slokkie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -959,6 +959,21 @@ h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!importan
 .npc.big.ev .npcb p{font-size:14px;font-weight:600}
 .npc.big.ev .npcb p::before,.npc.big.ev .npcb p::after{content:none}
 .npc.big .npcb p.bad{color:#a3241c}.npc.big .npcb p.good{color:#1f7a3e}
+.slk{margin:0 0 12px;padding:12px 12px 10px;border-radius:16px;background:linear-gradient(160deg,#2a2016,#1c1712);border:1px solid rgba(242,194,48,.28)}
+.slkh{display:flex;gap:10px;align-items:center}
+.slkh>i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:12px;background:#f2c230;color:#2a1d05}
+.slkh>i .ic{width:20px;height:20px}
+.slkh small{display:block;font-size:11px;font-weight:700;color:#f2c230}
+.slkh b{display:block;font-size:16px;line-height:1.2}
+.slk>p{margin:8px 0 2px;font-size:14px;line-height:1.35}
+.slkl{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.slke{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.05)}
+.slke>span{flex:1;min-width:0}.slke b{display:block;font-size:14px}
+.slke small{display:block;font-size:12px;font-weight:700;color:#f2c230}
+.slke.af small{color:#9a948a;text-decoration:line-through}
+.slkb{flex:none;padding:7px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:transparent;color:inherit;font:700 12px/1 "Figtree",system-ui,sans-serif}
+.slkb:disabled{opacity:.4}
+.slkf{display:block;margin-top:8px;font-size:11px;color:#9a948a}
 .skids{position:absolute;inset:3px;pointer-events:none;z-index:1}
 .skid{position:absolute;width:10%;height:3.2%;transform:translate(-50%,-50%) rotate(var(--a));background:linear-gradient(transparent 0 8%,rgba(20,14,10,.7) 8% 30%,transparent 30% 70%,rgba(20,14,10,.7) 70% 92%,transparent 92%);border-radius:40%;filter:blur(.4px);animation:skidfade 30s linear forwards}
 @keyframes skidfade{0%{opacity:.9}70%{opacity:.6}100%{opacity:0}}
@@ -1879,7 +1894,7 @@ const SFX = {
   win(){ [523,659,784,1047,880,1047,1319].forEach((f,i) => tone(f, i*.1, .24, 'triangle', .13)); }
 };
 // voorleesstem: elk personage klinkt anders (toonhoogte, tempo en waar mogelijk een andere Nederlandse stem)
-const VOICE = {bar:{p:.7, r:.92, v:0}, dj:{p:1.25, r:1.15, v:2}, club:{p:.55, r:.85, v:1}, bier:{p:1.15, r:1.08, v:0}, cocktail:{p:1.45, r:1.02, v:1}, omroep:{p:1, r:1.12, v:2}, politie:{p:.8, r:1.05, v:1}};
+const VOICE = {bar:{p:.7, r:.92, v:0}, dj:{p:1.25, r:1.15, v:2}, club:{p:.55, r:.85, v:1}, bier:{p:1.15, r:1.08, v:0}, cocktail:{p:1.45, r:1.02, v:1}, omroep:{p:1, r:1.12, v:2}, politie:{p:.8, r:1.05, v:1}, portier:{p:.5, r:.88, v:1}};
 let VOICES = [];
 function loadVoices(){ try{ const all = speechSynthesis.getVoices(); VOICES = all.filter(v => /^nl/i.test(v.lang)); if(!VOICES.length) VOICES = all.filter(v => /^(en|de)/i.test(v.lang)).slice(0, 1); }catch(e){} }
 try{ loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }catch(e){}
@@ -3219,7 +3234,7 @@ const BD_DQ = {
     ['Wat drink je het beste tussen alcoholische drankjes door?','Water','Koffie','Energiedrank','Nog een biertje']]
 };
 const bdAllStock = () => Object.fromEntries(Object.keys(BD_DR).map(k => [k, BD_DR[k].items.map(it => it[0])]));
-const bdCfg = () => { const c = (S.set && S.set.bd) || {}; return {rounds:[15,25,40].includes(c.rounds) ? c.rounds : 25, stock:c.stock || bdAllStock()}; };
+const bdCfg = () => { const c = (S.set && S.set.bd) || {}; return {rounds:[15,25,40].includes(c.rounds) ? c.rounds : 25, stock:c.stock || bdAllStock(), slok:BD_SLOKSET[c.slok] ? c.slok : 'normaal', freq:c.freq==='soms' ? 'soms' : 'vaak'}; };
 // beschikbare categorieën met hun gekozen producten
 const bdStock = () => { const st = bdCfg().stock; return Object.keys(BD_DR).map(k => ({k, items:BD_DR[k].items.filter(it => (st[k]||[]).includes(it[0]))})).filter(x => x.items.length); };
 const bdItems = () => bdStock().flatMap(x => x.items.map(it => ({cat:x.k, n:it[0], abv:it[1], d:it[2]})));
@@ -3269,29 +3284,69 @@ const BD_HAND = {schild:{l:'Schild', i:'shield'}, vrij:{l:'Vrijkaart', i:'unlock
 
 // ---------- kroegen: elke horecaplek heeft een eigen gastheer met opdrachten ----------
 const BD_LOC = {bruin:'bar', cafe:'bar', biergarten:'bier', speciaal:'bier', cocktail:'cocktail', club:'club', vip:'club'};
+// wie je tegenkomt per soort kroeg: de portier en de DJ duiken ook buiten de club op
+const BD_LOCN = {bar:['bar', 'bar', 'bar', 'dj', 'portier'], bier:['bier', 'bier', 'bier', 'dj'], club:['portier', 'portier', 'dj', 'club', 'club'], cocktail:['cocktail', 'cocktail', 'cocktail', 'dj']};
+// moods: t is de tekst ({d} wordt een drank uit de voorraad), n munten, rep reputatie, card een handkaart,
+// slok slokken voor jou, all slokken voor iedereen, djx een speciale ronde, vipduo een VIP-pas voor jou en een maatje
 const BD_NPC = {
   bar:{n:'De barman', i:'beer', c:'#9a6a3f', fig:'barman',
-    hi:['Nou, laat maar eens zien wat je kunt!', 'Wat mag het zijn? En kom niet aan met kraanwater.', 'Jij weer? Goed, ik heb een uitdaging voor je.', 'Hier weet de barman alles. Bewijs jij het tegendeel?'],
-    opts:[['quiz', 'Win een drankquiz', '40 munten'], ['raad', 'Raad mijn bestelling', '40 munten'], ['indruk', 'Maak indruk op de barman', 'Barmankaart']],
+    hi:['Nou, laat maar eens zien wat je kunt!', 'Wat mag het zijn? En kom niet aan met kraanwater.', 'Jij weer? Goed, ik heb een uitdaging voor je.', 'Hier weet de barman alles. Bewijs jij het tegendeel?',
+      'Ik tap al dertig jaar. Mij maak je niks wijs.', 'Rustig aan aan mijn bar. Eerst iets laten zien.', 'Er staat nog een rekening open, maar daar hebben we het straks over.', 'De vaste klanten kijken mee. Stel ze niet teleur.'],
+    opts:[['quiz', 'Win een drankquiz', 'Goed: 40 munten. Fout: 2 slokken'], ['raad', 'Raad mijn bestelling', 'Goed: 40 munten. Fout: 2 slokken'], ['indruk', 'Maak indruk op de barman', 'Barmankaart'],
+      ['proost', 'Proost met de barman', '2 slokken en 30 munten'], ['uitdaag', 'Daag iemand uit', 'Quizduel: verliezer 3 slokken'], ['grap', 'Grappige kroegvraag', 'Goed: 30 munten. Fout: 2 slokken'], ['betaal', 'Betaal en loop door', '25 munten, verder niets']],
     moods:[{t:'Jij hebt vorige keer je rekening niet betaald. Dat wordt een boete van 20 munten.', n:-20},
       {t:'Jij bent mijn favoriete klant. Hier, een barmankaart: je volgende huur is half.', card:'barman'},
-      {t:'Je hebt een uitdaging van mij gewonnen, weet je nog? Hier zijn 30 munten bonus.', n:30}]},
+      {t:'Je hebt een uitdaging van mij gewonnen, weet je nog? Hier zijn 30 munten bonus.', n:30},
+      {t:'Eerst afrekenen, vriend. Dat is 3 slokken van het huis, of je koopt ze af.', slok:3},
+      {t:'Ik zet de muziek harder: speciale ronde! Een ronde lang komt er op elke slokopdracht 1 slok bij.', djx:1},
+      {t:'Rondje van de barman: iedereen 1 slok {d}.', all:1},
+      {t:'Jij kijkt alsof je dorst hebt. 2 slokken {d}, en hier 20 munten fooi terug.', slok:2, n:20}],
+    win:['Kijk, dat noem ik nou een vakman.', 'Niet slecht. Die zag ik niet aankomen.', 'Respect. Jij mag hier vaker komen.'],
+    lose:['Dat dacht ik al. Drink er maar eentje op.', 'Haha, nee. Maar je glas is nog niet leeg.', 'Volgende keer beter. Proost op de poging.']},
   club:{n:'De bartender', i:'crown', c:'#6c4bd8', fig:'bartender',
-    hi:['Welkom in de club! Wat drink je, en wat kun je?', 'Rustig aan. Eerst laten zien dat je hier thuishoort.', 'De DJ is los vanavond. Jij ook?', 'Achter mij zit de VIP-area. Verdien je plekje maar.'],
-    opts:[['dans', 'Win een dansbattle', '60 munten'], ['nummer', 'Raad de artiest', '40 munten'], ['cocktail', 'Cocktailquiz', '40 munten'], ['vip', 'Verdien VIP-status', 'VIP-pas']],
+    hi:['Welkom in de club! Wat drink je, en wat kun je?', 'Rustig aan. Eerst laten zien dat je hier thuishoort.', 'De DJ is los vanavond. Jij ook?', 'Achter mij zit de VIP-area. Verdien je plekje maar.', 'Hier aan de bar gelden mijn regels. Klaar?'],
+    opts:[['dans', 'Win een dansbattle', '60 munten, verliezer 2 slokken'], ['nummer', 'Raad de artiest', 'Goed: 40 munten. Fout: 2 slokken'], ['cocktail', 'Cocktailquiz', 'Goed: 40 munten. Fout: 2 slokken'], ['vip', 'Verdien VIP-status', 'VIP-pas'], ['drankje', 'Drankje van de bar', '3 slokken en 40 munten']],
     moods:[{t:'Vandaag niet. Ik schenk jou niks, er gebeurt verder niets.'},
       {t:'Jij staat op de lijst! Je krijgt een VIP-pas: je volgende huur is gratis.', card:'vip'},
-      {t:'Clubbonus: de DJ roept je naam om. Je krijgt 30 munten.', n:30}]},
+      {t:'Clubbonus: de DJ roept je naam om. Je krijgt 30 munten.', n:30},
+      {t:'Laatste ronde aan de bar: iedereen 2 slokken {d}.', all:2}],
+    win:['Jij hoort hier thuis.', 'Zo, dat had ik niet verwacht.', 'Goed bezig. De DJ zag het ook.'],
+    lose:['Dat was niks. Drink maar.', 'Niet jouw avond. Proost.', 'Oei. Volgende keer beter.']},
   bier:{n:'De biertapper', i:'beer', c:'#e0892c', fig:'barman',
-    hi:['Prost! Wat weet jij eigenlijk van bier?', 'Een grote pul of eerst een vraag? Allebei goed.', 'Proef de sfeer maar. Ik heb een uitdaging.'],
-    opts:[['bquiz', 'Bierquiz', '40 munten'], ['bherk', 'Bierherkenning', '40 munten'], ['bestel', 'Besteluitdaging', 'Bierkaart']],
+    hi:['Prost! Wat weet jij eigenlijk van bier?', 'Een grote pul of eerst een vraag? Allebei goed.', 'Proef de sfeer maar. Ik heb een uitdaging.', 'Hier drinken we bier zoals het hoort. Kun jij dat ook?', 'De bierkenner aan de bar wil je testen.'],
+    opts:[['bquiz', 'Bierquiz', 'Goed: 40 munten. Fout: 2 slokken'], ['bherk', 'Bierherkenning', 'Goed: 40 munten. Fout: 2 slokken'], ['bestel', 'Besteluitdaging', 'Bierkaart'],
+      ['proef', 'Bierproeverij', 'Goed: 50 munten en 2 uitdelen. Fout: 3 slokken'], ['kenner', 'De bierkenner', 'Strikvraag: 60 munten of 4 slokken'], ['aanbod', 'Speciale aanbieding', 'Jij en een maatje 2 slokken, 40 munten']],
     moods:[{t:'Speciale bierkaart van het huis: 40 munten en 1 reputatie.', n:40, rep:1},
-      {t:'Je stoot een volle pul om. 15 munten voor de schade.', n:-15}]},
+      {t:'Je stoot een volle pul om. 15 munten voor de schade.', n:-15},
+      {t:'Onverwachte rekening! 4 slokken, of je koopt ze af.', slok:4},
+      {t:'Happy hour aan de tap: iedereen 1 slok {d}.', all:1},
+      {t:'Twee halen, één betalen: 2 slokken {d} en 30 munten.', slok:2, n:30}],
+    win:['Prost! Jij weet waar je het over hebt.', 'Een echte kenner. Dat zie je niet vaak.', 'Goed geproefd.'],
+    lose:['Nee nee, dat is iets heel anders.', 'Daar zou een echte kenner om lachen.', 'Proef nog maar eens.']},
   cocktail:{n:'De mixoloog', i:'shots', c:'#d6407a', fig:'bartender',
     hi:['Shaken of stirred? Eerst een vraag.', 'Mijn cocktails zijn kunst. Herken jij ze?', 'Achter deze bar gebeurt magie. Doe je mee?'],
-    opts:[['cherk', 'Cocktailherkenning', '40 munten'], ['ingr', 'Ingrediëntenquiz', '40 munten'], ['mix', 'Mix-uitdaging', 'Cocktailkaart']],
+    opts:[['cherk', 'Cocktailherkenning', 'Goed: 40 munten. Fout: 2 slokken'], ['ingr', 'Ingrediëntenquiz', 'Goed: 40 munten. Fout: 2 slokken'], ['mix', 'Mix-uitdaging', 'Cocktailkaart'], ['proefglas', 'Proefglaasje', '2 slokken en 30 munten']],
     moods:[{t:'Speciale cocktailkaart: 40 munten en 1 reputatie.', n:40, rep:1},
-      {t:'Je gooit een glas om bij het proosten. 15 munten voor de schade.', n:-15}]}
+      {t:'Je gooit een glas om bij het proosten. 15 munten voor de schade.', n:-15},
+      {t:'Nieuwe cocktail van het huis, iedereen proeft mee: 1 slok voor de hele tafel.', all:1}],
+    win:['Prachtig. Jij hebt smaak.', 'Bravo, dat was een lastige.', 'Dat is kunst.'],
+    lose:['Nee, schat. Proef nog eens.', 'Dat zit er niet in. Drink maar.', 'Bijna. Maar bijna is niet goed.']},
+  portier:{n:'De portier', i:'shield', c:'#3b3f58',
+    hi:['Jou ken ik niet. Eerst laten zien wat je kunt.', 'Ho ho, niet zo snel. Wat kom je doen?', 'Vol is vol. Tenzij je me overtuigt.', 'Je schoenen zijn niet goed. Maar misschien kun je iets anders.', 'Naam? Die staat hier niet. Nog niet.'],
+    opts:[['deur', 'Overtuig de portier', 'Lukt het: 40 munten. Anders 2 slokken en 20 munten'], ['lijst', 'Naam op de lijst', 'Vraag goed: 30 munten. Fout: 2 slokken'], ['vipdeur', 'Via de VIP-ingang', '40 munten voor een VIP-pas']],
+    moods:[{t:'Jij komt er vanavond niet in. 2 slokken op de stoep, en dan door.', slok:2},
+      {t:'Jij mag door naar de VIP, en je mag iemand meenemen.', vipduo:1},
+      {t:'Ik herken je! Gratis binnen, en hier 30 munten voor de bar.', n:30}],
+    win:['Oké. Kom maar binnen.', 'Netjes. Jij mag door.', 'Goed dan. Maar ik hou je in de gaten.'],
+    lose:['Volgende.', 'Niet vanavond, vriend.', 'Dat overtuigt me niet.']},
+  dj:{n:'De DJ', i:'music', c:'#d6407a',
+    hi:['Is dit een feestje of een begrafenis? Ik heb een opdracht.', 'Volgende plaat is voor jou. Ben je er klaar voor?', 'Handen in de lucht! En jij, kom eens hier.', 'Ik zag je dansen. Dat kan beter.'],
+    opts:[['stil', 'De muziek valt stil', 'Wie het laatst bevriest, drinkt 3'], ['zing', 'Zing het refrein', 'Goed: 3 slokken uitdelen. Fout: 3 slokken'], ['special', 'Speciale ronde', 'Een ronde lang +1 slok op elke opdracht'], ['dans', 'Win een dansbattle', '60 munten, verliezer 2 slokken']],
+    moods:[{t:'Feestnummer! Iedereen 2 slokken en handen in de lucht.', all:2},
+      {t:'Ik roep je naam om in de microfoon. Hier, 30 munten.', n:30},
+      {t:'Spontane proefronde van de DJ: iedereen 1 slok {d}, en jij krijgt 30 munten.', all:1, n:30}],
+    win:['Dat is de vibe!', 'Jij snapt het feest.', 'Yes! Dit is waarom ik draai.'],
+    lose:['Ik zet hem maar even zachter.', 'Oei, dat ging mis.', 'Niet in de maat, maat.']}
 };
 const BD_ORDER = [
   ['Iets donkers uit de tap, zoet en moutig, vooral in de herfst.', 'Bokbier'],
@@ -3324,6 +3379,63 @@ const BD_BLAAS = ['Sta 15 seconden op één been met je ogen dicht.', 'Loop 8 st
   'Zeg drie keer snel achter elkaar: de koetsier poetst de postkoets.', 'Raak met je ogen dicht met je wijsvinger je neus aan, eerst links en dan rechts.',
   'Tel hardop terug van 30 naar 0 in stappen van 3.', 'Zeg het alfabet achterstevoren op, van Z tot en met P.',
   'Sta 20 tellen op je tenen zonder te wiebelen.', 'Leg een munt op je hoofd en loop een rondje om de tafel zonder dat hij valt.'];
+const BD_DEUR = ['Doe je beste catwalk naar de deur en terug.', 'Zeg in één adem je naam, je lievelingsdrankje en waarom je hier hoort.', 'Laat 10 seconden je beste danspas zien.',
+  'Overtuig de portier in drie zinnen dat je de DJ kent.', 'Praat 15 seconden met een zelfverzonnen accent.', 'Doe een bekende artiest na, de rest moet raden wie.', 'Maak een buiging en zeg een gedicht van vier regels over bier.'];
+const BD_STEM = ['Wie wordt vanavond als eerste aangeschoten?', 'Wie heeft de slechtste danspasjes?', 'Wie stuurt vanavond nog een bericht waar diegene morgen spijt van heeft?',
+  'Wie bestelt altijd als laatste een rondje?', 'Wie kletst de barman het makkelijkst om?', 'Wie valt als eerste in slaap op de bank?', 'Wie zingt het hardst mee met foute muziek?',
+  'Wie is de grootste stamgast van de groep?', 'Wie verliest vanavond iets: jas, telefoon of sleutels?', 'Wie is vanavond het luidst?'];
+const BD_CATS = ['biermerken', 'cocktails', 'liedjes van André Hazes', 'dranken die met een B beginnen', 'landen die bekend zijn om hun bier', 'drankspellen', 'foute feestnummers', 'kroegen die jullie kennen', 'soorten borrelhapjes', 'woorden die rijmen op bier'];
+// slokmomenten: c = waar (soort kroeg, soort vakje, rent of any), w = wie drinkt, t = tekst. {me} jij, {t} de ander, {ns} het aantal slokken, {d} een drank uit de voorraad
+const BD_SL = [
+  {c:['any'], w:'me', t:'Proost op de avond. {me} neemt {ns}.'},
+  {c:['any'], w:'me', t:'Iemand zegt dat je veter los zit. Je keek. {ns} voor {me}.'},
+  {c:['any'], w:'me', t:'{me} lacht het hardst om de eigen grap: {ns}.'},
+  {c:['any'], w:'pick', t:'{me} wijst iemand aan die {ns} neemt.'},
+  {c:['any'], w:'pick', t:'Wie keek als laatste op de telefoon? {me} beslist en wijst aan: {ns}.'},
+  {c:['any'], w:'all', t:'Iedereen heft het glas: {ns} voor de hele tafel.'},
+  {c:['any'], w:'all', t:'Proosten met z\'n allen: glazen omhoog, {ns}.'},
+  {c:['any'], w:'others', t:'{me} mag even rusten. De rest neemt {ns}.'},
+  {c:['any'], w:'left', t:'Je buur aan de ene kant heeft dorst: {t} neemt {ns}.'},
+  {c:['any'], w:'right', t:'De volgende speler, {t}, drinkt alvast {ns} op de goede afloop.'},
+  {c:['any'], w:'duo', t:'{me} kiest een drinkmaatje. Samen nemen jullie {ns}, armen in elkaar.'},
+  {c:['any'], w:'lead', t:'Wie bovenaan staat, moet bijtanken: {t} neemt {ns}.'},
+  {c:['any'], w:'last', t:'Troostslok voor wie de minste munten heeft: {t} neemt {ns}.'},
+  {c:['any'], w:'tafel', t:'Tafelronde: {ns} samen weg, eerlijk verdeeld over iedereen.'},
+  {c:['any'], w:'vote'}, {c:['any'], w:'vote'},
+  {c:['any'], w:'cat'}, {c:['any'], w:'cat'},
+  {c:['any'], w:'face', t:'Staarwedstrijd: {me} tegen {t}. Wie het eerst lacht of wegkijkt, drinkt {ns}.'},
+  {c:['any'], w:'face', t:'Duimworstelen: {me} tegen {t}. De verliezer drinkt {ns}.'},
+  {c:['any'], w:'face', t:'Steen, papier, schaar: {me} tegen {t}, best of three. De verliezer drinkt {ns}.'},
+  {c:['bar'], w:'me', t:'De barman schuift een {d} naar {me}: {ns}, van het huis.'},
+  {c:['bar'], w:'pick', t:'Stamgastentraditie: {me} wijst iemand aan die {ns} neemt, voor het geluk van het café.'},
+  {c:['bar'], w:'all', t:'In het café wordt meegezongen. Iedereen {ns} tussen de coupletten door.'},
+  {c:['bar'], w:'face', t:'Bierviltje flippen: {me} tegen {t}. Wie het eerst mist, drinkt {ns}.'},
+  {c:['bar'], w:'tafel', t:'De barman zet een volle kan op tafel: {ns} samen, eerlijk verdeeld.'},
+  {c:['bier'], w:'me', t:'Grote pul {d} voor {me}: {ns}, met beide handen vast.'},
+  {c:['bier'], w:'duo', t:'Proost in de biergarten: {me} en een maatje nemen samen {ns} {d}.'},
+  {c:['bier'], w:'all', t:'Prost! De hele tafel drinkt {ns} {d}.'},
+  {c:['bier'], w:'tafel', t:'Literpul voor de tafel: {ns} samen, eerlijk verdeeld.'},
+  {c:['club'], w:'me', t:'De bas dreunt en {me} staat op de dansvloer: {ns} tussen het dansen door.'},
+  {c:['club'], w:'pick', t:'Op de volle dansvloer wijst {me} iemand aan: {ns} en een dansje.'},
+  {c:['club'], w:'all', t:'Drop! Iedereen springt en neemt {ns}.'},
+  {c:['club'], w:'face', t:'Dance-off: {me} tegen {t}, 10 seconden. Wie het slechtst danst, drinkt {ns}.'},
+  {c:['cocktail'], w:'me', t:'Shaken, niet geroerd: {me} neemt {ns} {d}.'},
+  {c:['cocktail'], w:'duo', t:'Cocktail voor twee: {me} en een maatje, {ns} met een rietje.'},
+  {c:['drank'], w:'me', t:'Drankvakje: {me} proeft {ns} {d}.'},
+  {c:['drank'], w:'pick', t:'Drankvakje: {me} schenkt in en wijst iemand aan voor {ns} {d}.'},
+  {c:['kans', 'jackpot', 'bonus'], w:'pick', t:'Geluk gehad. {me} deelt {ns} uit aan iemand naar keuze.'},
+  {c:['kans', 'jackpot', 'bonus'], w:'others', t:'Op het geluk van {me}: de rest drinkt {ns}.'},
+  {c:['sabo', 'chaos'], w:'me', t:'Dat valt verkeerd: {me} neemt {ns}.'},
+  {c:['sabo', 'chaos'], w:'all', t:'Chaos aan tafel: iedereen {ns}.'},
+  {c:['jail'], w:'me', t:'In de cel krijg je alleen {d}: {ns} voor {me}.'},
+  {c:['start'], w:'all', t:'Weer een rondje om het bord: iedereen {ns} op de start.'},
+  {c:['tele'], w:'me', t:'Teleporteren maakt dorstig: {ns} voor {me}.'},
+  {c:['rent'], w:'me', t:'Huur betaald? Spoel het weg met {ns}.'},
+  {c:['rent'], w:'owner', t:'De huisbaas proost op jouw huur: {t} neemt {ns}.'}];
+const BD_SLT = {bar:'Aan de bar', bier:'Aan de tap', club:'Op de dansvloer', cocktail:'Aan de cocktailbar', drank:'Drankvakje', rent:'Huur', jail:'In de cel', start:'Start'};
+// slokken als spelwaarde: t is het doel per speler per ronde
+const BD_SLOKSET = {punten:{l:'Punten', t:5}, rustig:{l:'Rustig', t:3}, normaal:{l:'Normaal', t:5}};
+const BD_AF = 5; // afkopen of puntenvariant: 5 munten per slok, die gaan naar de kotspot
 // meerkeuzevraag met drie foute antwoorden uit een lijst
 function bdMc(label, q, ok, pool){ const opts = shuffle([ok, ...shuffle(pool.filter(x => x!==ok)).slice(0, 3)]); return {label, q, opts, ok:opts.indexOf(ok)}; }
 // stemopdracht: de anderen beoordelen
@@ -3341,13 +3453,23 @@ const BD_EV = {
   politie:{l:'Politiecontrole', i:'stopwatch', w:5, fig:'wout', c:'#2f6fca', d:'Blaastest! Haal de opdracht, anders 2 rondes de cel in.'},
   tocht:  {l:'Kroegentocht', i:'beer', w:5, c:'#9a6a3f', d:'Iedereen wordt naar een ander café gebracht.'},
   boos:   {l:'Barman boos', i:'thumbdown', w:6, c:'#b93a45', d:'De barman is boos: 30 munten boete.'},
-  vipinv: {l:'VIP-uitnodiging', i:'crown', w:5, c:'#6c4bd8', d:'Gratis VIP-toegang: een VIP-pas, je volgende huur is gratis.'},
+  vipinv: {l:'VIP-uitnodiging', i:'crown', w:5, c:'#6c4bd8', d:'Onverwachte VIP-uitnodiging: een VIP-pas, en je mag iemand meenemen.'},
   bestel: {l:'Verkeerde bestelling', i:'cross', w:6, c:'#c27a2c', d:'Verkeerd besteld en toch betaald: 25 munten kwijt.'},
   rekening:{l:'De rekening', i:'coin', w:5, c:'#55504a', d:'De rekening komt: iedereen betaalt hetzelfde bedrag.'},
   dj:     {l:'DJ draait door', i:'music', w:4, c:'#d6407a', d:'Dansbattle! De rest stemt op de winnaar, die wint 60 munten.'},
   kater:  {l:'Katermodus', i:'gauge', w:4, c:'#7a7a7a', d:'Kater: 2 beurten gooi je met maar één dobbelsteen.'},
   stam:   {l:'De stamgast', i:'cheers', w:6, c:'#3aa35a', d:'De stamgast trakteert: 50 munten.'},
-  rondje: {l:'Gratis rondje', i:'party', w:5, c:'#2c8550', d:'Gratis rondje voor de hele tafel: iedereen krijgt 25 munten.'}
+  rondje: {l:'Gratis rondje', i:'party', w:5, c:'#2c8550', d:'Gratis rondje voor de hele tafel: iedereen krijgt 25 munten.'},
+  spontaan:{l:'Spontane ronde', i:'cheers', w:6, fig:'barman', c:'#c27a2c', d:'Iedereen krijgt tegelijk een slokopdracht.'},
+  djkies: {l:'De DJ kiest jou', i:'music', w:4, c:'#d6407a', d:'Zing het refrein. Gehaald: uitdelen. Vals: zelf drinken.'},
+  barrek: {l:'De rekening van de barman', i:'coin', w:4, fig:'barman', c:'#7a5230', d:'Drink 4 slokken of koop ze af.'},
+  gratis: {l:'Gratis drankje', i:'gift', w:4, fig:'bartender', c:'#2c8550', d:'Een gratis drankje, 30 munten en 2 slokken voor een ander.'},
+  deur:   {l:'Opdracht bij de deur', i:'shield', w:3, c:'#3b3f58', d:'Doe de opdracht om binnen te komen. Mislukt: 2 slokken en een beurt overslaan.'},
+  proef:  {l:'Proeverij', i:'goblet', w:3, fig:'barman', c:'#a0662a', d:'Iedereen speelt mee. De snelste goede wint 60 munten, de rest neemt 1 slok.'},
+  verdwaald:{l:'Verdwaald', i:'flag', w:3, fig:'gast', c:'#55504a', d:'Iemand raakt de groep kwijt en slaat de volgende beurt over.'},
+  bonusb: {l:'Bonusbeurt', i:'star', w:3, c:'#c9a227', d:'Na deze beurt mag je nog een keer.'},
+  toost:  {l:'Toost op de leider', i:'trophy', w:4, fig:'gast', c:'#c9a227', d:'De leider drinkt 3 slokken, de rest 1.'},
+  stem:   {l:'Stemronde', i:'thumbup', w:4, c:'#6c4bd8', d:'Iedereen stemt. Wie de meeste stemmen krijgt, drinkt 3 slokken.'}
 };
 const bdRare = w => w<=2 ? 'Zeldzaam' : w<=4 ? 'Bijzonder' : 'Gewoon';
 const BD_CAFES = [1, 3, 7, 9, 22, 24, 31, 34];
@@ -3403,7 +3525,7 @@ function bdCanta(r){
 function bdEvent(r){
   const B = S.bd;
   if(B.evGap > 0){ B.evGap--; return; }
-  if(Math.random() > .17) return;
+  if(Math.random() > .2) return;
   const list = Object.keys(BD_EV).filter(k => BD_EV[k].w && k!==B.evLast && bdEvOk(k));
   if(!list.length) return;
   let x = Math.random() * list.reduce((t, k) => t + BD_EV[k].w, 0), id = list[0];
@@ -3417,6 +3539,9 @@ function bdEvOk(id){
   if(id==='kots') return on.some(x => bdP(x).coins > 0);
   if(id==='politie' || id==='tocht') return free.length > 0;
   if(id==='dj') return on.length >= 2;
+  if(id==='djkies' || id==='deur') return free.length > 0;
+  if(id==='stem' || id==='toost' || id==='verdwaald') return on.length >= 2;
+  if(id==='proef') return on.length >= 2 && bdStock().some(x => BD_DQ[x.k]);
   return on.length > 0;
 }
 function bdEvRun(r, id){
@@ -3445,7 +3570,7 @@ function bdEvRun(r, id){
     bdJump(r, moves);
     note('Kroegentocht! ' + moves.map(m => nm(m.who) + ' gaat naar ' + BD_PROPS[m.to].l).join(', ') + '. Gewoon even rondkijken: hier betaal je deze keer niets.', 'good');
   } else if(id==='boos'){ const w = pick(on), k = money(w, -30); mv(); note(`De barman is boos op ${nm(w)}. Boete: ${-k} munten.`, 'bad'); }
-  else if(id==='vipinv'){ const w = pick(on); bdP(w).cards.push('vip'); ev.who = [w]; ev.txt = 'VIP-pas'; mv(); note(`${nm(w)} krijgt een gratis VIP-pas. De volgende huur is gratis.`, 'good'); }
+  else if(id==='vipinv'){ const w = pick(on), b = pick(on.filter(x => x!==w)); bdP(w).cards.push('vip'); if(b) bdP(b).cards.push('vip'); ev.who = b ? [w, b] : [w]; ev.txt = 'VIP-pas'; mv(); note(`${nm(w)} krijgt een onverwachte VIP-uitnodiging${b ? ' en neemt ' + nm(b) + ' mee. Allebei een VIP-pas' : '. Een VIP-pas'}: de volgende huur is gratis.`, 'good'); }
   else if(id==='bestel'){ const w = pick(on), k = money(w, -25); mv(); note(`${nm(w)} bestelde het verkeerde en betaalt toch: ${-k} munten kwijt.`, 'bad'); }
   else if(id==='rekening'){ const n = pick([10, 20, 30, 40]); on.forEach(x => money(x, -n)); mv(); note(`De rekening komt: iedereen betaalt ${n} munten.`, 'bad'); }
   else if(id==='dj'){
@@ -3456,15 +3581,126 @@ function bdEvRun(r, id){
   } else if(id==='kater'){ const w = pick(on); bdP(w).kater = 2; ev.who = [w]; ev.txt = 'Kater'; mv(); note(`${nm(w)} heeft een kater en gooit 2 beurten met maar één dobbelsteen.`, 'bad'); }
   else if(id==='stam'){ const w = pick(on); money(w, 50); mv(); note(`De stamgast trakteert ${nm(w)} op 50 munten.`, 'good'); }
   else if(id==='rondje'){ on.forEach(x => money(x, 25)); mv(); note('Gratis rondje! Iedereen krijgt 25 munten.', 'good'); }
+  else if(id==='spontaan'){ const n = pick([1, 2, 2, 3]); ev.who = on.slice(); ev.txt = '+' + n; mv(); note(`Spontane ronde! Iedereen neemt ${n} ${sl(n)} ${bdDr('bar', n)}.`); bdSlok(r, on.map(x => ({id:x, n})), D.l, ''); }
+  else if(id==='djkies'){
+    const w = pick(free), sg = pick(BD_SONGS); ev.who = [w]; ev.txt = 'Zingen'; mv();
+    note(`De DJ kiest ${nm(w)}! Zing 15 seconden het refrein van "${sg[0]}" van ${sg[1]}. Gehaald: 3 slokken uitdelen. Vals: zelf 3 slokken.`);
+    r.back = back; r.focus = w;
+    bdVote(r, 'De DJ kiest jou', `${nm(w)}: zing het refrein van "${sg[0]}" van ${sg[1]}.`, [w], ['Gehaald', 'Vals'], 'djkies');
+  }
+  else if(id==='barrek'){ const w = pick(on); ev.who = [w]; ev.txt = '4 slokken'; mv(); note(`De barman legt de rekening voor ${nm(w)} neer: 4 slokken, of afkopen voor ${4 * BD_AF} munten.`, 'bad'); bdSlok(r, [{id:w, n:4}], D.l, ''); }
+  else if(id==='gratis'){
+    const w = pick(on), b = pick(on.filter(x => x!==w)); money(w, 30); mv();
+    note(`${nm(w)} wint een gratis drankje: 1 slok ${bdDr('club', 1)} en 30 munten.${b ? ' ' + nm(w) + ' trakteert ' + nm(b) + ' op 2 slokken.' : ''}`, 'good');
+    bdSlok(r, [{id:w, n:1}].concat(b ? [{id:b, n:2}] : []), D.l, '');
+  }
+  else if(id==='deur'){
+    const w = pick(free), t = pick(BD_DEUR); ev.who = [w]; ev.txt = 'Opdracht'; mv();
+    note(`${nm(w)} moet een opdracht doen om binnen te komen: ${t} Mislukt: 2 slokken en de volgende beurt overslaan.`);
+    r.back = back; r.focus = w;
+    bdVote(r, 'Opdracht bij de deur', `${nm(w)}: ${t}`, [w], ['Mag naar binnen', 'Geweigerd'], 'deur');
+  }
+  else if(id==='proef'){
+    const st = bdStock().filter(x => BD_DQ[x.k]), k = (st.find(x => x.k==='bier' || x.k==='speciaal') || pick(st)).k; ev.who = on.slice(); mv();
+    note(`Proeverij van ${BD_DR[k].l.toLowerCase()}! Iedereen beantwoordt de vraag. De snelste goede wint 60 munten, de rest neemt 1 slok.`);
+    r.back = back; bdChallenge(r, bdQuiz('drank', k), on, 'proef');
+  }
+  else if(id==='verdwaald'){ const w = pick(on.filter(x => x!==r.who)); bdP(w).skip = 1; ev.who = [w]; ev.txt = 'Beurt over'; mv(); note(`${nm(w)} raakt de groep kwijt op weg naar de volgende kroeg en slaat de volgende beurt over.`, 'bad'); }
+  else if(id==='bonusb'){ r.extraNext = true; ev.who = [r.who]; ev.txt = 'Extra beurt'; mv(); note(`${nm(r.who)} krijgt een bonus: na deze beurt nog een keer.`, 'good'); }
+  else if(id==='toost'){ const l = on.slice().sort((a, b) => bdP(b).tr - bdP(a).tr || bdP(b).coins - bdP(a).coins)[0]; ev.who = on.slice(); mv(); note(`Toost op de leider! ${nm(l)} drinkt 3 slokken, de rest 1.`); bdSlok(r, on.map(x => ({id:x, n:x===l ? 3 : 1})), D.l, ''); }
+  else if(id==='stem'){ const q = draw('bd-stem', BD_STEM); ev.who = on.slice(); mv(); note(`Stemronde: ${q} Wie de meeste stemmen krijgt, drinkt 3 slokken.`); r.back = back; bdVote(r, 'Stemronde', q, [], on.map(nm), 'slokvote', {whoN:on.slice(), sn:3}); }
   if(S.cm) S.cm.note = D.l;
+}
+// ---------- slokmomenten: drinken als spelwaarde, met afkopen en een puntenvariant ----------
+// een drank uit de voorraad die bij de plek past; bij veel slokken nooit sterke drank of likeur
+function bdDr(ctx, n){
+  const pref = {bar:['bier', 'sterk', 'wijn'], bier:['bier', 'speciaal'], club:['sterk', 'likeur', 'wijn', 'bier'], cocktail:['likeur', 'sterk', 'nul']}[ctx];
+  let all = bdItems(); if(n >= 4) all = all.filter(x => x.abv <= 15);
+  const its = pref ? all.filter(x => pref.includes(x.cat)) : all;
+  const it = pick(its.length ? its : all); return it ? it.n : 'van je drankje';
+}
+function bdSlokAdd(m, id, n){
+  const B = S.bd; if(!id || !bdOn(id) || n <= 0) return;
+  B.sips += n;
+  if(bdCfg().slok==='punten'){ const k = bdPay(id, null, n * BD_AF); B.pot = (B.pot || 0) + k; m.list.push({id, n, k:0, paid:k}); }
+  else m.list.push({id, n, k:addSips(id, n)});
+}
+function bdSlok(r, list, title, text){
+  const boost = S.bd.djx > 0 ? 1 : 0, m = {title, text:text || '', list:[], boost};
+  list.forEach(e => bdSlokAdd(m, e.id, e.n + boost));
+  if(!m.list.length) return null;
+  (r.sl = r.sl || []).push(m); return m;
+}
+// wijs iemand aan (duo: jij drinkt mee); zonder keuze kiest het spel bij einde beurt
+function bdSlokPick(r, n, title, text, duo){
+  if(!bdOthers(r.who).length) return null;
+  const boost = S.bd.djx > 0 ? 1 : 0, m = {title, text:text || '', list:[], boost, pick:{n:n + boost, duo:!!duo}};
+  (r.sl = r.sl || []).push(m); return m;
+}
+function bdSlokFill(r, m, t){ (m.pick.duo ? [r.who, t] : [t]).forEach(id => bdSlokAdd(m, id, m.pick.n)); }
+function bdAmt(kind, owed){
+  const vaak = bdCfg().freq==='vaak';
+  if(kind==='x') return pick([10, 12]);
+  if(kind==='g') return pick(owed > 6 ? [2, 3, 3] : vaak ? [1, 2, 2, 3] : [2, 3, 3]);
+  const a = vaak ? [2, 2, 3, 3, 5, 5] : [3, 3, 5, 5, 8]; if(owed > 6) a.push(5, 5, 8); if(owed > 14) a.push(8, 8);
+  return pick(a);
+}
+// na elke worp: misschien een slokmoment. Het spel houdt bij hoeveel er al gedronken is en stuurt bij naar het gekozen gemiddelde
+function bdSlokMoment(r){
+  const B = S.bd; if(r.st==='npc' || r.st==='ch' || r.finale) return;
+  const T = BD_SLOKSET[bdCfg().slok].t, owed = T * B.turns - B.sips;
+  let p = (bdCfg().freq==='soms' ? .45 : .7) + owed * .08; p = owed < -6 ? .1 : Math.max(.12, Math.min(.97, p));
+  if(Math.random() > p) return;
+  const t = r.sq || BD_BOARD[r.at], ctx = t==='prop' ? (BD_LOC[BD_PROPS[r.at].g] || 'prop') : t;
+  const cx = [ctx, 'any']; if(r.rentTo) cx.push('rent');
+  const two = bdOthers(r.who).length > 0;
+  const ok = BD_SL.map((x, i) => i).filter(i => { const x = BD_SL[i];
+    if(!x.c.some(k => cx.includes(k)) || (B.slLast || []).includes(i)) return false;
+    if(['vote', 'cat', 'face'].includes(x.w) && (r.st!=='done' || !two)) return false;
+    if(['pick', 'duo', 'others', 'left', 'right', 'face', 'lead', 'last'].includes(x.w) && !two) return false;
+    if(x.w==='owner' && !r.rentTo) return false;
+    if(x.w==='tafel' && owed < 6 && Math.random() > .15) return false;
+    return true; });
+  if(!ok.length) return;
+  const wts = ok.map(i => BD_SL[i].c.includes('any') ? 1 : 3);
+  let x = Math.random() * wts.reduce((a, b) => a + b, 0), i = ok[0];
+  for(let j = 0; j < ok.length; j++){ x -= wts[j]; if(x < 0){ i = ok[j]; break; } }
+  B.slLast = [i].concat(B.slLast || []).slice(0, 14);
+  bdSlokRun(r, BD_SL[i], ctx, owed);
+}
+function bdSlokRun(r, x, ctx, owed){
+  const me = r.who, on = S.bd.order.filter(bdOn), ix = on.indexOf(me);
+  const n = bdAmt(x.w==='all' || x.w==='others' ? 'g' : x.w==='tafel' ? 'x' : 'p', owed);
+  let tgt = null;
+  if(x.w==='left') tgt = on[(ix - 1 + on.length) % on.length];
+  if(x.w==='right') tgt = on[(ix + 1) % on.length];
+  if(x.w==='lead') tgt = on.slice().sort((a, b) => bdP(b).tr - bdP(a).tr || bdP(b).coins - bdP(a).coins)[0];
+  if(x.w==='last') tgt = on.slice().sort((a, b) => bdP(a).coins - bdP(b).coins)[0];
+  if(x.w==='owner') tgt = r.rentTo;
+  if(x.w==='face') tgt = pick(bdOthers(me));
+  const fill = t => t.replace(/\{me\}/g, nm(me)).replace(/\{t\}/g, tgt ? nm(tgt) : '').replace(/\{ns\}/g, n + ' ' + sl(n)).replace(/\{d\}/g, bdDr(ctx, n));
+  const title = BD_SLT[r.rentTo && x.c.includes('rent') ? 'rent' : ctx] || 'Slokmoment';
+  if(x.w==='vote'){ const q = draw('bd-stem', BD_STEM); r.back = 'done'; bdVote(r, 'Stemronde', `${q} Wie de meeste stemmen krijgt, drinkt ${n} ${sl(n)}.`, [], on.map(nm), 'slokvote', {whoN:on.slice(), sn:n, dl:Date.now() + 40000}); return; }
+  if(x.w==='cat'){ const c = draw('bd-cat', BD_CATS); r.back = 'done'; bdVote(r, 'Categorieën', `Noem om de beurt ${c}. Wie hapert of iets herhaalt, drinkt ${n} ${sl(n)}. Wie haperde?`, [], on.map(nm).concat('Niemand'), 'slokvote', {whoN:on.concat(null), sn:n, dl:Date.now() + 60000}); return; }
+  if(x.w==='face'){ r.back = 'done'; bdVote(r, 'Uitdaging', fill(x.t) + ' Wie verloor?', [me, tgt], [nm(me), nm(tgt)], 'slokvote', {whoN:[me, tgt], sn:n, dl:Date.now() + 45000}); return; }
+  if(x.w==='pick' || x.w==='duo'){ bdSlokPick(r, n, title, fill(x.t), x.w==='duo'); return; }
+  let list = [];
+  if(x.w==='me') list = [{id:me, n}];
+  else if(x.w==='all') list = on.map(id => ({id, n}));
+  else if(x.w==='others') list = bdOthers(me).map(id => ({id, n}));
+  else if(x.w==='tafel'){ const per = Math.floor(n / on.length), extra = shuffle(on.slice()).slice(0, n % on.length); list = on.map(id => ({id, n:per + (extra.includes(id) ? 1 : 0)})); }
+  else if(tgt) list = [{id:tgt, n}];
+  bdSlok(r, list, title, fill(x.t));
 }
 // gastheer van een kroeg
 function bdNpc(r, pos, passed){
-  const k = BD_LOC[BD_PROPS[pos].g], N = BD_NPC[k];
-  r.npc = {pos, passed, k, line:pick(N.hi)};
-  if(Math.random() < .3){ const m = pick(N.moods); r.npc.mood = m; r.npc.line = m.t; }
+  const loc = BD_LOC[BD_PROPS[pos].g], k = pick(BD_LOCN[loc] || [loc]), N = BD_NPC[k];
+  const fill = t => t.replace(/\{d\}/g, bdDr(loc, 2));
+  r.npc = {pos, passed, k, loc, line:fill(pick(N.hi))};
+  if(Math.random() < .3){ const m = pick(N.moods); r.npc.mood = m; r.npc.line = fill(m.t); }
   else {
-    let o = N.opts.filter(x => x[0]!=='dans' || bdOthers(r.who).length);
+    const two = bdOthers(r.who).length;
+    let o = N.opts.filter(x => !['dans', 'uitdaag', 'aanbod', 'stil'].includes(x[0]) || two);
     if(o.length > 3) o = shuffle(o).slice(0, 3);
     r.npc.opts = o.map(x => x[0]);
   }
@@ -3474,6 +3710,15 @@ function bdNpcGo(r){ const n = r.npc; r.npcAt = n.pos; r.npc = null; bdLand(r, n
 function bdNpcPick(r, o){
   const n = r.npc, me = r.who, N = BD_NPC[n.k];
   n.opt = o;
+  // directe keuzes zonder opdracht
+  const direct = (text, tone, sips) => { bdNote(r, N.n, text, tone); if(sips) bdSlok(r, sips, N.n, ''); bdLog(`${nm(me)} bij ${N.n.toLowerCase()}: ${(N.opts.find(x => x[0]===o) || [0, ''])[1].toLowerCase()}`); r.npcSay = {k:n.k, t:text, n:(r.notes || []).length}; bdNpcGo(r); };
+  if(o==='proost'){ bdGive(me, 30); direct(`Proost! 2 slokken ${bdDr(n.loc, 2)} en 30 munten voor jou.`, 'good', [{id:me, n:2}]); return; }
+  if(o==='betaal'){ const k = bdPay(me, null, 25); direct(`Je betaalt ${k} munten en loopt door. Geen gedoe.`, ''); return; }
+  if(o==='aanbod'){ const b = pick(bdOthers(me)); bdGive(me, 40); direct(`Speciale aanbieding! Jij${b ? ' en ' + nm(b) : ''} nemen 2 slokken ${bdDr('bier', 2)}, en jij krijgt 40 munten.`, 'good', [{id:me, n:2}].concat(b ? [{id:b, n:2}] : [])); return; }
+  if(o==='drankje'){ bdGive(me, 40); direct(`Van de bar: 3 slokken ${bdDr('club', 3)} en 40 munten.`, 'good', [{id:me, n:3}]); return; }
+  if(o==='proefglas'){ bdGive(me, 30); direct('Proefglaasje van het huis: 2 slokken en 30 munten.', 'good', [{id:me, n:2}]); return; }
+  if(o==='special'){ S.bd.djx = S.bd.order.filter(bdOn).length; direct('Speciale ronde! Een ronde lang komt er op elke slokopdracht 1 slok bij.', 'good'); return; }
+  if(o==='vipdeur'){ if(bdP(me).coins >= 40){ bdP(me).coins -= 40; bdP(me).cards.push('vip'); direct('40 munten en je loopt via de VIP-ingang naar binnen. Je krijgt een VIP-pas: je volgende huur is gratis.', 'good'); } else direct('Daar heb je niet genoeg munten voor. Achteraan aansluiten.', 'bad'); return; }
   if(o==='quiz'){ const st = bdStock().filter(x => BD_DQ[x.k]); bdChallenge(r, st.length ? bdQuiz('drank', pick(st).k) : bdQuiz('drank', 'bier'), [me], 'npc'); }
   else if(o==='raad'){ const it = pick(BD_ORDER); bdChallenge(r, bdMc('Raad de bestelling', '"' + it[0] + '"', it[1], BD_ORDER.map(x => x[1])), [me], 'npc'); }
   else if(o==='nummer'){ const it = pick(BD_SONGS); bdChallenge(r, bdMc('Raad de artiest', `Van wie is "${it[0]}"?`, it[1], BD_SONGS.map(x => x[1])), [me], 'npc'); }
@@ -3489,12 +3734,25 @@ function bdNpcPick(r, o){
   else if(o==='bestel') bdVote(r, 'Besteluitdaging', `${nm(me)}: bestel hardop in het Duits twee grote bier, een brezel en de rekening, zonder te haperen.`, [me], ['Gelukt', 'Mislukt'], 'npc');
   else if(o==='mix') bdVote(r, 'Mix-uitdaging', `${nm(me)}: bedenk in 30 seconden een eigen cocktail (alcoholvrij mag), geef hem een naam en verkoop hem aan de groep.`, [me], ['Lekker!', 'Niet bestellen'], 'npc');
   else if(o==='dans'){ const b = pick(bdOthers(me)); bdVote(r, 'Dansbattle', `Dans 20 seconden: ${nm(me)} tegen ${nm(b)}. Wie danste het best?`, [me, b], [nm(me), nm(b)], 'npc', {who2:[me, b]}); }
+  else if(o==='grap') bdChallenge(r, bdQuiz('wnw'), [me], 'npc');
+  else if(o==='uitdaag'){ const b = pick(bdOthers(me)), st = bdStock().filter(x => BD_DQ[x.k]); bdChallenge(r, st.length ? bdQuiz('drank', pick(st).k) : bdQuiz('algemeen'), [me, b], 'npc'); }
+  else if(o==='proef'){
+    const its = bdItems().filter(x => x.cat==='bier' || x.cat==='speciaal');
+    if(its.length >= 3){ const it = pick(its); bdChallenge(r, bdMc('Bierproeverij', 'Je proeft: ' + it.d.charAt(0).toLowerCase() + it.d.slice(1) + '. Welk bier is dit?', it.n, its.map(x => x.n)), [me], 'npc'); }
+    else { const it = pick(BD_BEER); bdChallenge(r, bdMc('Bierproeverij', it[1], it[0], BD_BEER.map(x => x[0])), [me], 'npc'); }
+  }
+  else if(o==='kenner') bdChallenge(r, bdQuiz('drank', Math.random() < .6 ? 'speciaal' : 'bier'), [me], 'npc');
+  else if(o==='lijst') bdChallenge(r, bdQuiz('algemeen'), [me], 'npc');
+  else if(o==='deur') bdVote(r, 'De portier', `${nm(me)}: ${pick(BD_DEUR)}`, [me], ['Mag naar binnen', 'Geweigerd'], 'npc');
+  else if(o==='zing'){ const sg = pick(BD_SONGS); bdVote(r, 'Zing het refrein', `${nm(me)}: zing 15 seconden het refrein van "${sg[0]}" van ${sg[1]}.`, [me], ['Gehaald', 'Vals'], 'npc'); }
+  else if(o==='stil'){ const on = S.bd.order.filter(bdOn); bdVote(r, 'De muziek valt stil', 'De DJ zet de muziek stil en iedereen bevriest. Wie bewoog als laatste? Die drinkt 3 slokken.', [], on.map(nm), 'npc', {whoN:on, sn:3}); }
   bdNote(r, N.n, (N.opts.find(x => x[0]===o) || [0, ''])[1] + '.');
 }
 function bdStart(){
   const ids = S.players.filter(p => p.on).map(p => p.id), c = bdCfg();
   S.bd = {p:{}, props:{}, order:shuffle(ids.slice()), ti:-1, round:0, max:c.rounds, happy:0, dry:0, log:[], seq:0, winner:null, why:'', skids:[], canta:{plan:bdCantaPlan(c.rounds, ids.length)}};
   ids.forEach(id => S.bd.p[id] = {pos:0, coins:BD_START, tr:0, rep:0, cards:[], jail:0, lapTr:0, dbl:0, kater:0, sit:0});
+  S.bd.sips = 0; S.bd.turns = 0; S.bd.djx = 0; S.bd.slLast = [];
   S.bd.pot = 0; S.bd.evGap = 1; S.bd.evLast = ''; S.bd.gid = Date.now();
   S.total = c.rounds;
   bdNext(false);
@@ -3505,8 +3763,9 @@ function bdNext(extra){
     for(let k=0;k<B.order.length;k++){
       B.ti = (B.ti + 1) % B.order.length;
       if(B.ti===0){ B.round++; S.n = B.round; if(B.round > B.max){ bdFinish(null, 'rondes'); return; } bucket('Ronde '+B.round, ''); }
-      if(bdOn(B.order[B.ti])) break;
+      if(bdOn(B.order[B.ti])){ const q = bdP(B.order[B.ti]); if(q.skip > 0){ q.skip--; bdLog(`${nm(B.order[B.ti])} slaat een beurt over`); continue; } break; }
     }
+    B.turns = (B.turns || 0) + 1;
   }
   const who = B.order[B.ti], me = bdP(who);
   S.r = {type:'bd', t0:Date.now(), who, st:me.jail ? 'jail' : 'roll', extra:!!extra, mvs:[], notes:[]};
@@ -3517,6 +3776,7 @@ function bdEndTurn(){
   const B = S.bd, r = S.r;
   if(B.happy) B.happy--;
   if(B.dry) B.dry--;
+  if(B.djx) B.djx--;
   Object.values(B.props).forEach(pr => { if(pr.blk) pr.blk--; });
   bdNext(!!r.extraNext);
 }
@@ -3555,12 +3815,13 @@ function bdRoll(r){
   bdLog(`${nm(r.who)} gooit ${r.dice.join(' en ')}${one ? ' (kater: één steen)' : ''}`);
   if(m.fin){ bdFinale(r); return; }
   bdLand(r, m.pos, m.passed);
+  bdSlokMoment(r);
 }
 
 // ---------- landen ----------
 function bdLand(r, pos, passed){
   const t = BD_BOARD[pos], me = bdP(r.who), T = BD_T[t];
-  r.at = pos; r.ch = null; r.card = null; r.sq = t;
+  r.at = pos; r.ch = null; r.card = null; r.sq = t; r.rentTo = null;
   const pass = passed ? ` Je kwam langs Start: +${BD_PASS} munten.` : ''; let pass2 = '';
   if(t==='start'){ bdNote(r, 'Start', `Je staat op Start en krijgt ${BD_PASS} munten startgeld.`, 'good'); r.st = 'done'; return; }
   if(t==='prop'){
@@ -3581,7 +3842,7 @@ function bdLand(r, pos, passed){
       else {
         let h = bdRent(pos); const dbl = me.dbl; if(dbl){ h *= 2; me.dbl = 0; }
         const bi = me.cards.indexOf('barman'); if(bi>=0){ me.cards.splice(bi, 1); h = Math.ceil(h / 2); pass2 = ' Je barmankaart halveert de huur.'; }
-        const k = bdPay(r.who, pr.o, h);
+        const k = bdPay(r.who, pr.o, h); r.rentTo = pr.o;
         bdNote(r, d.l, `Gebied van ${nm(pr.o)}. Je betaalt ${k} munten huur${dbl ? ' (dubbel door sabotage)' : ''}${S.bd.happy ? ' (happy hour)' : ''}${k<h ? ', meer heb je niet' : ''}.${pass2}${pass}`, 'bad');
         bdLog(`${nm(r.who)} betaalt ${k} huur aan ${nm(pr.o)}`);
       }
@@ -3791,7 +4052,8 @@ function bdResolve(r){
   }
   if(ch.kind==='vote'){
     const tally = ch.opts.map((_, i) => ch.ids.filter(x => ch.ans[x] && ch.ans[x].v===i).length);
-    if(ch.who2){ win = tally[0]===tally[1] ? [] : [ch.who2[tally[0] > tally[1] ? 0 : 1]]; }
+    if(ch.whoN){ const mx = Math.max(0, ...tally); win = mx > 0 ? ch.whoN.filter((x, i) => x && tally[i]===mx) : []; }
+    else if(ch.who2){ win = tally[0]===tally[1] ? [] : [ch.who2[tally[0] > tally[1] ? 0 : 1]]; }
     else { ch.pass = tally[0] >= tally[1]; win = ch.pass ? ch.subj.slice() : []; }
     ch.tally = tally;
   }
@@ -3802,13 +4064,14 @@ function bdResolve(r){
     else bdNote(r, 'Helaas', 'Dat was niet goed. Geen trofee.', 'bad');
   } else if(ch.then==='drank'){
     if(w){ bdGive(r.who, 40); me.rep++; bdNote(r, 'Goed!', 'Je verdient 40 munten en 1 reputatie.', 'good'); }
-    else bdNote(r, 'Helaas', 'Dat was niet goed.', 'bad');
+    else { bdNote(r, 'Helaas', 'Dat was niet goed. 2 slokken.', 'bad'); bdSlok(r, [{id:r.who, n:2}], 'Fout bij de drankvraag', ''); }
   } else if(ch.then==='allquiz'){
-    if(w){ bdGive(w, 60); bdNote(r, 'Kroegquiz', `${nm(w)} was het snelst met het goede antwoord en wint 60 munten.`, 'good'); }
-    else bdNote(r, 'Kroegquiz', 'Niemand had het goed.');
+    if(w){ bdGive(w, 60); bdNote(r, 'Kroegquiz', `${nm(w)} was het snelst met het goede antwoord en wint 60 munten. Wie het fout had, neemt 1 slok.`, 'good'); }
+    else bdNote(r, 'Kroegquiz', 'Niemand had het goed. Iedereen 1 slok.');
+    bdSlok(r, ch.ids.filter(x => !(ch.ans[x] && ch.ans[x].v===ch.ok)).map(x => ({id:x, n:1})), 'Kroegquiz', '');
   } else if(ch.then==='duel'){
     const l = ch.ids.find(x => x!==w);
-    if(w){ const got = bdTrophy(w); const k = bdPay(l, w, 30); bdNote(r, 'Duel gewonnen', `${nm(w)} wint het duel${got ? ' en krijgt een trofee' : ' (trofeelimiet bereikt: 50 munten)'}. ${nm(l)} betaalt ${k} munten.`, w===r.who ? 'good' : 'bad'); bdLog(`${nm(w)} wint een duel van ${nm(l)}`); }
+    if(w){ const got = bdTrophy(w); const k = bdPay(l, w, 30); bdNote(r, 'Duel gewonnen', `${nm(w)} wint het duel${got ? ' en krijgt een trofee' : ' (trofeelimiet bereikt: 50 munten)'}. ${nm(l)} betaalt ${k} munten en drinkt 3 slokken.`, w===r.who ? 'good' : 'bad'); bdLog(`${nm(w)} wint een duel van ${nm(l)}`); bdSlok(r, [{id:l, n:3}], 'Duel verloren', ''); }
     else bdNote(r, 'Gelijkspel', 'Niemand wint dit duel.');
   } else if(ch.then==='finale'){
     if(w===r.who){ bdNote(r, 'Kampioen!', `${nm(w)} wint de finale en het spel!`, 'good'); bdFinish(w, 'finale'); return; }
@@ -3828,17 +4091,60 @@ function bdResolve(r){
     else bdNote(r, 'Dansbattle', 'Gelijkspel op de dansvloer. Niemand wint.');
     r.focus = null; r.st = r.back || 'roll'; if(r.st==='jail' && !me.jail) r.st = 'roll';
   } else if(ch.then==='npc'){
-    const n = r.npc, N = BD_NPC[n.k], o = n.opt;
-    if(ch.who2){ if(w){ bdGive(w, 60); bdNote(r, N.n, `${nm(w)} wint de dansbattle: 60 munten.`, w===r.who ? 'good' : 'bad'); } else bdNote(r, N.n, 'Gelijkspel op de dansvloer.'); }
+    const n = r.npc, N = BD_NPC[n.k], o = n.opt, W = pick(N.win || ['Goed gedaan.']), L = pick(N.lose || ['Helaas.']);
+    const give = (k, t) => { bdGive(r.who, k); me.rep++; bdNote(r, N.n, `${W} ${t}`, 'good'); };
+    const fail = (k, t) => { bdNote(r, N.n, `${L} ${t}`, 'bad'); if(k) bdSlok(r, [{id:r.who, n:k}], N.n, ''); };
+    if(ch.whoN){
+      if(win.length){ bdNote(r, N.n, `${win.map(nm).join(' en ')} ${win.length > 1 ? 'bewogen' : 'bewoog'} als laatste: 3 slokken.`, win.includes(r.who) ? 'bad' : 'good'); bdSlok(r, win.map(x => ({id:x, n:ch.sn})), N.n, ''); }
+      else bdNote(r, N.n, 'Niemand betrapt. Iedereen blijft droog.');
+    }
+    else if(ch.who2){
+      if(w){ const l = ch.who2.find(x => x!==w); bdGive(w, 60); bdNote(r, N.n, `${nm(w)} wint de dansbattle: 60 munten. ${nm(l)} drinkt 2 slokken.`, w===r.who ? 'good' : 'bad'); bdSlok(r, [{id:l, n:2}], 'Dansbattle verloren', ''); }
+      else bdNote(r, N.n, 'Gelijkspel op de dansvloer.');
+    }
+    else if(o==='uitdaag'){
+      const b = ch.ids.find(x => x!==r.who);
+      if(w){ const l = w===r.who ? b : r.who; bdGive(w, 30); bdNote(r, N.n, `${nm(w)} wint het quizduel en 30 munten. ${nm(l)} drinkt 3 slokken.`, w===r.who ? 'good' : 'bad'); bdSlok(r, [{id:l, n:3}], 'Quizduel verloren', ''); }
+      else { bdNote(r, N.n, 'Niemand had het goed. Allebei 2 slokken.', 'bad'); bdSlok(r, [{id:r.who, n:2}, {id:b, n:2}], 'Quizduel', ''); }
+    }
     else if(w){
-      if(o==='indruk'){ me.cards.push('barman'); bdNote(r, N.n, 'Daar ben ik van onder de indruk. Hier is je barmankaart: je volgende huur is half.', 'good'); }
+      if(o==='indruk'){ me.cards.push('barman'); bdNote(r, N.n, `${W} Hier is je barmankaart: je volgende huur is half.`, 'good'); }
       else if(o==='vip'){ me.cards.push('vip'); bdNote(r, N.n, 'Welkom in de VIP-area. Je krijgt een VIP-pas: je volgende huur is gratis.', 'good'); }
-      else if(o==='bestel' || o==='mix'){ bdGive(r.who, 40); me.rep++; bdNote(r, N.n, `Je verdient de speciale ${o==='mix' ? 'cocktailkaart' : 'bierkaart'}: 40 munten en 1 reputatie.`, 'good'); }
-      else { bdGive(r.who, 40); me.rep++; bdNote(r, N.n, 'Goed! Je krijgt 40 munten en 1 reputatie.', 'good'); }
-    } else bdNote(r, N.n, pick(['Dat dacht ik al. Volgende keer beter.', 'Hmm, niet helemaal. Probeer het later nog eens.', 'Haha, nee. Maar leuk geprobeerd.']), 'bad');
+      else if(o==='bestel' || o==='mix') give(40, `Je verdient de speciale ${o==='mix' ? 'cocktailkaart' : 'bierkaart'}: 40 munten en 1 reputatie.`);
+      else if(o==='proef'){ give(50, 'Goed geproefd: 50 munten, en je mag 2 slokken uitdelen.'); bdSlokPick(r, 2, 'Uitdelen', `${nm(r.who)} deelt 2 slokken uit.`); }
+      else if(o==='kenner') give(60, 'Strikvraag doorstaan: 60 munten en 1 reputatie.');
+      else if(o==='deur') give(40, 'Kom maar binnen. Hier, 40 munten voor de bar.');
+      else if(o==='lijst' || o==='grap') give(30, 'Je krijgt 30 munten en 1 reputatie.');
+      else if(o==='zing'){ bdNote(r, N.n, `${W} Je mag 3 slokken uitdelen.`, 'good'); bdSlokPick(r, 3, 'Uitdelen', `${nm(r.who)} deelt 3 slokken uit.`); }
+      else give(40, 'Je krijgt 40 munten en 1 reputatie.');
+    } else {
+      if(o==='deur'){ bdPay(r.who, null, 20); fail(2, 'Jij komt er niet in: 20 munten entree voor niks en 2 slokken op de stoep.'); }
+      else if(o==='kenner') fail(4, '4 slokken.');
+      else if(o==='proef' || o==='zing') fail(3, '3 slokken.');
+      else fail(2, '2 slokken.');
+    }
     bdLog(`${nm(r.who)} doet een uitdaging bij ${N.n.toLowerCase()}`);
     r.npcSay = {k:n.k, t:r.ev.text, n:(r.notes || []).length};
     bdNpcGo(r);
+  } else if(ch.then==='djkies' || ch.then==='deur'){
+    const w0 = ch.subj[0];
+    if(ch.then==='djkies'){
+      if(ch.pass){ const b = pick(bdOthers(w0)); bdNote(r, 'De DJ kiest jou', `${nm(w0)} zingt het goed.${b ? ' ' + nm(b) + ' krijgt 3 slokken.' : ''}`, 'good'); if(b) bdSlok(r, [{id:b, n:3}], 'Uitgedeeld door ' + nm(w0), ''); }
+      else { bdNote(r, 'De DJ kiest jou', `Vals! ${nm(w0)} drinkt 3 slokken.`, 'bad'); bdSlok(r, [{id:w0, n:3}], 'Vals gezongen', ''); }
+    } else {
+      if(ch.pass){ bdGive(w0, 30); bdNote(r, 'Opdracht bij de deur', `${nm(w0)} mag naar binnen en krijgt 30 munten.`, 'good'); }
+      else { bdP(w0).skip = 1; bdNote(r, 'Opdracht bij de deur', `Geweigerd. ${nm(w0)} drinkt 2 slokken en slaat de volgende beurt over.`, 'bad'); bdSlok(r, [{id:w0, n:2}], 'Geweigerd bij de deur', ''); }
+    }
+    r.focus = null; r.st = r.back || 'roll'; if(r.st==='jail' && !me.jail) r.st = 'roll';
+  } else if(ch.then==='proef'){
+    if(w){ bdGive(w, 60); bdNote(r, 'Proeverij', `${nm(w)} wint de proeverij en 60 munten. De rest neemt 1 slok.`, 'good'); }
+    else bdNote(r, 'Proeverij', 'Niemand had het goed. Iedereen 1 slok.');
+    bdSlok(r, ch.ids.filter(x => x!==w).map(x => ({id:x, n:1})), 'Proeverij', '');
+    r.st = r.back || 'roll'; if(r.st==='jail' && !me.jail) r.st = 'roll';
+  } else if(ch.then==='slokvote'){
+    if(win.length){ bdNote(r, ch.label, `De groep kiest ${win.map(nm).join(' en ')}: ${ch.sn} ${sl(ch.sn)}${win.length > 1 ? ' per persoon' : ''}.`, win.includes(r.who) ? 'bad' : ''); bdSlok(r, win.map(x => ({id:x, n:ch.sn})), ch.label, ''); }
+    else bdNote(r, ch.label, 'Niemand aangewezen. Iedereen blijft droog.');
+    r.focus = null; r.st = r.back || 'done'; if(r.st==='jail' && !me.jail) r.st = 'roll';
   } else if(ch.then==='jail'){
     if(w){ me.jail = 0; r.st = 'roll'; bdNote(r, 'Ontsnapt!', 'Goed antwoord. Je bent vrij en mag gooien.', 'good'); }
     else { me.jail++; if(me.jail>3){ me.jail = 0; bdNote(r, 'Vrijgelaten', 'Fout, maar je hebt je straf uitgezeten. Volgende beurt ben je vrij.'); } else bdNote(r, 'Nog vast', 'Dat was niet goed. Je blijft nog een beurt zitten.', 'bad'); }
@@ -3852,16 +4158,26 @@ function bdTick(r, now){
 // ---------- acties van spelers ----------
 function bdAct(id, v){
   const r = S.r; if(!r || r.type!=='bd' || !S.bd) return;
+  // afkopen: iedereen voor de eigen slokken, 5 munten per slok naar de kotspot
+  if(String(v).startsWith('af:')){
+    const [, mi, ei] = String(v).split(':').map(Number), m = (r.sl || [])[mi], e = m && m.list[ei];
+    if(!e || e.id!==id || e.af || !(e.k > 0) || bdCfg().slok==='punten') return;
+    const cost = e.k * BD_AF, p = bdP(id); if(p.coins < cost) return;
+    p.coins -= cost; S.bd.pot = (S.bd.pot || 0) + cost;
+    const q = P(id); if(q){ q.drunk = Math.max(0, q.drunk - e.k); if(S.cur && S.cur[id]) S.cur[id] = Math.max(0, S.cur[id] - e.k); }
+    e.af = cost; bdLog(`${nm(id)} koopt ${e.k} ${sl(e.k)} af`); push(); return;
+  }
   if(r.st==='ch'){ if(v==='stop' && id===myId){ bdResolve(r); push(); } else bdAnswer(id, v); return; }
   if(r.st==='deelWait'){
     if(id!==r.tgt && id!==myId) return;
-    if(v==='slok'){ addSips(r.tgt, 1); bdNote(r, 'Proost', `${nm(r.tgt)} neemt een slokje ${r.item}.`); }
+    if(v==='slok'){ if(bdCfg().slok!=='punten') addSips(r.tgt, 1); S.bd.sips++; bdNote(r, 'Proost', `${nm(r.tgt)} neemt een slokje ${r.item}.`); }
     else if(v==='pay'){ const k = bdPay(r.tgt, r.who, 20); bdNote(r, 'Afgekocht', `${nm(r.tgt)} betaalt ${k} munten aan ${nm(r.who)}.`); }
     else return;
     r.st = 'done'; push(); return;
   }
   if(id!==r.who && id!==myId) return;
   const me = bdP(r.who), s = String(v);
+  if(s.startsWith('sp:')){ const [, mi, t] = s.split(':'), m = (r.sl || [])[+mi]; if(!m || !m.pick || m.list.length || !bdOthers(r.who).includes(t)) return; bdSlokFill(r, m, t); push(); return; }
   if(r.st==='roll' && v==='roll'){ bdRoll(r); push(); return; }
   if(r.st==='jail' && me.sit > 0 && v==='sit'){
     me.sit--; if(!me.sit) me.jail = 0;
@@ -3887,7 +4203,7 @@ function bdAct(id, v){
     r.st = 'done'; push(); return;
   }
   if(r.st==='proost'){
-    if(v==='slok'){ addSips(r.who, 1); bdGive(r.who, 30); bdNote(r, 'Proost', `Proost op ${r.item}! Je krijgt 30 munten.`, 'good'); }
+    if(v==='slok'){ if(bdCfg().slok!=='punten') addSips(r.who, 1); S.bd.sips++; bdGive(r.who, 30); bdNote(r, 'Proost', `Proost op ${r.item}! Je krijgt 30 munten.`, 'good'); }
     else if(v==='pas') bdNote(r, 'Proost', 'Je slaat over. Helemaal prima.');
     else return;
     r.st = 'done'; push(); return;
@@ -3913,14 +4229,25 @@ function bdAct(id, v){
   if(r.st==='npc' && r.npc){
     if(s==='n:skip' || s==='n:ok'){
       const m = r.npc.mood, N = BD_NPC[r.npc.k];
-      if(m && s==='n:ok'){ if(m.n > 0) bdGive(r.who, m.n); if(m.n < 0) bdPay(r.who, null, -m.n); if(m.rep) me.rep += m.rep; if(m.card) me.cards.push(m.card); bdNote(r, N.n, m.t, m.n < 0 ? 'bad' : m.n || m.card ? 'good' : ''); bdLog(`${N.n} bij ${nm(r.who)}: ${m.t}`); }
+      if(m && s==='n:ok'){
+        const on = S.bd.order.filter(bdOn); let t = r.npc.line;
+        if(m.n > 0) bdGive(r.who, m.n); if(m.n < 0) bdPay(r.who, null, -m.n); if(m.rep) me.rep += m.rep; if(m.card) me.cards.push(m.card);
+        if(m.djx) S.bd.djx = on.length;
+        if(m.vipduo){ me.cards.push('vip'); const b = pick(bdOthers(r.who)); if(b){ bdP(b).cards.push('vip'); t += ` ${nm(b)} gaat mee: allebei een VIP-pas.`; } else t += ' Je krijgt een VIP-pas.'; }
+        bdNote(r, N.n, t, m.n < 0 || m.slok ? 'bad' : m.n || m.card || m.vipduo ? 'good' : ''); bdLog(`${N.n} bij ${nm(r.who)}`);
+        if(m.slok) bdSlok(r, [{id:r.who, n:m.slok}], N.n, '');
+        if(m.all) bdSlok(r, on.map(x => ({id:x, n:m.all})), N.n, '');
+      }
       else if(!m) bdNote(r, N.n, 'Je bedankt vriendelijk en loopt door.');
       bdNpcGo(r); push(); return;
     }
     if(s.startsWith('n:') && (r.npc.opts || []).includes(s.slice(2))){ bdNpcPick(r, s.slice(2)); push(); }
     return;
   }
-  if(r.st==='done' && v==='end'){ bdEndTurn(); return; }
+  if(r.st==='done' && v==='end'){
+    (r.sl || []).forEach(m => { if(m.pick && !m.list.length){ const t = pick(bdOthers(r.who)); if(t){ bdSlokFill(r, m, t); bdLog(`Het spel wijst ${nm(t)} aan voor ${m.pick.n} ${sl(m.pick.n)}`); } } });
+    bdEndTurn(); return;
+  }
 }
 const bdName = i => BD_BOARD[i]==='prop' ? BD_PROPS[i].l : BD_T[BD_BOARD[i]].l;
 
@@ -4107,13 +4434,15 @@ function bdPanel(r){
   if(r.ev && r.st!=='npc') h += r.ev.fig ? `<div class="npc big ev" style="--c:${r.ev.evc}"><div class="npcp fig"><img src="img/npc-${r.ev.fig}.webp" alt=""></div><div class="npcb"><small>Gebeurtenis · ${esc(r.ev.rare)}</small><b>${esc(r.ev.title)}</b><p class="${r.ev.tone}">${esc(r.ev.text)}</p></div></div>`
     : r.ev.ic ? `<div class="bdh pic evh" style="--e:${r.ev.evc}"><span>${r.ev.fig ? `<b class="bdevi fig"><img src="img/npc-${r.ev.fig}.webp" alt=""></b>` : `<b class="bdevi">${ic(r.ev.ic)}</b>`}</span><div><small>Gebeurtenis · ${esc(r.ev.rare)}</small><b>${esc(r.ev.title)}</b></div></div><p class="bdt ${r.ev.tone}">${esc(r.ev.text)}</p>`
     : `<div class="bdh pic"><span>${bdPic(r.card && r.card.deck ? r.card.deck : sq)}</span><div><small>${esc(bdName(sq))}</small><b>${esc(r.ev.title)}</b></div></div><p class="bdt ${r.ev.tone}">${esc(r.ev.text)}</p>`;
+  h += bdSlokView(r);
   const wait = t => `<p class="sub center">${t}</p>`;
   if(r.st==='roll'){
     h += `<div class="bdh"><span>${av(r.who)}</span><div><small>${r.extra ? 'Extra beurt' : 'Aan de beurt'}</small><b>${mine ? 'Jij bent aan de beurt' : who}</b></div></div>`;
     h += boss ? `<button class="bigopt o-org wide" data-a="ans" data-v="roll">${ic('dice')} Gooi de dobbelstenen</button>${mine ? '' : wait('Als host kun je gooien namens '+who+'.')}` : wait(who+' gooit zo.');
   } else if(r.st==='npc' && r.npc){
     const n = r.npc, N = BD_NPC[n.k];
-    h += `<div class="npc big" style="--c:${N.c}"><div class="npcp fig"><img src="img/npc-${N.fig}.webp" alt=""><b>${ic(N.i)}</b></div><div class="npcb"><small>${esc(N.n)} · ${esc(BD_PROPS[n.pos].l)}</small><p>${esc(n.line)}</p></div></div>`;
+    h += N.fig ? `<div class="npc big" style="--c:${N.c}"><div class="npcp fig"><img src="img/npc-${N.fig}.webp" alt=""><b>${ic(N.i)}</b></div><div class="npcb"><small>${esc(N.n)} · ${esc(BD_PROPS[n.pos].l)}</small><p>${esc(n.line)}</p></div></div>`
+      : `<div class="npc" style="--c:${N.c}"><div class="npcp">${bdPic(n.pos)}<b>${ic(N.i)}</b></div><div class="npcb"><small>${esc(N.n)} · ${esc(BD_PROPS[n.pos].l)}</small><p>${esc(n.line)}</p></div></div>`;
     if(!boss) h += wait(who + ' praat met ' + N.n.toLowerCase() + '.');
     else if(n.mood) h += bdChoice([['n:ok', 'Verder', 'pri']]);
     else h += `<div class="bdch">${n.opts.map(o => { const x = N.opts.find(y => y[0]===o); return `<button class="btn npco" data-a="ans" data-v="n:${o}"><span>${esc(x[1])}</span><small>${esc(x[2])}</small></button>`; }).join('')}<button class="btn" data-a="ans" data-v="n:skip">Laat maar</button></div>`;
@@ -4148,6 +4477,21 @@ function bdPanel(r){
   }
   return h + `</div>`;
 }
+// slokmomenten van deze beurt: wie drinkt hoeveel, afkopen en aanwijzen
+function bdSlokView(r){
+  if(!r.sl || !r.sl.length) return '';
+  const pts = bdCfg().slok==='punten', boss = r.who===myId || role==='host';
+  return r.sl.map((m, mi) => {
+    let h = `<div class="slk"><div class="slkh"><i>${ic('cheers')}</i><div><small>${pts ? 'Puntenvariant' : 'Slokmoment'}${m.boost ? ' · speciale ronde +1' : ''}</small><b>${esc(m.title)}</b></div></div>`;
+    if(m.text) h += `<p>${esc(m.text)}</p>`;
+    if(m.pick && !m.list.length) h += boss ? `<p class="sub">${m.pick.duo ? 'Kies je drinkmaatje' : 'Wijs iemand aan'} (${m.pick.n} ${sl(m.pick.n)})</p><div class="ubwho">${bdOthers(r.who).map(id => `<button class="chip" data-a="ans" data-v="sp:${mi}:${id}">${av(id)}${esc(nm(id))}</button>`).join('')}</div>` : `<p class="sub">${esc(nm(r.who))} wijst zo iemand aan.</p>`;
+    if(m.list.length) h += `<div class="slkl">${m.list.map((e, ei) => {
+      const lab = pts ? `${e.paid} munten naar de kotspot` : e.af ? `afgekocht voor ${e.af} munten` : e.k < e.n ? (e.k ? `${e.k} ${sl(e.k)}, rijdt: max bereikt` : 'rijdt: max bereikt') : `${e.n} ${sl(e.n)}`;
+      const can = e.id===myId && !pts && !e.af && e.k > 0, cost = e.k * BD_AF;
+      return `<div class="slke ${e.af ? 'af' : ''}">${av(e.id)}<span><b>${esc(nm(e.id))}</b><small>${lab}</small></span>${can ? `<button class="slkb" data-a="ans" data-v="af:${mi}:${ei}" ${bdP(e.id).coins < cost ? 'disabled' : ''}>Afkopen ${cost}</button>` : ''}</div>`; }).join('')}</div>`;
+    return h + `<small class="slkf">${pts ? 'Puntenvariant: niemand drinkt, elke slok kost 5 munten voor de kotspot.' : 'Alcoholvrij mag altijd. Afkopen kost 5 munten per slok, die gaan naar de kotspot.'}</small></div>`;
+  }).join('');
+}
 function bdChallengeView(r){
   const ch = r.ch, mine = ch.ids.includes(myId), done = ch.ans[myId];
   const left = Math.max(0, Math.ceil((ch.dl - hnow()) / 1000));
@@ -4174,7 +4518,7 @@ function viewBdEnd(){
   const rk = B.order.slice().sort((a,b) => (b===w) - (a===w) || bdP(b).tr-bdP(a).tr || bdP(b).rep-bdP(a).rep || bdP(b).coins-bdP(a).coins);
   let h = `<div class="king">${av(w,'xl')}<div class="kcrown">${art('trophy')}</div><div class="klbl">Winnaar van het bordspel</div><div class="kname">${esc(nm(w))}</div>
     <div class="ksub">${B.why==='finale' ? 'Won de finale met '+BD_TR_WIN+' trofeeën' : 'Na '+B.max+' rondes de meeste trofeeën'}</div></div>`;
-  h += `<h3>Eindstand</h3><div class="bdendt">${rk.map((id, i) => { const p = bdP(id); return `<div class="bdprow"><span>${i+1}. ${av(id)} ${esc(nm(id))}</span><span>${ic('trophy')}${p.tr} ${ic('coin')}${p.coins} ${ic('star')}${p.rep} ${ic('home')}${bdOwned(id).length}</span></div>`; }).join('')}</div>`;
+  h += `<h3>Eindstand</h3><div class="bdendt">${rk.map((id, i) => { const p = bdP(id); return `<div class="bdprow"><span>${i+1}. ${av(id)} ${esc(nm(id))}</span><span>${ic('trophy')}${p.tr} ${ic('coin')}${p.coins} ${ic('star')}${p.rep} ${ic('home')}${bdOwned(id).length} ${ic('beer')}${(P(id) || {}).drunk || 0}</span></div>`; }).join('')}</div>`;
   return h;
 }
 // het gebeurtenisvenster in beeld halen als jij iets moet kiezen
@@ -4206,6 +4550,7 @@ function bdFx(a){
         else bdFig(fx, 'wout', 'Netjes. U mag doorrijden.', 2200);
         setTimeout(() => fx.remove(), 3200); } } }
   if(!BDA.run && r.st==='npc' && r.npc){ const key = r.t0 + ':' + r.npc.pos + ':' + r.npc.line; if(BDA.said!==key){ BDA.said = key; say(r.npc.line, r.npc.k); } }
+  if(!BDA.run && r.sl){ const pts = bdCfg().slok==='punten'; r.sl.forEach((m, mi) => m.list.forEach((e, ei) => { const key = r.t0 + ':sl' + mi + ':' + ei; BDA.slk = BDA.slk || new Set(); if(!BDA.slk.has(key)){ BDA.slk.add(key); setTimeout(() => bdBubble(e.id, pts ? '-' + e.paid + ' munten' : '+' + e.n + ' ' + sl(e.n), 2200), 250 + ei * 200); } })); }
   if(!BDA.run && r.npcSay){ const key = r.t0 + ':s' + r.npcSay.n; if(BDA.saidS!==key){ BDA.saidS = key; say(r.npcSay.t, r.npcSay.k); } }
   // snelste vinger: precies op tijd groen worden
   if(r.st==='ch' && r.ch && r.ch.kind==='snel' && hnow() < r.ch.goAt){ clearTimeout(BDA.go); BDA.go = setTimeout(render, r.ch.goAt - hnow() + 30); }
@@ -5004,7 +5349,7 @@ const floaties = () => [['beer','f1'],['shots','f2'],['cards','f3'],['dice','f4'
 function viewAuth(){
   const ps = Object.values(profiles()).sort((a,b) => (b.used||0)-(a.used||0));
   const f = ui.form || (ui.form = {name:'', pass:'', avatar:''});
-  let h = `<section><h1 class="logo"><img class="lg" src="logo.webp?v=2" alt="" width="493" height="600"><span class="wm">Slokkie</span></h1><p class="tag">Het drankspel op ieders eigen telefoon</p>`;
+  let h = `<section><h1 class="logo"><img class="lg" src="logo.webp?v=2" alt="" width="493" height="600"><span class="wm">Slokkie</span></h1><p class="tag">Voor de niet nuchtere avonden.</p>`;
   if(ui.auth==='new'){
     h += `<h2>Profiel maken</h2>
       <label class="avpick">${f.avatar ? `<img class="av xl" alt="" src="${f.avatar}">` : `<i class="av xl" style="background:var(--card2);color:var(--mute)">${ic('camera')}</i>`}<span>${f.avatar ? 'Andere foto' : 'Foto kiezen'}</span><input type="file" accept="image/*" data-file="new" hidden></label>
@@ -5089,6 +5434,8 @@ function viewLobby(){
     if(S.mode==='dow') h += dowLobby(true) + `<p class="hint">Wie twee keer achter elkaar waarheid kiest, moet daarna doen. Overslaan kost 1 tot 12 slokken, afhankelijk van hoe pittig de vraag is, plus een strafpunt.</p>`;
     if(S.mode==='bord'){ const c = bdCfg();
       h += `<h3>Maximaal aantal rondes</h3><div class="seg">${[15,25,40].map(n => `<button class="${c.rounds===n?'on':''}" data-a="set" data-k="bdr" data-v="${n}">${n}</button>`).join('')}</div><p class="hint">Wie als eerste ${BD_TR_WIN} trofeeën heeft en daarna Start haalt, speelt de finale. Lukt het niemand binnen deze rondes, dan wint wie de meeste trofeeën heeft.</p>`;
+      h += `<h3>Slokken</h3><div class="seg">${Object.keys(BD_SLOKSET).map(k => `<button class="${c.slok===k?'on':''}" data-a="set" data-k="bds" data-v="${k}">${BD_SLOKSET[k].l}</button>`).join('')}</div><p class="hint">${c.slok==='punten' ? 'Niemand drinkt: elke slok in een opdracht kost 5 munten, die in de kotspot gaan.' : c.slok==='rustig' ? 'Gemiddeld ongeveer 3 kleine slokjes per speler per ronde.' : 'Gemiddeld ongeveer 5 kleine slokjes per speler per ronde. De ene ronde wat meer, de andere wat minder.'} Het aantal slokken is een spelwaarde: alcoholvrij drinken mag altijd, en elke slok kun je afkopen voor 5 munten. Heb je sterke drank? Houd het bij kleine slokjes.</p>`;
+      h += `<h3>Slokmomenten</h3><div class="seg">${[['vaak', 'Vaak, kleine slokjes'], ['soms', 'Minder vaak, iets meer']].map(([k, l]) => `<button class="${c.freq===k?'on':''}" data-a="set" data-k="bdf" data-v="${k}">${l}</button>`).join('')}</div>`;
       h += `<h3>Drankvoorraad</h3><p class="hint">Tik aan wat jullie in huis hebben. Alleen deze dranken komen voor in de drankkaarten en op de drankvakjes. Drinken is nooit verplicht.</p>` + Object.keys(BD_DR).map(k => { const D = BD_DR[k], sel = c.stock[k] || [];
         return `<div class="bdcat ${sel.length ? 'on' : ''}" style="--c:${D.c}"><button class="tog ${sel.length===D.items.length ? 'on' : ''}" data-a="set" data-k="bdc" data-v="${k}"><span>${ic(D.i)} ${D.l}<small>${D.s} · ${sel.length} van ${D.items.length}</small></span><i class="sw"></i></button><div class="bdits">${D.items.map(it => `<button class="chip ${sel.includes(it[0]) ? 'on' : ''}" data-a="set" data-k="bdi" data-v="${k}|${esc(it[0])}">${esc(it[0])}</button>`).join('')}</div></div>`; }).join('');
     }
@@ -5113,7 +5460,7 @@ function viewLobby(){
     if(RULES[S.mode]) h += `<button class="rulesbtn" data-a="rules" data-v="${S.mode}">${ic('info')} Hoe werkt ${MODES[S.mode].l}?</button>`;
     h += `<h3>Instellingen</h3><div class="summary">
       Spelvorm: <b>${M.l}${S.mode==='dow' ? (s.dow==='spicy' ? ' · Spicy' : ' · Normaal') : ''}</b><br>
-      ${S.mode==='bord' ? `Maximaal: <b>${bdCfg().rounds} rondes</b><br>Drank: <b>${bdStock().map(x => BD_DR[x.k].l).join(', ')}</b><br>` : S.mode==='vier' ? `Vierkanten: <b>${vkSquares()}</b><br>` : S.mode==='ub' ? `U-boten: <b>${ubSet()}</b><br>` : S.mode==='br' ? `Worpen: <b>${s.rounds}</b><br>` : S.mode!=='bus' ? `Rondes: <b>${s.rounds}</b><br>` : ''}
+      ${S.mode==='bord' ? `Maximaal: <b>${bdCfg().rounds} rondes</b><br>Drank: <b>${bdStock().map(x => BD_DR[x.k].l).join(', ')}</b><br>Slokken: <b>${BD_SLOKSET[bdCfg().slok].l}</b><br>` : S.mode==='vier' ? `Vierkanten: <b>${vkSquares()}</b><br>` : S.mode==='ub' ? `U-boten: <b>${ubSet()}</b><br>` : S.mode==='br' ? `Worpen: <b>${s.rounds}</b><br>` : S.mode!=='bus' ? `Rondes: <b>${s.rounds}</b><br>` : ''}
       Intensiteit: <b>${{rustig:'Rustig',normal:'Normaal',pittig:'Pittig'}[s.intensity]}</b>
     </div>
     <div class="waitbox"><div class="spinner"></div><b>Wachten op de host</b><span>Het spel begint zodra de host op Start tikt.</span></div>
@@ -6128,6 +6475,8 @@ const A = {
     if(d.k==='mode'){ S.mode = d.v; if(d.v==='wof' && s.rounds>20) s.rounds = 20; }
     else if(d.k==='rounds') s.rounds = +d.v;
     else if(d.k==='bdr'){ s.bd = Object.assign(bdCfg(), {rounds:+d.v}); }
+    else if(d.k==='bds'){ s.bd = Object.assign(bdCfg(), {slok:BD_SLOKSET[d.v] ? d.v : 'normaal'}); }
+    else if(d.k==='bdf'){ s.bd = Object.assign(bdCfg(), {freq:d.v==='soms' ? 'soms' : 'vaak'}); }
     else if(d.k==='bdc' || d.k==='bdi'){
       const c = bdCfg(), st = Object.assign({}, c.stock);
       if(d.k==='bdc'){ const all = BD_DR[d.v].items.map(i => i[0]); st[d.v] = (st[d.v]||[]).length===all.length ? [] : all; }
