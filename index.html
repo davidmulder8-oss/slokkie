@@ -520,7 +520,7 @@ body{background-image:none!important;background-color:var(--bg)!important}
 body.spice{background:#161011!important}
 body.dowspicy{background:#150e12!important}
 body *{font-family:"Figtree",system-ui,-apple-system,sans-serif!important}
-body :not(.spinner):not(.cf):not(.reel):not(.wheel):not(#kiss>span):not(#fx *):not(.flyc *):not(.tut *){animation-timing-function:var(--ease)!important}
+body :not(.spinner):not(.cf):not(.reel):not(.wheel):not(#kiss>span):not(#fx *):not(.flyc *):not(.tut *):not(.br *):not(.ub *){animation-timing-function:var(--ease)!important}
 /* koppen en cijfers: één familie, gewicht 600, tabulair */
 .disp,h2,.q,.me b,.me .big,.dare .txt,.kname,.etitle,.pz-row .nm,.bigword,.wofq,.dc-q,.fact,.verdict,.dowturn .disp,.sumtop .t,.sumtop .n,
 .tapbtn,.bigopt,.dowbtn,.yn button,.numgrid button,.word,.hint-c b,.pc,.pcard,.dl .n,.erow .num,.erow .rk,.award b,.hs,.hn,.profcard b,
@@ -684,6 +684,70 @@ h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!importan
 .hs svg.ic{width:14px!important;height:14px!important}
 .hn{background:var(--card2)!important}
 
+/* Bier Roulette */
+.br{text-align:center}
+.vwho.center{justify-content:center;margin:12px 0 10px}
+.die{width:76px;height:76px;margin:22px auto 6px;padding:11px;border-radius:18px;background:linear-gradient(160deg,#fbf7ef,#e2d7c4);box-shadow:0 10px 24px rgba(0,0,0,.35),inset 0 -4px 0 rgba(0,0,0,.08);display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr)}
+.die i{width:13px;height:13px;border-radius:50%;place-self:center;background:#1b1917;opacity:0}
+.die i.on{opacity:1}
+.die.idle{opacity:.5;transform:rotate(-8deg)}
+.br.pend .die{animation:dtumble .36s linear infinite}
+.br.go .die{animation:dland .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes dtumble{0%{transform:translate(-14px,0) rotate(0)}25%{transform:translate(-4px,-14px) rotate(90deg)}50%{transform:translate(8px,0) rotate(180deg)}75%{transform:translate(14px,-10px) rotate(270deg)}100%{transform:translate(-14px,0) rotate(360deg)}}
+@keyframes dland{0%{transform:scale(1.3) rotate(-12deg)}100%{transform:none}}
+.bglasses{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;max-width:340px;margin:16px auto 6px}
+.bg{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.bg .gl{position:relative;width:100%;max-width:44px;aspect-ratio:3/5;border:2px solid rgba(239,233,222,.45);border-top-color:transparent;border-radius:3px 3px 10px 10px;overflow:hidden;background:rgba(255,255,255,.03)}
+.bg .beer{position:absolute;left:0;right:0;bottom:0;height:0;opacity:0;background:linear-gradient(#f5b642,#cf8018);box-shadow:inset 0 9px 0 #fbf1dc}
+.bg.full .beer{height:84%;opacity:1}
+.bg b{font-size:13px;font-weight:700;color:var(--muted,#9b948a)}
+.bg.tgt .gl{border-color:var(--acc);border-top-color:transparent}
+.bg.tgt b{color:var(--acc)}
+.br.pend .bg.fill .beer{height:0;opacity:0}
+.br.pend .bg.drain .beer{height:84%;opacity:1}
+.br.go .bg.fill .beer{animation:bfill 1s ease-out both}
+.br.go .bg.drain .beer{animation:bdrain 1.2s ease-in both}
+@keyframes bfill{from{height:0;opacity:1}to{height:84%;opacity:1}}
+@keyframes bdrain{from{height:84%;opacity:1}to{height:0;opacity:1}}
+.br.pend .brout{visibility:hidden}
+.br.go .brout{animation:brin .45s .5s both}
+@keyframes brin{from{opacity:0;transform:translateY(10px)}}
+.brcnt{margin:0 0 6px}
+.bigopt.wide{display:block;width:100%}
+/* U-Boten */
+.ub{width:150px;margin:14px auto 10px}
+.ubg{position:relative;height:170px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.01) 40%,rgba(255,255,255,.06))!important;border:3px solid rgba(239,233,222,.5);border-top-color:transparent;border-radius:6px 6px 28px 28px;overflow:hidden;background:rgba(255,255,255,.03)}
+.ubbeer{position:absolute;left:0;right:0;bottom:0;height:78%;background:linear-gradient(#f2b443,#c27512);box-shadow:inset 0 10px 0 #fbf1dc}
+.ubshot{position:absolute;left:50%;width:42px;height:48px;margin-left:-21px;bottom:calc(78% - 20px - 3.5px * var(--k));border:2px solid rgba(255,255,255,.9);border-radius:3px 3px 9px 9px;overflow:hidden;background:rgba(255,255,255,.22);box-shadow:0 4px 10px rgba(0,0,0,.25);animation:ubob 2.6s ease-in-out infinite}
+.ubshot i{position:absolute;left:0;right:0;bottom:0;height:calc(26% + 8% * var(--k));background:linear-gradient(#8a3a1c,#3a140a)}
+@keyframes ubob{50%{transform:translateY(3px) rotate(3deg)}}
+.ub.sunk.sink .ubshot{bottom:6px;transform:rotate(-16deg);animation:none}
+.ub.sunk.sink.anim .ubshot{animation:usink 1.3s cubic-bezier(.55,0,.75,1) both}
+@keyframes usink{from{bottom:calc(78% - 20px - 3.5px * var(--k));transform:none}to{bottom:6px;transform:rotate(-16deg)}}
+.ub.sunk.mis.anim .ubg{animation:ushk .5s ease-in-out}
+@keyframes ushk{20%{transform:translateX(-6px) rotate(-2deg)}40%{transform:translateX(5px) rotate(2deg)}60%{transform:translateX(-3px)}80%{transform:translateX(2px)}}
+.bub{position:absolute;bottom:14px;left:50%;width:8px;height:8px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);opacity:0}
+.ub.sunk.sink.anim .bub{animation:ububl 1.2s ease-out both}
+.ub .bub:nth-of-type(1){margin-left:-14px;animation-delay:.7s!important}
+.ub .bub:nth-of-type(2){margin-left:4px;animation-delay:.9s!important}
+.ub .bub:nth-of-type(3){margin-left:-4px;animation-delay:1.1s!important}
+@keyframes ububl{0%{opacity:0;transform:none}20%{opacity:1}100%{opacity:0;transform:translateY(-110px) scale(1.4)}}
+/* uitleg: Bier Roulette en U-Boten */
+.tbr{display:grid;grid-template-columns:repeat(6,34px);gap:6px}
+.tbr .bg .gl{max-width:34px}
+.tbr .bg b{font-size:11px}
+.tdie{width:52px!important;height:52px!important;padding:8px!important;border-radius:13px!important;margin:0!important}
+.tdie i{width:9px!important;height:9px!important}
+.st.on .bg.tfill .beer{animation:bfill .9s var(--d,1s) ease-out both}
+.st.on .tbr .bg.tgt.tfill .beer{animation-delay:1s}
+.st.on .bg.tdrain .beer{animation:bdrain 1.1s 1.1s ease-in both}
+.tut .ub{zoom:.62;margin:0}
+.ubwho{display:flex;flex-wrap:wrap;gap:8px}
+.ubwho .chip{display:inline-flex;align-items:center;gap:6px}
+.ubwho .av{width:22px!important;height:22px!important;font-size:10px!important}
+.tcol{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.st.on .ub.tsink .ubshot{animation:usink 1.3s .4s cubic-bezier(.55,0,.75,1) both}
+.st.on .ub.tpour .ubshot{animation:ubob 1.2s ease-in-out infinite}
 /* Vier Kanten */
 .vk{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:300px;margin:12px auto 12px;padding:12px;border-radius:18px;background:radial-gradient(120% 120% at 50% 0%,#1d3a2b 0%,#13251c 75%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.05),inset 0 12px 34px rgba(0,0,0,.3)}
 .vcell{position:relative;min-width:0}
@@ -1332,6 +1396,8 @@ const MODES = {
   boer:   {l:'Boer en Boerinnen', d:'Psychologisch drankspel: wie dronk er stiekem? Ontmasker de geheime drinker', e:ic('ace'), cat:'origineel', art:'ace', tone:'#1d1913', tag:'Min. 4 spelers'},
   bus:    {l:'Bussen', d:'Het kaartspel: 4 vragen, de piramide en de bus', e:ic('cards'), cat:'klassiek', art:'cards', tone:'#173326', cover:1},
   vier:   {l:'Vier Kanten', d:'Een vierkant van kaarten. Fout is één slok per open kaart', e:ic('cards'), cat:'origineel', art:'cards', tone:'#16263a', tag:'Nieuw'},
+  br:     {l:'Bier Roulette', d:'Zes glazen en een dobbelsteen. Gooi je een vol glas, dan drink je het leeg', e:ic('dice'), cat:'klassiek', art:'dice', tone:'#2e2410', tag:'Nieuw'},
+  ub:     {l:'U-Boten', d:'Schenk om en om bij in het drijvende shotje. Zinkt hij bij jou, dan drink jij de U-boot leeg', e:ic('beer'), cat:'klassiek', art:'shot', tone:'#2a1a12', tag:'Nieuw'},
   rad:    {l:'Het Rad', d:'De oude klassieker. Het rad draait, wijst iemand aan en die doet de opdracht of drinkt', e:ic('target'), cat:'klassiek', art:'shots', tone:'#33181d', cover:1},
   wof:    {l:'Wel of Niet', d:'Durf jij eerlijk antwoord te geven?', e:ic('fire'), cat:'eerlijk', art:'fire', tone:'#36190f', cover:1},
   dow:    {l:'Doen of Waarheid', d:'Hoe goed durf jij je vrienden écht te leren kennen?', e:ic('question'), cat:'eerlijk', art:'target', tone:'#2a1a30', tag:'Ook spicy', cover:1},
@@ -1409,6 +1475,7 @@ const SFX = {
   open(){ tone(520, 0, .14, 'sine', .05, 760); },
   round(){ [523,659,784].forEach((f,i) => tone(f, i*.07, .2, 'triangle', .13)); },
   drink(){ tone(240, 0, .38, 'sawtooth', .1, 110); tone(180, .1, .42, 'square', .05, 80); },
+  dice(){ for(let i=0;i<8;i++) tone(700 + Math.random()*900, i*.12, .035, 'square', .035, 400); },
   safe(){ tone(784, 0, .14, 'sine', .14); tone(1175, .1, .3, 'sine', .14); },
   give(){ tone(988, 0, .08, 'triangle', .11); tone(1319, .06, .16, 'triangle', .1); },
   go(){ tone(880, 0, .25, 'square', .1); tone(1320, 0, .25, 'sine', .08); },
@@ -1562,6 +1629,8 @@ function roundTitle(){
     if(st==='pyr') return ['Rij '+Math.max(1, S.n-4), 'De piramide'];
     return ['De bus', S.bus && S.bus.driver ? nm(S.bus.driver)+' moet erin' : ''];
   }
+  if(S.mode==='br') return S.n===1 ? ['Bier Roulette', 'Zet zes glazen klaar'] : null;
+  if(S.mode==='ub') return r.fresh ? ['U-boot '+S.n, 'Zet een nieuwe U-boot klaar'] : null;
   if(S.mode==='vier') return r.k===0 && S.vk ? ['Vierkant '+S.vk.sq, 'Vier Kanten'] : null;
   const lab = (TYPES[r.type] || MINI[r.type] || {}).l || (MODES[S.mode] || {}).l || '';
   const word = S.mode==='wof' ? 'Vraag' : S.mode==='dow' ? 'Beurt' : 'Ronde';
@@ -1815,6 +1884,8 @@ function hostStart(){
   S.hist = []; S.cm = null; resetCur(); S.gid = rid(4); S.score = {}; S.pen = {}; S.boerIdx = Math.floor(Math.random()*Math.max(1, S.players.length)) - 1; S.tstreak = {}; S.dowIdx = Math.floor(Math.random()*Math.max(1, S.players.length)) - 1;
   if(S.mode==='bus') busStart();
   else if(S.mode==='vier') vierStart();
+  else if(S.mode==='br') brStart();
+  else if(S.mode==='ub') ubStart();
   else { S.total = S.mode==='wof' ? Math.min(S.set.rounds, MV.welOfNiet.length || 20) : S.set.rounds; nextRound(); }
 }
 
@@ -1887,6 +1958,8 @@ function onAnswer(id, m){
   if(MINI[r.type] || r.type==='wof'){ miniAnswer(id, m, r); return; }
   if(r.type==='ride'){ if((id===S.bus.driver || id===myId)) rideAct(m.v); return; }
   if(r.type==='vk'){ vkAct(id, m.v); return; }
+  if(r.type==='br'){ brAct(id, m.v); return; }
+  if(r.type==='ub'){ ubAct(id, m.v); return; }
   if(!r.ids || !r.ids.includes(id) || r.ans[id]) return;
   if(r.type==='tap'){
     const at = Math.min(Number(m.at)||Date.now(), Date.now());
@@ -2294,7 +2367,7 @@ function miniResult(r, res, D, G, on){
 
 /* ronde opnieuw: slokken, uitdelingen en punten van deze ronde terugdraaien */
 function restartRound(){
-  if(!S.r || S.mode==='bus' || S.mode==='vier' || !['play','result'].includes(S.phase)) return;
+  if(!S.r || S.mode==='bus' || ['vier','br','ub'].includes(S.mode) || !['play','result'].includes(S.phase)) return;
   const back = (map, f) => Object.entries(map||{}).forEach(([id,n]) => { const p = P(id); if(p) f(p, id, n); });
   back(S.cur, (p,id,n) => p.drunk = Math.max(0, p.drunk - n));
   back(S.curG, (p,id,n) => p.given = Math.max(0, p.given - n));
@@ -2496,6 +2569,130 @@ function schatResult(r, res, D, G, on){
 }
 const fmtNum = n => Number(n).toLocaleString('nl-NL');
 
+/* ---------- beurten ---------- */
+// volgende speler die meedoet, na plek i in de spelerslijst
+function nextOn(i){ const L = S.players; for(let k=1;k<=L.length;k++){ const j = (i + k + L.length) % L.length; if(L[j] && L[j].on) return j; } return 0; }
+
+/* ---------- Bier Roulette ---------- */
+const BR_GLAS = 5;   // een leeg gedronken glas telt in de stand als 5 slokken
+const BR_ROLL = 1100; // zo lang rolt de dobbelsteen
+const PIPS = {1:[4], 2:[0,8], 3:[0,4,8], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8]};
+const pips = n => Array.from({length:9}, (_, i) => `<i class="${(PIPS[n]||[]).includes(i) ? 'on' : ''}"></i>`).join('');
+const dieHtml = (n, cls='') => `<div class="die ${cls}" data-v="${n||0}">${pips(n)}</div>`;
+const glassHtml = (n, full, cls='') => `<div class="bg ${full ? 'full' : ''} ${cls}"><div class="gl"><i class="beer"></i></div><b>${n}</b></div>`;
+function brStart(){ S.br = {full:[0,0,0,0,0,0], turn:-1}; S.total = S.set.rounds; brTurn(); }
+function brTurn(){
+  if(S.n >= S.total){ goEnd(); return; }
+  S.n++;
+  const B = S.br; B.turn = nextOn(B.turn);
+  const who = S.players[B.turn].id;
+  S.r = {type:'br', t0:Date.now(), who, st:'roll', ids:active().map(p => p.id)};
+  S.res = null; S.phase = 'play';
+  bucket(`Worp ${S.n} · ${nm(who)}`, '');
+  push();
+}
+function brAct(id, v){
+  const r = S.r, B = S.br; if(!r || r.type!=='br' || r.st!=='roll' || v!=='roll') return;
+  if(id!==r.who && id!==myId) return;
+  const d = 1 + Math.floor(Math.random()*6);
+  r.d = d; r.st = 'shown'; r.key = S.gid+'-'+S.n; r.revealAt = Date.now() + BR_ROLL;
+  if(B.full[d-1]){
+    B.full[d-1] = 0; r.out = 'drink';
+    const n = addSips(r.who, BR_GLAS); r.n = n; r.capped = n < BR_GLAS;
+    if(S.cm) S.cm.note = `${nm(r.who)} gooit ${d}: glas ${d} leegdrinken`;
+  } else {
+    B.full[d-1] = 1; r.out = 'fill';
+    if(S.cm) S.cm.note = `${nm(r.who)} gooit ${d}: glas ${d} vullen`;
+  }
+  r.full = B.full.slice();
+  push();
+}
+const BRSEEN = new Set(), BRRUN = new Set();
+function viewBr(r){
+  const B = S.br; if(!B) return '';
+  const isMe = r.who===myId, host = role==='host', shown = r.st==='shown';
+  const pend = shown && !BRSEEN.has(r.key) && !calm();
+  const full = shown ? r.full : B.full;
+  let h = `<div class="rhead"><span class="pill">${ic('dice')} Bier Roulette</span><span class="pill">Worp ${S.n}/${S.total}</span></div>`;
+  h += `<div class="br ${pend ? 'pend' : ''}" ${shown ? `data-brk="${r.key}"` : ''}>`;
+  h += dieHtml(shown ? r.d : 5, shown ? '' : 'idle');
+  h += `<div class="bglasses">${full.map((f, i) => glassHtml(i+1, f, shown && r.d===i+1 ? 'tgt '+(r.out==='fill' ? 'fill' : 'drain') : '')).join('')}</div>`;
+  const cnt = full.filter(Boolean).length;
+  h += `<p class="sub center brcnt">${cnt} van 6 glazen vol</p>`;
+  if(!shown){
+    h += `<div class="vwho center">${av(r.who)}<b>${isMe ? 'Jij bent' : esc(nm(r.who))+' is'} aan de beurt</b></div>`;
+    if(isMe || host){
+      if(!isMe) h += `<p class="sub center">Als host kun je gooien namens ${esc(nm(r.who))}.</p>`;
+      h += `<button class="bigopt o-org wide" data-a="ans" data-v="roll">${ic('dice')} Gooi de dobbelsteen</button>`;
+    } else h += waitBox(`${esc(nm(r.who))} gooit`, 'Leeg glas: vullen. Vol glas: leegdrinken.');
+  } else {
+    h += `<div class="brout">`;
+    if(r.out==='fill') h += `<div class="me green"><div class="row"><div class="big">${r.d}</div><div><b>Glas ${r.d} vullen</b><small>${isMe ? 'Je gooit' : esc(nm(r.who))+' gooit'} ${r.d}. Het glas was leeg, dus vul het met bier. Niemand drinkt.</small></div></div></div>`;
+    else h += `<div class="me red"><div class="row"><div class="big">${r.d}</div><div><b>${isMe ? 'Drink glas '+r.d+' leeg' : esc(nm(r.who))+' drinkt glas '+r.d+' leeg'}</b><small>${r.capped ? DRV+' Rustig aan: maximum bereikt. ' : ''}Het glas stond al vol. Daarna is het weer leeg. In de stand telt dit als ${BR_GLAS} slokken.</small></div></div></div>`;
+    h += `</div>`;
+  }
+  return h + `</div>`;
+}
+// dobbelsteen laten rollen, daarna het glas vullen of leeg laten lopen
+function brFx(a){
+  a.querySelectorAll('.br.pend').forEach(el => {
+    const k = el.dataset.brk; if(BRRUN.has(k)) return; BRRUN.add(k);
+    const cur = sel => document.querySelector(`#app .br[data-brk="${k}"]${sel||''}`);
+    sfx('dice');
+    let t = 0;
+    const iv = setInterval(() => {
+      const d = cur(' .die'); if(d) d.innerHTML = pips(1 + Math.floor(Math.random()*6));
+      if((t += 90) >= BR_ROLL - 100){
+        clearInterval(iv); BRSEEN.add(k); BRRUN.delete(k);
+        const b = cur(); if(!b) return;
+        const dd = b.querySelector('.die'); if(dd) dd.innerHTML = pips(+dd.dataset.v);
+        b.classList.remove('pend'); b.classList.add('go'); sfx(S.r && S.r.out==='drink' ? 'flip' : 'safe');
+      }
+    }, 90);
+  });
+}
+
+/* ---------- U-Boten ---------- */
+const UB_GLAS = 10; // een leeg gedronken U-boot telt in de stand als 10 slokken
+const ubSet = () => [3,5,8].includes(+(S.set && S.set.ub)) ? +S.set.ub : 5;
+const ubHtml = (k, cls='', extra='', d) => `<div class="ub ${cls}" ${extra} style="--k:${Math.min(k, 8)}${d!=null ? ';--d:'+d+'s' : ''}"><div class="ubg"><i class="ubbeer"></i><span class="ubshot"><i></i></span><b class="bub"></b><b class="bub"></b><b class="bub"></b></div></div>`;
+function ubStart(){ S.ub = {}; S.total = ubSet(); ubBoot(); }
+function ubBoot(){
+  if(S.n >= S.total){ goEnd(); return; }
+  S.n++;
+  bucket('U-boot '+S.n, '');
+  S.r = {type:'ub', t0:Date.now(), st:'pour', fresh:true, ids:active().map(p => p.id)};
+  S.res = null; S.phase = 'play'; push();
+}
+// iedereen schenkt aan tafel; in de app meld je alleen wie hem liet zinken of ernaast schonk
+function ubAct(id, v){
+  const r = S.r; if(!r || r.type!=='ub' || r.st!=='pour') return;
+  const [how, pid] = String(v).split(':');
+  if(!['sink','mis'].includes(how)) return;
+  const who = pid && id===myId ? pid : id;
+  if(!P(who)) return;
+  r.st = 'sunk'; r.how = how; r.who = who; r.revealAt = Date.now() + (how==='sink' ? 1000 : 400);
+  const n = addSips(who, UB_GLAS); r.n = n; r.capped = n < UB_GLAS;
+  if(S.cm) S.cm.note = `${nm(who)} ${how==='sink' ? 'liet het shotje zinken' : 'schonk ernaast'}`;
+  push();
+}
+function viewUb(r){
+  const sunk = r.st==='sunk', isMe = sunk && r.who===myId, host = role==='host';
+  let h = `<div class="rhead"><span class="pill">${ic('beer')} U-Boten</span><span class="pill">U-boot ${S.n}/${S.total}</span></div>`;
+  h += ubHtml(3, sunk ? 'sunk '+r.how : '', sunk ? `data-anim="ub${S.gid}-${S.n}"` : '');
+  if(!sunk){
+    h += `<p class="sub center">Vul het brede glas met bier en laat het shotje Jägermeister erin drijven. Iedereen schenkt om en om bij in het shotje, gewoon aan tafel.</p>`;
+    h += `<button class="bigopt o-red wide" data-a="ans" data-v="sink">Ik liet hem zinken</button>`;
+    h += `<button class="bigopt o-blue wide" style="margin-top:10px" data-a="ans" data-v="mis">Ik schonk ernaast</button>`;
+    if(host){
+      const others = S.players.filter(p => p.on && p.id!==myId);
+      if(others.length) h += `<h3>Iemand anders?</h3><p class="sub">Tik op wie hem liet zinken.</p><div class="ubwho">${others.map(p => `<button class="chip" data-a="ans" data-v="sink:${p.id}">${av(p.id)}${esc(p.name)}</button>`).join('')}</div>`;
+    }
+  } else {
+    h += `<div class="me red"><div class="row"><div class="big">${ic('beer')}</div><div><b>${isMe ? 'Drink de U-boot leeg' : esc(nm(r.who))+' drinkt de U-boot leeg'}</b><small>${r.capped ? DRV+' Rustig aan: maximum bereikt. ' : ''}${r.how==='sink' ? 'Het shotje is gezonken.' : 'Ernaast geschonken.'} Drink het glas met het shotje leeg. In de stand telt dit als ${UB_GLAS} slokken.</small></div></div></div>`;
+  }
+  return h;
+}
 /* ---------- Vier Kanten ---------- */
 // 16 kaarten in een vierkant van 5 bij 5: plek 0 is linksboven, daarna met de klok mee
 const VK_POS = [[0,0],[0,1],[0,2],[0,3],[0,4],[1,4],[2,4],[3,4],[4,4],[4,3],[4,2],[4,1],[4,0],[3,0],[2,0],[1,0]];
@@ -2878,7 +3075,8 @@ function fxState(){
 function checkVib(){
   const p = P(myId); if(!p) return;
   if(lastDrunk!=null && p.drunk>lastDrunk){
-    const d = p.drunk - lastDrunk, wait = S.res && S.res.revealAt ? Math.max(0, S.res.revealAt - hnow()) : 0;
+    const ra = (S.res && S.res.revealAt) || (S.r && S.r.revealAt) || 0;
+    const d = p.drunk - lastDrunk, wait = ra ? Math.max(0, ra - hnow()) : 0;
     const go = () => { try{ navigator.vibrate && navigator.vibrate([220,90,220]); }catch(e){} sfx('drink'); hit(d); };
     if(wait) setTimeout(go, wait + 300); else go();
   }
@@ -2918,6 +3116,7 @@ function postApp(){
   if(k!==ui.sk){ ui.sk = k; a.classList.remove('enter'); void a.offsetWidth; a.classList.add('enter'); clearTimeout(ui.enT); ui.enT = setTimeout(() => a.classList.remove('enter'), 1200); }
   a.querySelectorAll('[data-anim]').forEach(el => { const x = el.dataset.anim; if(!ANIMS.has(x)){ ANIMS.add(x); el.classList.add('anim'); } });
   cardFx(a);
+  brFx(a);
 }
 /* kaarten: van de pot pakken, omdraaien en op hun plek leggen */
 const DEALT = new Set(), FLYING = new Map();
@@ -3039,6 +3238,8 @@ function viewTop(){
   else if(S.phase==='end') rd = 'Eindstand';
   else if(S.mode==='bus'){ const st = S.bus && S.bus.stage; rd = st==='guess' ? `Ronde ${S.n}/4` : st==='pyr' ? 'Piramide' : 'De bus'; }
   else if(S.mode==='vier') rd = `Kaart ${S.n}/${S.total}`;
+  else if(S.mode==='br') rd = `Worp ${S.n}/${S.total}`;
+  else if(S.mode==='ub') rd = `U-boot ${S.n}/${S.total}`;
   else rd = `${S.mode==='wof' ? 'Vraag' : S.mode==='dow' ? 'Beurt' : 'Ronde'} ${S.n}/${S.total}`;
   return `<div class="in topin">
     <button class="codechip" data-a="codeTap" aria-label="Spelcode ${S.code}"><i class="net ${netOk?'ok':''}"></i><span class="disp">${S.code}</span></button>
@@ -3163,8 +3364,10 @@ function viewLobby(){
     h += `<h3>Spelvorm</h3>` + catalog(S.mode) + `<h3>${MODES[S.mode].l}: instellingen</h3>` + (RULES[S.mode] ? `<button class="rulesbtn" data-a="rules" data-v="${S.mode}">${ic('info')} Hoe werkt ${MODES[S.mode].l}?</button>` : '');
     if(S.mode==='boer') h += boerLobby();
     if(S.mode==='dow') h += dowLobby(true) + `<p class="hint">Wie twee keer achter elkaar waarheid kiest, moet daarna doen. Overslaan kost 1 tot 12 slokken, afhankelijk van hoe pittig de vraag is, plus een strafpunt.</p>`;
+    if(S.mode==='ub') h += `<h3>Aantal U-boten</h3><div class="seg">${[3,5,8].map(n => `<button class="${ubSet()===n?'on':''}" data-a="set" data-k="ub" data-v="${n}">${n}</button>`).join('')}</div><p class="hint">Iedereen schenkt om en om bij in het drijvende shotje, gewoon aan tafel. Zinkt hij of schenkt iemand ernaast, dan meld je dat in de app. Die persoon drinkt de U-boot leeg en er komt een nieuwe.</p>`;
+    if(S.mode==='br') h += `<p class="hint">Zet zes glazen op een rij, genummerd 1 tot en met 6. Leeg glas gegooid: vullen. Vol glas gegooid: leegdrinken.</p>`;
     if(S.mode==='vier') h += `<h3>Aantal vierkanten</h3><div class="seg">${[1,2,3].map(n => `<button class="${vkSquares()===n?'on':''}" data-a="set" data-k="vk" data-v="${n}">${n}</button>`).join('')}</div><p class="hint">Elk vierkant heeft 12 kaarten om te raden. Naast een hoek raad je hoger of lager, de middelste kaart van een zijde is binnen of buiten. Je blijft aan de beurt tot je er twee achter elkaar goed hebt. Fout: ${sip(1)===1 ? 'één slok' : sip(1)+' slokken'} per open kaart.</p>`;
-    if(S.mode!=='bus' && S.mode!=='vier') h += `<h3>${S.mode==='wof' ? 'Aantal vragen' : S.mode==='dow' ? 'Aantal beurten' : 'Aantal rondes'}</h3><div class="seg">${[10,15,20,30].map(n => `<button class="${s.rounds===n?'on':''}" data-a="set" data-k="rounds" data-v="${n}">${n}</button>`).join('')}</div>`;
+    if(S.mode!=='bus' && S.mode!=='vier' && S.mode!=='ub') h += `<h3>${S.mode==='br' ? 'Aantal worpen' : S.mode==='wof' ? 'Aantal vragen' : S.mode==='dow' ? 'Aantal beurten' : 'Aantal rondes'}</h3><div class="seg">${[10,15,20,30].map(n => `<button class="${s.rounds===n?'on':''}" data-a="set" data-k="rounds" data-v="${n}">${n}</button>`).join('')}</div>`;
     h += `<h3>Intensiteit</h3><div class="seg">${[['rustig','Rustig'],['normal','Normaal'],['pittig','Pittig']].map(([k,l]) => `<button class="${s.intensity===k?'on':''}" data-a="set" data-k="intensity" data-v="${k}">${l}</button>`).join('')}</div>
       <p class="hint">${s.intensity==='rustig' ? 'Alle slokken gehalveerd, minimaal 1.' : s.intensity==='pittig' ? 'Overal 1 slok extra.' : 'De standaard slokken.'}</p>`;
     if(S.mode==='mini') h += `<h3>Minigames</h3>${Object.keys(MINI).map(k => `<button class="tog ${(s.mini||{})[k]?'on':''}" data-a="set" data-k="mini" data-v="${k}"><span>${MINI[k].e} ${MINI[k].l}<small>${MINI[k].d}</small></span><i class="sw"></i></button>`).join('')}<p class="hint">Bij elke minigame drinkt de verliezer. Bij een gelijke uitslag drinken alle verliezers.</p>`;
@@ -3182,7 +3385,7 @@ function viewLobby(){
     if(RULES[S.mode]) h += `<button class="rulesbtn" data-a="rules" data-v="${S.mode}">${ic('info')} Hoe werkt ${MODES[S.mode].l}?</button>`;
     h += `<h3>Instellingen</h3><div class="summary">
       Spelvorm: <b>${M.l}${S.mode==='dow' ? (s.dow==='spicy' ? ' · Spicy' : ' · Normaal') : ''}</b><br>
-      ${S.mode==='vier' ? `Vierkanten: <b>${vkSquares()}</b><br>` : S.mode!=='bus' ? `Rondes: <b>${s.rounds}</b><br>` : ''}
+      ${S.mode==='vier' ? `Vierkanten: <b>${vkSquares()}</b><br>` : S.mode==='ub' ? `U-boten: <b>${ubSet()}</b><br>` : S.mode==='br' ? `Worpen: <b>${s.rounds}</b><br>` : S.mode!=='bus' ? `Rondes: <b>${s.rounds}</b><br>` : ''}
       Intensiteit: <b>${{rustig:'Rustig',normal:'Normaal',pittig:'Pittig'}[s.intensity]}</b>
     </div>
     <div class="waitbox"><div class="spinner"></div><b>Wachten op de host</b><span>Het spel begint zodra de host op Start tikt.</span></div>
@@ -3228,6 +3431,8 @@ function viewPlay(){
   if(r.type==='pyr') return viewPyr();
   if(r.type==='ride') return viewRide();
   if(r.type==='vk') return viewVk(r);
+  if(r.type==='br') return viewBr(r);
+  if(r.type==='ub') return viewUb(r);
   if(r.type==='rad') return viewRad(r);
   if(r.type==='bq') return viewBusQ(r);
   if(r.type==='dow') return viewDow(r);
@@ -3449,7 +3654,7 @@ function viewEnd(){
   if(rows.length>1){ const low = rows[rows.length-1]; aw.push([ic('check'),'Heilig boontje', esc(low.name), low.drunk+' '+sl(low.drunk)]); }
   let heavy = null;
   hist.forEach(e => { const t = Object.values(e.d||{}).reduce((a,b) => a+b, 0); if(!heavy || t>heavy.t) heavy = {e, t}; });
-  if(heavy && heavy.t) aw.push([ic('skull'),'Zwaarste ronde', esc(heavy.e.label), heavy.t+' '+sl(heavy.t)+(S.mode==='bus' || S.mode==='vier' ? '' : ' · ronde '+heavy.e.n)]);
+  if(heavy && heavy.t) aw.push([ic('skull'),'Zwaarste ronde', esc(heavy.e.label), heavy.t+' '+sl(heavy.t)+(S.mode==='bus' || ['vier','br','ub'].includes(S.mode) ? '' : ' · ronde '+heavy.e.n)]);
   aw.push([ic('beer'),'Totaal', total+' '+sl(total), hist.length+' '+(hist.length===1?'ronde':'rondes')+' gespeeld']);
   h += `<div class="awards">${aw.map(a => `<div class="award"><span class="ae">${a[0]}</span><small>${a[1]}</small><b>${a[2]}</b><span class="as">${a[3]}</span></div>`).join('')}</div>`;
   if(S.mode==='bus' && S.bus && S.bus.ride){
@@ -3719,6 +3924,20 @@ const RULES = {
     verlies: ['Fout geraden in ronde 1 tot 4: je drinkt het rondenummer.', 'In de bus: fout bij kaart 1 tot 5 kost zoveel slokken als die kaart, en je begint opnieuw.', 'Uitgedeelde slokken drink je natuurlijk ook.'],
     kort: ['Vier vragen over je eigen kaarten', 'Goed: uitdelen, fout: drinken', 'Piramide: leg je kaarten en deel uit', 'Meeste kaarten over: de bus in']
   },
+  br: {
+    doel: 'Gooi de dobbelsteen en hoop dat het glas met jouw nummer nog leeg is. Staat het al vol, dan drink je het leeg.',
+    nodig: ['2 of meer spelers, ieder met een eigen telefoon', '6 glazen, genummerd 1 tot en met 6', 'Bier', 'De dobbelsteen zit in de app'],
+    hoe: ['Zet de zes glazen leeg op een rij.', 'Om de beurt gooi je de dobbelsteen in de app.', 'Is het glas met dat nummer leeg? Vul het dan met bier.', 'Staat het glas met dat nummer al vol? Dan drink je dat glas leeg. Daarna is het weer leeg.', 'De host kan namens een speler gooien.'],
+    verlies: ['Gooi je een nummer waarvan het glas al vol staat, dan drink je het glas leeg.', 'Hoe meer glazen vol staan, hoe groter de kans dat jij moet drinken.', 'In de stand telt een leeg gedronken glas als 5 slokken.'],
+    kort: ['6 glazen en 1 dobbelsteen', 'Leeg glas gegooid: vullen', 'Vol glas gegooid: leegdrinken']
+  },
+  ub: {
+    doel: 'Schenk om en om bij in het drijvende shotje zonder dat het zinkt. Wie het laat zinken of ernaast schenkt, drinkt de U-boot leeg.',
+    nodig: ['2 of meer spelers, ieder met een eigen telefoon', '1 breed glas, het liefst een glas van een halve liter', '1 shotglas, het liefst met Jägermeister', 'Bier'],
+    hoe: ['Vul het brede glas met bier en laat het shotje Jägermeister erin drijven.', 'Iedereen schenkt om en om wat bij in het shotje, gewoon aan tafel.', 'Zinkt het shotje of schenk je ernaast? Tik dan in de app op Ik liet hem zinken of Ik schonk ernaast.', 'De host kan ook aantikken wie het was.'],
+    verlies: ['Schenk je ernaast of zinkt het shotje? Dan drink jij het glas met het gezonken shotje leeg.', 'Daarna zet je een nieuwe U-boot klaar en gaat het spel verder.', 'In de stand telt een U-boot als 10 slokken.'],
+    kort: ['Breed glas bier met een drijvend shotje', 'Om en om bijschenken aan tafel', 'Zinkt hij: meld het in de app', 'Ernaast of gezonken: U-boot leegdrinken']
+  },
   vier: {
     doel: 'Draai de kaarten van het vierkant goed om en voorkom dat je een fout maakt. Hoe meer kaarten er open liggen, hoe groter de straf.',
     nodig: ['2 of meer spelers, ieder met een eigen telefoon', 'Eén kaartspel: de app legt de kaarten'],
@@ -3795,6 +4014,26 @@ const TUTS = {
       `<div class="tpyr">${[1,2,3,4,5].map(n => `<div class="trow"><small>×${6-n}</small>${Array.from({length:n}, (_, j) => n===5 && j===0 ? tFlip('S7', .8) : tBack()).join('')}</div>`).join('')}</div><div class="thand ru" style="--d:1.6s"><small>Jouw hand</small>${cardHtml('H7','tc tglow')}</div>${tChip('Leg je 7: deel 1 uit','',2.4)}`],
     ['De bus', 'Wie de meeste kaarten overhoudt, moet de bus in: zes kaarten, telkens hoger of lager. Fout is drinken en opnieuw beginnen.',
       `<div class="trow tbus">${cardHtml('D5','tc')}${tFlip('C9', .8)}${tFlip('H11', 1.8)}${tFlip('S11', 2.8, 'tbad')}${tBack()}${tBack()}</div><div class="trow">${tChip(ic('up')+' Hoger','',.6)}${tChip(ic('up')+' Hoger','',1.6)}${tChip(ic('up')+' Hoger, maar gelijk','red',2.6)}</div>${tChip('Fout: drinken en opnieuw','red',3.4)}`]
+  ],
+  br: [
+    ['Zes glazen', 'Zet zes lege glazen op een rij, genummerd 1 tot en met 6. In de app zit de dobbelsteen.',
+      `<div class="tbr">${[1,2,3,4,5,6].map(i => glassHtml(i, 0, 'pi').replace('class="bg', `style="--d:${.1 + i*.12}s" class="bg`)).join('')}</div>${dieHtml(6, 'pi tdie').replace('class="die', 'style="--d:1s" class="die')}`],
+    ['Leeg glas: vullen', 'Om de beurt gooi je. Is het glas met dat nummer nog leeg? Dan vul je het met bier.',
+      `${dieHtml(3, 'pi tdie').replace('class="die', 'style="--d:.2s" class="die')}<div class="tbr">${[1,2,3,4,5,6].map(i => glassHtml(i, i===3, i===3 ? 'tgt tfill' : '')).join('')}</div>${tChip('Glas 3 vullen','',1.8)}`],
+    ['Vol glas: leegdrinken', 'Gooi je een nummer waarvan het glas al vol staat? Dan drink jij dat glas leeg.',
+      `${dieHtml(4, 'pi tdie').replace('class="die', 'style="--d:.2s" class="die')}<div class="tbr">${[1,2,3,4,5,6].map(i => glassHtml(i, [1,3,6].includes(i), i===4 ? 'tgt tdrain' : '')).join('')}</div>${tChip('Glas 4 leegdrinken','red',1.9)}`],
+    ['Steeds spannender', 'Hoe meer glazen vol staan, hoe groter de kans dat jij moet drinken. Na de laatste worp volgt de eindstand.',
+      `<div class="tbr">${[1,2,3,4,5,6].map(i => glassHtml(i, i!==2, i!==2 ? 'tfill' : '').replace('class="bg', `style="--d:${i*.15}s" class="bg`)).join('')}</div>${tChip('5 van 6 vol','red',1.3)}`]
+  ],
+  ub: [
+    ['De U-boot', 'Vul een breed glas met bier en laat een shotje Jägermeister erin drijven.',
+      ubHtml(0, 'pi', '', .2) + tChip('Halve liter + shotje','',1)],
+    ['Om en om bijschenken', 'Iedereen schenkt om en om wat bij in het shotje, gewoon aan tafel. Hoe voller, hoe dieper hij zakt.',
+      `<div class="trow">${ubHtml(4, 'tpour')}<div class="tcol">${tA(0,'pi',.2)}${tA(1,'pi',.6)}${tA(2,'pi',1)}${tA(3,'pi',1.4)}</div></div>`],
+    ['Gezonken of ernaast', 'Zinkt het shotje bij jou, of schenk je ernaast? Meld het in de app en drink het glas met het gezonken shotje leeg.',
+      `<div class="trow">${ubHtml(7, 'tsink')}<div class="tcol">${tA(2,'pi',.2)}${tChip('Ik liet hem zinken','red',1.6)}${tChip('C drinkt de U-boot','red',2.1)}</div></div>`],
+    ['Nieuwe U-boot', 'Daarna zet je een nieuwe U-boot klaar en gaat het spel verder. Na de laatste U-boot volgt de eindstand.',
+      ubHtml(0, 'pi', '', .2) + tChip('U-boot 2','',.9)]
   ],
   vier: [
     ['Het vierkant', 'De app legt 16 kaarten in een vierkant. Op iedere hoek ligt een open kaart, langs iedere zijde liggen drie dichte kaarten.',
@@ -3926,7 +4165,7 @@ function viewMenu(){
   if(RULES[S.mode]) h += `<button class="btn" data-a="rules" data-v="${S.mode}">${ic('info')} Speluitleg: ${MODES[S.mode].l}</button>`;
   h += `<button class="btn" data-a="sound">${ic(SND.on ? 'sound' : 'mute')} Geluid ${SND.on ? 'uit' : 'aan'}zetten</button>`;
   if(host){
-    if(['play','result'].includes(S.phase) && S.r && S.mode!=='bus' && S.mode!=='vier') h += `<button class="btn" data-a="restart">${ic('refresh')} Ronde opnieuw starten</button>`;
+    if(['play','result'].includes(S.phase) && S.r && S.mode!=='bus' && !['vier','br','ub'].includes(S.mode)) h += `<button class="btn" data-a="restart">${ic('refresh')} Ronde opnieuw starten</button>`;
     if(inGame) h += `<button class="btn" data-a="stop">${ic('flag')} Naar de eindstand</button>`;
     if(S.phase!=='lobby') h += `<button class="btn" data-a="toLobby">${ic('home')} Terug naar de lobby</button>`;
     h += `<button class="btn" data-a="close">${ic('exit')} Spel afsluiten</button>`;
@@ -3998,6 +4237,8 @@ function viewBar(){
   else if(S.phase==='play'){
     if(r.type==='pyr') prim = rowDone(S.bus) ? ['sum',`Overzicht rij ${rowOf(S.bus.flip-1)}`] : ['flip',`Draai kaart ${S.bus.flip+1}/15`];
     else if(r.type==='ride') prim = S.bus.ride.st==='win' ? ['sum','Overzicht'] : null;
+    else if(r.type==='br') prim = r.st==='shown' ? ['brNext', S.n>=S.total ? ic('flag')+' Naar eindstand' : 'Volgende worp'] : null;
+    else if(r.type==='ub') prim = r.st==='sunk' ? ['ubNext', S.n>=S.total ? ic('flag')+' Naar eindstand' : 'Nieuwe U-boot'] : null;
     else if(r.type==='vk') prim = r.st==='shown' ? ['vkNext', S.n>=S.total ? ic('flag')+' Naar eindstand' : S.n%12===0 ? 'Nieuw vierkant' : r.streak>=2 ? 'Pot doorgeven' : 'Volgende kaart'] : null;
     else if(r.type==='rad' && r.stage==='dare') prim = null;
     else if(r.type==='dow') prim = null;
@@ -4080,7 +4321,7 @@ const A = {
   ans(d){
     if(!S || !S.r) return;
     const v = /^\d+$/.test(d.v) ? +d.v : d.v;
-    if(!['ride','rad','dow','vk'].includes(S.r.type)) ui.sent = {k:rkey(), v};
+    if(!['ride','rad','dow','vk','br','ub'].includes(S.r.type)) ui.sent = {k:rkey(), v};
     act({t:'answer', v}); render();
   },
   tap(){
@@ -4136,6 +4377,7 @@ const A = {
     const s = S.set;
     if(d.k==='mode'){ S.mode = d.v; if(d.v==='wof' && s.rounds>20) s.rounds = 20; }
     else if(d.k==='rounds') s.rounds = +d.v;
+    else if(d.k==='ub') s.ub = [3,5,8].includes(+d.v) ? +d.v : 5;
     else if(d.k==='vk') s.vk = Math.max(1, Math.min(3, +d.v || 1));
     else if(d.k==='intensity') s.intensity = d.v;
     else if(d.k==='type'){ s.types[d.v] = s.types[d.v] ? 0 : 1; if(!Object.values(s.types).some(Boolean)){ s.types[d.v] = 1; toast('Kies minstens één rondetype'); } }
@@ -4175,6 +4417,8 @@ const A = {
   },
   skipGives(){ if(isHost() && S.res){ S.res.gives.forEach(g => g.left = 0); push(); } },
   flip(){ if(isHost()) busFlip(); },
+  brNext(){ if(isHost() && S.r && S.r.type==='br' && S.r.st==='shown') brTurn(); },
+  ubNext(){ if(isHost() && S.r && S.r.type==='ub' && S.r.st==='sunk') ubBoot(); },
   vkNext(){ if(isHost() && S.r && S.r.type==='vk' && S.r.st==='shown') vkTurn(); },
   sum(){ if(isHost() && S.mode==='bus' && S.phase!=='sum') busSum(); },
   stop(){ if(isHost() && confirm('Spel stoppen en naar de eindstand?')) goEnd(); },

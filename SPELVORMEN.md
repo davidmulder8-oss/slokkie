@@ -76,3 +76,17 @@ deep almost black background with a faint <kleur> tint, softly vignetted. Subjec
 - Je blijft aan de beurt tot je twee kaarten achter elkaar goed hebt, dan gaat de pot naar de volgende speler (`S.vk.cur`, `S.vk.streak`).
 - Fout: één slok per kaart die op dat moment open ligt, de net gedraaide kaart telt mee.
 - In de lobby kies je 1, 2 of 3 vierkanten (`S.set.vk`), elk vierkant is 12 kaarten om te raden.
+
+## Bier Roulette
+
+- Zes glazen (`S.br.full`) en een dobbelsteen in de app. Om de beurt gooien (`nextOn`).
+- Leeg glas gegooid: vullen. Vol glas gegooid: leegdrinken, daarna is het weer leeg.
+- Een leeg gedronken glas telt in de stand als `BR_GLAS` (5) slokken.
+- De dobbelsteen rolt eerst (`brFx`), pas daarna vult of leegt het glas en komt het drinkeffect (`r.revealAt`).
+
+## U-Boten
+
+- Geen beurten in de app: iedereen schenkt om en om aan tafel.
+- In de app meld je alleen wie het shotje liet zinken of ernaast schonk. De host kan ook iemand anders aantikken.
+- Die speler drinkt de U-boot leeg, telt als `UB_GLAS` (10) slokken. Daarna een nieuwe U-boot.
+- In de lobby kies je 3, 5 of 8 U-boten (`S.set.ub`).
