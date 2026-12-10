@@ -821,10 +821,26 @@ h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!importan
 @keyframes sumpop{0%{opacity:0;transform:translate(-50%,40%) scale(.3)}100%{opacity:1;transform:translateX(-50%)}}
 .bd3:not(.roll){opacity:0;right:50%;bottom:50%;transform:translate(50%,50%) scale(1.5);transition:opacity .35s,transform .35s}
 .bdhere{left:10px!important;top:10px!important;bottom:auto!important}
+@property --tilt{syntax:'<angle>';inherits:true;initial-value:0deg}
+.bboard{transform-style:preserve-3d;transition:transform .65s cubic-bezier(.3,.7,.25,1),--tilt .65s cubic-bezier(.3,.7,.25,1)!important}
+.bboard.walk{transition:transform .42s cubic-bezier(.25,.6,.35,1),--tilt .42s cubic-bezier(.25,.6,.35,1)!important}
+.pawns{transform-style:preserve-3d}
+.pawn{transform:translate(-50%,-84%) rotateX(calc(var(--tilt) * -1));transform-origin:50% 100%;transform-style:preserve-3d;transition:left .28s cubic-bezier(.35,.75,.4,1),top .28s cubic-bezier(.35,.75,.4,1)!important}
+.pawn .psh{transform:translateX(-50%) rotateX(var(--tilt));transform-origin:50% 100%}
+.pawn.hop .pb{animation:phop2 .3s cubic-bezier(.3,.7,.4,1)!important}
+@keyframes phop2{0%{transform:scale(1.12,.86) rotate(0)}40%{transform:translateY(-70%) scale(.92,1.1) rotate(var(--lean,0deg))}78%{transform:translateY(0) scale(1.14,.84) rotate(calc(var(--lean,0deg) * .4))}100%{transform:none}}
+.pawn.landed .pb{animation:pland .6s cubic-bezier(.25,1.6,.4,1)}
+@keyframes pland{0%{transform:scale(1.25,.7)}35%{transform:translateY(-35%) scale(.9,1.15) rotate(-6deg)}60%{transform:scale(1.08,.92) rotate(4deg)}100%{transform:none}}
+.pawn.warp .pb{animation:pwarp .5s ease-in both}
+@keyframes pwarp{to{transform:translateY(-40%) scale(.2,1.6);opacity:0;filter:brightness(3)}}
+.puff{position:absolute;width:3.2%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.55);transform:translate(-50%,-50%);pointer-events:none;animation:puff .6s ease-out forwards;z-index:5}
+@keyframes puff{0%{opacity:.8;transform:translate(-50%,-50%) scale(.4)}100%{opacity:0;transform:translate(-50%,-80%) scale(2.2)}}
+.lring{position:absolute;width:8%;aspect-ratio:2.2;border-radius:50%;border:2px solid var(--c);box-shadow:0 0 6px var(--c);transform:translate(-50%,-50%) scale(.3);pointer-events:none;animation:lring 1s ease-out forwards;z-index:4}
+@keyframes lring{0%{opacity:1;transform:translate(-50%,-50%) scale(.3)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.5)}}
 .skids{position:absolute;inset:3px;pointer-events:none;z-index:1}
 .skid{position:absolute;width:10%;height:3.2%;transform:translate(-50%,-50%) rotate(var(--a));background:linear-gradient(transparent 0 8%,rgba(20,14,10,.7) 8% 30%,transparent 30% 70%,rgba(20,14,10,.7) 70% 92%,transparent 92%);border-radius:40%;filter:blur(.4px);animation:skidfade 30s linear forwards}
 @keyframes skidfade{0%{opacity:.9}70%{opacity:.6}100%{opacity:0}}
-.canta{position:absolute;width:11%;aspect-ratio:64/44;z-index:200;transform:translate(-50%,-60%) rotate(var(--r,0deg)) scaleX(var(--f,1));transition:left .17s linear,top .17s linear,opacity .3s;opacity:0}
+.canta{position:absolute;width:11%;aspect-ratio:64/44;z-index:200;transform-origin:50% 90%;transform:translate(-50%,-60%) rotateX(calc(var(--tilt) * -1)) rotate(var(--r,0deg)) scaleX(var(--f,1));transition:left .17s linear,top .17s linear,opacity .3s;opacity:0}
 .canta.on{opacity:1}
 .canta.gone{opacity:0}
 .canta svg{display:block;width:100%;height:100%;overflow:visible;animation:cwob .22s ease-in-out infinite alternate}
@@ -3549,8 +3565,8 @@ const BD_ZOOM = 2.5; // zo ver zoomt de camera standaard in
 function bdCamCss(cam){
   if(!cam || !cam.s || cam.s<=1.01) return `rotateX(${(cam && cam.t) || 0}deg) scale(1) translate(0%,0%)`;
   let cx = 50, cy = 50; if(cam.at!=null){ const [row, col] = bdXY(cam.at); cx = (col + .5) / 11 * 100; cy = (row + .5) / 11 * 100; }
-  // het bord vult altijd het hele beeld
-  const lim = 50 - 50 / cam.s, cl = v => Math.max(-lim, Math.min(lim, v));
+  // het bord vult bijna het hele beeld, de pion blijft dicht bij het midden
+  const lim = Math.min(50, 50 - 50 / cam.s + 13), cl = v => Math.max(-lim, Math.min(lim, v));
   return `${cam.t ? `rotateX(${cam.t}deg) ` : 'rotateX(0deg) '}scale(${cam.s}) translate(${cl(50 - cx).toFixed(2)}%,${cl(50 - cy).toFixed(2)}%)`;
 }
 function bdCamFor(r){
@@ -3558,9 +3574,9 @@ function bdCamFor(r){
   if(BDA.cam) return BDA.cam;
   if(!r) return null;
   // een kaart getrokken: even naar de stapels in het midden kijken
-  if(r.card && r.card.deck && r.st!=='roll') return {s:1.6, at:null};
-  if(r.at!=null && r.st!=='roll' && r.st!=='jail') return {s:BD_ZOOM + .3, at:r.at};
-  return {s:BD_ZOOM, at:bdP(r.who).pos};
+  if(r.card && r.card.deck && r.st!=='roll') return {s:1.6, at:null, t:16};
+  if(r.at!=null && r.st!=='roll' && r.st!=='jail') return {s:BD_ZOOM + .3, at:r.at, t:10};
+  return {s:BD_ZOOM, at:bdP(r.who).pos, t:20};
 }
 // 3D-dobbelsteen: welke draaiing laat welk getal naar voren zien
 const DROT = {1:[0,0], 2:[0,-90], 3:[-90,0], 4:[90,0], 5:[0,90], 6:[0,180]};
@@ -3598,7 +3614,7 @@ function viewBd(r){
   const decks = BD_DECKS.map(([k, l]) => `<div class="bdk ${r.card && r.card.deck===k && !anim ? 'hot' : ''}" style="--c:${k==='drank' ? BD_T.drank.c : BD_T[k].c}"><span>${bdPic(k)}</span><small>${l}</small></div>`).join('');
   const mods = [B.happy ? 'Happy hour: dubbele huur' : '', B.dry ? 'Drooglegging: geen huur' : ''].filter(Boolean).join(' · ');
   const pawns = B.order.map(id => { const [x, y] = bdPawnXY(id), pl = P(id); return pl ? `<span class="pawn ${id===r.who ? 'act' : ''}" data-pw="${id}" style="left:${x}%;top:${y}%;z-index:${10 + Math.round(y)};--c:${pl.color}"><i class="psh"></i>${PAWN_SVG}${id===r.who ? '<b class="pmark"></b>' : ''}</span>` : ''; }).join('');
-  h += `<div class="bview">${PAWN_DEFS}<div class="bboard" style="transform:${BDA.css || 'none'}">${cells}<div class="bmid"><b class="blogo">Slokkie</b><div class="bdks">${decks}</div><p class="bdround">Ronde ${B.round}/${B.max}${mods ? `<br><b>${mods}</b>` : ''}</p></div><div class="skids">${(B.skids||[]).filter(k => hnow() - k.at < 30000).map(k => bdSkid(k.i, k.d, k.at)).join('')}</div><div class="pawns">${pawns}</div></div>${dice}${hud}</div>`;
+  h += `<div class="bview">${PAWN_DEFS}<div class="bboard" style="transform:${BDA.css || 'none'};--tilt:${BDA.tilt || 0}deg">${cells}<div class="bmid"><b class="blogo">Slokkie</b><div class="bdks">${decks}</div><p class="bdround">Ronde ${B.round}/${B.max}${mods ? `<br><b>${mods}</b>` : ''}</p></div><div class="skids">${(B.skids||[]).filter(k => hnow() - k.at < 30000).map(k => bdSkid(k.i, k.d, k.at)).join('')}</div><div class="pawns">${pawns}</div></div>${dice}${hud}</div>`;
   h += `<div class="bdtabs"><button class="chip ${ui.bdTab==='props' ? 'on' : ''}" data-a="bdtab" data-v="props">${ic('home')} Eigendommen</button><button class="chip ${ui.bdTab==='log' ? 'on' : ''}" data-a="bdtab" data-v="log">${ic('info')} Verloop</button></div>`;
   if(ui.bdSel!=null) h += bdCellInfo(ui.bdSel);
   if(ui.bdTab==='props') h += bdPropsList();
@@ -3706,18 +3722,21 @@ function bdFx(a){
   if(r.st==='ch' && r.ch && r.ch.kind==='snel' && hnow() < r.ch.goAt){ clearTimeout(BDA.go); BDA.go = setTimeout(render, r.ch.goAt - hnow() + 30); }
 }
 function bdSetCam(board, cam){
-  const css = bdCamCss(cam);
+  const css = bdCamCss(cam), tilt = (cam && cam.t) || 0;
   if(css===BDA.css && board.style.transform===css) return;
-  board.style.transform = BDA.css || 'none';
+  board.style.transform = BDA.css || 'none'; board.style.setProperty('--tilt', (BDA.tilt || 0) + 'deg');
   void board.offsetWidth;
-  board.style.transform = css; BDA.css = css;
+  board.style.transform = css; board.style.setProperty('--tilt', tilt + 'deg'); BDA.css = css; BDA.tilt = tilt;
 }
 function bdAnimate(r, m){
   BDA.run = m.k;
   const q = sel => document.querySelector('#app '+sel);
   const pawn = id => q(`.pawn[data-pw="${id}"]`);
   const put = (e, o) => { const [x, y] = bdPawnXY(o); e.style.left = x+'%'; e.style.top = y+'%'; e.style.zIndex = 10 + Math.round(y); };
-  const place = id => { const el = pawn(id); if(el){ put(el, id); el.classList.remove('hop'); void el.offsetWidth; el.classList.add('hop'); }
+  const puff = i => { const L = q('.pawns'); if(!L) return; const [row, col] = bdXY(i); const e = document.createElement('i'); e.className = 'puff'; e.style.left = (col + .5) / 11 * 100 + '%'; e.style.top = (row + .62) / 11 * 100 + '%'; L.appendChild(e); setTimeout(() => e.remove(), 700); };
+  const lean = (el, a, b) => { if(a==null || b==null) return; const [r1, c1] = bdXY(a), [r2, c2] = bdXY(b); el.style.setProperty('--lean', (c2 > c1 ? 1 : c2 < c1 ? -1 : r2 > r1 ? .5 : -.5) * 10 + 'deg'); };
+  const landFx = (id, i) => { const el = pawn(id); if(el){ el.classList.remove('hop', 'landed'); void el.offsetWidth; el.classList.add('landed'); } const L = q('.pawns'); if(L){ const [row, col] = bdXY(i); const e = document.createElement('i'); e.className = 'lring'; e.style.left = (col + .5) / 11 * 100 + '%'; e.style.top = (row + .55) / 11 * 100 + '%'; e.style.setProperty('--c', bdColor(id)); L.appendChild(e); setTimeout(() => e.remove(), 1100); } };
+  const place = (id, from) => { const el = pawn(id); if(el){ if(from!=null){ lean(el, from, BDA.pos[id]); puff(from); } put(el, id); el.classList.remove('hop', 'landed'); void el.offsetWidth; el.classList.add('hop'); }
     S.bd.order.forEach(o => { if(o!==id){ const e = pawn(o); if(e) put(e, o); } });
     if(id===r.who){ const hb = q('.bdhere'), p = BDA.pos[id]; if(hb && p!=null){ hb.style.setProperty('--c', bdSqColor(p)); hb.querySelector('b').textContent = bdName(p); const im = hb.querySelector('img'); if(im) im.outerHTML = bdPic(p, 'bsm'); } } };
   const cam = c => { if(ui.bdAll) c = null; BDA.cam = c; const b = q('.bboard'); if(b) bdSetCam(b, c); };
@@ -3728,7 +3747,7 @@ function bdAnimate(r, m){
   if(m.canta){
     const C = m.canta, vic = C.who, path = C.path;
     BDA.pos[vic] = C.from; render();
-    walk(false); cam({s:BD_ZOOM - .5, at:C.from});
+    walk(false); cam({s:BD_ZOOM - .4, at:path[2], t:30});
     const layer = q('.pawns'), skl = q('.skids'); if(!layer){ finish(); return; }
     const car = document.createElement('span'); car.className = 'canta'; car.innerHTML = CANTA_SVG; layer.appendChild(car);
     const xy = i => { const [row, col] = bdXY(i); return [(col + .5) / 11 * 100, (row + .5) / 11 * 100]; };
@@ -3740,26 +3759,29 @@ function bdAnimate(r, m){
     for(let k=1; k<path.length; k++){
       t += 170;
       at(t, () => {
-        aim(path[k-1], path[k]); goTo(path[k]); cam({s:BD_ZOOM - .5, at:path[k]});
+        aim(path[k-1], path[k]); goTo(path[k]); cam({s:BD_ZOOM - .4, at:path[Math.min(k + 1, path.length - 1)], t:30});
         if(k>3 && skl){ skl.insertAdjacentHTML('beforeend', bdSkid(path[k], path[Math.min(k+1, path.length-1)], hnow())); }
         if(path[k]===C.from && k===4){
           sfx('crash'); const pw = pawn(vic); if(pw) pw.classList.add('fly');
+          const v = q('.bview'); if(v){ v.classList.remove('shake'); void v.offsetWidth; v.classList.add('shake'); }
           BDA.pos[vic] = 0; place(vic);
         }
       });
     }
     t += 260; at(t, () => car.classList.add('gone'));
-    t += 300; at(t, () => cam({s:BD_ZOOM, at:0}));
-    t += 1300; at(t, () => { car.remove(); finish(); });
+    t += 300; at(t, () => cam({s:BD_ZOOM + .4, at:0, t:12}));
+    t += 600; at(t, () => landFx(vic, 0));
+    t += 900; at(t, () => { car.remove(); finish(); });
     return;
   }
   if(m.jumps){
     m.jumps.forEach(j => { BDA.pos[j.who] = j.from; });
     render();
-    cam({s:1.2, at:null});
-    at(450, () => { m.jumps.forEach(j => { BDA.pos[j.who] = j.to; }); m.jumps.forEach(j => place(j.who)); sfx('flip'); });
-    if(m.jumps.length===1) at(1000, () => cam({s:BD_ZOOM + .3, at:m.jumps[0].to}));
-    at(1700, finish);
+    cam({s:1.15, at:null, t:30});
+    m.jumps.forEach(j => { const e = pawn(j.who); if(e) e.classList.add('warp'); });
+    at(500, () => { m.jumps.forEach(j => { BDA.pos[j.who] = j.to; }); m.jumps.forEach(j => place(j.who)); sfx('flip'); });
+    if(m.jumps.length===1) at(1050, () => { cam({s:BD_ZOOM + .5, at:m.jumps[0].to, t:10}); landFx(m.jumps[0].who, m.jumps[0].to); });
+    at(1900, finish);
     return;
   }
   const path = m.path, who = m.who;
@@ -3782,13 +3804,15 @@ function bdAnimate(r, m){
     t = 2350; at(t, () => { BDA.dice = false; const b = q('.bd3'), v = q('.bview'); if(b) b.classList.remove('roll', 'land'); if(v) v.classList.remove('rolling', 'shake'); cam({s:BD_ZOOM, at:path[0], t:14}); sfx('flip'); });
     t += 450;
   } else { render(); cam({s:BD_ZOOM, at:path[0]}); t = 300; }
-  at(t, () => walk(true));
-  for(let i=1;i<path.length;i++){
-    t += 260;
-    at(t, () => { BDA.pos[who] = path[i]; place(who); cam({s:BD_ZOOM, at:path[i], t:14}); sfx('tap'); });
+  // volgcamera: kijkt een vakje vooruit, zoomt iets uit bij een lange tocht, landt recht van boven
+  const n = path.length - 1, zs = BD_ZOOM - Math.min(.55, n * .05);
+  at(t, () => { walk(true); cam({s:zs, at:path[Math.min(1, n)], t:26}); });
+  for(let i=1;i<=n;i++){
+    t += 300;
+    at(t, () => { BDA.pos[who] = path[i]; place(who, path[i-1]); cam({s:zs, at:path[Math.min(i + 1, n)], t:26}); sfx('tap'); });
   }
-  t += 320; at(t, () => { walk(false); cam({s:BD_ZOOM + .6, at:path[path.length-1]}); sfx('flip'); });
-  t += 800; at(t, finish);
+  t += 340; at(t, () => { walk(false); landFx(who, path[n]); cam({s:BD_ZOOM + .7, at:path[n], t:8}); sfx('flip'); });
+  t += 950; at(t, finish);
 }
 
 /* ---------- Vier Kanten ---------- */
