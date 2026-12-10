@@ -90,3 +90,11 @@ deep almost black background with a faint <kleur> tint, softly vignetted. Subjec
 - In de app meld je alleen wie het shotje liet zinken of ernaast schonk. De host kan ook iemand anders aantikken.
 - Die speler drinkt de U-boot leeg, telt als `UB_GLAS` (10) slokken. Daarna een nieuwe U-boot.
 - In de lobby kies je 3, 5 of 8 U-boten (`S.set.ub`).
+
+## Slokkie Bordspel
+
+- Modus `bord`, rondetype `bd`. Alles staat in `index.html` onder `/* ---------- Slokkie Bordspel ---------- */` (logica `bd*`, weergave `viewBd`, animaties `bdAnimate`).
+- Bord: `BD_BOARD` (40 vakjes), eigendommen in `BD_PROPS` met kleursets `BD_SETS`, soorten vakjes in `BD_T`. Kaarten per stapel in `BD_CARDS`, elk effect is een functie in `bdCardFx`.
+- Drankvoorraad: `BD_DR` (categorieën en producten). De host kiest in de lobby wat er in huis is (`S.set.bd.stock`), alleen die dranken komen in kaarten en vragen. Drinken is nooit verplicht: overslaan of munten betalen kan altijd.
+- Winnen: 5 trofeeën (`BD_TR_WIN`), daarna langs Start, daarna de finale winnen. Per rondje over het bord maximaal 2 trofeeën (`BD_TR_LAP`) tegen trofeeën farmen. Na het maximale aantal rondes wint wie de meeste trofeeën heeft, daarna reputatie en munten.
+- De host is de baas over de spelstatus. De animatie (dobbelstenen, pion stap voor stap, camera, zoom op het vakje) draait op elke telefoon zelf vanuit `r.mvs`.
