@@ -2601,14 +2601,14 @@ function onAnswer(id, m){
   const r = S.r;
   if(r.type==='rad'){
     if(r.stage!=='dare' || r.dec) return;
-    if(id!==r.who && id!==myId) return;
+    if(id!==r.who && !(id===myId && proxy())) return;
     r.dec = m.v==='done' ? 'done' : 'drink';
     endRound(); return;
   }
   if(r.type==='dow'){ dowAnswer(id, m, r); return; }
   if(r.type==='boer'){ boerAnswer(id, m, r); return; }
   if(MINI[r.type] || r.type==='wof'){ miniAnswer(id, m, r); return; }
-  if(r.type==='ride'){ if((id===S.bus.driver || id===myId)) rideAct(m.v); return; }
+  if(r.type==='ride'){ if((id===S.bus.driver || (id===myId && proxy()))) rideAct(m.v); return; }
   if(r.type==='vk'){ vkAct(id, m.v); return; }
   if(r.type==='br'){ brAct(id, m.v); return; }
   if(r.type==='bd'){ bdAct(id, m.v); return; }
@@ -3059,7 +3059,7 @@ function dowTargets(who){
   return opp.length ? {list:opp.map(q => q.id), opp:true} : {list:others.map(q => q.id), opp:false};
 }
 function dowAnswer(id, m, r){
-  if(id!==r.who && id!==myId && !(r.ev==='room' && id===r.target)) return;   // de host mag namens de speler kiezen
+  if(id!==r.who && !(id===myId && proxy()) && !(r.ev==='room' && id===r.target)) return;   // alleen een VIP-host mag namens de speler kiezen
   const v = m.v, now = Date.now();
   if(r.stage==='choose' && (v==='doen' || v==='waarheid')){
     if(v==='waarheid' && r.lock) return;
@@ -3258,7 +3258,7 @@ function brTurn(){
 }
 function brAct(id, v){
   const r = S.r, B = S.br; if(!r || r.type!=='br' || r.st!=='roll' || v!=='roll') return;
-  if(id!==r.who && id!==myId) return;
+  if(id!==r.who && !(id===myId && proxy())) return;
   const d = 1 + Math.floor(Math.random()*6);
   r.d = d; r.st = 'shown'; r.key = S.gid+'-'+S.n; r.revealAt = Date.now() + BR_ROLL;
   if(B.full[d-1]){
@@ -3275,7 +3275,7 @@ function brAct(id, v){
 const BRSEEN = new Set(), BRRUN = new Set();
 function viewBr(r){
   const B = S.br; if(!B) return '';
-  const isMe = r.who===myId, host = role==='host', shown = r.st==='shown';
+  const isMe = r.who===myId, host = proxy(), shown = r.st==='shown';
   const pend = shown && !BRSEEN.has(r.key) && !calm();
   const full = shown ? r.full : B.full;
   let h = `<div class="rhead"><span class="pill">${ic('dice')} Bier Roulette</span><span class="pill">Worp ${S.n}/${S.total}</span></div>`;
@@ -3287,7 +3287,7 @@ function viewBr(r){
   if(!shown){
     h += `<div class="vwho center">${av(r.who)}<b>${isMe ? 'Jij bent' : esc(nm(r.who))+' is'} aan de beurt</b></div>`;
     if(isMe || host){
-      if(!isMe) h += `<p class="sub center">Als host kun je gooien namens ${esc(nm(r.who))}.</p>`;
+      if(!isMe) h += `<p class="sub center">Als VIP-host kun je gooien namens ${esc(nm(r.who))}.</p>`;
       h += `<button class="bigopt o-org wide" data-a="ans" data-v="roll">${ic('dice')} Gooi de dobbelsteen</button>`;
     } else h += waitBox(`${esc(nm(r.who))} gooit`, 'Leeg glas: vullen. Vol glas: leegdrinken.');
   } else {
@@ -3334,7 +3334,7 @@ function ubAct(id, v){
   const r = S.r; if(!r || r.type!=='ub' || r.st!=='pour') return;
   const [how, pid] = String(v).split(':');
   if(!['sink','mis'].includes(how)) return;
-  const who = pid && id===myId ? pid : id;
+  const who = pid && id===myId && proxy() ? pid : id;
   if(!P(who)) return;
   r.st = 'sunk'; r.how = how; r.who = who; r.revealAt = Date.now() + (how==='sink' ? 1000 : 400);
   const n = addSips(who, UB_GLAS); r.n = n; r.capped = n < UB_GLAS;
@@ -3342,7 +3342,7 @@ function ubAct(id, v){
   push();
 }
 function viewUb(r){
-  const sunk = r.st==='sunk', isMe = sunk && r.who===myId, host = role==='host';
+  const sunk = r.st==='sunk', isMe = sunk && r.who===myId, host = proxy();
   let h = `<div class="rhead"><span class="pill">${ic('beer')} U-Boten</span><span class="pill">U-boot ${S.n}/${S.total}</span></div>`;
   h += ubHtml(3, sunk ? 'sunk '+r.how : '', sunk ? `data-anim="ub${S.gid}-${S.n}"` : '');
   if(!sunk){
@@ -4406,13 +4406,13 @@ function bdAct(id, v){
   }
   if(r.st==='ch'){ if(v==='stop' && id===myId){ bdResolve(r); push(); } else bdAnswer(id, v); return; }
   if(r.st==='deelWait'){
-    if(id!==r.tgt && id!==myId) return;
+    if(id!==r.tgt) return;
     if(v==='slok'){ if(bdCfg().slok!=='punten') addSips(r.tgt, 1); S.bd.sips++; bdNote(r, 'Proost', `${nm(r.tgt)} neemt een slokje ${r.item}.`); }
     else if(v==='pay'){ const k = bdPay(r.tgt, r.who, 20); bdNote(r, 'Afgekocht', `${nm(r.tgt)} betaalt ${k} munten aan ${nm(r.who)}.`); }
     else return;
     r.st = 'done'; push(); return;
   }
-  if(id!==r.who && id!==myId) return;
+  if(id!==r.who) return;
   const me = bdP(r.who), s = String(v);
   if(s.startsWith('sp:')){ const [, mi, t] = s.split(':'), m = (r.sl || [])[+mi]; if(!m || !m.pick || m.list.length || !bdOthers(r.who).includes(t)) return; bdSlokFill(r, m, t); push(); return; }
   if(r.st==='roll' && v==='roll'){ bdRoll(r); push(); return; }
@@ -4662,7 +4662,7 @@ function bdPropsList(){
 function bdChoice(list){ return `<div class="bdch">${list.map(([v, l, cls]) => `<button class="btn ${cls||''}" data-a="ans" data-v="${v}">${l}</button>`).join('')}</div>`; }
 function bdTargets(r){ return `<div class="ubwho">${bdOthers(r.who).map(id => `<button class="chip" data-a="ans" data-v="d:${id}">${av(id)}${esc(nm(id))}</button>`).join('')}</div>`; }
 function bdPanel(r){
-  const me = bdP(r.who), mine = r.who===myId, boss = mine || role==='host', who = esc(nm(r.who));
+  const me = bdP(r.who), mine = r.who===myId, boss = mine, who = esc(nm(r.who));
   const sq = r.at!=null ? r.at : me.pos, t = r.sq || BD_BOARD[sq];
   const col = r.ev ? bdSqColor(sq) : bdColor(r.who);
   let h = `<div class="bdev ${r.ev ? 'pop' : ''}" style="--c:${col}">`;
@@ -4699,7 +4699,7 @@ function bdPanel(r){
     if(r.st==='pickTarget') h += `<p class="bdt">${esc(BD_CARDS.sabo[r.sc].t)}</p>`;
     h += boss ? `<p class="sub">Kies een speler</p>${bdTargets(r)}` : wait(who+' kiest iemand.');
   } else if(r.st==='deelWait'){
-    const tg = r.tgt===myId, hb = role==='host';
+    const tg = r.tgt===myId, hb = false;
     h += `<p class="bdt">${tg ? 'Jij' : esc(nm(r.tgt))} mag kiezen: een slokje ${esc(r.item)}, of 20 munten aan ${who} betalen.</p>`;
     h += (tg || hb) ? bdChoice([['slok', ic('beer')+' Slokje', 'pri'], ['pay', `${ic('coin')} 20 munten betalen`]]) : wait(esc(nm(r.tgt))+' kiest.');
   } else if(r.st==='pickSabo'){
@@ -4717,7 +4717,7 @@ function bdPanel(r){
 // slokmomenten van deze beurt: wie drinkt hoeveel, afkopen en aanwijzen
 function bdSlokView(r){
   if(!r.sl || !r.sl.length) return '';
-  const pts = bdCfg().slok==='punten', boss = r.who===myId || role==='host';
+  const pts = bdCfg().slok==='punten', boss = r.who===myId;
   return r.sl.map((m, mi) => {
     let h = `<div class="slk"><div class="slkh"><i>${ic('cheers')}</i><div><small>${pts ? 'Puntenvariant' : 'Slokmoment'}${m.boost ? ' · speciale ronde +1' : ''}</small><b>${esc(m.title)}</b></div></div>`;
     if(m.text) h += `<p>${esc(m.text)}</p>`;
@@ -5040,7 +5040,7 @@ function vkQuestion(r){
 }
 function vkAct(id, v){
   const r = S.r, V = S.vk; if(!r || r.type!=='vk' || r.st!=='guess') return;
-  if(id!==r.who && id!==myId) return;
+  if(id!==r.who && !(id===myId && proxy())) return;
   const ok1 = r.kind==='hl' ? ['hoger','lager'] : ['binnen','buiten']; if(!ok1.includes(v)) return;
   const x = cv(V.cards[r.pos]);
   let ok;
@@ -5059,7 +5059,7 @@ function vkAct(id, v){
 }
 function viewVk(r){
   const V = S.vk; if(!V || !V.cards.length) return '';
-  const isMe = r.who===myId, host = role==='host';
+  const isMe = r.who===myId, host = proxy();
   let h = `<div class="rhead"><span class="pill">${ic('cards')} Vier Kanten</span><span class="pill">${vkSquares()>1 ? 'Vierkant '+V.sq+' · ' : ''}Kaart ${r.k+1}/12</span></div>`;
   const cells = VK_POS.map(([row, col], i) => {
     const open = V.open[i], tgt = i===r.pos, ref = r.ref.includes(i);
@@ -5079,7 +5079,7 @@ function viewVk(r){
   h += `<div class="vk">${cells}<div class="vmid">${mid}</div></div>`;
   if(r.st==='guess'){
     if(isMe || host){
-      if(!isMe) h += `<p class="sub center">Als host kun je kiezen namens ${esc(nm(r.who))}.</p>`;
+      if(!isMe) h += `<p class="sub center">Als VIP-host kun je kiezen namens ${esc(nm(r.who))}.</p>`;
       const o = r.kind==='hl' ? [['hoger', ic('up')+' Hoger', 'o-org'], ['lager', ic('down')+' Lager', 'o-blue']] : [['binnen', 'Binnen', 'o-org'], ['buiten', 'Buiten', 'o-blue']];
       h += `<div class="two" style="grid-template-columns:1fr 1fr">${o.map(([v, l, c]) => `<button class="bigopt ${c}" data-a="ans" data-v="${v}">${l}</button>`).join('')}</div>`;
       h += `<p class="sub center">${r.kind==='hl' ? 'Gelijk is fout.' : 'Binnen is ertussenin. Gelijk aan een van de twee is fout.'}</p>`;
@@ -5816,14 +5816,14 @@ function viewPlay(){
 }
 
 function viewRad(r){
-  const isMe = r.who===myId, host = role==='host';
+  const isMe = r.who===myId, host = proxy();
   if(r.stage==='spin') return head(ic('refresh')+' Het Rad', {}) + wheelHtml(r.ids, r.who, r.t0) + `<p class="count">Wie is er aan de beurt…</p>`;
   let h = head(ic('refresh')+' Het Rad', r, r.ts);
   h += `<div class="dare"><span class="tagl">${ic(r.cat==='Flirt' ? 'heart' : 'fire')} ${esc(r.cat)} · #${r.nr}</span><div class="txt">${esc(r.dare)}</div></div>`;
   h += `<div class="turn">${av(r.who)}<span>${isMe ? 'Jij bent aan de beurt' : esc(nm(r.who))+' is aan de beurt'}</span></div>`;
   const n = sip(r.n);
   if(isMe || host){
-    if(!isMe) h += `<p class="sub">Als host kun je kiezen namens ${esc(nm(r.who))}:</p>`;
+    if(!isMe) h += `<p class="sub">Als VIP-host kun je kiezen namens ${esc(nm(r.who))}:</p>`;
     h += `<div class="two"><button class="btn green" data-a="ans" data-v="done">${ic('check')} Gedaan</button><button class="btn red" data-a="ans" data-v="drink">${ic('beer')} Liever drinken (${n})</button></div>`;
   } else h += waitBox('Doet de opdracht of drinkt?', `Weigeren kost ${n} ${sl(n)}.`);
   return h;
@@ -5870,7 +5870,7 @@ function viewPyr(){
 
 function viewRide(){
   const B = S.bus, R = B.ride, drv = B.driver;
-  const isDrv = drv===myId, canAct = isDrv || role==='host';
+  const isDrv = drv===myId, canAct = isDrv || proxy();
   let h = `<div class="rhead"><span class="pill">${ic('bus')} De bus</span><span class="pill">Poging ${R.tries}</span></div>`;
   h += `<div class="q center" style="margin-top:18px">${isDrv ? 'Jij moet de bus in' : esc(nm(drv))+' moet de bus in'}</div>`;
   h += `<div class="ridebox">${potHtml(R.deck.length)}<div class="busrow">${R.cards.map((c,i) => {
@@ -5882,7 +5882,7 @@ function viewRide(){
   if(R.st==='guess'){
     h += `<p class="sub center">Is kaart ${R.pos} hoger of lager dan ${cardName(R.cards[R.pos-1])}? Gelijk is fout. Fout kost ${sip(R.pos)} ${sl(sip(R.pos))} en je begint opnieuw.</p>`;
     if(canAct){
-      if(!isDrv) h += `<p class="sub center">Als host kun je kiezen namens ${esc(nm(drv))}.</p>`;
+      if(!isDrv) h += `<p class="sub center">Als VIP-host kun je kiezen namens ${esc(nm(drv))}.</p>`;
       h += `<div class="two" style="grid-template-columns:1fr 1fr"><button class="bigopt o-org" data-a="ans" data-v="hoger">${ic('up')} Hoger</button><button class="bigopt o-blue" data-a="ans" data-v="lager">${ic('down')} Lager</button></div>`;
     } else h += waitBox(`${esc(nm(drv))} raadt kaart ${R.pos}…`, 'Duimen maar.');
   } else if(R.st==='fail'){
@@ -6552,12 +6552,12 @@ function dowCardHtml(r){
     ${r.ti ? `<div class="dc-ti">${esc(r.ti)}</div>` : ''}<div class="dc-q">${hide ? 'Geheime opdracht. Alleen '+esc(nm(r.who))+' en '+esc(nm(r.target))+' weten wat het is.' : esc(r.q)}</div>${stamp}</div>`;
 }
 function viewDow(r){
-  const who = r.who, isMe = who===myId, can = isMe || role==='host';
+  const who = r.who, isMe = who===myId, can = isMe || proxy();
   let h = `<div class="rhead"><span class="pill">${ic('target')} ${r.x ? 'Extreme Spicy' : r.spicy ? 'Spicy' : 'Normaal'}</span><span class="pill">Beurt ${S.n}/${S.total}</span></div>`;
   if(r.stage==='choose'){
     h += `<div class="dowturn">${av(who,'xl')}<div class="disp">${isMe ? 'Jij bent aan de beurt' : esc(nm(who))+' is aan de beurt'}</div></div>`;
     if(can){
-      if(!isMe) h += `<p class="sub center">Als host kun je kiezen namens ${esc(nm(who))}.</p>`;
+      if(!isMe) h += `<p class="sub center">Als VIP-host kun je kiezen namens ${esc(nm(who))}.</p>`;
       h += `<div class="dowpick"><button class="dowbtn doen" data-a="ans" data-v="doen">${ic('fire')}DOEN</button><button class="dowbtn waar" ${r.lock ? 'disabled' : 'data-a="ans" data-v="waarheid"'}>${ic(r.lock ? 'lock' : 'question')}WAARHEID</button></div>`;
       if(r.lock) h += `<p class="lockmsg">${ic('lock')}<span>${isMe ? 'Je koos' : esc(nm(who))+' koos'} twee keer achter elkaar waarheid. Nu is het doen</span></p>`;
     } else h += waitBox(esc(nm(who))+' kiest…', r.lock ? 'Waarheid zit op slot, dus het wordt doen' : 'Doen of waarheid?');
@@ -6585,12 +6585,12 @@ function viewDow(r){
         <div class="xtb-t"><b data-dl="${r.until}" data-mm="1">7:00</b><span>${pair}</span></div></div>`;
       if(mine) h += tasks();
       else h += `<p class="sub center">${pair} gaan de verlenging in. Wat ze doen, blijft geheim.</p>`;
-      if(mine || role==='host') h += `<div class="dowact" style="grid-template-columns:1fr">${back}</div>`;
+      if(mine || proxy()) h += `<div class="dowact" style="grid-template-columns:1fr">${back}</div>`;
       return h;
     }
     h += `<div class="roomh" data-anim="rm${r.t0}"><div class="roomd">${ic('lock')}</div><div class="disp">${mine ? 'Jullie zijn in de kamer' : pair+' zijn in de kamer'}</div>
       <div class="roomtm">${r.stage==='roomend' ? '0:00' : r.until ? `<b data-dl="${r.until}" data-mm="1">1:00</b>` : '1:00'}</div></div>`;
-    if(!mine){ h += `<p class="sub center">De groep ziet niet wat er in de kamer gebeurt.</p>`; if(role==='host') h += `<div class="dowact" style="grid-template-columns:1fr">${back}</div>`; return h; }
+    if(!mine){ h += `<p class="sub center">De groep ziet niet wat er in de kamer gebeurt.</p>`; if(proxy()) h += `<div class="dowact" style="grid-template-columns:1fr">${back}</div>`; return h; }
     if(r.stage==='room' && !r.until) return h + `<p class="sub center">Druk op start als jullie er allebei zijn. Dan krijgen jullie je geheime opdrachten.</p><div class="dowact" style="grid-template-columns:1fr"><button class="btn green" data-a="ans" data-v="start">${ic('check')} START</button></div>`;
     h += tasks();
     if(r.stage==='roomend') h += `<p class="sub center">De tijd is om. Willen jullie verlenging?</p><div class="dowact"><button class="btn green" data-a="ans" data-v="xt">VERLENGING +7</button>${back}</div>`;
@@ -6664,6 +6664,8 @@ function viewBar(){
 
 /* ================= Acties ================= */
 const isHost = () => role==='host' && S;
+// namens een ander klikken: alleen een VIP-host, en nooit in het Bordspel
+const proxy = () => role==='host' && !!S && S.mode!=='bord' && isVip();
 const A = {
   join(){
     if(!PROF) return;
