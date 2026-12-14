@@ -125,7 +125,7 @@
   window.SLOKKIE_DOW.doenExtreem = ex('dx', [
     ["The Hickey Challenge", "Geef de andere speler een kus in de nek.", 9, 1],
     ["Your Biggest Fantasy", "Vertel elkaar welke seksuele fantasie je het liefst samen zou willen uitproberen.", 8, 1],
-    ["Seven More Minutes", "Beslis samen of jullie nog zeven minuten privé willen doorbrengen.", 8, 1, "extra_time"],
+    ["The Room", "Ga samen met de andere speler naar een aparte kamer. Daar krijgen jullie geheime opdrachten die de groep niet ziet.", 8, 1, "room"],
     ["The Bedroom Wishlist", "Vertel elkaar drie dingen die je aantrekkelijk of spannend zou vinden om samen te doen.", 7, 1],
     ["Keep It Secret", "Vertel elkaar iets over je seksleven dat je normaal nooit aan iemand in deze groep zou vertellen.", 7, 1],
     ["The Next Step", "Bespreek samen wat jullie zouden willen dat er gebeurt als jullie na het spel nog met z'n tweeën zijn.", 6, 1],
@@ -134,6 +134,24 @@
     ["The Secret Desire", "Fluister in het oor van de andere speler wat je op dit moment het liefst met diegene zou willen doen.", 7, 1],
     ["No Blushing", "Vertel elkaar om de beurt iets heel pikants. Degene die als eerste begint te lachen, verliest.", 6, 1]
   ]);
+  // geheime opdrachten in de kamer: alleen de twee spelers zien ze
+  window.SLOKKIE_DOW.kamer = [
+    "Kijk elkaar tien seconden recht in de ogen zonder te lachen.",
+    "Fluister elkaar een compliment in het oor.",
+    "Geef elkaar een kus op de wang.",
+    "Geef de ander een knuffel van twintig seconden.",
+    "Vertel elkaar eerlijk wat je als eerste aan de ander opviel.",
+    "Dans samen langzaam op een nummer dat alleen in je hoofd speelt.",
+    "Vertel elkaar eerlijk of je de ander zou zoenen.",
+    "Geef de ander een kus in de nek.",
+    "Bedenk samen een geheim dat jullie de groep nooit gaan vertellen.",
+    "Bedenk samen een verhaal over wat er hier gebeurde, om straks aan de groep te vertellen.",
+    "Ruil een kledingstuk, zoals je jas, pet of trui, en kom zo terug bij de groep.",
+    "Vertel elkaar iets wat je nooit in de groep zou durven zeggen.",
+    "Houd elkaars hand vast tot de volgende opdracht.",
+    "Zeg de ander wat je het mooiste aan hem of haar vindt.",
+    "Ga zo dicht bij elkaar staan dat jullie neuzen elkaar bijna raken, en houd dat vijf seconden vol."
+  ];
   // de knapste persoon kies je zelf (uit het andere geslacht), dus geen rad
   // en is de pittigste opdracht: 16 slokken, de enige uitzondering op het maximum van 12
   Object.assign(window.SLOKKIE_DOW.doenSpicy[0], {rad:false, kies:true, s:16});

@@ -501,6 +501,15 @@ body.spice .tbar i{background:linear-gradient(90deg,#ff8a24,#ff4d5e)}
 .dowcard.extreem{background:linear-gradient(150deg,#5a0d1a,#1e0610)!important;border-color:rgba(255,59,59,.6)!important}
 .dc-ti{margin-top:10px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffb27a}
 .xtb{text-align:center;margin:8px 0 18px}
+.roomh{text-align:center;margin:6px 0 16px}
+.roomd{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:rgba(255,59,59,.15);color:#ff6b5e}
+.roomd svg{width:28px;height:28px}
+.roomtm{margin-top:8px;font:400 44px "Bowlby One";color:#fff;font-variant-numeric:tabular-nums}
+.roomtm b{font:inherit}
+.roomt{margin:12px 0 0;padding-left:22px;display:grid;gap:10px;font-weight:700;font-size:17px;line-height:1.35}
+.roomn{margin:12px 0 0;font-size:13px;opacity:.75}
+.xtb.anim .xtb-n{animation:xtled 1s .9s steps(2) 3}
+@keyframes xtled{50%{opacity:.25}}
 .xtb-board{display:inline-flex;align-items:center;gap:14px;padding:16px 26px;border-radius:14px;background:#0b0b0b;border:3px solid #2a2a2a;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 0 0 2px #000}
 .xtb-n{font:400 clamp(64px,22vw,110px)/1 "Bowlby One";color:#ff3b30;text-shadow:0 0 18px rgba(255,59,48,.55);font-variant-numeric:tabular-nums}
 .xtb-l{font:400 18px "Bowlby One";color:#ff3b30;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.08em}
@@ -1676,10 +1685,10 @@ img.cf{width:26px!important;height:26px!important}
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="vragen.js?v=24"></script>
-<script src="minigames.js?v=24"></script>
-<script src="doenofwaarheid.js?v=24"></script>
-<script src="vragen-extra.js?v=24"></script>
+<script src="vragen.js?v=25"></script>
+<script src="minigames.js?v=25"></script>
+<script src="doenofwaarheid.js?v=25"></script>
+<script src="vragen-extra.js?v=25"></script>
 <script>
 (function(){
 'use strict';
@@ -1874,6 +1883,7 @@ function tone(f, at, d, type, v, f2){
   o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + .05);
 }
 const SFX = {
+  whistle(){ for(let i=0;i<3;i++){ tone(2900, i*.22, .16, 'sine', .08, 3100); tone(3300, i*.22+.02, .12, 'square', .015); } tone(2900, .7, .55, 'sine', .09, 3200); },
   reveal(){ [392,494,587,784].forEach((f,i) => tone(f, i*.06, .5, 'sawtooth', .07)); tone(1568, .2, .5, 'sine', .1); },
   tap(){ tone(1700, 0, .035, 'sine', .03, 1100); },
   toggle(){ tone(950, 0, .05, 'triangle', .045); tone(1400, .03, .04, 'sine', .025); },
@@ -2827,8 +2837,10 @@ const DW = window.SLOKKIE_DOW || {waarheidNormaal:[], doenNormaal:[], waarheidSp
 // strafslokken bij overslaan: hoe pittiger hoe meer, maximaal 12 (alleen een opdracht die zelf hoger staat, mag daarboven)
 const dowCost = n => Math.max(1, Math.min(Math.max(12, n || 2), sip(n || 2)));
 function dowPool(kind, spicy, x){ if(x) return (kind==='doen' ? DW.doenExtreem : DW.waarheidExtreem) || []; return kind==='doen' ? (spicy ? DW.doenSpicy : DW.doenNormaal) : (spicy ? DW.waarheidSpicy : DW.waarheidNormaal); }
-const XT_MS = 420000;   // Seven More Minutes: 7 minuten extra tijd
-const dowPriv = r => r.ev==='extra_time' && myId!==r.who && myId!==r.target;
+const ROOM_MS = 60000, XT_MS = 420000;   // de kamer: 1 minuut, verlenging: 7 minuten extra
+const ROOM_ST = ['room','roomend','xt'];
+const dowPriv = r => r.ev==='room' && myId!==r.who && myId!==r.target;
+function roomTasks(r, n){ const all = DW.kamer || [], used = r.tasks || []; const rest = all.filter(t => !used.includes(t)); return shuffle((rest.length >= n ? rest : all).slice()).slice(0, n); }
 // volgende actieve speler in vaste volgorde
 function dowNextPlayer(){
   const list = S.players; if(!list.length) return myId;
@@ -2847,7 +2859,7 @@ function dowTargets(who){
   return opp.length ? {list:opp.map(q => q.id), opp:true} : {list:others.map(q => q.id), opp:false};
 }
 function dowAnswer(id, m, r){
-  if(id!==r.who && id!==myId && !(r.ev==='extra_time' && id===r.target)) return;   // de host mag namens de speler kiezen
+  if(id!==r.who && id!==myId && !(r.ev==='room' && id===r.target)) return;   // de host mag namens de speler kiezen
   const v = m.v, now = Date.now();
   if(r.stage==='choose' && (v==='doen' || v==='waarheid')){
     if(v==='waarheid' && r.lock) return;
@@ -2857,7 +2869,7 @@ function dowAnswer(id, m, r){
     const pool = dowPool(v, r.spicy, r.x);
     const q = pool.length ? draw('dow-'+(r.x ? 'x' : r.spicy ? 's' : 'n')+'-'+v, pool) : {id:'leeg', t:'Er zijn geen vragen gevonden.'};
     r.kind = v; r.q = q.t; r.qid = q.id; r.cost = dowCost(q.s); r.ti = q.ti || ''; r.ev = q.ev || null;
-    if(S.cm){ S.cm.label = (v==='doen' ? 'Doen' : 'Waarheid')+' · '+nm(r.who); S.cm.text = r.ev ? 'Geheime opdracht' : q.t; }
+    if(S.cm){ S.cm.label = (v==='doen' ? 'Doen' : 'Waarheid')+' · '+nm(r.who); S.cm.text = q.t; }
     if(q.kies){
       const tg = dowTargets(r.who);
       if(tg.list.length){ r.pool = tg.list; r.opp = tg.opp; r.stage = 'pick'; r.ts = now; push(); return; }
@@ -2877,12 +2889,12 @@ function dowAnswer(id, m, r){
     if(!(r.pool || []).includes(m.who) || !P(m.who)) return;
     r.target = m.who; r.picked = true; r.stage = 'card'; r.ts = now; push(); return;
   }
-  if(r.stage==='card' && v==='xt' && r.ev==='extra_time'){
-    r.stage = 'xt'; r.ts = now; r.until = now + XT_MS;
-    if(S.cm) S.cm.note = '+7 minuten extra tijd' + (r.target ? ' · met '+nm(r.target) : '');
-    push(); return;
+  if(r.ev==='room'){
+    if(r.stage==='card' && v==='room'){ r.stage = 'room'; r.ts = now; r.until = 0; r.tasks = []; if(S.cm) S.cm.note = 'Naar de kamer met '+nm(r.target); push(); return; }
+    if(r.stage==='room' && v==='start' && !r.until){ r.until = now + ROOM_MS; r.tasks = roomTasks(r, 3); r.ts = now; push(); return; }
+    if(r.stage==='roomend' && v==='xt'){ r.stage = 'xt'; r.ts = now; r.until = now + XT_MS; r.tasks = r.tasks.concat(roomTasks(r, 4)); if(S.cm) S.cm.note = 'Verlenging: +7 minuten met '+nm(r.target); push(); return; }
+    if(ROOM_ST.includes(r.stage) && v==='done') r.stage = 'card';
   }
-  if(r.stage==='xt' && v==='done') r.stage = 'card';
   if(r.stage==='card' && (v==='done' || v==='skip')){
     r.stage = v; r.ts = now; r.next = now + (v==='skip' ? 3400 : 2000);
     if(v==='skip'){
@@ -2896,7 +2908,8 @@ function dowAnswer(id, m, r){
 }
 function dowTick(r, now){
   if(r.stage==='wheel' && now>=r.until){ r.stage = 'card'; r.ts = now; push(); return 1; }
-  if(r.stage==='xt' && now>=r.until){ r.stage = 'done'; r.ts = now; r.next = now + 2000; if(S.cm) S.cm.note = 'Extra tijd voorbij' + (r.target ? ' · met '+nm(r.target) : ''); push(); return 1; }
+  if(r.stage==='room' && r.until && now>=r.until){ r.stage = 'roomend'; r.ts = now; push(); return 1; }
+  if(r.stage==='xt' && now>=r.until){ r.stage = 'done'; r.ts = now; r.next = now + 2000; if(S.cm) S.cm.note = 'Verlenging voorbij' + (r.target ? ' · met '+nm(r.target) : ''); push(); return 1; }
   if((r.stage==='done' || r.stage==='skip') && now>=r.next){ nextRound(); return 1; }
   return 2;
 }
@@ -5205,6 +5218,7 @@ function postApp(){
   const a = $('#app'), k = screenKey();
   if(k!==ui.sk){ ui.sk = k; a.classList.remove('enter'); void a.offsetWidth; a.classList.add('enter'); clearTimeout(ui.enT); ui.enT = setTimeout(() => a.classList.remove('enter'), 1200); }
   a.querySelectorAll('[data-anim]').forEach(el => { const x = el.dataset.anim; if(!ANIMS.has(x)){ ANIMS.add(x); el.classList.add('anim'); } });
+  const xb = a.querySelector('.xtb.anim'); if(xb && ui.xtSnd!==xb.dataset.anim){ ui.xtSnd = xb.dataset.anim; sfx('whistle'); buzz([120,80,120,80,400]); }
   cardFx(a);
   brFx(a);
   bdFx(a);
@@ -6298,7 +6312,7 @@ const GENL = {boy:'Jongen', girl:'Meisje'};
 const gIcon = g => g==='boy' ? ' <span class="gender">jongen</span>' : g==='girl' ? ' <span class="gender">meisje</span>' : '';
 function dowCardHtml(r){
   const stamp = r.stage==='skip' ? `<div class="stamp">OVERGESLAGEN</div>` : r.stage==='done' ? `<div class="stamp ok">VOLTOOID</div>` : '';
-  const hide = dowPriv(r);
+  const hide = false;
   return `<div class="dowcard ${r.spicy ? 'spicy' : ''} ${r.x ? 'extreem' : ''} ${r.kind} ${r.stage==='skip' ? 'skipped' : ''}" data-anim="dc${r.t0}">
     <div class="dc-top"><span class="dc-kind">${r.kind==='doen' ? 'DOEN' : 'WAARHEID'}</span>${r.cost ? `<span class="dc-heat ${r.cost>12 ? 'max' : ''}" title="Overslaan kost ${r.cost} ${sl(r.cost)}">${ic('fire').repeat(r.cost<=3 ? 1 : r.cost<=6 ? 2 : r.cost<=9 ? 3 : r.cost<=12 ? 4 : 5)}<b>${r.cost}</b></span>` : ''}</div>
     <div class="dc-who">${av(r.who)}<b>${esc(nm(r.who))}</b>${r.target ? `<span class="dc-with">met</span>${av(r.target)}<b>${esc(nm(r.target))}</b>` : ''}</div>
@@ -6329,20 +6343,32 @@ function viewDow(r){
       <div class="slot"><div class="slot-win"><div class="reel" style="--to:-${(r.reel.length-1)*72}px;animation-delay:-${Math.round(el/100)*100}ms">${r.reel.map(id => `<div class="si">${av(id)}<span>${esc(nm(id))}</span></div>`).join('')}</div></div>
       <p>${r.opp ? 'Het rad kiest iemand van het andere geslacht…' : 'Het rad kiest een speler…'}</p></div>`;
   }
-  if(r.stage==='xt'){
-    const mine = !dowPriv(r);
-    h += `<div class="xtb" data-anim="xt${r.ts}"><div class="xtb-board"><span class="xtb-n">+7</span><span class="xtb-l">MINUTES</span></div><div class="xtb-sub">EXTRA TIME</div>
-      <div class="xtb-t"><b data-dl="${r.until}" data-mm="1">7:00</b><span>${esc(nm(who))} en ${esc(nm(r.target))}</span></div></div>`;
-    if(mine) h += `<div class="dowcard spicy extreem doen"><div class="dc-top"><span class="dc-kind">ALLEEN VOOR JULLIE</span></div><div class="dc-ti">${esc(r.ti)}</div><div class="dc-q">Zeven minuten privé. Wat er gebeurt, blijft tussen jullie.</div></div>`;
-    else h += `<p class="sub center">De opdracht is geheim. Het spel gaat verder als de tijd om is.</p>`;
-    if(mine || role==='host') h += `<div class="dowact" style="grid-template-columns:1fr"><button class="btn green" data-a="ans" data-v="done">${ic('check')} KLAAR, TERUG NAAR HET SPEL</button></div>`;
+  if(ROOM_ST.includes(r.stage)){
+    const mine = !dowPriv(r), pair = esc(nm(who))+' en '+esc(nm(r.target));
+    const tasks = () => `<div class="dowcard spicy extreem doen roomc"><div class="dc-top"><span class="dc-kind">ALLEEN VOOR JULLIE</span></div><ol class="roomt">${r.tasks.map(t => `<li>${esc(t)}</li>`).join('')}</ol><p class="roomn">Alleen als jullie het allebei willen.</p></div>`;
+    const back = `<button class="btn ghost" data-a="ans" data-v="done">TERUG NAAR DE GROEP</button>`;
+    if(r.stage==='xt'){
+      h += `<div class="xtb" data-anim="xt${r.ts}"><div class="xtb-board"><span class="xtb-n">+7</span><span class="xtb-l">MINUTES</span></div><div class="xtb-sub">EXTRA TIME</div>
+        <div class="xtb-t"><b data-dl="${r.until}" data-mm="1">7:00</b><span>${pair}</span></div></div>`;
+      if(mine) h += tasks();
+      else h += `<p class="sub center">${pair} gaan de verlenging in. Wat ze doen, blijft geheim.</p>`;
+      if(mine || role==='host') h += `<div class="dowact" style="grid-template-columns:1fr">${back}</div>`;
+      return h;
+    }
+    h += `<div class="roomh" data-anim="rm${r.t0}"><div class="roomd">${ic('lock')}</div><div class="disp">${mine ? 'Jullie zijn in de kamer' : pair+' zijn in de kamer'}</div>
+      <div class="roomtm">${r.stage==='roomend' ? '0:00' : r.until ? `<b data-dl="${r.until}" data-mm="1">1:00</b>` : '1:00'}</div></div>`;
+    if(!mine){ h += `<p class="sub center">De groep ziet niet wat er in de kamer gebeurt.</p>`; if(role==='host') h += `<div class="dowact" style="grid-template-columns:1fr">${back}</div>`; return h; }
+    if(r.stage==='room' && !r.until) return h + `<p class="sub center">Druk op start als jullie er allebei zijn. Dan krijgen jullie je geheime opdrachten.</p><div class="dowact" style="grid-template-columns:1fr"><button class="btn green" data-a="ans" data-v="start">${ic('check')} START</button></div>`;
+    h += tasks();
+    if(r.stage==='roomend') h += `<p class="sub center">De tijd is om. Willen jullie verlenging?</p><div class="dowact"><button class="btn green" data-a="ans" data-v="xt">VERLENGING +7</button>${back}</div>`;
+    else h += `<div class="dowact" style="grid-template-columns:1fr">${back}</div>`;
     return h;
   }
   h += dowCardHtml(r);
-  if(r.stage==='card' && r.ev==='extra_time'){
+  if(r.stage==='card' && r.ev==='room'){
     const can2 = can || myId===r.target;
-    if(can2) h += `<div class="dowact"><button class="btn green" data-a="ans" data-v="xt">${ic('check')} +7 MINUTEN</button><button class="btn red" data-a="ans" data-v="skip">${ic('cross')} NEE (${r.cost})</button></div><p class="sub center">Alleen als jullie het allebei willen. Nee kost ${r.cost} ${sl(r.cost)} en een strafpunt.</p>`;
-    else h += waitBox('Geheime opdracht', esc(nm(who))+' en '+esc(nm(r.target))+' beslissen samen…');
+    if(can2) h += `<div class="dowact"><button class="btn green" data-a="ans" data-v="room">${ic('check')} NAAR DE KAMER</button><button class="btn red" data-a="ans" data-v="skip">${ic('cross')} OVERSLAAN (${r.cost})</button></div><p class="sub center">Alleen als jullie het allebei willen. Overslaan kost ${r.cost} ${sl(r.cost)} en een strafpunt.</p>`;
+    else h += waitBox(esc(nm(who))+' en '+esc(nm(r.target)), 'Gaan ze naar de kamer?');
   } else if(r.stage==='card'){
     if(can) h += `<div class="dowact"><button class="btn green" data-a="ans" data-v="done">${ic('check')} VOLTOOID</button><button class="btn red" data-a="ans" data-v="skip">${ic('cross')} OVERSLAAN (${r.cost || dowCost(2)})</button></div><p class="sub center">Overslaan kost ${r.cost || dowCost(2)} ${sl(r.cost || dowCost(2))} en een strafpunt. Hoe pittiger, hoe meer slokken.</p>`;
     else h += waitBox(r.target===myId ? 'Jij doet mee met '+esc(nm(who))+'!' : 'Wachten op '+esc(nm(who))+'…', 'Voltooid of overgeslagen?');
