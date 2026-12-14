@@ -129,7 +129,7 @@
     ["The Bedroom Wishlist", "Vertel elkaar drie dingen die je aantrekkelijk of spannend zou vinden om samen te doen.", 7, 1],
     ["Keep It Secret", "Vertel elkaar iets over je seksleven dat je normaal nooit aan iemand in deze groep zou vertellen.", 7, 1],
     ["The Next Step", "Bespreek samen wat jullie zouden willen dat er gebeurt als jullie na het spel nog met z'n tweeën zijn.", 6, 1],
-    ["Neck Kiss", "Geef de andere speler een kus in de nek.", 9, 1],
+    ["Close Call", "Geef de andere speler een langzame kus op de wang, zo dicht mogelijk bij de mondhoek.", 9, 1],
     ["The Temptation", "Probeer de andere speler één minuut lang te verleiden zonder diegene aan te raken.", 6, 1],
     ["The Secret Desire", "Fluister in het oor van de andere speler wat je op dit moment het liefst met diegene zou willen doen.", 7, 1],
     ["No Blushing", "Vertel elkaar om de beurt iets heel pikants. Degene die als eerste begint te lachen, verliest.", 6, 1]
