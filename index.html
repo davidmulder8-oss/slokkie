@@ -501,6 +501,17 @@ body.spice .tbar i{background:linear-gradient(90deg,#ff8a24,#ff4d5e)}
 .dowcard.extreem{background:linear-gradient(150deg,#5a0d1a,#1e0610)!important;border-color:rgba(255,59,59,.6)!important}
 .dc-ti{margin-top:10px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffb27a}
 .xtb{text-align:center;margin:8px 0 18px}
+.gcard{position:relative}
+.gprem{position:absolute;top:8px;right:8px;z-index:3;display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:#f2a541;color:#1b1207;font-size:11px;font-weight:800}
+.gprem svg{width:12px;height:12px}
+.sheet.prem h2{margin:0;font:400 28px "Bowlby One"}
+.premk{color:var(--acc);font-weight:800;letter-spacing:.04em}
+.premul{margin:4px 0 8px;padding-left:20px;display:grid;gap:4px;font-weight:700}
+.premrow{display:grid;grid-template-columns:1fr auto;gap:8px}
+.premrow input{min-width:0;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:16px;text-transform:uppercase}
+.premok{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:rgba(76,195,138,.18);color:var(--green)}
+.premok svg{width:28px;height:28px}
+.sheet.prem a.btn{text-decoration:none;justify-content:center}
 .roomh{text-align:center;margin:6px 0 16px}
 .roomd{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;background:rgba(255,59,59,.15);color:#ff6b5e}
 .roomd svg{width:28px;height:28px}
@@ -1685,10 +1696,10 @@ img.cf{width:26px!important;height:26px!important}
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="vragen.js?v=25"></script>
-<script src="minigames.js?v=25"></script>
-<script src="doenofwaarheid.js?v=25"></script>
-<script src="vragen-extra.js?v=25"></script>
+<script src="vragen.js?v=26"></script>
+<script src="minigames.js?v=26"></script>
+<script src="doenofwaarheid.js?v=26"></script>
+<script src="vragen-extra.js?v=26"></script>
 <script>
 (function(){
 'use strict';
@@ -1805,6 +1816,42 @@ const TYPES = {
   tap:   {l:'Tik-race', e:ic('stopwatch')},
   wheel: {l:'Slokkenrad', e:ic('dice')}
 };
+/* ---------- Premium (eenmalig betalen via Stripe) ----------
+   link: de Stripe-betaallink. Na betaling stuurt Stripe de koper terug naar ?premium=CODE.
+   In de code staat alleen de hash van CODE; de code zelf staat in Slokkie-premium-code.txt (buiten de repo). */
+const PREMIUM = {
+  link: '',                       // plak hier de Stripe-betaallink, bijvoorbeeld https://buy.stripe.com/...
+  price: '€2,99',
+  modes: ['bord'],                // spelvormen die alleen met premium te spelen zijn
+  dowx: true,                     // Extreme Spicy bij Doen of Waarheid alleen met premium
+  hash: 'f784a687d078ca73a43d29da34f8c323cea4eeb435e0a8b90923ca22662a52e9'
+};
+const isPrem = () => store.get('premium', false) === true;
+const premLocked = k => !isPrem() && PREMIUM.modes.includes(k);
+async function premCheck(code){
+  code = String(code || '').trim().toUpperCase(); if(!code) return false;
+  try{ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code)); return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2,'0')).join('') === PREMIUM.hash; }catch(e){ return false; }
+}
+async function premFromUrl(){
+  const c = params.get('premium'); if(!c) return;
+  const ok = await premCheck(c);
+  try{ const u = new URL(location.href); u.searchParams.delete('premium'); history.replaceState(null, '', u.pathname + u.search + u.hash); }catch(e){}
+  if(ok){ store.set('premium', true); ui.prem = 'ok'; render(); }
+  else toast('Deze premium-link klopt niet');
+}
+function viewPremium(){
+  const what = PREMIUM.modes.map(k => MODES[k] ? MODES[k].l : k).concat(PREMIUM.dowx ? ['Extreme Spicy bij Doen of Waarheid'] : []);
+  if(isPrem()) return `<div class="sheetbg"><div class="sheet prem" role="dialog" aria-label="Premium"><div class="premok">${ic('check')}</div><h2>Premium staat aan</h2><p class="sub">Bedankt voor je steun. Alles is ontgrendeld op deze telefoon:</p><ul class="premul">${what.map(x => `<li>${esc(x)}</li>`).join('')}</ul><button class="btn green" data-a="premClose">Proost</button></div></div>`;
+  return `<div class="sheetbg"><div class="sheet prem" role="dialog" aria-label="Premium">
+    <small class="premk">Slokkie Premium</small><h2>Eenmalig ${esc(PREMIUM.price)}</h2>
+    <p class="sub">Geen abonnement. Eén keer betalen en je speelt voor altijd:</p>
+    <ul class="premul">${what.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    ${PREMIUM.link ? `<a class="btn green" href="${esc(PREMIUM.link)}">Betaal met iDEAL</a>` : `<p class="hint">Betalen kan binnenkort.</p>`}
+    <p class="sub" style="margin-top:6px">Al betaald op een andere telefoon? Vul je code in.</p>
+    <div class="premrow"><input id="premcode" placeholder="SLK-..." autocomplete="off" autocapitalize="characters"><button class="btn" data-a="premCode">Ontgrendel</button></div>
+    <p class="hint">Premium geldt voor deze telefoon. Alleen de host heeft het nodig, de rest speelt gewoon mee.</p>
+    <button class="btn ghost" data-a="premClose">Sluiten</button></div></div>`;
+}
 const MODES = {
   bord:   {l:'Slokkie Bordspel', d:'Gooi, koop cafés en clubs, win duels en verzamel 5 trofeeën', e:ic('dice'), cat:'origineel', art:'trophy', tone:'#1f2a1a', tag:'2 tot 6 spelers'},
   vier:   {l:'Vier Kanten', d:'Een vierkant van kaarten. Fout is één slok per open kaart', e:ic('cards'), cat:'origineel', art:'cards', tone:'#16263a', tag:'Nieuw'},
@@ -5375,7 +5422,7 @@ function profAv(p, cls){
 }
 function gameCard(k, on, act){
   const M = MODES[k];
-  return `<button class="gcard ${on ? 'on' : ''}" ${act} style="--tone:${M.tone}"><span class="gart ${M.cover ? 'photo' : ''}"><img src="img/${M.cover ? 'cover-'+k : M.art}.webp" alt="" loading="lazy"></span>${M.tag ? `<span class="gtag">${M.tag}</span>` : ''}<span class="gtick">${ic('check')}</span><span class="gtxt"><b>${M.l}</b><small>${M.d}</small></span></button>`;
+  return `<button class="gcard ${on ? 'on' : ''} ${premLocked(k) ? 'locked' : ''}" ${act} style="--tone:${M.tone}">${premLocked(k) ? `<span class="gprem">${ic('lock')} Premium</span>` : ''}<span class="gart ${M.cover ? 'photo' : ''}"><img src="img/${M.cover ? 'cover-'+k : M.art}.webp" alt="" loading="lazy"></span>${M.tag ? `<span class="gtag">${M.tag}</span>` : ''}<span class="gtick">${ic('check')}</span><span class="gtxt"><b>${M.l}</b><small>${M.d}</small></span></button>`;
 }
 function catalog(sel){
   return CATS.map(([c, l]) => {
@@ -6291,6 +6338,7 @@ function boerLobby(){
     `<p class="hint">Minimaal 4 spelers. Elke ronde is iemand anders de Teller.</p>`;
 }
 function viewMenu(){
+  if(ui.prem) return viewPremium();
   if(ui.menu && ui.rules && !(role && S)) return viewRules(ui.rules);
   if(!ui.menu || !role || !S){ ui.rules = null; return ''; }
   if(ui.rules) return viewRules(ui.rules);
@@ -6439,7 +6487,7 @@ const A = {
     if(ui.joinCode.length!==4){ ui.err = 'Vul een code van 4 letters in.'; render(); return; }
     ui.err = ''; C.wasIn = false; clientJoin(ui.joinCode);
   },
-  createWith(d){ if(!PROF || !MODES[d.v]) return; ui.err = ''; hostCreate(); if(S){ S.mode = d.v; if(d.v==='wof' && S.set.rounds>20) S.set.rounds = 20; push(); } },
+  createWith(d){ if(!PROF || !MODES[d.v]) return; if(premLocked(d.v)){ ui.prem = true; render(); return; } ui.err = ''; hostCreate(); if(S){ S.mode = d.v; if(d.v==='wof' && S.set.rounds>20) S.set.rounds = 20; push(); } },
   create(){ if(!PROF) return; ui.err = ''; hostCreate(); },
   // profielen
   newProfile(){ ui.auth = 'new'; ui.form = {name:'', pass:'', avatar:'', gender:''}; ui.err = ''; render(); },
@@ -6530,12 +6578,17 @@ const A = {
   restart(){ if(isHost() && confirm('Deze ronde opnieuw starten? De slokken van deze ronde vervallen.')) restartRound(); },
   toLobby(){ if(isHost() && confirm('Terug naar de lobby? Het huidige spel stopt en de stand wordt gewist.')) A.again(true); },
   menu(){ ui.menu = !ui.menu; render(); },
-  menuClose(){ ui.menu = false; render(); },
+  menuClose(){ ui.menu = false; ui.prem = null; render(); },
+  prem(){ ui.prem = true; render(); },
+  premClose(){ ui.prem = null; render(); },
+  async premCode(){ const el = $('#premcode'); if(await premCheck(el && el.value)){ store.set('premium', true); ui.prem = 'ok'; render(); } else toast('Deze code klopt niet'); },
   sound(){ SND.on = !SND.on; store.set('sound', SND.on); if(SND.on){ ac(); setTimeout(() => sfx('join'), 30); } render(); },
   // host
   set(d){
     if(!isHost() || S.phase!=='lobby') return;
     const s = S.set;
+    if(d.k==='mode' && premLocked(d.v)){ ui.prem = true; render(); return; }
+    if(d.k==='dow' && d.v==='extreem' && PREMIUM.dowx && !isPrem()){ ui.prem = true; render(); return; }
     if(d.k==='mode'){ S.mode = d.v; if(d.v==='wof' && s.rounds>20) s.rounds = 20; }
     else if(d.k==='rounds') s.rounds = +d.v;
     else if(d.k==='bdr'){ s.bd = Object.assign(bdCfg(), {rounds:+d.v}); }
@@ -6567,6 +6620,7 @@ const A = {
   },
   start(){
     if(!isHost() || S.phase!=='lobby') return;
+    if(premLocked(S.mode) || (S.mode==='dow' && S.set.dow==='extreem' && PREMIUM.dowx && !isPrem())){ ui.prem = true; render(); return; }
     if(S.mode==='boer' && S.players.filter(p => p.on).length < 4){ toast('Boer en Boerinnen speel je met minimaal 4 spelers'); return; }
     if(S.mode==='bord'){ const n = S.players.filter(p => p.on).length; if(n<2){ toast('Het bordspel speel je met minimaal 2 spelers'); return; } if(n>6){ toast('Het bordspel speel je met maximaal 6 spelers'); return; } }
     if(S.mode==='bus' && S.players.filter(p => p.on).length > BUS_MAX){ toast('Bussen speel je met één kaartspel, dus met maximaal '+BUS_MAX+' spelers'); return; }
@@ -6611,7 +6665,7 @@ const A = {
 };
 
 document.addEventListener('click', e => {
-  if(e.target.classList && e.target.classList.contains('sheetbg')){ ui.menu = false; render(); return; }
+  if(e.target.classList && e.target.classList.contains('sheetbg')){ ui.menu = false; ui.prem = null; render(); return; }
   const tb = e.target.closest('[data-tut]'); if(tb){ sfx('tap'); tutStep(+tb.dataset.tut); return; }
   const inMenu = !!e.target.closest('#menu');
   const el = e.target.closest('[data-a]');
@@ -6668,6 +6722,7 @@ document.addEventListener('change', async e => {
   const sid = store.get('session'); const sp = sid && profiles()[sid];
   if(sp) setProfile(sp);
   const lastGame = store.get('last');
+  premFromUrl();
   const linkCode = ui.joinCode;
   if(PROF && lastGame && lastGame.pid===PROF.id && Date.now() - lastGame.at < 8*3600*1000){
     if(lastGame.role==='host'){
