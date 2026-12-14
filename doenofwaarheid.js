@@ -123,7 +123,7 @@
     ["The Secret Kiss", "Met wie uit deze groep zou je het liefst een keer willen zoenen?", 8]
   ]);
   window.SLOKKIE_DOW.doenExtreem = ex('dx', [
-    ["The Hickey Challenge", "Geef de andere speler een echte zuigzoen in de nek.", 9, 1],
+    ["The Hickey Challenge", "Geef de andere speler een kus in de nek.", 9, 1],
     ["Your Biggest Fantasy", "Vertel elkaar welke seksuele fantasie je het liefst samen zou willen uitproberen.", 8, 1],
     ["Seven More Minutes", "Beslis samen of jullie nog zeven minuten privé willen doorbrengen.", 8, 1, "extra_time"],
     ["The Bedroom Wishlist", "Vertel elkaar drie dingen die je aantrekkelijk of spannend zou vinden om samen te doen.", 7, 1],
