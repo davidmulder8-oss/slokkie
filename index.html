@@ -1926,7 +1926,7 @@ const vipLocked = k => { const M = MODES[k]; return !!(M && M.vip && today() < M
 const anyLocked = k => premLocked(k) || vipLocked(k);
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
-  {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw menu onderin met Home, Zoeken, Shop en Updates','De Slokkie Shop met Premium en VIP','Ergens in Doen of Waarheid zit nu een geheime modus. Vind jij hem?','Nieuwe opdracht: The Room, met verlenging']},
+  {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw menu onderin met Home, Zoeken, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het Slokkie Bordspel met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
   {d:'2026-12-09', t:'Nieuwe look en spellen', items:['Helemaal nieuw ontwerp en een nieuw logo','Nieuwe spellen: Boer en Boerinnen en Vier Kanten','Vier nieuwe minigames en honderden extra vragen','Rijmodus voor wie nog moet rijden']}
 ];
@@ -1972,7 +1972,7 @@ async function premFromUrl(){
 }
 function shopHtml(){
   const vip = isVip(), prem = isPrem();
-  const pItems = PREMIUM.modes.map(k => MODES[k] ? MODES[k].l : k).concat(PREMIUM.dowx ? ['Een geheime modus in Doen of Waarheid'] : []);
+  const pItems = PREMIUM.modes.map(k => MODES[k] ? MODES[k].l : k);
   const buy = (o, own) => own ? `<div class="owned">${ic('check')} In je bezit</div>` : o.link ? `<a class="btn green" href="${esc(o.link)}">Kopen voor ${esc(o.price)}</a>` : `<div class="owned soon">Binnenkort te koop</div>`;
   return `<div class="prod">
       <div class="prod-h"><span class="prod-i">${ic('star')}</span><div><b>Slokkie Premium</b><small>Eenmalig ${esc(PREMIUM.premium.price)}, voor altijd</small></div></div>
@@ -1987,7 +1987,7 @@ function shopHtml(){
     <p class="hint">Geen abonnement. Alleen de host heeft Premium nodig, de rest speelt gewoon mee.</p>`;
 }
 function viewPremium(){
-  const what = PREMIUM.modes.map(k => MODES[k] ? MODES[k].l : k).concat(PREMIUM.dowx ? ['De geheime modus in Doen of Waarheid'] : []).concat(isVip() ? ['Vroege toegang tot nieuwe updates'] : []);
+  const what = PREMIUM.modes.map(k => MODES[k] ? MODES[k].l : k).concat(isVip() ? ['Vroege toegang tot nieuwe updates'] : []);
   if(ui.prem==='ok' && isPrem()) return `<div class="sheetbg"><div class="sheet prem" role="dialog" aria-label="Premium"><div class="premok">${ic('check')}</div><h2>${isVip() ? 'VIP' : 'Premium'} staat aan</h2><p class="sub">Bedankt voor je steun. Alles is ontgrendeld op deze telefoon:</p><ul class="premul">${what.map(x => `<li>${esc(x)}</li>`).join('')}</ul><button class="btn green" data-a="premClose">Proost</button></div></div>`;
   return `<div class="sheetbg"><div class="sheet prem" role="dialog" aria-label="Shop"><small class="premk">Slokkie Shop</small><h2>Ontgrendel meer</h2>${shopHtml()}<button class="btn ghost" data-a="premClose">Sluiten</button></div></div>`;
 }
