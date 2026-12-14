@@ -1953,8 +1953,8 @@ const vipLocked = k => { const M = MODES[k]; return !!(M && M.vip && today() < M
 const anyLocked = k => premLocked(k) || vipLocked(k);
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
-  {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw logo, nieuw lettertype en eigen getekende plaatjes','Het bordspel heet nu Kroegentocht','Nieuw menu onderin met Home, Zoeken, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
-  {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Kroegentocht met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
+  {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw logo, nieuw lettertype en eigen getekende plaatjes','Het bordspel heet nu Drinkopoly','Nieuw menu onderin met Home, Zoeken, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
+  {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
   {d:'2026-12-09', t:'Nieuwe look en spellen', items:['Helemaal nieuw ontwerp en een nieuw logo','Nieuwe spellen: Boer en Boerinnen en Vier Kanten','Vier nieuwe minigames en honderden extra vragen','Rijmodus voor wie nog moet rijden']}
 ];
 const NEXT_UPDATE = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth() + 1, 1); };
@@ -2022,7 +2022,7 @@ function viewPremium(){
   return `<div class="sheetbg"><div class="sheet prem" role="dialog" aria-label="Shop"><small class="premk">Slokkie Shop</small><h2>Ontgrendel meer</h2>${shopHtml()}<button class="btn ghost" data-a="premClose">Sluiten</button></div></div>`;
 }
 const MODES = {
-  bord:   {l:'Kroegentocht', d:'Gooi de dobbelstenen, koop kroegen en clubs, win duels en verzamel 5 trofeeën', e:ic('dice'), cat:'origineel', art:'trophy', tone:'#1f2a1a', tag:'2 tot 6 spelers'},
+  bord:   {l:'Drinkopoly', d:'Gooi de dobbelstenen, koop kroegen en clubs, win duels en verzamel 5 trofeeën', e:ic('dice'), cat:'origineel', art:'trophy', tone:'#1f2a1a', tag:'2 tot 6 spelers'},
   vier:   {l:'Vier Kanten', d:'Een vierkant van kaarten. Fout is één slok per open kaart', e:ic('cards'), cat:'origineel', art:'cards', tone:'#16263a', tag:'Nieuw'},
   boer:   {l:'Boer en Boerinnen', d:'Psychologisch drankspel: wie dronk er stiekem? Ontmasker de geheime drinker', e:ic('ace'), cat:'origineel', art:'ace', tone:'#1d1913', tag:'Min. 4 spelers'},
   bus:    {l:'Bussen', d:'Het kaartspel: 4 vragen, de piramide en de bus', e:ic('cards'), cat:'klassiek', art:'cards', tone:'#173326', cover:1},
@@ -2294,7 +2294,7 @@ function roundTitle(){
     if(st==='pyr') return ['Rij '+Math.max(1, S.n-4), 'De piramide'];
     return ['De bus', S.bus && S.bus.driver ? nm(S.bus.driver)+' moet erin' : ''];
   }
-  if(S.mode==='bord') return S.bd && S.bd.ti===0 && !r.extra && r.st==='roll' ? ['Ronde '+S.bd.round, 'Kroegentocht'] : null;
+  if(S.mode==='bord') return S.bd && S.bd.ti===0 && !r.extra && r.st==='roll' ? ['Ronde '+S.bd.round, 'Drinkopoly'] : null;
   if(S.mode==='br') return S.n===1 ? ['Bier Roulette', 'Zet zes glazen klaar'] : null;
   if(S.mode==='ub') return r.fresh ? ['U-boot '+S.n, 'Zet een nieuwe U-boot klaar'] : null;
   if(S.mode==='vier') return r.k===0 && S.vk ? ['Vierkant '+S.vk.sq, 'Vier Kanten'] : null;
@@ -6875,7 +6875,7 @@ const A = {
     if(!isHost() || S.phase!=='lobby') return;
     if(anyLocked(S.mode) || (S.mode==='dow' && S.set.dow==='extreem' && dowxLocked())){ ui.prem = true; render(); return; }
     if(S.mode==='boer' && S.players.filter(p => p.on).length < 4){ toast('Boer en Boerinnen speel je met minimaal 4 spelers'); return; }
-    if(S.mode==='bord'){ const n = S.players.filter(p => p.on).length; if(n<2){ toast('De Kroegentocht speel je met minimaal 2 spelers'); return; } if(n>6){ toast('De Kroegentocht speel je met maximaal 6 spelers'); return; } }
+    if(S.mode==='bord'){ const n = S.players.filter(p => p.on).length; if(n<2){ toast('Drinkopoly speel je met minimaal 2 spelers'); return; } if(n>6){ toast('Drinkopoly speel je met maximaal 6 spelers'); return; } }
     if(S.mode==='bus' && S.players.filter(p => p.on).length > BUS_MAX){ toast('Bussen speel je met één kaartspel, dus met maximaal '+BUS_MAX+' spelers'); return; }
     if(S.mode==='dow'){ const miss = S.players.filter(p => p.on && !p.g); if(miss.length){ toast(miss.map(p => p.name).join(', ')+' moet nog jongen of meisje kiezen'); return; } }
     wake(); hostStart();

@@ -91,7 +91,7 @@ deep almost black background with a faint <kleur> tint, softly vignetted. Subjec
 - Die speler drinkt de U-boot leeg, telt als `UB_GLAS` (10) slokken. Daarna een nieuwe U-boot.
 - In de lobby kies je 3, 5 of 8 U-boten (`S.set.ub`).
 
-## Kroegentocht (het Slokkie-bordspel)
+## Drinkopoly (het Slokkie-bordspel)
 
 - Modus `bord`, rondetype `bd`. Alles staat in `index.html` onder `/* ---------- Slokkie Bordspel ---------- */` (logica `bd*`, weergave `viewBd`, animaties `bdAnimate`).
 - Bord: `BD_BOARD` (40 vakjes), eigendommen in `BD_PROPS` met kleursets `BD_SETS`, soorten vakjes in `BD_T`. Kaarten per stapel in `BD_CARDS`, elk effect is een functie in `bdCardFx`.
