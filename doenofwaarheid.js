@@ -106,6 +106,34 @@
       "Geef de persoon die door het rad wordt aangewezen een knuffel die minstens twintig seconden duurt, inclusief diep ademhalen in hun nek."
     ], true, [6,10,9,8,9,10,6,5,6,9, 4,5,4,4,8,7,5,3,5,7])
   };
+  // Extreme Spicy (geheime modus): [titel, tekst, strafslokken, rad: met de andere speler, event]
+  const ex = (pre, list) => list.map(([ti, t, s, rad, ev], i) => ({id: pre + (i + 1), ti, t, s, rad: !!rad, ev: ev || null}));
+  window.SLOKKIE_DOW.waarheidExtreem = ex('wx', [
+    ["Secret Attraction", "Vind je de andere speler aantrekkelijk? Wat vind je het aantrekkelijkst?", 6, 1],
+    ["One Night", "Met wie uit deze groep zou je wel eens een avontuurtje in bed willen hebben? Iedereen moet die persoon kennen.", 9],
+    ["Forbidden Thoughts", "Heb je ooit seksuele gedachten gehad over iemand waarvan je dat absoluut niet verwachtte?", 8],
+    ["Your Type", "Omschrijf je ideale bedpartner. Hoeveel eigenschappen heeft de andere speler?", 6, 1],
+    ["Secret Crush", "Op wie uit deze groep zou je het liefst een keer op date gaan?", 8],
+    ["The Honest Answer", "Zou je de andere speler buiten dit spel ook mee uit vragen?", 6, 1],
+    ["Wildest Fantasy", "Wat is de meest gewaagde seksuele fantasie die je ooit hebt gehad?", 8],
+    ["Hidden Desire", "Wat zou je heel graag een keer willen proberen, maar heb je nog nooit durven voorstellen?", 8],
+    ["Unexpected Attraction", "Ben je ooit aangetrokken geweest tot iemand waarvan niemand het verwachtte?", 6],
+    ["Choose Someone", "Als je met één persoon uit deze groep een romantisch weekend weg moest, wie zou je kiezen?", 8],
+    ["No Limits", "Wat zou je in een relatie of tijdens intimiteit absoluut een keer willen proberen?", 8],
+    ["The Secret Kiss", "Met wie uit deze groep zou je het liefst een keer willen zoenen?", 8]
+  ]);
+  window.SLOKKIE_DOW.doenExtreem = ex('dx', [
+    ["The Hickey Challenge", "Geef de andere speler een echte zuigzoen in de nek.", 9, 1],
+    ["Your Biggest Fantasy", "Vertel elkaar welke seksuele fantasie je het liefst samen zou willen uitproberen.", 8, 1],
+    ["Seven More Minutes", "Beslis samen of jullie nog zeven minuten privé willen doorbrengen.", 8, 1, "extra_time"],
+    ["The Bedroom Wishlist", "Vertel elkaar drie dingen die je aantrekkelijk of spannend zou vinden om samen te doen.", 7, 1],
+    ["Keep It Secret", "Vertel elkaar iets over je seksleven dat je normaal nooit aan iemand in deze groep zou vertellen.", 7, 1],
+    ["The Next Step", "Bespreek samen wat jullie zouden willen dat er gebeurt als jullie na het spel nog met z'n tweeën zijn.", 6, 1],
+    ["Neck Kiss", "Geef de andere speler een kus in de nek.", 9, 1],
+    ["The Temptation", "Probeer de andere speler één minuut lang te verleiden zonder diegene aan te raken.", 6, 1],
+    ["The Secret Desire", "Fluister in het oor van de andere speler wat je op dit moment het liefst met diegene zou willen doen.", 7, 1],
+    ["No Blushing", "Vertel elkaar om de beurt iets heel pikants. Degene die als eerste begint te lachen, verliest.", 6, 1]
+  ]);
   // de knapste persoon kies je zelf (uit het andere geslacht), dus geen rad
   // en is de pittigste opdracht: 16 slokken, de enige uitzondering op het maximum van 12
   Object.assign(window.SLOKKIE_DOW.doenSpicy[0], {rad:false, kies:true, s:16});

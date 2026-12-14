@@ -496,6 +496,21 @@ body.spice .tbar i{background:linear-gradient(90deg,#ff8a24,#ff4d5e)}
 .dowres .ic{width:30px;height:30px}
 .dowres.ok{background:var(--green);color:var(--ink)}
 .dowres.ko{background:var(--red);color:#fff}
+.dowx{text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.dowmode.spicy.x{background:linear-gradient(160deg,#6b0f1c,#2a0610 60%,#14040a);border-color:#ff3b3b}
+.dowcard.extreem{background:linear-gradient(150deg,#5a0d1a,#1e0610)!important;border-color:rgba(255,59,59,.6)!important}
+.dc-ti{margin-top:10px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#ffb27a}
+.xtb{text-align:center;margin:8px 0 18px}
+.xtb-board{display:inline-flex;align-items:center;gap:14px;padding:16px 26px;border-radius:14px;background:#0b0b0b;border:3px solid #2a2a2a;box-shadow:0 18px 40px rgba(0,0,0,.5),inset 0 0 0 2px #000}
+.xtb-n{font:400 clamp(64px,22vw,110px)/1 "Bowlby One";color:#ff3b30;text-shadow:0 0 18px rgba(255,59,48,.55);font-variant-numeric:tabular-nums}
+.xtb-l{font:400 18px "Bowlby One";color:#ff3b30;writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:.08em}
+.xtb-sub{margin-top:14px;font:400 clamp(28px,9vw,44px) "Bowlby One";letter-spacing:.14em;color:#fff}
+.xtb-t{margin-top:10px;display:flex;flex-direction:column;gap:2px;color:var(--mute)}
+.xtb-t b{font:400 34px "Bowlby One";color:#fff;font-variant-numeric:tabular-nums}
+.xtb.anim .xtb-board{animation:xtup .9s cubic-bezier(.2,1.4,.4,1) both}
+.xtb.anim .xtb-sub{animation:xtin .6s .5s both}
+@keyframes xtup{0%{transform:translateY(60px) scale(.6) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes xtin{from{opacity:0;letter-spacing:.6em}to{opacity:1}}
 .dowact{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dowact .btn{font-size:16px}
 body.dowspicy{background:radial-gradient(120% 60% at 0% -10%,rgba(255,77,94,.30),transparent 55%),radial-gradient(90% 60% at 110% 20%,rgba(255,138,36,.20),transparent 60%),radial-gradient(100% 60% at 50% 115%,rgba(150,40,180,.40),transparent 60%),#120818;background-attachment:fixed}
@@ -2811,7 +2826,9 @@ function restartRound(){
 const DW = window.SLOKKIE_DOW || {waarheidNormaal:[], doenNormaal:[], waarheidSpicy:[], doenSpicy:[]};
 // strafslokken bij overslaan: hoe pittiger hoe meer, maximaal 12 (alleen een opdracht die zelf hoger staat, mag daarboven)
 const dowCost = n => Math.max(1, Math.min(Math.max(12, n || 2), sip(n || 2)));
-function dowPool(kind, spicy){ return kind==='doen' ? (spicy ? DW.doenSpicy : DW.doenNormaal) : (spicy ? DW.waarheidSpicy : DW.waarheidNormaal); }
+function dowPool(kind, spicy, x){ if(x) return (kind==='doen' ? DW.doenExtreem : DW.waarheidExtreem) || []; return kind==='doen' ? (spicy ? DW.doenSpicy : DW.doenNormaal) : (spicy ? DW.waarheidSpicy : DW.waarheidNormaal); }
+const XT_MS = 420000;   // Seven More Minutes: 7 minuten extra tijd
+const dowPriv = r => r.ev==='extra_time' && myId!==r.who && myId!==r.target;
 // volgende actieve speler in vaste volgorde
 function dowNextPlayer(){
   const list = S.players; if(!list.length) return myId;
@@ -2821,7 +2838,7 @@ function dowNextPlayer(){
 }
 function makeDow(ids, t0){
   const who = dowNextPlayer(); S.tstreak = S.tstreak || {};
-  return {type:'dow', ids, ans:{}, t0, who, stage:'choose', lock:(S.tstreak[who]||0) >= 2, spicy:S.set.dow==='spicy'};
+  return {type:'dow', ids, ans:{}, t0, who, stage:'choose', lock:(S.tstreak[who]||0) >= 2, spicy:S.set.dow==='spicy' || S.set.dow==='extreem', x:S.set.dow==='extreem'};
 }
 // wie het rad kan kiezen: iemand van het andere geslacht, anders iedereen behalve jezelf
 function dowTargets(who){
@@ -2830,17 +2847,17 @@ function dowTargets(who){
   return opp.length ? {list:opp.map(q => q.id), opp:true} : {list:others.map(q => q.id), opp:false};
 }
 function dowAnswer(id, m, r){
-  if(id!==r.who && id!==myId) return;   // de host mag namens de speler kiezen
+  if(id!==r.who && id!==myId && !(r.ev==='extra_time' && id===r.target)) return;   // de host mag namens de speler kiezen
   const v = m.v, now = Date.now();
   if(r.stage==='choose' && (v==='doen' || v==='waarheid')){
     if(v==='waarheid' && r.lock) return;
     S.tstreak = S.tstreak || {};
     r.ps = S.tstreak[r.who] || 0;
     S.tstreak[r.who] = v==='waarheid' ? r.ps + 1 : 0;
-    const pool = dowPool(v, r.spicy);
-    const q = pool.length ? draw('dow-'+(r.spicy ? 's' : 'n')+'-'+v, pool) : {id:'leeg', t:'Er zijn geen vragen gevonden.'};
-    r.kind = v; r.q = q.t; r.qid = q.id; r.cost = dowCost(q.s);
-    if(S.cm){ S.cm.label = (v==='doen' ? 'Doen' : 'Waarheid')+' · '+nm(r.who); S.cm.text = q.t; }
+    const pool = dowPool(v, r.spicy, r.x);
+    const q = pool.length ? draw('dow-'+(r.x ? 'x' : r.spicy ? 's' : 'n')+'-'+v, pool) : {id:'leeg', t:'Er zijn geen vragen gevonden.'};
+    r.kind = v; r.q = q.t; r.qid = q.id; r.cost = dowCost(q.s); r.ti = q.ti || ''; r.ev = q.ev || null;
+    if(S.cm){ S.cm.label = (v==='doen' ? 'Doen' : 'Waarheid')+' · '+nm(r.who); S.cm.text = r.ev ? 'Geheime opdracht' : q.t; }
     if(q.kies){
       const tg = dowTargets(r.who);
       if(tg.list.length){ r.pool = tg.list; r.opp = tg.opp; r.stage = 'pick'; r.ts = now; push(); return; }
@@ -2860,6 +2877,12 @@ function dowAnswer(id, m, r){
     if(!(r.pool || []).includes(m.who) || !P(m.who)) return;
     r.target = m.who; r.picked = true; r.stage = 'card'; r.ts = now; push(); return;
   }
+  if(r.stage==='card' && v==='xt' && r.ev==='extra_time'){
+    r.stage = 'xt'; r.ts = now; r.until = now + XT_MS;
+    if(S.cm) S.cm.note = '+7 minuten extra tijd' + (r.target ? ' · met '+nm(r.target) : '');
+    push(); return;
+  }
+  if(r.stage==='xt' && v==='done') r.stage = 'card';
   if(r.stage==='card' && (v==='done' || v==='skip')){
     r.stage = v; r.ts = now; r.next = now + (v==='skip' ? 3400 : 2000);
     if(v==='skip'){
@@ -2873,6 +2896,7 @@ function dowAnswer(id, m, r){
 }
 function dowTick(r, now){
   if(r.stage==='wheel' && now>=r.until){ r.stage = 'card'; r.ts = now; push(); return 1; }
+  if(r.stage==='xt' && now>=r.until){ r.stage = 'done'; r.ts = now; r.next = now + 2000; if(S.cm) S.cm.note = 'Extra tijd voorbij' + (r.target ? ' · met '+nm(r.target) : ''); push(); return 1; }
   if((r.stage==='done' || r.stage==='skip') && now>=r.next){ nextRound(); return 1; }
   return 2;
 }
@@ -5162,7 +5186,7 @@ function render(){
   }
   const mh = viewMenu(); if(mh!==last.menu){ $('#menu').innerHTML = mh; last.menu = mh; tutInit(); }
   document.body.classList.toggle('spice', !!(role && S && S.mode==='wof' && S.phase!=='lobby'));
-  document.body.classList.toggle('dowspicy', !!(role && S && S.mode==='dow' && S.set && S.set.dow==='spicy'));
+  document.body.classList.toggle('dowspicy', !!(role && S && S.mode==='dow' && S.set && (S.set.dow==='spicy' || S.set.dow==='extreem')));
   if(S && S.phase==='play' && S.r && S.r.goAt && hnow()>=S.r.goAt && ui.goK!==S.r.t0+'|'+S.r.goAt){ ui.goK = S.r.t0+'|'+S.r.goAt; if(hnow()-S.r.goAt < 1500){ sfx('go'); fxGo(); } }
   if(S && S.phase==='result' && S.res && S.res.revealAt && hnow()>=S.res.revealAt && ui.revK!==S.res.revealAt){ ui.revK = S.res.revealAt; if(hnow()-S.res.revealAt < 1500){ sfx('reveal'); fxReveal(); confetti(14); } }
   if(bar!==last.bar){ $('#bar').innerHTML = bar; last.bar = bar; document.body.classList.toggle('hasbar', !!bar); }
@@ -5283,7 +5307,7 @@ function updateTimers(){
   document.querySelectorAll('[data-dl]').forEach(el => {
     const rem = Math.max(0, +el.dataset.dl - hnow());
     if(el.dataset.tot) el.style.width = Math.min(100, rem / +el.dataset.tot * 100) + '%';
-    else { const sec = Math.ceil(rem/1000); el.textContent = sec; if(sec<=3 && sec>0 && el.dataset.tk!=String(sec)){ el.dataset.tk = sec; sfx('tick'); fxTick(el); } }
+    else { const sec = Math.ceil(rem/1000); el.textContent = el.dataset.mm ? Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0') : sec; if(sec<=3 && sec>0 && el.dataset.tk!=String(sec)){ el.dataset.tk = sec; sfx('tick'); fxTick(el); } }
     el.classList.toggle('urgent', rem>0 && rem<=5000);
   });
 }
@@ -5459,7 +5483,7 @@ function viewLobby(){
     if(S.mode==='dow') h += dowLobby(false);
     if(RULES[S.mode]) h += `<button class="rulesbtn" data-a="rules" data-v="${S.mode}">${ic('info')} Hoe werkt ${MODES[S.mode].l}?</button>`;
     h += `<h3>Instellingen</h3><div class="summary">
-      Spelvorm: <b>${M.l}${S.mode==='dow' ? (s.dow==='spicy' ? ' · Spicy' : ' · Normaal') : ''}</b><br>
+      Spelvorm: <b>${M.l}${S.mode==='dow' ? (s.dow==='extreem' ? ' · Extreme Spicy' : s.dow==='spicy' ? ' · Spicy' : ' · Normaal') : ''}</b><br>
       ${S.mode==='bord' ? `Maximaal: <b>${bdCfg().rounds} rondes</b><br>Drank: <b>${bdStock().map(x => BD_DR[x.k].l).join(', ')}</b><br>Slokken: <b>${BD_SLOKSET[bdCfg().slok].l}</b><br>` : S.mode==='vier' ? `Vierkanten: <b>${vkSquares()}</b><br>` : S.mode==='ub' ? `U-boten: <b>${ubSet()}</b><br>` : S.mode==='br' ? `Worpen: <b>${s.rounds}</b><br>` : S.mode!=='bus' ? `Rondes: <b>${s.rounds}</b><br>` : ''}
       Intensiteit: <b>${{rustig:'Rustig',normal:'Normaal',pittig:'Pittig'}[s.intensity]}</b>
     </div>
@@ -6274,14 +6298,15 @@ const GENL = {boy:'Jongen', girl:'Meisje'};
 const gIcon = g => g==='boy' ? ' <span class="gender">jongen</span>' : g==='girl' ? ' <span class="gender">meisje</span>' : '';
 function dowCardHtml(r){
   const stamp = r.stage==='skip' ? `<div class="stamp">OVERGESLAGEN</div>` : r.stage==='done' ? `<div class="stamp ok">VOLTOOID</div>` : '';
-  return `<div class="dowcard ${r.spicy ? 'spicy' : ''} ${r.kind} ${r.stage==='skip' ? 'skipped' : ''}" data-anim="dc${r.t0}">
+  const hide = dowPriv(r);
+  return `<div class="dowcard ${r.spicy ? 'spicy' : ''} ${r.x ? 'extreem' : ''} ${r.kind} ${r.stage==='skip' ? 'skipped' : ''}" data-anim="dc${r.t0}">
     <div class="dc-top"><span class="dc-kind">${r.kind==='doen' ? 'DOEN' : 'WAARHEID'}</span>${r.cost ? `<span class="dc-heat ${r.cost>12 ? 'max' : ''}" title="Overslaan kost ${r.cost} ${sl(r.cost)}">${ic('fire').repeat(r.cost<=3 ? 1 : r.cost<=6 ? 2 : r.cost<=9 ? 3 : r.cost<=12 ? 4 : 5)}<b>${r.cost}</b></span>` : ''}</div>
     <div class="dc-who">${av(r.who)}<b>${esc(nm(r.who))}</b>${r.target ? `<span class="dc-with">met</span>${av(r.target)}<b>${esc(nm(r.target))}</b>` : ''}</div>
-    <div class="dc-q">${esc(r.q)}</div>${stamp}</div>`;
+    ${r.ti ? `<div class="dc-ti">${esc(r.ti)}</div>` : ''}<div class="dc-q">${hide ? 'Geheime opdracht. Alleen '+esc(nm(r.who))+' en '+esc(nm(r.target))+' weten wat het is.' : esc(r.q)}</div>${stamp}</div>`;
 }
 function viewDow(r){
   const who = r.who, isMe = who===myId, can = isMe || role==='host';
-  let h = `<div class="rhead"><span class="pill">${ic('target')} ${r.spicy ? 'Spicy' : 'Normaal'}</span><span class="pill">Beurt ${S.n}/${S.total}</span></div>`;
+  let h = `<div class="rhead"><span class="pill">${ic('target')} ${r.x ? 'Extreme Spicy' : r.spicy ? 'Spicy' : 'Normaal'}</span><span class="pill">Beurt ${S.n}/${S.total}</span></div>`;
   if(r.stage==='choose'){
     h += `<div class="dowturn">${av(who,'xl')}<div class="disp">${isMe ? 'Jij bent aan de beurt' : esc(nm(who))+' is aan de beurt'}</div></div>`;
     if(can){
@@ -6304,8 +6329,21 @@ function viewDow(r){
       <div class="slot"><div class="slot-win"><div class="reel" style="--to:-${(r.reel.length-1)*72}px;animation-delay:-${Math.round(el/100)*100}ms">${r.reel.map(id => `<div class="si">${av(id)}<span>${esc(nm(id))}</span></div>`).join('')}</div></div>
       <p>${r.opp ? 'Het rad kiest iemand van het andere geslacht…' : 'Het rad kiest een speler…'}</p></div>`;
   }
+  if(r.stage==='xt'){
+    const mine = !dowPriv(r);
+    h += `<div class="xtb" data-anim="xt${r.ts}"><div class="xtb-board"><span class="xtb-n">+7</span><span class="xtb-l">MINUTES</span></div><div class="xtb-sub">EXTRA TIME</div>
+      <div class="xtb-t"><b data-dl="${r.until}" data-mm="1">7:00</b><span>${esc(nm(who))} en ${esc(nm(r.target))}</span></div></div>`;
+    if(mine) h += `<div class="dowcard spicy extreem doen"><div class="dc-top"><span class="dc-kind">ALLEEN VOOR JULLIE</span></div><div class="dc-ti">${esc(r.ti)}</div><div class="dc-q">Zeven minuten privé. Wat er gebeurt, blijft tussen jullie.</div></div>`;
+    else h += `<p class="sub center">De opdracht is geheim. Het spel gaat verder als de tijd om is.</p>`;
+    if(mine || role==='host') h += `<div class="dowact" style="grid-template-columns:1fr"><button class="btn green" data-a="ans" data-v="done">${ic('check')} KLAAR, TERUG NAAR HET SPEL</button></div>`;
+    return h;
+  }
   h += dowCardHtml(r);
-  if(r.stage==='card'){
+  if(r.stage==='card' && r.ev==='extra_time'){
+    const can2 = can || myId===r.target;
+    if(can2) h += `<div class="dowact"><button class="btn green" data-a="ans" data-v="xt">${ic('check')} +7 MINUTEN</button><button class="btn red" data-a="ans" data-v="skip">${ic('cross')} NEE (${r.cost})</button></div><p class="sub center">Alleen als jullie het allebei willen. Nee kost ${r.cost} ${sl(r.cost)} en een strafpunt.</p>`;
+    else h += waitBox('Geheime opdracht', esc(nm(who))+' en '+esc(nm(r.target))+' beslissen samen…');
+  } else if(r.stage==='card'){
     if(can) h += `<div class="dowact"><button class="btn green" data-a="ans" data-v="done">${ic('check')} VOLTOOID</button><button class="btn red" data-a="ans" data-v="skip">${ic('cross')} OVERSLAAN (${r.cost || dowCost(2)})</button></div><p class="sub center">Overslaan kost ${r.cost || dowCost(2)} ${sl(r.cost || dowCost(2))} en een strafpunt. Hoe pittiger, hoe meer slokken.</p>`;
     else h += waitBox(r.target===myId ? 'Jij doet mee met '+esc(nm(who))+'!' : 'Wachten op '+esc(nm(who))+'…', 'Voltooid of overgeslagen?');
   } else if(r.stage==='done') h += `<div class="dowres ok">${ic('thumbup')} Voltooid. Op naar de volgende beurt.</div>`;
@@ -6316,8 +6354,8 @@ function dowLobby(host){
   const s = S.set, p = P(myId);
   let h = `<div class="dowhead"><div class="disp">DOEN OF WAARHEID</div><p>Hoe goed durf jij je vrienden écht te leren kennen?</p></div>`;
   if(host) h += `<div class="dowmodes">
-      <button class="dowmode normaal ${s.dow!=='spicy' ? 'on' : ''}" data-a="set" data-k="dow" data-v="normaal"><b>Normaal</b><small>Persoonlijk, confronterend en soms behoorlijk ongemakkelijk.</small></button>
-      <button class="dowmode spicy ${s.dow==='spicy' ? 'on' : ''}" data-a="set" data-k="dow" data-v="spicy"><i class="age">18+</i><b>Spicy</b><small>Geen makkelijke vragen. Geheimen, relaties en ongemakkelijke opdrachten.</small></button>
+      <button class="dowmode normaal ${s.dow==='normaal' || !s.dow ? 'on' : ''}" data-a="set" data-k="dow" data-v="normaal"><b>Normaal</b><small>Persoonlijk, confronterend en soms behoorlijk ongemakkelijk.</small></button>
+      <button class="dowmode spicy ${s.dow==='spicy' || s.dow==='extreem' ? 'on' : ''} ${s.dow==='extreem' ? 'x' : ''}" data-a="set" data-k="dow" data-v="spicy"><i class="age">18+</i><b>${s.dow==='extreem' ? 'Extreme Spicy' : 'Spicy'}</b><small>Geen makkelijke vragen. Geheimen, relaties en ongemakkelijke <u class="dowx" data-a="set" data-k="dow" data-v="${s.dow==='extreem' ? 'spicy' : 'extreem'}">opdrachten</u>.</small></button>
     </div>`;
   h += `<h3>Ik ben</h3><div class="seg">${['boy','girl'].map(g => `<button class="${p && p.g===g ? 'on' : ''}" data-a="gender" data-v="${g}">${GENL[g]}</button>`).join('')}</div>`;
   const miss = S.players.filter(q => q.on && !q.g);
@@ -6490,7 +6528,7 @@ const A = {
     else if(d.k==='type'){ s.types[d.v] = s.types[d.v] ? 0 : 1; if(!Object.values(s.types).some(Boolean)){ s.types[d.v] = 1; toast('Kies minstens één rondetype'); } }
     else if(d.k==='mini'){ s.mini = s.mini || allMini(); s.mini[d.v] = s.mini[d.v] ? 0 : 1; if(!Object.values(s.mini).some(Boolean)){ s.mini[d.v] = 1; toast('Kies minstens één minigame'); } }
     else if(d.k==='boer'){ s.boer = Object.assign(boerCfg(), {[d.f]: d.v}); }
-    else if(d.k==='dow'){ s.dow = d.v==='spicy' ? 'spicy' : 'normaal'; }
+    else if(d.k==='dow'){ s.dow = ['spicy','extreem'].includes(d.v) ? d.v : 'normaal'; }
     else if(d.k==='rad'){ s.rad[d.v] = s.rad[d.v] ? 0 : 1; if(!s.rad.flirt && !s.rad.drama){ s.rad[d.v] = 1; toast('Kies minstens één soort'); } }
     push();
   },
