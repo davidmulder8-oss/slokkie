@@ -1781,10 +1781,10 @@ img.cf{width:26px!important;height:26px!important}
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="vragen.js?v=27"></script>
-<script src="minigames.js?v=27"></script>
-<script src="doenofwaarheid.js?v=27"></script>
-<script src="vragen-extra.js?v=27"></script>
+<script src="vragen.js?v=28"></script>
+<script src="minigames.js?v=28"></script>
+<script src="doenofwaarheid.js?v=28"></script>
+<script src="vragen-extra.js?v=28"></script>
 <script>
 (function(){
 'use strict';
@@ -1933,7 +1933,10 @@ const UPDATES = [
 const NEXT_UPDATE = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth() + 1, 1); };
 const MAANDEN = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
 const datum = d => { const x = typeof d==='string' ? new Date(d+'T12:00:00') : d; return x.getDate()+' '+MAANDEN[x.getMonth()]+(x.getFullYear()!==new Date().getFullYear() ? ' '+x.getFullYear() : ''); };
-const premLocked = k => !isPrem() && PREMIUM.modes.includes(k);
+// zolang er geen betaallink is, is alles gratis te spelen
+const shopOpen = () => !!PREMIUM.premium.link;
+const premLocked = k => shopOpen() && !isPrem() && PREMIUM.modes.includes(k);
+const dowxLocked = () => shopOpen() && PREMIUM.dowx && !isPrem();
 // geeft 'vip', 'premium' of '' terug
 async function premCheck(code){
   code = String(code || '').trim().toUpperCase(); if(!code) return '';
@@ -6782,7 +6785,7 @@ const A = {
     if(!isHost() || S.phase!=='lobby') return;
     const s = S.set;
     if(d.k==='mode' && anyLocked(d.v)){ ui.prem = true; render(); return; }
-    if(d.k==='dow' && d.v==='extreem' && PREMIUM.dowx && !isPrem()){ ui.prem = true; render(); return; }
+    if(d.k==='dow' && d.v==='extreem' && dowxLocked()){ ui.prem = true; render(); return; }
     if(d.k==='mode'){ S.mode = d.v; if(d.v==='wof' && s.rounds>20) s.rounds = 20; }
     else if(d.k==='rounds') s.rounds = +d.v;
     else if(d.k==='bdr'){ s.bd = Object.assign(bdCfg(), {rounds:+d.v}); }
@@ -6814,7 +6817,7 @@ const A = {
   },
   start(){
     if(!isHost() || S.phase!=='lobby') return;
-    if(anyLocked(S.mode) || (S.mode==='dow' && S.set.dow==='extreem' && PREMIUM.dowx && !isPrem())){ ui.prem = true; render(); return; }
+    if(anyLocked(S.mode) || (S.mode==='dow' && S.set.dow==='extreem' && dowxLocked())){ ui.prem = true; render(); return; }
     if(S.mode==='boer' && S.players.filter(p => p.on).length < 4){ toast('Boer en Boerinnen speel je met minimaal 4 spelers'); return; }
     if(S.mode==='bord'){ const n = S.players.filter(p => p.on).length; if(n<2){ toast('Het bordspel speel je met minimaal 2 spelers'); return; } if(n>6){ toast('Het bordspel speel je met maximaal 6 spelers'); return; } }
     if(S.mode==='bus' && S.players.filter(p => p.on).length > BUS_MAX){ toast('Bussen speel je met één kaartspel, dus met maximaal '+BUS_MAX+' spelers'); return; }
