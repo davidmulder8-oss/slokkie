@@ -5590,7 +5590,7 @@ function viewAuth(){
   const f = ui.form || (ui.form = {name:'', pass:'', avatar:''});
   let h = `<section><h1 class="logo"><img class="lg" src="logo.webp?v=2" alt="" width="493" height="600"><span class="wm">Slokkie</span></h1><p class="tag">Voor de niet nuchtere avonden.</p>`;
   if(ui.auth==='new'){
-    h += `<h2>Profiel maken</h2>
+    h += `<h2>Registreren</h2>
       <label class="avpick">${f.avatar ? `<img class="av xl" alt="" src="${f.avatar}">` : `<i class="av xl" style="background:var(--card2);color:var(--mute)">${ic('camera')}</i>`}<span>${f.avatar ? 'Andere foto' : 'Foto kiezen'}</span><input type="file" accept="image/*" data-file="new" hidden></label>
       <label class="lbl" for="pname">Naam</label>
       <input id="pname" class="inp" maxlength="16" autocomplete="username" placeholder="Bijv. Sanne" value="${esc(f.name)}">
@@ -5598,8 +5598,17 @@ function viewAuth(){
       <input id="ppass" class="inp" type="password" autocomplete="new-password" placeholder="Minstens 4 tekens" value="${esc(f.pass)}">
       <label class="lbl">Ik ben</label>
       <div class="seg" style="margin-bottom:14px">${['boy','girl'].map(g => `<button class="${f.gender===g ? 'on' : ''}" data-a="formGender" data-v="${g}">${GENL[g]}</button>`).join('')}</div>
-      <button class="btn cream" data-a="doCreate">Profiel maken</button>
-      ${ps.length ? '<button class="link" data-a="authBack">Terug</button>' : ''}`;
+      <button class="btn cream" data-a="doCreate">Registreren</button>
+      <button class="link" data-a="authBack">Terug</button>`;
+  } else if(ui.auth==='login'){
+    h += `<h2>Inloggen</h2>`;
+    if(ps.length) h += `<p class="lbl">Op deze telefoon</p><div class="pgrid">${ps.map(p => `<button class="pbtn" data-a="pickProfile" data-id="${p.id}">${profAv(p)}<span>${esc(p.name)}</span></button>`).join('')}</div><p class="hint center">Tik op je naam, of vul hieronder je naam in.</p>`;
+    h += `<label class="lbl" for="lname">Naam</label>
+      <input id="lname" class="inp" maxlength="16" autocomplete="username" placeholder="Je naam" value="${esc(f.name)}">
+      <label class="lbl" for="lpass">Wachtwoord</label>
+      <input id="lpass" class="inp" type="password" autocomplete="current-password" placeholder="Wachtwoord" value="${esc(f.pass)}">
+      <button class="btn cream" data-a="doLoginName">${ic('unlock')} Inloggen</button>
+      <button class="link" data-a="authBack">Terug</button>`;
   } else if(ui.auth && ui.auth.login){
     const p = profiles()[ui.auth.login];
     h += `<div class="center" style="margin-top:6px">${profAv(p,'xl')}<h2 style="margin-top:10px">${esc(p ? p.name : '')}</h2></div>
@@ -5608,9 +5617,9 @@ function viewAuth(){
       <button class="btn cream" data-a="doLogin">${ic('unlock')} Inloggen</button>
       <button class="link" data-a="authBack">Terug</button>`;
   } else {
-    h += `<h2>Wie ben jij?</h2>`;
-    if(ps.length) h += `<div class="pgrid">${ps.map(p => `<button class="pbtn" data-a="pickProfile" data-id="${p.id}">${profAv(p)}<span>${esc(p.name)}</span></button>`).join('')}</div><div style="height:10px"></div>`;
-    h += `<button class="btn ${ps.length ? 'ghost' : 'cream'}" data-a="newProfile">Nieuw profiel maken</button>
+    h += `<h2>Wie ben jij?</h2>
+      <button class="btn cream" data-a="loginForm">${ic('unlock')} Inloggen</button>
+      <button class="btn ghost" data-a="newProfile">Registreren</button>
       <p class="hint center">Je profiel wordt alleen op deze telefoon bewaard. Geen e-mail nodig, alleen je naam en een wachtwoord.</p>`;
   }
   if(ui.err) h += `<p class="err">${esc(ui.err)}</p>`;
@@ -6665,6 +6674,14 @@ const A = {
   // profielen
   newProfile(){ ui.auth = 'new'; ui.form = {name:'', pass:'', avatar:'', gender:''}; ui.err = ''; render(); },
   pickProfile(d){ ui.auth = {login:d.id}; ui.form = {name:'', pass:'', avatar:''}; ui.err = ''; render(); const i = $('#lpass'); if(i) i.focus(); },
+  loginForm(){ ui.auth = 'login'; ui.form = {name:'', pass:'', avatar:''}; ui.err = ''; render(); },
+  async doLoginName(){
+    const f = ui.form || {}, name = (f.name||'').trim().toLowerCase();
+    if(!name){ ui.err = 'Vul je naam in.'; render(); return; }
+    const p = Object.values(profiles()).find(q => q.name.toLowerCase()===name);
+    if(!p){ ui.err = 'Geen profiel met die naam op deze telefoon. Registreer je eerst.'; render(); return; }
+    ui.auth = {login:p.id}; return A.doLogin();
+  },
   authBack(){ ui.auth = null; ui.form = null; ui.err = ''; render(); },
   async doCreate(){
     const f = ui.form || {}; const name = (f.name||'').trim().slice(0,16), pass = f.pass || '';
@@ -6863,7 +6880,7 @@ document.addEventListener('pointerdown', e => {
 document.addEventListener('input', e => {
   const id = e.target.id;
   if(e.target.dataset && e.target.dataset.keep) ui.val[e.target.dataset.keep] = e.target.value;
-  if(ui.form && (id==='pname' || id==='ppass' || id==='lpass')){ if(id==='pname') ui.form.name = e.target.value; else ui.form.pass = e.target.value; }
+  if(ui.form && (id==='pname' || id==='ppass' || id==='lpass' || id==='lname')){ if(id==='pname' || id==='lname') ui.form.name = e.target.value; else ui.form.pass = e.target.value; }
   if(id==='zoek'){ ui.q = e.target.value; render(); return; }
   if(e.target.id==='code'){
     const v = e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
