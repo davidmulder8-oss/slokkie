@@ -503,6 +503,16 @@ body.spice .tbar i{background:linear-gradient(90deg,#ff8a24,#ff4d5e)}
 .xtb{text-align:center;margin:8px 0 18px}
 .gcard{position:relative}
 .gcard.locked .gtag{display:none}
+.snaporder{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:4px 0 16px}
+.snaporder span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600}
+.snaporder span:first-child{border-color:var(--acc)}
+.snaporder .av{width:24px;height:24px;font-size:11px}
+.snapwords{display:flex;gap:10px;margin:14px 0}
+.snapwords>div{flex:1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:grid;gap:2px}
+.snapwords small{color:var(--mute);font-size:12.5px}
+.snapwords b{font-family:"Bricolage Grotesque","Figtree",sans-serif;font-weight:800;font-size:22px;text-transform:capitalize}
+.snapwords .alt b{color:var(--acc)}
+.bfront .sc{font-style:normal;font-weight:800}
 /* ---- app-stijl: lettertype, plaatjes, home ---- */
 .disp,h2,.htitle,.hsec,.hh,.hhead b,.hero-t b,.gtxt b,.ztxt b,.prod-h b,.ulog h2,.nextup b,.dc-q,.dowbtn,.bigcode,.inp.code,.codechip span,.dowmode b,.dowturn .disp,.q,.wofq,.bigword,.etitle,.kname,.sheet.prem h2,.joinsheet h2,.premok+h2,.xtb-sub,.roomtm{font-family:"Bricolage Grotesque","Figtree",sans-serif!important;font-weight:800!important;letter-spacing:-.01em}
 .gart.art{aspect-ratio:4/3;background:var(--tone)!important;border-radius:14px}
@@ -1808,10 +1818,11 @@ img.cf{width:26px!important;height:26px!important}
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="vragen.js?v=29"></script>
-<script src="minigames.js?v=29"></script>
-<script src="doenofwaarheid.js?v=29"></script>
-<script src="vragen-extra.js?v=29"></script>
+<script src="vragen.js?v=30"></script>
+<script src="minigames.js?v=30"></script>
+<script src="doenofwaarheid.js?v=30"></script>
+<script src="snapwoorden.js?v=30"></script>
+<script src="vragen-extra.js?v=30"></script>
 <script>
 (function(){
 'use strict';
@@ -1953,7 +1964,7 @@ const vipLocked = k => { const M = MODES[k]; return !!(M && M.vip && today() < M
 const anyLocked = k => premLocked(k) || vipLocked(k);
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
-  {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw logo, nieuw lettertype en eigen getekende plaatjes','Het bordspel heet nu Drinkopoly','Nieuw menu onderin met Home, Zoeken, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
+  {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw spel: Ik snap er geen bal van, met imposter, Mr. Snap en ruim 400 woorden','Nieuw logo, nieuw lettertype en eigen getekende plaatjes','Het bordspel heet nu Drinkopoly','Nieuw menu onderin met Home, Zoeken, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
   {d:'2026-12-09', t:'Nieuwe look en spellen', items:['Helemaal nieuw ontwerp en een nieuw logo','Nieuwe spellen: Boer en Boerinnen en Vier Kanten','Vier nieuwe minigames en honderden extra vragen','Rijmodus voor wie nog moet rijden']}
 ];
@@ -2032,6 +2043,7 @@ const MODES = {
   wof:    {l:'Wel of Niet', d:'Durf jij eerlijk antwoord te geven?', e:ic('fire'), cat:'eerlijk', art:'fire', tone:'#36190f', cover:1},
   dow:    {l:'Doen of Waarheid', d:'Hoe goed durf jij je vrienden écht te leren kennen?', e:ic('question'), cat:'eerlijk', art:'target', tone:'#2a1a30', tag:'Ook spicy', cover:1},
   mini:   {l:'Minigames', d:'14 partyspellen: reactie, raden, rekenen, vlaggen en meer', e:ic('dice'), cat:'party', art:'dice', tone:'#132a2c', cover:1},
+  snap:   {l:'Ik snap er geen bal van', d:'Iedereen krijgt hetzelfde woord, op één na. Wie snapt er geen bal van?', e:ic('question'), cat:'party', art:'cheers', tone:'#5f8f1f', tag:'Nieuw'},
   classic:{l:'Slokkie', d:'Kahoot-rondes: quiz, stemmen, tik-race en meer', e:ic('cheers'), cat:'party', art:'cheers', tone:'#33250f', cover:1}
 };
 // nieuwe spelvormen: voeg ze toe aan MODES met een cat uit CATS, een art-plaatje en een tint
@@ -2472,7 +2484,7 @@ function hostLoopStart(){
       const r = S.r;
       if(r.type==='rad' && r.stage==='spin' && now>=r.dl){ r.stage='dare'; r.ts=now; r.dl=now+60000; push(); return; }
       if(r.type==='bd' && bdTick(r, now)) return;
-      const mt = MINI[r.type] ? miniTick(r, now) : r.type==='dow' ? dowTick(r, now) : r.type==='boer' ? boerTick(r, now) : 0;
+      const mt = MINI[r.type] ? miniTick(r, now) : r.type==='dow' ? dowTick(r, now) : r.type==='boer' ? boerTick(r, now) : r.type==='snap' ? snapTick(r, now) : 0;
       if(mt===1) return;
       if(mt===2){ if(ch || now - H.lastPush > 4000) push(); return; }
       if(r.dl && now>=r.dl && !['pyr','ride'].includes(r.type)){ endRound(); return; }
@@ -2578,6 +2590,7 @@ function pickType(){
   if(S.mode==='wof') return 'wof';
   if(S.mode==='dow') return 'dow';
   if(S.mode==='boer') return 'boer';
+  if(S.mode==='snap') return 'snap';
   const mini = S.mode==='mini', src = mini ? (S.set.mini || allMini()) : S.set.types;
   let types = Object.keys(mini ? MINI : TYPES).filter(k => src[k]);
   if(!types.length) types = [mini ? 'getal' : 'quiz'];
@@ -2593,6 +2606,11 @@ function startRound(type){
     S.r = {type:'rad', ids, ans:{}, who:pick(ids), dare:d.t, cat:d.c, nr:d.nr, n:2, stage:'spin', t0, dl:t0+4300};
     bucket('Het Rad', d.t);
     S.phase = 'play'; push(); return;
+  }
+  if(type==='snap'){
+    const r = makeSnap(ids, t0);
+    bucket('Ik snap er geen bal van', r.w);
+    S.r = r; S.phase = 'play'; push(); return;
   }
   if(type==='boer'){
     const r = makeBoer(ids, t0);
@@ -2634,6 +2652,7 @@ function onAnswer(id, m){
   }
   if(r.type==='dow'){ dowAnswer(id, m, r); return; }
   if(r.type==='boer'){ boerAnswer(id, m, r); return; }
+  if(r.type==='snap'){ snapAnswer(id, m, r); return; }
   if(MINI[r.type] || r.type==='wof'){ miniAnswer(id, m, r); return; }
   if(r.type==='ride'){ if((id===S.bus.driver || (id===myId && proxy()))) rideAct(m.v); return; }
   if(r.type==='vk'){ vkAct(id, m.v); return; }
@@ -2759,7 +2778,7 @@ function endRound(){
       });
       break;
     }
-    default: if(r.type==='boer') boerResult(r, res, D, G, on); else miniResult(r, res, D, G, on);
+    default: if(r.type==='boer') boerResult(r, res, D, G, on); else if(r.type==='snap') snapResult(r, res, D, G); else miniResult(r, res, D, G, on);
   }
   if(S.players.length<2) res.gives.forEach(g => g.left = 0);
   if(S.cm){ S.cm.note = res.note || ''; if(r.type==='rad') S.cm.who = r.who; }
@@ -3207,6 +3226,66 @@ function boerResult(r, res, D, G, on){
     res.note = r.pick ? nm(r.pick)+' was een Burger. '+r.boeren.map(id => nm(id)).join(' en ')+(r.boeren.length>1 ? ' komen' : ' komt')+' ermee weg.' : 'De Teller koos niemand. '+r.boeren.map(id => nm(id)).join(' en ')+(r.boeren.length>1 ? ' komen' : ' komt')+' ermee weg.';
   }
   res.board = S.players.map(p => ({id:p.id, s:S.score[p.id]||0, p:S.pen[p.id]||0})).sort((a,b) => b.s-a.s || a.p-b.p);
+  res.revealAt = Date.now() + 3000;
+}
+
+/* ---------- Ik snap er geen bal van ---------- */
+const SNAP = {l:'Ik snap er geen bal van', e:ic('question')};
+const SNAP_VAR = {
+  imp:   ['Imposter', 'Eén speler krijgt geen woord, alleen de categorie. Die moet bluffen.'],
+  mr:    ['Mr. Snap er geen bal van', 'Eén speler krijgt een woord dat erop lijkt, en weet zelf niet dat hij de vreemde eend is.'],
+  beide: ['Allebei', 'Eén imposter én één Mr. Snap er geen bal van in dezelfde ronde. Vanaf 4 spelers.'],
+  chaos: ['Chaos', 'Elke ronde een verrassing: imposter, Mr. Snap of allebei. Niemand weet wat er speelt.']
+};
+const snapVar = () => SNAP_VAR[S.set.snap] ? S.set.snap : 'imp';
+function makeSnap(ids, t0){
+  let v = snapVar(); const n = ids.length;
+  if(v==='chaos') v = pick(n>=4 ? ['imp','mr','beide'] : ['imp','mr']);
+  if(v==='beide' && n<4) v = 'imp';
+  const W = window.SLOKKIE_SNAP || [{w:'bier', s:'wijn', c:'Drinken'}];
+  const d = draw('snap', W), flip = Math.random()<.5;
+  const sh = shuffle(ids.slice());
+  const imp = v==='imp' || v==='beide' ? sh[0] : null;
+  const mr = v==='mr' ? sh[0] : v==='beide' ? sh[1] : null;
+  const ok = ids.filter(id => id!==imp);
+  const first = pick(ok), i0 = ids.indexOf(first);
+  return {type:'snap', ids, ans:{}, t0, v, w:flip ? d.s : d.w, s:flip ? d.w : d.s, c:d.c, imp, mr, order:ids.slice(i0).concat(ids.slice(0, i0)), seen:{}, votes:{}, stage:'deal', until:t0 + 90000};
+}
+function snapWord(r, id){ return id===r.imp ? null : id===r.mr ? r.s : r.w; }
+function snapGo(r){
+  const now = Date.now();
+  if(r.stage==='deal'){ r.stage = 'talk'; r.until = 0; }
+  else if(r.stage==='talk'){ r.stage = 'vote'; r.until = now + 90000; }
+  else if(r.stage==='vote'){ endRound(); return; }
+  r.ts = now; push();
+}
+function snapTick(r, now){
+  const el = r.ids.filter(id => { const p = P(id); return p && p.on; });
+  if(r.stage==='deal' && (now>=r.until || (el.length && el.every(id => r.seen[id])))){ snapGo(r); return 1; }
+  if(r.stage==='vote' && (now>=r.until || (el.length && el.every(id => r.votes[id])))){ endRound(); return 1; }
+  return 2;
+}
+function snapAnswer(id, m, r){
+  if(!r.ids.includes(id)) return;
+  if(r.stage==='deal' && m.v==='seen'){ r.seen[id] = 1; push(); return; }
+  if(r.stage==='vote' && m.v==='vote' && r.ids.includes(m.who) && m.who!==id){ r.votes[id] = m.who; push(); }
+}
+function snapResult(r, res, D, G){
+  res.mini = true; res.w = r.w; res.s = r.s; res.c = r.c; res.imp = r.imp; res.mr = r.mr; res.v = r.v; res.votes = Object.assign({}, r.votes);
+  const fakes = [r.imp, r.mr].filter(Boolean), cnt = {};
+  Object.values(r.votes).forEach(t => cnt[t] = (cnt[t]||0) + 1);
+  const max = Math.max(0, ...Object.values(cnt)), top = Object.keys(cnt).filter(k => cnt[k]===max);
+  const caught = max>0 && top.length===1 && fakes.includes(top[0]) ? top[0] : null;
+  res.cnt = cnt; res.caught = caught; res.top = top.length===1 ? top[0] : null;
+  const rol = id => id===r.imp ? 'de imposter' : 'Mr. Snap er geen bal van';
+  if(caught){
+    D(caught, 3, 'Ontmaskerd als '+rol(caught));
+    res.note = nm(caught)+' is ontmaskerd als '+rol(caught)+' en drinkt.';
+  } else {
+    r.ids.filter(id => !fakes.includes(r.votes[id]) && !fakes.includes(id)).forEach(id => D(id, 2, r.votes[id] ? 'Verkeerd gestemd' : 'Niet gestemd'));
+    fakes.forEach(id => G(id, 2, 'Niet ontmaskerd'));
+    res.note = (res.top ? nm(res.top)+' kreeg de meeste stemmen, maar snapte het gewoon. ' : 'Geen duidelijke winnaar bij het stemmen. ') + fakes.map(id => nm(id)).join(' en ')+(fakes.length>1 ? ' komen' : ' komt')+' ermee weg.';
+  }
   res.revealAt = Date.now() + 3000;
 }
 
@@ -5617,6 +5696,7 @@ const ART = {
   wof:  ['#e2672a', `<circle cx="52" cy="60" r="30" fill="${ART_C}" stroke="none"/><path d="M39 60 l9 9 18 -19" stroke="${ART_D}" stroke-width="7"/><circle cx="110" cy="60" r="30"/><path d="M99 49 l22 22 M121 49 l-22 22" stroke-width="7"/>`],
   dow:  ['#c2245d', `<path d="M80 12 C98 38 114 52 106 82 C100 104 60 106 54 82 C48 62 64 54 68 38 C74 52 80 54 82 46 C86 36 80 24 80 12z" fill="${ART_C}" stroke="none"/><path d="M71 68 a9 9 0 1 1 13 8 c-3 2 -4 4 -4 7" stroke="${ART_D}" stroke-width="6"/><circle cx="80" cy="93" r="3.6" fill="${ART_D}" stroke="none"/>`],
   mini: ['#4c5fe0', `<circle cx="80" cy="66" r="38"/><path d="M72 22 h16 M80 22 v6"/><path d="M80 66 L80 42" /><path d="M80 66 L98 76"/><circle cx="80" cy="66" r="5" fill="${ART_C}" stroke="none"/><path d="M122 30 l-12 18 h10 l-8 16" stroke-width="5"/>`],
+  snap: ['#5f8f1f', `<circle cx="66" cy="66" r="40" fill="${ART_C}" stroke="none"/><path d="M66 50 l15 11 -6 18 h-18 l-6 -18z" fill="${ART_D}" stroke="none"/><path d="M66 50 v-16 M81 61 l15 -5 M75 79 l9 13 M57 79 l-9 13 M51 61 l-15 -5" stroke="${ART_D}" stroke-width="3"/><path d="M108 26 a14 14 0 1 1 20 12 c-5 3 -6 6 -6 11" stroke-width="7"/><circle cx="122" cy="64" r="4.5" fill="${ART_C}" stroke="none"/>`],
   classic:['#e3517e', `<rect x="30" y="70" width="32" height="36" rx="4" fill="${ART_C}" stroke="none" opacity=".75"/><rect x="64" y="50" width="32" height="56" rx="4" fill="${ART_C}" stroke="none"/><rect x="98" y="80" width="32" height="26" rx="4" fill="${ART_C}" stroke="none" opacity=".55"/><path d="M80 14 l5 10 11 1.5 -8 7.5 2 11 -10 -5.5 -10 5.5 2 -11 -8 -7.5 11 -1.5z" fill="${ART_C}" stroke="none"/><text x="80" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="${ART_D}" stroke="none" font-family="Bricolage Grotesque, sans-serif">1</text>`]
 };
 function gArt(k, cls=''){
@@ -5752,6 +5832,7 @@ function viewLobby(){
   if(host){
     h += `<h3>Spelvorm</h3>` + catalog(S.mode) + `<h3>${MODES[S.mode].l}: instellingen</h3>` + (RULES[S.mode] ? `<button class="rulesbtn" data-a="rules" data-v="${S.mode}">${ic('info')} Hoe werkt ${MODES[S.mode].l}?</button>` : '');
     if(S.mode==='boer') h += boerLobby();
+    if(S.mode==='snap') h += snapLobby();
     if(S.mode==='dow') h += dowLobby(true) + `<p class="hint">Wie twee keer achter elkaar waarheid kiest, moet daarna doen. Overslaan kost 1 tot 12 slokken, afhankelijk van hoe pittig de vraag is, plus een strafpunt.</p>`;
     if(S.mode==='bord'){ const c = bdCfg();
       h += `<h3>Maximaal aantal rondes</h3><div class="seg">${[15,25,40].map(n => `<button class="${c.rounds===n?'on':''}" data-a="set" data-k="bdr" data-v="${n}">${n}</button>`).join('')}</div><p class="hint">Wie als eerste ${BD_TR_WIN} trofeeën heeft en daarna Start haalt, speelt de finale. Lukt het niemand binnen deze rondes, dan wint wie de meeste trofeeën heeft.</p>`;
@@ -5834,6 +5915,7 @@ function viewPlay(){
   if(r.type==='bq') return viewBusQ(r);
   if(r.type==='dow') return viewDow(r);
   if(r.type==='boer') return viewBoer(r);
+  if(r.type==='snap') return viewSnap(r);
   if(MINI[r.type] || r.type==='wof') return viewMini(r);
   const T = TYPES[r.type];
   const inR = r.ids.includes(myId);
@@ -5999,7 +6081,7 @@ function viewResult(){
   if(res.mini){
     const bodyH = miniResView(res);
     if(res.revealAt && hnow() < res.revealAt) return h + bodyH;
-    const first = ['wof','getal','emo','wnw','verb','wbi','boer','schat','reken','stroop','vlag'].includes(res.type);
+    const first = ['wof','getal','emo','wnw','verb','wbi','boer','snap','schat','reken','stroop','vlag'].includes(res.type);
     if(first) h += bodyH;
     if(res.note) h += `<p class="note">${esc(res.note)}</p>`;
     h += personal(res, false) + pendingOthers(res);
@@ -6099,7 +6181,7 @@ function usedList(list, rev){
   const l = rev ? list.slice().reverse() : list;
   return `<div class="used">${l.map(u => `<span class="${u.ok ? 'okg' : ''}">${u.w!=null ? esc(u.w) : (u.g ? esc(u.g) : '(geen gok)')} <small>· ${esc(nm(u.id))}</small></span>`).join('')}</div>`;
 }
-function modeInfo(t){ return t==='wof' ? WOF : t==='boer' ? BOER : MINI[t]; }
+function modeInfo(t){ return t==='wof' ? WOF : t==='boer' ? BOER : t==='snap' ? SNAP : MINI[t]; }
 
 function viewMini(r){
   const M = modeInfo(r.type), label = `${M.e} ${M.l}`;
@@ -6236,6 +6318,7 @@ function miniResView(res){
     case 'wnw': return `<div class="fact">${esc(res.f)}</div><div class="verdict ${res.w ? 't' : 'f'}">${res.w ? 'Waar' : 'Niet waar'}</div><p class="sub">${esc(res.x)}</p><h3>Scorebord waar of niet waar</h3>` +
       rows(res.board, x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}</div><div class="n" style="color:var(--green)">${x.s}</div></div>`);
     case 'boer': return boerResView(res);
+    case 'snap': return snapResView(res);
     case 'reken': case 'stroop': case 'vlag': return (res.flag ? `<div class="flag">${res.flag}</div>` : res.q ? `<div class="qbig">${esc(res.q)}</div>` : `<div class="stroop" style="color:${KLEUREN[res.ink][1]}">${KLEUREN[res.word][0].toUpperCase()}</div>`) + `<div class="verdict t">${esc(res.answer)}</div>` +
       (res.rows.length ? `<h3>Antwoorden</h3>` + rows(res.rows, x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>${esc(x.v)} · ${secs(x.t)}</small></div><span class="${x.ok ? 'ok' : 'ko'}">${x.ok ? '✓' : '✗'}</span></div>`) : '');
     case 'schat': return `<div class="q center" style="margin-top:12px">${esc(res.q)}</div><div class="bigreveal"><small>Het antwoord</small><div class="n disp">${fmtNum(res.a)}</div><small>${esc(res.u)}</small></div>` +
@@ -6252,6 +6335,54 @@ function miniResView(res){
     }
   }
   return '';
+}
+
+/* ---------- Ik snap er geen bal van: schermen ---------- */
+function snapLobby(){
+  const v = snapVar();
+  return `<h3>Spelvariant</h3>${Object.keys(SNAP_VAR).map(k => `<button class="tog radio ${v===k ? 'on' : ''}" data-a="set" data-k="snap" data-v="${k}"><span>${SNAP_VAR[k][0]}<small>${SNAP_VAR[k][1]}</small></span><i class="sw"></i></button>`).join('')}
+    <p class="hint">Minimaal 3 spelers. Ruim 400 woorden, geen woord komt twee keer.</p>`;
+}
+function snapCard(r, id){
+  const w = snapWord(r, id), open = ui.snapOpen==='snap'+r.t0+r.stage;
+  const front = w==null ? `<small>Jij bent</small><b>De imposter</b><span>Jij hebt geen woord. De categorie is <i class="sc">${esc(r.c)}</i>. Luister goed en bluf mee.</span>`
+    : `<small>Jouw woord</small><b>${esc(w)}</b><span>Zeg straks één woord dat hierbij past. Niet te makkelijk, maar ook niet te vaag.</span>`;
+  return `<button class="bcard ${open ? 'open' : ''}" data-a="snapFlip" aria-label="Je woord">
+    <span class="bface bback"><img src="logo.webp?v=3" alt=""><small>Tik om je woord te zien</small></span>
+    <span class="bface bfront ${w==null ? 'gold' : ''}">${front}<small>Tik om de kaart weer om te draaien</small></span>
+  </button>`;
+}
+function viewSnap(r){
+  const inR = r.ids.includes(myId);
+  let h = `<div class="rhead"><span class="pill">${ic('question')} Ik snap er geen bal van</span><span class="pill">Ronde ${S.n}/${S.total}</span></div>`;
+  if(!inR) return h + waitBox('Je kijkt mee', 'Volgende ronde doe je mee.');
+  if(r.stage==='deal'){
+    const el = r.ids.filter(id => { const p = P(id); return p && p.on; }), n = el.filter(id => r.seen[id]).length;
+    h += `<p class="sub center" style="margin-top:16px">Bekijk je woord. Laat niemand meekijken.</p>` + snapCard(r, myId);
+    return h + (r.seen[myId] ? waitBox('Gezien', `Wachten op de rest (${n}/${el.length})`) : `<button class="btn cream" data-a="ans" data-v="seen">${ic('check')} Ik heb mijn woord gezien</button><p class="count">${n}/${el.length} klaar</p>`);
+  }
+  if(r.stage==='talk'){
+    return h + `<div class="bstage"><p>Om de beurt zeg je hardop één woord dat bij jouw woord past</p><div class="bbig">${esc(nm(r.order[0]))} begint</div></div>
+      <div class="snaporder">${r.order.map((id,i) => `<span>${i+1}. ${av(id)}${esc(nm(id))}</span>`).join('')}</div>` + snapCard(r, myId) +
+      `<p class="hint center">${role==='host' ? 'Is iedereen geweest? Tik op Naar het stemmen. Wil je nog een rondje, ga dan gewoon nog een keer de kring rond.' : 'De host start het stemmen.'}</p>`;
+  }
+  if(r.stage==='vote'){
+    const el = r.ids.filter(id => { const p = P(id); return p && p.on; }), n = el.filter(id => r.votes[id]).length;
+    if(r.votes[myId]) return h + waitBox('Stem binnen', `Je stemde op ${esc(nm(r.votes[myId]))}. Wachten op de rest (${n}/${el.length})`);
+    return h + `<div class="q center" style="margin-top:16px">Wie snapt er geen bal van?</div><p class="sub center">Stem op de speler die volgens jou niet hetzelfde woord had.</p>
+      <div class="pgrid">${r.ids.filter(id => id!==myId).map(id => `<button class="pbtn" data-a="snapVote" data-id="${id}">${av(id)}<span>${esc(nm(id))}</span></button>`).join('')}</div>
+      <p class="count">${n}/${el.length} gestemd · <span data-dl="${r.until}"></span> sec</p>`;
+  }
+  return h;
+}
+function snapResView(res){
+  if(res.revealAt && hnow() < res.revealAt) return `<div class="bstage"><p>De stemmen zijn geteld</p><div class="bbig">Wie snapte er geen bal van?</div><div class="btimer disp" data-dl="${res.revealAt}"></div></div>`;
+  const rol = id => id===res.imp ? 'Imposter' : id===res.mr ? 'Mr. Snap er geen bal van' : '';
+  let h = `<div class="verdict ${res.caught ? 't' : 'f'}">${res.caught ? 'Ontmaskerd' : 'Ontsnapt'}</div>`;
+  h += `<div class="snapwords"><div><small>Het woord</small><b>${esc(res.w)}</b></div>${res.mr ? `<div class="alt"><small>Mr. Snap had</small><b>${esc(res.s)}</b></div>` : ''}${res.imp ? `<div class="alt"><small>Imposter kreeg</small><b>${esc(res.c)}</b></div>` : ''}</div>`;
+  const ids = Object.keys(res.cnt).concat([res.imp, res.mr].filter(x => x && !res.cnt[x]));
+  h += `<h3>Stemmen</h3><div class="dl">${S.players.filter(p => ids.includes(p.id) || Object.keys(res.votes).includes(p.id)).sort((a,b) => (res.cnt[b.id]||0)-(res.cnt[a.id]||0)).map(p => `<div class="row">${av(p.id)}<div class="nm">${esc(p.name)}<small>${rol(p.id) || 'Snapte het'}${res.votes[p.id] ? ' · stemde op '+esc(nm(res.votes[p.id])) : ''}</small></div><div class="n" style="color:${rol(p.id) ? 'var(--acc)' : 'var(--cream)'}">${res.cnt[p.id]||0}</div></div>`).join('')}</div>`;
+  return h;
 }
 
 /* ---------- Boer en Boerinnen: schermen ---------- */
@@ -6308,6 +6439,13 @@ function boerResView(res){
 
 /* ---------- speluitleg per spelvorm: doel, nodig, hoe, verliezen, kort ---------- */
 const RULES = {
+  snap: {
+    doel: 'Iedereen krijgt hetzelfde geheime woord, behalve één of twee spelers. Zeg om de beurt één woord dat erbij past en ontmasker samen wie er geen bal van snapt.',
+    nodig: ['Minimaal 3 spelers, ieder met een eigen telefoon', 'Allebei speel je vanaf 4 spelers'],
+    hoe: ['Iedereen bekijkt stiekem zijn woord op de eigen telefoon.', 'De imposter krijgt geen woord, alleen de categorie. Mr. Snap er geen bal van krijgt een woord dat erop lijkt en weet zelf niet dat het anders is.', 'Om de beurt zeg je hardop één woord dat bij jouw woord past. De app zegt wie begint.', 'Daarna stemt iedereen op wie er volgens hem geen bal van snapt.', 'Varianten: Imposter, Mr. Snap er geen bal van, Allebei, of Chaos (elke ronde een verrassing).'],
+    verlies: ['Krijgt de imposter of Mr. Snap de meeste stemmen, dan is hij ontmaskerd en drinkt 3 slokken.', 'Wordt niemand ontmaskerd, dan drinkt iedereen die verkeerd stemde 2 slokken en mogen de imposter en Mr. Snap elk 2 slokken uitdelen.'],
+    kort: ['Bekijk stiekem je woord', 'Zeg om de beurt één woord', 'Stem op wie het niet snapt', 'Ontmaskerd: 3 slokken']
+  },
   boer: {
     doel: 'Eén speler is stiekem de Boer of Boerin en drinkt ongemerkt. De Teller moet raden wie dat was. Raadt de Teller goed, dan is de drinker ontmaskerd. Raadt de Teller fout, dan komt de drinker ermee weg.',
     nodig: ['Minimaal 4 spelers, ieder met een eigen telefoon', 'Een drankje per speler, alcoholvrij mag ook'],
@@ -6688,6 +6826,7 @@ function viewBar(){
     else if(r.type==='vk') prim = r.st==='shown' ? ['vkNext', S.n>=S.total ? ic('flag')+' Naar eindstand' : S.n%12===0 ? 'Nieuw vierkant' : r.streak>=2 ? 'Pot doorgeven' : 'Volgende kaart'] : null;
     else if(r.type==='rad' && r.stage==='dare') prim = null;
     else if(r.type==='dow') prim = null;
+    else if(r.type==='snap') prim = r.stage==='deal' ? ['snapNext','Iedereen heeft gekeken'] : r.stage==='talk' ? ['snapNext','Naar het stemmen'] : ['snapNext','Stemmen afsluiten'];
     else if(r.type==='boer') prim = r.stage==='deal' ? ['boerNext','Start de geheime fase'] : null;
     else if(r.type==='cat') prim = r.used.length ? ['catReject','Laatste antwoord afkeuren'] : ['stopTime','Stop de ronde'];
     else if(r.type==='verb') prim = ['stopTime','Niemand zei het'];
@@ -6820,6 +6959,9 @@ const A = {
   },
   boerFlip(){ ui.boerOpen = ui.boerOpen===rkey() ? null : rkey(); render(); },
   boerPick(d){ if(confirm('Weet je het zeker? Je wijst '+nm(d.id)+' aan.')) act({t:'answer', v:'pick', who:d.id}); },
+  snapNext(){ if(isHost() && S.r && S.r.type==='snap' && S.phase==='play') snapGo(S.r); },
+  snapFlip(){ const k = 'snap'+S.r.t0+S.r.stage; ui.snapOpen = ui.snapOpen===k ? null : k; render(); },
+  snapVote(d){ act({t:'answer', v:'vote', who:d.id}); },
   boerNext(){ if(isHost() && S.r && S.r.type==='boer' && S.r.stage==='deal') boerAdvance(S.r); },
   rules(d){ ui.rules = d.v || S.mode; ui.menu = true; render(); },
   restart(){ if(isHost() && confirm('Deze ronde opnieuw starten? De slokken van deze ronde vervallen.')) restartRound(); },
@@ -6844,6 +6986,7 @@ const A = {
     if(d.k==='dow' && d.v==='extreem' && dowxLocked()){ ui.prem = true; render(); return; }
     if(d.k==='mode'){ S.mode = d.v; if(d.v==='wof' && s.rounds>20) s.rounds = 20; }
     else if(d.k==='rounds') s.rounds = +d.v;
+    else if(d.k==='snap'){ if(SNAP_VAR[d.v]) s.snap = d.v; }
     else if(d.k==='bdr'){ s.bd = Object.assign(bdCfg(), {rounds:+d.v}); }
     else if(d.k==='bds'){ s.bd = Object.assign(bdCfg(), {slok:BD_SLOKSET[d.v] ? d.v : 'normaal'}); }
     else if(d.k==='bdf'){ s.bd = Object.assign(bdCfg(), {freq:d.v==='soms' ? 'soms' : 'vaak'}); }
@@ -6874,6 +7017,7 @@ const A = {
   start(){
     if(!isHost() || S.phase!=='lobby') return;
     if(anyLocked(S.mode) || (S.mode==='dow' && S.set.dow==='extreem' && dowxLocked())){ ui.prem = true; render(); return; }
+    if(S.mode==='snap'){ const n = S.players.filter(p => p.on).length; if(n<3){ toast('Ik snap er geen bal van speel je met minimaal 3 spelers'); return; } if(snapVar()==='beide' && n<4){ toast('Allebei speel je met minimaal 4 spelers'); return; } }
     if(S.mode==='boer' && S.players.filter(p => p.on).length < 4){ toast('Boer en Boerinnen speel je met minimaal 4 spelers'); return; }
     if(S.mode==='bord'){ const n = S.players.filter(p => p.on).length; if(n<2){ toast('Drinkopoly speel je met minimaal 2 spelers'); return; } if(n>6){ toast('Drinkopoly speel je met maximaal 6 spelers'); return; } }
     if(S.mode==='bus' && S.players.filter(p => p.on).length > BUS_MAX){ toast('Bussen speel je met één kaartspel, dus met maximaal '+BUS_MAX+' spelers'); return; }

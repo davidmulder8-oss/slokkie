@@ -111,3 +111,9 @@ deep almost black background with a faint <kleur> tint, softly vignetted. Subjec
 - Slokbalans: instelling Slokken (Punten, Rustig rond 3, Normaal rond 5 per speler per ronde) en Slokmomenten (vaak kleine slokjes of minder vaak iets meer). Het spel telt mee en stuurt bij naar het gemiddelde. Bij 4 of meer slokken nooit sterke drank of likeur in de tekst. Afkopen kan altijd: 5 munten per slok, naar de kotspot. Puntenvariant: niemand drinkt, elke slok kost 5 munten voor de kotspot. De rijmodus (max 4 per ronde) blijft gelden.
 - Drankgebeurtenissen erbij: spontane ronde, de DJ kiest jou, rekening van de barman, gratis drankje, opdracht bij de deur (mislukt: 2 slokken en een beurt overslaan), proeverij, verdwaald (beurt overslaan), bonusbeurt, toost op de leider, stemronde. VIP-uitnodiging: je mag iemand meenemen. Duel verloren en fout bij een drankvraag kosten nu ook slokken.
 - Ontwerp: alle vakjes liggen op dezelfde marmeren tegel (`img/bt-prop.webp`) met een gekleurde naamband en een 3D-plaatje (`img/bd-*.webp`).
+
+## Ik snap er geen bal van
+- Iedereen krijgt hetzelfde geheime woord (snapwoorden.js, 441 woorden met een lijkend woord en een categorie).
+- Varianten: Imposter (geen woord, wel de categorie), Mr. Snap er geen bal van (krijgt het lijkende woord en weet het niet), Allebei (vanaf 4 spelers), Chaos (elke ronde willekeurig).
+- Om de beurt één woord hardop, de app kiest wie begint (nooit de imposter). Daarna stemt iedereen.
+- Meeste stemmen op een nep-speler: die drinkt 3. Anders drinkt iedereen die verkeerd stemde 2 en delen de nep-spelers elk 2 uit. Gelijke stemmen: niemand gepakt.
