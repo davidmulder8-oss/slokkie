@@ -503,6 +503,25 @@ body.spice .tbar i{background:linear-gradient(90deg,#ff8a24,#ff4d5e)}
 .xtb{text-align:center;margin:8px 0 18px}
 .gcard{position:relative}
 .gcard.locked .gtag{display:none}
+.av.vip{box-shadow:0 0 0 2px #f2c14e,0 0 12px rgba(242,193,78,.55)!important}
+.vipname{color:#f5cd5b;font-weight:800}
+.viptag{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 7px 1px 5px;border-radius:999px;background:linear-gradient(135deg,#f5cd5b,#c98f1f);color:#241703;font:800 10.5px "Figtree",sans-serif;font-style:normal;vertical-align:2px}
+.viptag svg.ic{width:11px!important;height:11px!important}
+.weiger{display:flex;align-items:center;gap:12px;width:100%;margin:6px 0 12px;padding:12px 14px;border-radius:16px;border:1px solid rgba(245,205,91,.5);background:linear-gradient(135deg,#3a2d10,#221a0c);color:#f5cd5b;text-align:left;animation:wgin .4s var(--ease) both}
+.weiger svg.ic{width:26px!important;height:26px!important;flex:none}
+.weiger b{display:block;font-size:17px;color:#fff3c9}
+.weiger small{color:#d9b763;font-size:13px}
+@keyframes wgin{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.weigerfx{display:flex;align-items:center;gap:8px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:rgba(245,205,91,.12);color:#f5cd5b;font-weight:700;font-size:14px}
+.weigerfx svg.ic{width:18px!important;height:18px!important;flex:none}
+.credrow{display:flex;justify-content:space-between;align-items:baseline;padding:10px 12px;border-radius:12px;background:rgba(201,167,255,.1)}
+.credrow b{font:400 22px "Bowlby One";color:#e0ccff}
+.credrow small{color:var(--mute)}
+.togrow{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-weight:700;font-size:15px}
+.tg{position:relative;width:44px;height:26px;border-radius:999px;background:#3a3630;transition:background .2s}
+.tg:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .2s}
+.tg.on{background:var(--green)}
+.tg.on:after{transform:translateX(18px)}
 body.hastabs #app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;margin:0 auto;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(20,19,17,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
 .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;justify-content:center;background:none;border:0;color:var(--mute2);font-size:12px;font-weight:700;border-radius:12px}
@@ -1845,6 +1864,7 @@ const nm = id => { const p = P(id); return p ? p.name : '?'; };
 const ini = n => esc(((n||'?').trim().charAt(0) || '?').toUpperCase());
 const av = (id, cls='') => {
   const p = P(id), src = AVS[id];
+  if(p && p.vip) cls += ' vip';
   if(src && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src)) return `<img class="av ${cls}" alt="" src="${src}" style="border-color:${p?p.color:'#777'}">`;
   return `<i class="av ${cls}" style="background:${p?p.color:'#777'}">${ini(p?p.name:'?')}</i>`;
 };
@@ -1919,7 +1939,30 @@ async function premCheck(code){
   code = String(code || '').trim().toUpperCase(); if(!code) return '';
   try{ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code)); const h = Array.from(new Uint8Array(b), x => x.toString(16).padStart(2,'0')).join(''); return h===PREMIUM.vip.hash ? 'vip' : h===PREMIUM.premium.hash ? 'premium' : ''; }catch(e){ return ''; }
 }
-function premSet(tier){ if(tier==='vip') store.set('vip', true); if(tier) store.set('premium', true); }
+function premSet(tier){ if(tier==='vip') store.set('vip', true); if(tier) store.set('premium', true); vipCredits(); }
+/* VIP-credits: elke maand 100 erbij. Een weigerkaart kost 10. Alleen op deze telefoon. */
+const WEIGER_COST = 10, CREDITS_MONTH = 100;
+const credits = () => store.get('credits', 0);
+function vipCredits(){
+  if(!isVip()) return;
+  const m = new Date().toISOString().slice(0,7);
+  if(store.get('creditMonth', '')!==m){ store.set('credits', credits() + CREDITS_MONTH); store.set('creditMonth', m); }
+}
+const weigerOn = () => store.get('weigerOn', true) !== false;
+const wkey = () => S ? S.mode+':'+(S.mode==='bord' && S.bd ? S.bd.round : S.n) : '';
+// mag ik nu weigeren? laatste slokken zijn van deze ronde en ik heb deze ronde nog niet geweigerd
+function canWeiger(){
+  if(!S || !isVip() || !weigerOn() || credits() < WEIGER_COST) return 0;
+  if(!['play','result'].includes(S.phase)) return 0;
+  const p = P(myId), L = (S.lastS||{})[myId];
+  if(!p || !p.vip || !L || L.k!==wkey() || L.done) return 0;
+  if((S.refused||{})[myId]===wkey()) return 0;
+  return L.n;
+}
+function weigerHtml(){
+  const n = canWeiger(); if(!n) return '';
+  return `<button class="weiger" data-a="weiger">${ic('crown')}<span><b>Weiger ${n} ${sl(n)}</b><small>VIP-weigerkaart · ${WEIGER_COST} van je ${credits()} credits</small></span></button>`;
+}
 async function premFromUrl(){
   const c = params.get('premium'); if(!c) return;
   const ok = await premCheck(c);
@@ -1936,7 +1979,9 @@ function shopHtml(){
       <ul class="premul">${pItems.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${buy(PREMIUM.premium, prem)}</div>
     <div class="prod vip">
       <div class="prod-h"><span class="prod-i">${ic('crown')}</span><div><b>Slokkie VIP</b><small>Eenmalig ${esc(PREMIUM.vip.price)}, voor altijd</small></div></div>
-      <ul class="premul"><li>Alles van Premium</li><li>Nieuwe updates spelen voordat ze uitkomen</li><li>Elke 1e van de maand een update</li></ul>${buy(PREMIUM.vip, vip)}</div>
+      <ul class="premul"><li>Alles van Premium</li><li>Een gouden VIP-naam met kroon: iedereen ziet dat je supporter bent</li><li>Elke maand 100 credits. Weiger 1 keer per ronde je slokken voor 10 credits</li><li>Nieuwe updates spelen voordat ze uitkomen</li></ul>${buy(PREMIUM.vip, vip)}
+      ${vip ? `<div class="credrow"><span><b>${credits()}</b> credits</span><small>Volgende 100 op 1 ${MAANDEN[NEXT_UPDATE().getMonth()]}</small></div>
+      <button class="togrow" data-a="weigerToggle"><span>Weigerkaart in spellen</span><i class="tg ${weigerOn() ? 'on' : ''}"></i></button>` : ''}</div>
     <div class="prod plain"><b>Al betaald?</b><small>Vul je code in om je aankoop op deze telefoon te zetten.</small>
       <div class="premrow"><input id="premcode" placeholder="Je code" autocomplete="off" autocapitalize="characters"><button class="btn" data-a="premCode">Ontgrendel</button></div></div>
     <p class="hint">Geen abonnement. Alleen de host heeft Premium nodig, de rest speelt gewoon mee.</p>`;
@@ -2330,7 +2375,7 @@ function hostMsg(conn, m){
   if(!m || !m.t || !S) return;
   if(m.t==='join'){
     if(S.phase==='closed') return;
-    const pid = addPlayer(m.token, m.name, m.drive, m.g);
+    const pid = addPlayer(m.token, m.name, m.drive, m.g, m.vip);
     const newAv = okAvatar(m.av) ? m.av : null;
     const avChanged = (AVS[pid]||null) !== newAv;
     if(newAv) AVS[pid] = newAv; else delete AVS[pid];
@@ -2357,19 +2402,29 @@ function hostMsg(conn, m){
   if(m.t==='gender'){ if(m.g==='boy' || m.g==='girl'){ p.g = m.g; push(); } return; }
   if(m.t==='answer'){ onAnswer(id, m); if(changed && S.phase!=='result') push(); return; }
   if(m.t==='give'){ onGive(id, m.to); return; }
+  if(m.t==='weiger'){
+    const L = (S.lastS||{})[id]; S.refused = S.refused || {};
+    if(!p.vip || !L || L.done || L.k!==wkey() || S.refused[id]===wkey()) return;
+    L.done = true; S.refused[id] = wkey();
+    p.drunk = Math.max(0, p.drunk - L.n);
+    if(S.cur && S.cur[id]) S.cur[id] = Math.max(0, S.cur[id] - L.n);
+    if(S.bus && S.bus.pyrDrunk && S.bus.pyrDrunk[id]) S.bus.pyrDrunk[id] = Math.max(0, S.bus.pyrDrunk[id] - L.n);
+    S.weigerFx = {id, n:L.n, at:Date.now()};
+    push(); return;
+  }
   if(changed) push();
 }
 
 function uniqName(n, id){ const base=n; let k=2; while(S.players.some(p => p.id!==id && p.name.toLowerCase()===n.toLowerCase())) n = base+' '+(k++); return n; }
-function addPlayer(token, name, drive, g){
+function addPlayer(token, name, drive, g, vip){
   g = g==='boy' || g==='girl' ? g : '';
   name = String(name||'').trim().slice(0,16) || 'Speler';
   let id = H.tokens[token]; const p = id && P(id);
-  if(p){ p.name = uniqName(name, id); p.drive = !!drive; if(g) p.g = g; p.on = true; return id; }
+  if(p){ p.name = uniqName(name, id); p.drive = !!drive; if(g) p.g = g; p.vip = !!vip; p.on = true; return id; }
   id = 'p'+rid(3);
   H.tokens[token] = id;
   const color = COLORS.find(c => !S.players.some(q => q.color===c)) || COLORS[S.players.length % COLORS.length];
-  S.players.push({id, name:uniqName(name,id), color, drive:!!drive, g, drunk:0, given:0, on:true});
+  S.players.push({id, name:uniqName(name,id), color, drive:!!drive, g, drunk:0, given:0, on:true, vip:!!vip});
   return id;
 }
 
@@ -2403,7 +2458,7 @@ function hostCreate(){
         players:[], n:0, total:15, r:null, res:null, bus:null, seq:0 };
   H.tokens = {}; H.decks = {}; H.seen = {}; H.fresh = true; AVS = {};
   role = 'host'; offset = 0;
-  myId = addPlayer(TOKEN, me.name, me.drive, me.gender);
+  myId = addPlayer(TOKEN, me.name, me.drive, me.gender, isVip());
   if(me.avatar) AVS[myId] = me.avatar;
   hostNet(); hostRelay(); hostLoopStart(); push();
 }
@@ -2448,6 +2503,7 @@ function addSips(id, n){
   n = Math.min(n, capLeft(id)); if(n<=0) return 0;
   p.drunk += n;
   S.cur = S.cur || {}; S.cur[id] = (S.cur[id]||0) + n;
+  if(p.vip){ S.lastS = S.lastS || {}; S.lastS[id] = {n, k:wkey()}; }
   if(S.mode==='bus' && S.bus && S.bus.stage==='pyr'){ S.bus.pyrDrunk = S.bus.pyrDrunk || {}; S.bus.pyrDrunk[id] = (S.bus.pyrDrunk[id]||0) + n; }
   return n;
 }
@@ -5144,7 +5200,7 @@ function clientJoin(code){
   store.set('last', {role:'player', code, at:Date.now(), pid:PROF && PROF.id});
   clientNet(); render();
 }
-function joinMsg(){ return {t:'join', name:me.name, g:me.gender || '', drive:me.drive, av:me.avatar || ''}; }
+function joinMsg(){ return {t:'join', name:me.name, g:me.gender || '', drive:me.drive, av:me.avatar || '', vip:isVip()}; }
 function clientNet(){
   if(role!=='player') return;
   if(LOCAL){
@@ -5504,6 +5560,8 @@ function viewApp(){
   let h = '';
   if(role==='player' && !netOk) h += `<div class="banner"><span>Verbinding kwijt, opnieuw verbinden…</span><button class="mini" data-a="leave">Verlaten</button></div>`;
   if(role==='host' && !netOk && !LOCAL) h += `<div class="banner"><span>Verbinden met de server…</span></div>`;
+  h += weigerHtml();
+  if(S.weigerFx && Date.now() - S.weigerFx.at < 6000 && S.weigerFx.id!==myId) h += `<div class="weigerfx" data-anim="wf${S.weigerFx.at}">${ic('crown')} ${esc(nm(S.weigerFx.id))} speelt een VIP-weigerkaart: ${S.weigerFx.n} ${sl(S.weigerFx.n)} geweigerd</div>`;
   if(S.phase==='lobby') h += viewLobby();
   else if(S.phase==='play') h += viewPlay();
   else if(S.phase==='result') h += viewResult();
@@ -5579,7 +5637,7 @@ function homeMain(){
       ${ui.err ? `<p class="err">${esc(ui.err)}</p>` : ''}
     </div>
     ${CATS.map(([c, l]) => { const ks = Object.keys(MODES).filter(k => MODES[k].cat===c); return ks.length ? `<h2 class="hsec">${l}</h2><div class="shelf">${ks.map(k => gameCard(k, false, `data-a="createWith" data-v="${k}"`)).join('')}</div>` : ''; }).join('')}
-    <div class="hcard me"><div class="pc-info"><b>${esc(PROF.name)}</b><small>${st.games} ${st.games===1?'potje':'potjes'} · ${st.drunk} gedronken · ${st.given} uitgedeeld${isVip() ? ' · VIP' : isPrem() ? ' · Premium' : ''}</small></div><button class="mini" data-a="logout">Uitloggen</button></div>
+    <div class="hcard me"><div class="pc-info"><b class="${isVip() ? 'vipname' : ''}">${esc(PROF.name)}${isVip() ? ` <i class="viptag">${ic('crown')}VIP</i>` : ''}</b><small>${st.games} ${st.games===1?'potje':'potjes'} · ${st.drunk} gedronken · ${st.given} uitgedeeld${isVip() ? ' · VIP · '+credits()+' credits' : isPrem() ? ' · Premium' : ''}</small></div><button class="mini" data-a="logout">Uitloggen</button></div>
     <h2 class="hsec">Hoe werkt het?</h2>
     <div class="howrow">${Object.keys(MODES).filter(k => TUTS[k]).map(k => `<button data-a="rules" data-v="${k}">${ic('info')} ${MODES[k].l}</button>`).join('')}</div>
     <button class="link" data-a="delProfile">Profiel verwijderen</button>
@@ -5624,7 +5682,7 @@ function viewLobby(){
     ${navigator.share ? `<button class="mini" data-a="share">Link delen</button>` : `<button class="mini" data-a="copy">Link kopiëren</button>`}
   </div>
   <h3>Spelers (${S.players.length})</h3>
-  <div class="chips">${S.players.map(q => `<button class="chip ${q.on?'':'off'} ${q.id===myId?'self':''}" data-anim="pl-${S.code}-${q.id}" ${host && q.id!==myId ? `data-a="kick" data-id="${q.id}"` : ''}>${av(q.id)}${esc(q.name)}${q.drive?' '+DRV:''}${S.mode==='dow' ? gIcon(q.g) : ''}</button>`).join('')}</div>
+  <div class="chips">${S.players.map(q => `<button class="chip ${q.on?'':'off'} ${q.id===myId?'self':''}" data-anim="pl-${S.code}-${q.id}" ${host && q.id!==myId ? `data-a="kick" data-id="${q.id}"` : ''}>${av(q.id)}${q.vip ? `<span class="vipname">${esc(q.name)}</span><i class="viptag">${ic('crown')}VIP</i>` : esc(q.name)}${q.drive?' '+DRV:''}${S.mode==='dow' ? gIcon(q.g) : ''}</button>`).join('')}</div>
   ${host && S.players.length>1 ? `<p class="hint">Tik op een speler om die uit het spel te halen.</p>` : ''}
   <div style="height:12px"></div>
   <button class="tog ${p && p.drive ? 'on' : ''}" data-a="drive"><span>${DRV} Ik moet nog rijden<small>Rustig aan: max 4 slokken per ronde, in de piramide van Bussen max 10. Moet je echt nog rijden? Drink dan fris.</small></span><i class="sw"></i></button>`;
@@ -6697,6 +6755,8 @@ const A = {
   prem(){ ui.prem = true; render(); },
   premClose(){ ui.prem = null; render(); },
   async premCode(){ const el = $('#premcode'); const t = await premCheck(el && el.value); if(t){ premSet(t); ui.prem = 'ok'; render(); } else toast('Deze code klopt niet'); },
+  weiger(){ const n = canWeiger(); if(!n) return; store.set('credits', credits() - WEIGER_COST); act({t:'weiger'}); toast('Weigerkaart gespeeld: '+n+' '+sl(n)+' geweigerd'); },
+  weigerToggle(){ store.set('weigerOn', !weigerOn()); render(); },
   tab(d){ ui.tab = d.v; ui.prem = null; render(); scrollTo(0,0); },
   zc(d){ ui.zc = ui.zc===d.v ? '' : d.v; render(); },
   sound(){ SND.on = !SND.on; store.set('sound', SND.on); if(SND.on){ ac(); setTimeout(() => sfx('join'), 30); } render(); },
@@ -6840,7 +6900,7 @@ document.addEventListener('change', async e => {
   const sid = store.get('session'); const sp = sid && profiles()[sid];
   if(sp) setProfile(sp);
   const lastGame = store.get('last');
-  premFromUrl();
+  premFromUrl(); vipCredits();
   const linkCode = ui.joinCode;
   if(PROF && lastGame && lastGame.pid===PROF.id && Date.now() - lastGame.at < 8*3600*1000){
     if(lastGame.role==='host'){
