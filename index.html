@@ -10,7 +10,7 @@
 <title>Slokkie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#16121f;--card:#221b30;--card2:#2d2440;--line:#3c3156;--cream:#fff4d6;--ink:#16121f;
@@ -503,6 +503,33 @@ body.spice .tbar i{background:linear-gradient(90deg,#ff8a24,#ff4d5e)}
 .xtb{text-align:center;margin:8px 0 18px}
 .gcard{position:relative}
 .gcard.locked .gtag{display:none}
+/* ---- app-stijl: lettertype, plaatjes, home ---- */
+.disp,h2,.htitle,.hsec,.hh,.hhead b,.hero-t b,.gtxt b,.ztxt b,.prod-h b,.ulog h2,.nextup b,.dc-q,.dowbtn,.bigcode,.inp.code,.codechip span,.dowmode b,.dowturn .disp,.q,.wofq,.bigword,.etitle,.kname,.sheet.prem h2,.joinsheet h2,.premok+h2,.xtb-sub,.roomtm{font-family:"Bricolage Grotesque","Figtree",sans-serif!important;font-weight:800!important;letter-spacing:-.01em}
+.gart.art{aspect-ratio:4/3;background:var(--tone)!important;border-radius:14px}
+.gart.art:before{display:none}
+.gart.art svg{width:100%;height:100%;display:block}
+.gart.art.big{aspect-ratio:16/10;border-radius:20px}
+.hhead{display:flex;align-items:center;gap:10px}
+.hhead>b{flex:1;font-size:26px!important;line-height:1}
+.hhead>div{display:none}
+.joinpill{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-weight:700;font-size:14px}
+.joinpill svg.ic{width:16px!important;height:16px!important;color:var(--acc)}
+.hero{display:grid;gap:0;padding:0;border:0;border-radius:22px;overflow:hidden;background:var(--card);text-align:left;color:var(--txt);margin-top:6px;box-shadow:0 1px 0 var(--line) inset}
+.hero .gart{border-radius:0}
+.hero-t{display:grid;gap:4px;padding:14px 16px 16px}
+.hero-t small{color:var(--acc);font-weight:800;font-size:13px}
+.hero-t b{font-size:28px;line-height:1.05}
+.hero-t span{color:var(--mute);font-size:15px;line-height:1.4}
+.hero-cta{justify-self:start;margin-top:10px;font-style:normal;padding:10px 18px;border-radius:999px;background:var(--cream);color:var(--ink);font-weight:800;font-size:15px}
+.home .ggrid{gap:12px}
+.home .gcard{padding:0 0 12px;border-radius:18px;gap:10px;overflow:hidden}
+.home .gcard .gart{border-radius:0}
+.home .gtxt{padding:0 12px}
+.home .gtxt b{font-size:18px;line-height:1.15}
+.home .gtxt small{font-size:13.5px;line-height:1.35}
+.hsec{font-size:22px!important;margin:26px 0 12px!important}
+.joinsheet .inp.code{font-size:34px;margin:6px 0}
+.joinsheet h2{margin:0;font-size:26px}
 .av.vip{box-shadow:0 0 0 2px #f2c14e,0 0 12px rgba(242,193,78,.55)!important}
 .vipname{color:#f5cd5b;font-weight:800}
 .viptag{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 7px 1px 5px;border-radius:999px;background:linear-gradient(135deg,#f5cd5b,#c98f1f);color:#241703;font:800 10.5px "Figtree",sans-serif;font-style:normal;vertical-align:2px}
@@ -1781,10 +1808,10 @@ img.cf{width:26px!important;height:26px!important}
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="vragen.js?v=28"></script>
-<script src="minigames.js?v=28"></script>
-<script src="doenofwaarheid.js?v=28"></script>
-<script src="vragen-extra.js?v=28"></script>
+<script src="vragen.js?v=29"></script>
+<script src="minigames.js?v=29"></script>
+<script src="doenofwaarheid.js?v=29"></script>
+<script src="vragen-extra.js?v=29"></script>
 <script>
 (function(){
 'use strict';
@@ -1926,8 +1953,8 @@ const vipLocked = k => { const M = MODES[k]; return !!(M && M.vip && today() < M
 const anyLocked = k => premLocked(k) || vipLocked(k);
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
-  {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw menu onderin met Home, Zoeken, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
-  {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het Slokkie Bordspel met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
+  {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw logo, nieuw lettertype en eigen getekende plaatjes','Het bordspel heet nu Kroegentocht','Nieuw menu onderin met Home, Zoeken, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
+  {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Kroegentocht met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
   {d:'2026-12-09', t:'Nieuwe look en spellen', items:['Helemaal nieuw ontwerp en een nieuw logo','Nieuwe spellen: Boer en Boerinnen en Vier Kanten','Vier nieuwe minigames en honderden extra vragen','Rijmodus voor wie nog moet rijden']}
 ];
 const NEXT_UPDATE = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth() + 1, 1); };
@@ -1995,7 +2022,7 @@ function viewPremium(){
   return `<div class="sheetbg"><div class="sheet prem" role="dialog" aria-label="Shop"><small class="premk">Slokkie Shop</small><h2>Ontgrendel meer</h2>${shopHtml()}<button class="btn ghost" data-a="premClose">Sluiten</button></div></div>`;
 }
 const MODES = {
-  bord:   {l:'Slokkie Bordspel', d:'Gooi, koop cafés en clubs, win duels en verzamel 5 trofeeën', e:ic('dice'), cat:'origineel', art:'trophy', tone:'#1f2a1a', tag:'2 tot 6 spelers'},
+  bord:   {l:'Kroegentocht', d:'Gooi de dobbelstenen, koop kroegen en clubs, win duels en verzamel 5 trofeeën', e:ic('dice'), cat:'origineel', art:'trophy', tone:'#1f2a1a', tag:'2 tot 6 spelers'},
   vier:   {l:'Vier Kanten', d:'Een vierkant van kaarten. Fout is één slok per open kaart', e:ic('cards'), cat:'origineel', art:'cards', tone:'#16263a', tag:'Nieuw'},
   boer:   {l:'Boer en Boerinnen', d:'Psychologisch drankspel: wie dronk er stiekem? Ontmasker de geheime drinker', e:ic('ace'), cat:'origineel', art:'ace', tone:'#1d1913', tag:'Min. 4 spelers'},
   bus:    {l:'Bussen', d:'Het kaartspel: 4 vragen, de piramide en de bus', e:ic('cards'), cat:'klassiek', art:'cards', tone:'#173326', cover:1},
@@ -2267,7 +2294,7 @@ function roundTitle(){
     if(st==='pyr') return ['Rij '+Math.max(1, S.n-4), 'De piramide'];
     return ['De bus', S.bus && S.bus.driver ? nm(S.bus.driver)+' moet erin' : ''];
   }
-  if(S.mode==='bord') return S.bd && S.bd.ti===0 && !r.extra && r.st==='roll' ? ['Ronde '+S.bd.round, 'Slokkie Bordspel'] : null;
+  if(S.mode==='bord') return S.bd && S.bd.ti===0 && !r.extra && r.st==='roll' ? ['Ronde '+S.bd.round, 'Kroegentocht'] : null;
   if(S.mode==='br') return S.n===1 ? ['Bier Roulette', 'Zet zes glazen klaar'] : null;
   if(S.mode==='ub') return r.fresh ? ['U-boot '+S.n, 'Zet een nieuwe U-boot klaar'] : null;
   if(S.mode==='vier') return r.k===0 && S.vk ? ['Vierkant '+S.vk.sq, 'Vier Kanten'] : null;
@@ -5577,9 +5604,28 @@ function profAv(p, cls){
   if(p && p.avatar && okAvatar(p.avatar)) return `<img class="av ${cls||''}" alt="" src="${p.avatar}">`;
   return `<i class="av ${cls||''}" style="background:var(--cream)">${ini(p ? p.name : '?')}</i>`;
 }
+/* eigen getekende spelplaatjes: crème lijnen op een vlakke kleur, in de stijl van het logo */
+const ART_C = '#fcf2e1', ART_D = '#1c1510';
+const ART = {
+  bord: ['#2f7d4f', `<path d="M24 98 C52 98 42 64 74 64 S98 40 112 40" stroke-dasharray="1 12"/><circle cx="24" cy="98" r="8" fill="${ART_C}" stroke="none"/><circle cx="74" cy="64" r="6" fill="${ART_C}" stroke="none"/><path d="M108 26 q3-9 11-5 q5-8 12-1 q7-4 9 6 v34 a4 4 0 0 1-4 4 h-24 a4 4 0 0 1-4-4z" fill="${ART_C}" stroke="none"/><path d="M140 34 h5 a6 6 0 0 1 0 12 h-5"/><path d="M118 38 v18 M128 38 v18" stroke="${ART_D}" stroke-width="4"/>`],
+  vier: ['#2a5bd7', [[36,14],[90,14],[36,64],[90,64]].map(([x,y],i) => `<rect x="${x}" y="${y}" width="34" height="44" rx="6" fill="${ART_C}" stroke="none" transform="rotate(${[-6,5,4,-5][i]} ${x+17} ${y+22})"/><path d="M${x+17} ${y+12} l7 10 -7 10 -7 -10z" fill="${i%2 ? '#d8402f' : ART_D}" stroke="none" transform="rotate(${[-6,5,4,-5][i]} ${x+17} ${y+22})"/>`).join('')],
+  boer: ['#c8553d', `<ellipse cx="80" cy="80" rx="56" ry="13" fill="${ART_C}" stroke="none"/><path d="M50 78 C52 38 108 38 110 78z" fill="${ART_C}" stroke="none"/><path d="M52 68 h56" stroke="${ART_D}" stroke-width="8"/><path d="M62 48 q18 -8 36 0" stroke="${ART_D}" stroke-width="3" opacity=".35"/>`],
+  bus:  ['#e0453a', `<rect x="42" y="14" width="76" height="84" rx="14" fill="${ART_C}" stroke="none"/><rect x="51" y="25" width="58" height="32" rx="5" fill="${ART_D}" stroke="none"/><circle cx="58" cy="78" r="6" fill="${ART_D}" stroke="none"/><circle cx="102" cy="78" r="6" fill="${ART_D}" stroke="none"/><path d="M70 78 h20" stroke="${ART_D}" stroke-width="4"/><path d="M56 98 v10 M104 98 v10" stroke-width="8"/>`],
+  br:   ['#d38a12', [0,1,2,3,4,5].map(i => `<path d="M${16+i*22} 22 h16 l-2.5 30 h-11z" ${[1,4].includes(i) ? `fill="${ART_C}" stroke="none"` : ''}/>`).join('') + `<rect x="62" y="66" width="38" height="38" rx="8" fill="${ART_C}" stroke="none" transform="rotate(-10 81 85)"/><g fill="${ART_D}" transform="rotate(-10 81 85)"><circle cx="72" cy="76" r="4"/><circle cx="81" cy="85" r="4"/><circle cx="90" cy="94" r="4"/></g>`],
+  ub:   ['#1f8a8a', `<path d="M48 14 h64 l-7 92 h-50z"/><path d="M52 40 h56" /><path d="M53 42 l-1 -0 h56 l-5 62 h-46z" fill="${ART_C}" opacity=".22" stroke="none"/><path d="M70 66 h20 l-3 24 h-14z" fill="${ART_C}" stroke="none" transform="rotate(18 80 78)"/><circle cx="66" cy="56" r="3" fill="${ART_C}" stroke="none"/><circle cx="94" cy="50" r="2.5" fill="${ART_C}" stroke="none"/><circle cx="88" cy="60" r="2" fill="${ART_C}" stroke="none"/>`],
+  rad:  ['#7b4bd6', `<circle cx="80" cy="64" r="42"/>` + [0,1,2,3,4,5,6,7].map(i => { const a = i*Math.PI/4; return `<path d="M80 64 L${(80+42*Math.cos(a)).toFixed(1)} ${(64+42*Math.sin(a)).toFixed(1)}" stroke-width="3"/>`; }).join('') + `<path d="M80 64 L${80+42*Math.cos(-Math.PI/8*3)} ${64+42*Math.sin(-Math.PI/8*3)} A42 42 0 0 1 ${80+42*Math.cos(-Math.PI/8)} ${64+42*Math.sin(-Math.PI/8)}z" fill="${ART_C}" stroke="none"/><circle cx="80" cy="64" r="9" fill="${ART_C}" stroke="none"/><path d="M80 30 l-8 -16 h16z" fill="${ART_D}" stroke="${ART_C}" stroke-width="3"/>`],
+  wof:  ['#e2672a', `<circle cx="52" cy="60" r="30" fill="${ART_C}" stroke="none"/><path d="M39 60 l9 9 18 -19" stroke="${ART_D}" stroke-width="7"/><circle cx="110" cy="60" r="30"/><path d="M99 49 l22 22 M121 49 l-22 22" stroke-width="7"/>`],
+  dow:  ['#c2245d', `<path d="M80 12 C98 38 114 52 106 82 C100 104 60 106 54 82 C48 62 64 54 68 38 C74 52 80 54 82 46 C86 36 80 24 80 12z" fill="${ART_C}" stroke="none"/><path d="M71 68 a9 9 0 1 1 13 8 c-3 2 -4 4 -4 7" stroke="${ART_D}" stroke-width="6"/><circle cx="80" cy="93" r="3.6" fill="${ART_D}" stroke="none"/>`],
+  mini: ['#4c5fe0', `<circle cx="80" cy="66" r="38"/><path d="M72 22 h16 M80 22 v6"/><path d="M80 66 L80 42" /><path d="M80 66 L98 76"/><circle cx="80" cy="66" r="5" fill="${ART_C}" stroke="none"/><path d="M122 30 l-12 18 h10 l-8 16" stroke-width="5"/>`],
+  classic:['#e3517e', `<rect x="30" y="70" width="32" height="36" rx="4" fill="${ART_C}" stroke="none" opacity=".75"/><rect x="64" y="50" width="32" height="56" rx="4" fill="${ART_C}" stroke="none"/><rect x="98" y="80" width="32" height="26" rx="4" fill="${ART_C}" stroke="none" opacity=".55"/><path d="M80 14 l5 10 11 1.5 -8 7.5 2 11 -10 -5.5 -10 5.5 2 -11 -8 -7.5 11 -1.5z" fill="${ART_C}" stroke="none"/><text x="80" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="${ART_D}" stroke="none" font-family="Bricolage Grotesque, sans-serif">1</text>`]
+};
+function gArt(k, cls=''){
+  const a = ART[k] || ['#444', ''];
+  return `<span class="gart art ${cls}" style="--tone:${a[0]}"><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="${ART_C}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${a[1]}</g></svg></span>`;
+}
 function gameCard(k, on, act){
   const M = MODES[k];
-  return `<button class="gcard ${on ? 'on' : ''} ${anyLocked(k) ? 'locked' : ''}" ${act} style="--tone:${M.tone}">${vipLocked(k) ? `<span class="gprem vip">${ic('crown')} VIP</span>` : premLocked(k) ? `<span class="gprem">${ic('lock')} Premium</span>` : ''}<span class="gart ${M.cover ? 'photo' : ''}"><img src="img/${M.cover ? 'cover-'+k : M.art}.webp" alt="" loading="lazy"></span>${M.tag ? `<span class="gtag">${M.tag}</span>` : ''}<span class="gtick">${ic('check')}</span><span class="gtxt"><b>${M.l}</b><small>${M.d}</small></span></button>`;
+  return `<button class="gcard ${on ? 'on' : ''} ${anyLocked(k) ? 'locked' : ''}" ${act} style="--tone:${M.tone}">${vipLocked(k) ? `<span class="gprem vip">${ic('crown')} VIP</span>` : premLocked(k) ? `<span class="gprem">${ic('lock')} Premium</span>` : ''}${gArt(k)}${M.tag ? `<span class="gtag">${M.tag}</span>` : ''}<span class="gtick">${ic('check')}</span><span class="gtxt"><b>${M.l}</b><small>${M.d}</small></span></button>`;
 }
 function catalog(sel){
   return CATS.map(([c, l]) => {
@@ -5640,20 +5686,25 @@ function viewHome(){
 }
 function homeMain(){
   const st = PROF.stats || {games:0, drunk:0, given:0};
-  return `<div class="hhead"><img src="logo.webp?v=3" alt="" width="44" height="40"><div><b>Slokkie</b><small>Voor de niet nuchtere avonden</small></div>
+  if(ui.joinCode && ui.join===undefined) ui.join = true;
+  const F = 'bord', M = MODES[F];
+  return `<div class="hhead"><img src="logo.webp?v=3" alt="" width="44" height="40"><b>Slokkie</b>
+      <button class="joinpill" data-a="joinOpen">${ic('cheers')} Meedoen</button>
       <label class="avpick small">${profAv(PROF,'lg')}<input type="file" accept="image/*" data-file="me" hidden></label></div>
-    <div class="hcard">
-      <h2 class="hh">Speel mee</h2>
-      <div class="joinrow"><input id="code" class="inp code" maxlength="4" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="CODE" aria-label="Spelcode" value="${esc(ui.joinCode)}"><button class="btn cream" data-a="join">Meedoen</button></div>
-      <button class="btn ghost" data-a="create">${ic('party')} Nieuw spel maken</button>
-      ${ui.err ? `<p class="err">${esc(ui.err)}</p>` : ''}
-    </div>
-    ${CATS.map(([c, l]) => { const ks = Object.keys(MODES).filter(k => MODES[k].cat===c); return ks.length ? `<h2 class="hsec">${l}</h2><div class="shelf">${ks.map(k => gameCard(k, false, `data-a="createWith" data-v="${k}"`)).join('')}</div>` : ''; }).join('')}
-    <div class="hcard me"><div class="pc-info"><b class="${isVip() ? 'vipname' : ''}">${esc(PROF.name)}${isVip() ? ` <i class="viptag">${ic('crown')}VIP</i>` : ''}</b><small>${st.games} ${st.games===1?'potje':'potjes'} · ${st.drunk} gedronken · ${st.given} uitgedeeld${isVip() ? ' · VIP · '+credits()+' credits' : isPrem() ? ' · Premium' : ''}</small></div><button class="mini" data-a="logout">Uitloggen</button></div>
+    ${ui.err && !ui.join ? `<p class="err">${esc(ui.err)}</p>` : ''}
+    <button class="hero" data-a="createWith" data-v="${F}">${gArt(F, 'big')}<span class="hero-t"><small>Uitgelicht</small><b>${M.l}</b><span>${M.d}</span><i class="hero-cta">Speel nu</i></span></button>
+    ${CATS.map(([c, l]) => { const ks = Object.keys(MODES).filter(k => MODES[k].cat===c && k!==F || (c==='origineel' && k===F && false)); return ks.length ? `<h2 class="hsec">${l}</h2><div class="ggrid">${ks.map(k => gameCard(k, false, `data-a="createWith" data-v="${k}"`)).join('')}</div>` : ''; }).join('')}
+    <div class="hcard me"><div class="pc-info"><b class="${isVip() ? 'vipname' : ''}">${esc(PROF.name)}${isVip() ? ` <i class="viptag">${ic('crown')}VIP</i>` : ''}</b><small>${st.games} ${st.games===1?'potje':'potjes'} · ${st.drunk} gedronken · ${st.given} uitgedeeld${isVip() ? ' · '+credits()+' credits' : isPrem() ? ' · Premium' : ''}</small></div><button class="mini" data-a="logout">Uitloggen</button></div>
     <h2 class="hsec">Hoe werkt het?</h2>
     <div class="howrow">${Object.keys(MODES).filter(k => TUTS[k]).map(k => `<button data-a="rules" data-v="${k}">${ic('info')} ${MODES[k].l}</button>`).join('')}</div>
     <button class="link" data-a="delProfile">Profiel verwijderen</button>
     <p class="foot">18+ Drink onbewust</p>`;
+}
+function viewJoin(){
+  return `<div class="sheetbg"><div class="sheet joinsheet" role="dialog" aria-label="Meedoen"><h2>Meedoen</h2><p class="sub">Vul de code in die op het scherm van de host staat.</p>
+    <input id="code" class="inp code" maxlength="4" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ABCD" aria-label="Spelcode" value="${esc(ui.joinCode)}">
+    ${ui.err ? `<p class="err">${esc(ui.err)}</p>` : ''}
+    <button class="btn cream" data-a="join">${ic('cheers')} Meedoen</button><button class="btn ghost" data-a="joinClose">Annuleren</button></div></div>`;
 }
 function homeZoek(){
   const q = (ui.q || '').trim().toLowerCase();
@@ -5662,7 +5713,7 @@ function homeZoek(){
   return `<h1 class="htitle">Zoeken</h1>
     <div class="zoek">${ic('search')}<input id="zoek" type="search" placeholder="Zoek een spel" autocomplete="off" value="${esc(ui.q || '')}"></div>
     <div class="chips">${CATS.map(([c, l]) => `<button class="${ui.zc===c ? 'on' : ''}" data-a="zc" data-v="${c}">${l}</button>`).join('')}</div>
-    ${ks.length ? `<div class="zlist">${ks.map(k => { const M = MODES[k]; return `<button class="zrow" data-a="createWith" data-v="${k}"><span class="gart ${M.cover ? 'photo' : ''}" style="--tone:${M.tone}"><img src="img/${M.cover ? 'cover-'+k : M.art}.webp" alt="" loading="lazy"></span><span class="ztxt"><b>${M.l}${vipLocked(k) ? ' <i class="zb vip">VIP</i>' : premLocked(k) ? ' <i class="zb">Premium</i>' : ''}</b><small>${M.d}</small></span></button>`; }).join('')}</div>` : `<p class="empty">Niets gevonden voor "${esc(ui.q)}"</p>`}
+    ${ks.length ? `<div class="zlist">${ks.map(k => { const M = MODES[k]; return `<button class="zrow" data-a="createWith" data-v="${k}">${gArt(k)}<span class="ztxt"><b>${M.l}${vipLocked(k) ? ' <i class="zb vip">VIP</i>' : premLocked(k) ? ' <i class="zb">Premium</i>' : ''}</b><small>${M.d}</small></span></button>`; }).join('')}</div>` : `<p class="empty">Niets gevonden voor "${esc(ui.q)}"</p>`}
     <div class="soonbox">${ic('users')}<div><b>Vrienden</b><small>Binnenkort zoek je hier ook je vrienden.</small></div></div>`;
 }
 function homeShop(){
@@ -6501,7 +6552,7 @@ function viewRules(k){
   const R = RULES[k], M = MODES[k]; if(!R || !M) return '';
   const list = a => `<ul class="rlist">${a.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`;
   return `<div class="sheetbg"><div class="sheet rules" role="dialog" aria-label="Speluitleg">
-    <div class="rtop"><span class="gart ${M.cover ? 'photo' : ''}" style="--tone:${M.tone}"><img src="img/${M.cover ? 'cover-'+k : M.art}.webp" alt=""></span><div><small>Speluitleg</small><h2>${M.l}</h2></div></div>
+    <div class="rtop">${gArt(k)}<div><small>Speluitleg</small><h2>${M.l}</h2></div></div>
     ${tutHtml(k)}
     <h3 class="rall">Alles op een rij</h3>
     <h3>Wat is het doel?</h3><p>${esc(R.doel)}</p>
@@ -6524,6 +6575,7 @@ function boerLobby(){
 }
 function viewMenu(){
   if(ui.prem) return viewPremium();
+  if(ui.join && !role && PROF) return viewJoin();
   if(ui.menu && ui.rules && !(role && S)) return viewRules(ui.rules);
   if(!ui.menu || !role || !S){ ui.rules = null; return ''; }
   if(ui.rules) return viewRules(ui.rules);
@@ -6775,6 +6827,8 @@ const A = {
   menu(){ ui.menu = !ui.menu; render(); },
   menuClose(){ ui.menu = false; ui.prem = null; render(); },
   prem(){ ui.prem = true; render(); },
+  joinOpen(){ ui.join = true; ui.err = ''; render(); const i = $('#code'); if(i) i.focus(); },
+  joinClose(){ ui.join = false; ui.err = ''; render(); },
   premClose(){ ui.prem = null; render(); },
   async premCode(){ const el = $('#premcode'); const t = await premCheck(el && el.value); if(t){ premSet(t); ui.prem = 'ok'; render(); } else toast('Deze code klopt niet'); },
   weiger(){ const n = canWeiger(); if(!n) return; store.set('credits', credits() - WEIGER_COST); act({t:'weiger'}); toast('Weigerkaart gespeeld: '+n+' '+sl(n)+' geweigerd'); },
@@ -6821,7 +6875,7 @@ const A = {
     if(!isHost() || S.phase!=='lobby') return;
     if(anyLocked(S.mode) || (S.mode==='dow' && S.set.dow==='extreem' && dowxLocked())){ ui.prem = true; render(); return; }
     if(S.mode==='boer' && S.players.filter(p => p.on).length < 4){ toast('Boer en Boerinnen speel je met minimaal 4 spelers'); return; }
-    if(S.mode==='bord'){ const n = S.players.filter(p => p.on).length; if(n<2){ toast('Het bordspel speel je met minimaal 2 spelers'); return; } if(n>6){ toast('Het bordspel speel je met maximaal 6 spelers'); return; } }
+    if(S.mode==='bord'){ const n = S.players.filter(p => p.on).length; if(n<2){ toast('De Kroegentocht speel je met minimaal 2 spelers'); return; } if(n>6){ toast('De Kroegentocht speel je met maximaal 6 spelers'); return; } }
     if(S.mode==='bus' && S.players.filter(p => p.on).length > BUS_MAX){ toast('Bussen speel je met één kaartspel, dus met maximaal '+BUS_MAX+' spelers'); return; }
     if(S.mode==='dow'){ const miss = S.players.filter(p => p.on && !p.g); if(miss.length){ toast(miss.map(p => p.name).join(', ')+' moet nog jongen of meisje kiezen'); return; } }
     wake(); hostStart();
@@ -6864,7 +6918,7 @@ const A = {
 };
 
 document.addEventListener('click', e => {
-  if(e.target.classList && e.target.classList.contains('sheetbg')){ ui.menu = false; ui.prem = null; render(); return; }
+  if(e.target.classList && e.target.classList.contains('sheetbg')){ ui.menu = false; ui.prem = null; ui.join = false; render(); return; }
   const tb = e.target.closest('[data-tut]'); if(tb){ sfx('tap'); tutStep(+tb.dataset.tut); return; }
   const inMenu = !!e.target.closest('#menu');
   const el = e.target.closest('[data-a]');
