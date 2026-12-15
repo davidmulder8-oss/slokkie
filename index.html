@@ -1019,8 +1019,8 @@ h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!importan
 .pawn .psh{transform:translateX(-50%) rotateX(var(--tilt));transform-origin:50% 100%}
 .pawn .pb.p3{display:block;isolation:isolate;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}
 .p3>i{position:absolute;inset:0}
-.p3c{background:var(--c);-webkit-mask:url(img/pawn3d.webp?v=3) 0 0/100% 100% no-repeat;mask:url(img/pawn3d.webp?v=3) 0 0/100% 100% no-repeat}
-.p3s{background:url(img/pawn3d.webp?v=3) 0 0/100% 100% no-repeat;mix-blend-mode:hard-light}
+.p3c{background:var(--c);-webkit-mask:url(img/pawn3d.webp?v=4) 0 0/100% 100% no-repeat;mask:url(img/pawn3d.webp?v=4) 0 0/100% 100% no-repeat}
+.p3s{background:url(img/pawn3d.webp?v=4) 0 0/100% 100% no-repeat;mix-blend-mode:hard-light}
 .pawn.hop .pb{animation:phop2 .3s cubic-bezier(.3,.7,.4,1)!important}
 @keyframes phop2{0%{transform:scale(1.12,.86) rotate(0)}40%{transform:translateY(-70%) scale(.92,1.1) rotate(var(--lean,0deg))}78%{transform:translateY(0) scale(1.14,.84) rotate(calc(var(--lean,0deg) * .4))}100%{transform:none}}
 .pawn.landed .pb{animation:pland .6s cubic-bezier(.25,1.6,.4,1)}
@@ -2003,6 +2003,17 @@ html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipu
 @keyframes kwob{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(4deg) translateY(-7%)}}
 .musbtn{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--wine);padding:0}
 .musbtn svg.ic{width:18px!important;height:18px!important}
+/* staande gebouwen met schaduw */
+.bboard .bc .bpic{visibility:hidden}
+.bspr{position:absolute;width:8.4%;transform:translate(-50%,-100%) rotateX(calc(var(--tilt) * -1));transform-origin:50% 100%;transform-style:preserve-3d;pointer-events:none}
+.bspr img{position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 1px .6px rgba(30,18,6,.45))}
+.bspr .bsh{position:absolute;inset:0;background:rgba(30,18,6,.42);-webkit-mask:var(--im) center bottom/100% auto no-repeat;mask:var(--im) center bottom/100% auto no-repeat;transform-origin:50% 96%;transform:rotateX(var(--tilt)) skewX(-38deg) scaleY(.72);filter:blur(1.2px)}
+.bspr.corner,.bspr.start,.bspr.jail{width:9%}
+.pawn .pb.p3{image-rendering:auto}
+.bspr{width:8.6%;height:9.2%}
+.bspr img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.bspr .bsh{-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:50% 100%;mask-position:50% 100%}
+.bspr.start,.bspr.jail{width:9.4%;height:10%}
 </style>
 </head>
 <body>
@@ -2170,6 +2181,7 @@ const UPDATES = [
       'Drinkopoly in 3D: gekanteld bord met kastelen, paleizen, ridderpionnen en nieuwe figuren',
       'De dronken Canta is nu een dronken ossenkar',
       'Muziek in het menu: een middeleeuws kroegdeuntje, aan en uit te zetten bovenaan Home',
+      'Drinkopoly: scherpere plaatjes, gebouwen staan rechtop op het bord met schaduw',
       'Telefoon zoomt niet meer in als je snel twee keer tikt, bijvoorbeeld in het menu',
       'Bovenbalk en speluitleg in een spel ook in perkamentstijl','Nieuw menu onderin met Home, Zoeken, Uitleg, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
@@ -4824,7 +4836,12 @@ const BDA = {done:new Set(), run:null, pos:{}, cam:null, css:'', dice:false, see
 const bdColor = id => (P(id) || {}).color || '#888';
 const bdSqColor = i => BD_BOARD[i]==='prop' ? BD_SETS[BD_PROPS[i].set].c : BD_T[BD_BOARD[i]].c;
 // 3D-plaatje van een vakje (index) of een soort vakje / kaartstapel (naam)
-function bdPic(x, cls=''){ const g = typeof x==='number' ? (BD_BOARD[x]==='prop' ? BD_PROPS[x].g : BD_T[BD_BOARD[x]].g) : BD_T[x].g; return `<img class="bimg ${cls}" src="img/bd-${g}.webp?v=3" alt="" draggable="false">`; }
+function bdPic(x, cls=''){ const g = typeof x==='number' ? (BD_BOARD[x]==='prop' ? BD_PROPS[x].g : BD_T[BD_BOARD[x]].g) : BD_T[x].g; return `<img class="bimg ${cls}" src="img/bd-${g}.webp?v=4" alt="" draggable="false">`; }
+// gebouwen en voorwerpen staan rechtop op het bord, met een schaduw die plat achter ze op het bord valt
+function bdSprites(){
+  return BD_BOARD.map((t, i) => { const [row, col] = bdXY(i), g = t==='prop' ? BD_PROPS[i].g : BD_T[t].g, x = (col + .5) / 11 * 100, y = (row + .8) / 11 * 100, src = 'img/bd-' + g + '.webp?v=4';
+    return `<span class="bspr ${t}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;z-index:${5 + Math.round(y)}"><i class="bsh" style="--im:url(${src})"></i><img src="${src}" alt="" draggable="false"></span>`; }).join('');
+}
 function bdSqIcon(i){
   const t = BD_BOARD[i];
   if(t==='prop') return BD_PROPS[i].i;
@@ -4944,7 +4961,7 @@ function bdBubble(id, text, ms, tone){
 // poppetje dat in beeld springt met een tekstballon (plat over het bord)
 function bdFig(fx, fig, text, ms){
   if(!fx) return; const e = document.createElement('div'); e.className = 'figpop';
-  e.innerHTML = `<img src="img/npc-${fig}.webp?v=3" alt=""><p>${esc(text)}</p>`; fx.appendChild(e);
+  e.innerHTML = `<img src="img/npc-${fig}.webp?v=4" alt=""><p>${esc(text)}</p>`; fx.appendChild(e);
   setTimeout(() => e.classList.add('out'), ms || 2400); setTimeout(() => e.remove(), (ms || 2400) + 400);
 }
 function bdPending(r){ return (r.mvs||[]).some(m => !BDA.done.has(m.k)); }
@@ -4971,7 +4988,7 @@ function viewBd(r){
   const decks = BD_DECKS.map(([k, l]) => `<div class="bdk ${r.card && r.card.deck===k && !anim ? 'hot' : ''}" style="--c:${k==='drank' ? BD_T.drank.c : BD_T[k].c}"><span>${bdPic(k)}</span><small>${l}</small></div>`).join('');
   const mods = [B.happy ? 'Happy hour: dubbele huur' : '', B.dry ? 'Drooglegging: geen huur' : ''].filter(Boolean).join(' · ');
   const pawns = B.order.map(id => { const [x, y] = bdPawnXY(id), pl = P(id); return pl ? `<span class="pawn ${id===r.who ? 'act' : ''}" data-pw="${id}" style="left:${x}%;top:${y}%;z-index:${10 + Math.round(y)};--c:${pl.color}"><i class="psh"></i>${PAWN_SVG}${id===r.who ? '<b class="pmark"></b>' : ''}</span>` : ''; }).join('');
-  h += `<div class="bview">${PAWN_DEFS}<div class="bboard" style="transform:${BDA.css || 'none'};--tilt:${BDA.tilt || 0}deg">${cells}<div class="bmid"><b class="blogo">Slokkie</b><div class="bdks">${decks}</div>${B.pot ? `<p class="bdpot">${ic('coin')} Kotspot <b>${B.pot}</b></p>` : ''}<p class="bdround">Ronde ${B.round}/${B.max}${mods ? `<br><b>${mods}</b>` : ''}</p></div><div class="skids">${(B.skids||[]).filter(k => hnow() - k.at < 30000).map(k => bdSkid(k.i, k.d, k.at)).join('')}</div><div class="pawns">${pawns}</div></div>${dice}${hud}</div>`;
+  h += `<div class="bview">${PAWN_DEFS}<div class="bboard" style="transform:${BDA.css || 'none'};--tilt:${BDA.tilt || 0}deg">${cells}<div class="bmid"><b class="blogo">Slokkie</b><div class="bdks">${decks}</div>${B.pot ? `<p class="bdpot">${ic('coin')} Kotspot <b>${B.pot}</b></p>` : ''}<p class="bdround">Ronde ${B.round}/${B.max}${mods ? `<br><b>${mods}</b>` : ''}</p></div><div class="skids">${(B.skids||[]).filter(k => hnow() - k.at < 30000).map(k => bdSkid(k.i, k.d, k.at)).join('')}</div><div class="pawns">${bdSprites()}${pawns}</div></div>${dice}${hud}</div>`;
   h += `<div class="bdtabs"><button class="chip ${ui.bdTab==='props' ? 'on' : ''}" data-a="bdtab" data-v="props">${ic('home')} Eigendommen</button><button class="chip ${ui.bdTab==='log' ? 'on' : ''}" data-a="bdtab" data-v="log">${ic('info')} Verloop</button></div>`;
   if(ui.bdSel!=null) h += bdCellInfo(ui.bdSel);
   if(ui.bdTab==='props') h += bdPropsList();
@@ -4998,8 +5015,8 @@ function bdPanel(r){
   let h = `<div class="bdev ${r.ev ? 'pop' : ''}" style="--c:${col}">`;
   const notes = (r.notes || []).slice(0, -1).slice(-2);
   if(notes.length) h += `<div class="bdnotes">${notes.map(n => `<p><b>${esc(n.title)}</b> ${esc(n.text)}</p>`).join('')}</div>`;
-  if(r.ev && r.st!=='npc') h += r.ev.fig ? `<div class="npc big ev" style="--c:${r.ev.evc}"><div class="npcp fig"><img src="img/npc-${r.ev.fig}.webp?v=3" alt=""></div><div class="npcb"><small>Gebeurtenis · ${esc(r.ev.rare)}</small><b>${esc(r.ev.title)}</b><p class="${r.ev.tone}">${esc(r.ev.text)}</p></div></div>`
-    : r.ev.ic ? `<div class="bdh pic evh" style="--e:${r.ev.evc}"><span>${r.ev.fig ? `<b class="bdevi fig"><img src="img/npc-${r.ev.fig}.webp?v=3" alt=""></b>` : `<b class="bdevi">${ic(r.ev.ic)}</b>`}</span><div><small>Gebeurtenis · ${esc(r.ev.rare)}</small><b>${esc(r.ev.title)}</b></div></div><p class="bdt ${r.ev.tone}">${esc(r.ev.text)}</p>`
+  if(r.ev && r.st!=='npc') h += r.ev.fig ? `<div class="npc big ev" style="--c:${r.ev.evc}"><div class="npcp fig"><img src="img/npc-${r.ev.fig}.webp?v=4" alt=""></div><div class="npcb"><small>Gebeurtenis · ${esc(r.ev.rare)}</small><b>${esc(r.ev.title)}</b><p class="${r.ev.tone}">${esc(r.ev.text)}</p></div></div>`
+    : r.ev.ic ? `<div class="bdh pic evh" style="--e:${r.ev.evc}"><span>${r.ev.fig ? `<b class="bdevi fig"><img src="img/npc-${r.ev.fig}.webp?v=4" alt=""></b>` : `<b class="bdevi">${ic(r.ev.ic)}</b>`}</span><div><small>Gebeurtenis · ${esc(r.ev.rare)}</small><b>${esc(r.ev.title)}</b></div></div><p class="bdt ${r.ev.tone}">${esc(r.ev.text)}</p>`
     : `<div class="bdh pic"><span>${bdPic(r.card && r.card.deck ? r.card.deck : sq)}</span><div><small>${esc(bdName(sq))}</small><b>${esc(r.ev.title)}</b></div></div><p class="bdt ${r.ev.tone}">${esc(r.ev.text)}</p>`;
   h += bdSlokView(r);
   const wait = t => `<p class="sub center">${t}</p>`;
@@ -5008,7 +5025,7 @@ function bdPanel(r){
     h += boss ? `<button class="bigopt o-org wide" data-a="ans" data-v="roll">${ic('dice')} Gooi de dobbelstenen</button>${mine ? '' : wait('Als host kun je gooien namens '+who+'.')}` : wait(who+' gooit zo.');
   } else if(r.st==='npc' && r.npc){
     const n = r.npc, N = BD_NPC[n.k];
-    h += N.fig ? `<div class="npc big" style="--c:${N.c}"><div class="npcp fig"><img src="img/npc-${N.fig}.webp?v=3" alt=""><b>${ic(N.i)}</b></div><div class="npcb"><small>${esc(N.n)} · ${esc(BD_PROPS[n.pos].l)}</small><p>${esc(n.line)}</p></div></div>`
+    h += N.fig ? `<div class="npc big" style="--c:${N.c}"><div class="npcp fig"><img src="img/npc-${N.fig}.webp?v=4" alt=""><b>${ic(N.i)}</b></div><div class="npcb"><small>${esc(N.n)} · ${esc(BD_PROPS[n.pos].l)}</small><p>${esc(n.line)}</p></div></div>`
       : `<div class="npc" style="--c:${N.c}"><div class="npcp">${bdPic(n.pos)}<b>${ic(N.i)}</b></div><div class="npcb"><small>${esc(N.n)} · ${esc(BD_PROPS[n.pos].l)}</small><p>${esc(n.line)}</p></div></div>`;
     if(!boss) h += wait(who + ' praat met ' + N.n.toLowerCase() + '.');
     else if(n.mood) h += bdChoice([['n:ok', 'Verder', 'pri']]);
@@ -5159,7 +5176,7 @@ function bdAnimate(r, m){
     cam({s:1.15, at:null, t:36}); sfx('siren'); sfx('canta');
     view.classList.remove('shake'); void view.offsetWidth; view.classList.add('shake');
     // 2. de auto
-    const car = document.createElement('span'); car.className = 'canta kar'; car.innerHTML = '<img src="img/kar.webp?v=1" alt="" draggable="false">'; layer.appendChild(car);
+    const car = document.createElement('span'); car.className = 'canta kar'; car.innerHTML = '<img src="img/kar.webp?v=2" alt="" draggable="false">'; layer.appendChild(car);
     // als het scherm tussendoor ververst: kar en waarschuwing terugzetten in het nieuwe bord
     const keep = () => { const L = q('.pawns'), V = q('.bview'), K = q('.skids'); if(L && L!==layer){ layer = L; L.appendChild(car); } if(V && V!==view){ view = V; V.appendChild(fx); } if(K) skl = K; const b = q('.bboard'); if(b && BDA.cam) bdSetCam(b, BDA.cam); };
     const atK = (ms, f) => at(ms, () => { keep(); f(); }); BDA.keep = keep;
