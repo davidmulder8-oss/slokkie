@@ -2318,7 +2318,7 @@ const UPDATES = [
   {d:'2026-12-09', t:'Nieuwe look en spellen', items:['Helemaal nieuw ontwerp en een nieuw logo','Nieuwe spellen: Boer en Boerinnen en Vier Kanten','Vier nieuwe minigames en honderden extra vragen','Rijmodus voor wie nog moet rijden']}
 ];
 /* VIP-supporters in de credits: namen hier toevoegen als iemand VIP koopt */
-const VIP_CREDITS = [];
+const VIP_CREDITS = ['David Mulder', 'Ruben Mansfelder', 'Muldex Marketing'];
 const NEXT_UPDATE = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth() + 1, 1); };
 const MAANDEN = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
 const datum = d => { const x = typeof d==='string' ? new Date(d+'T12:00:00') : d; return x.getDate()+' '+MAANDEN[x.getMonth()]+(x.getFullYear()!==new Date().getFullYear() ? ' '+x.getFullYear() : ''); };
