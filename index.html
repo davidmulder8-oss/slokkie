@@ -2120,6 +2120,32 @@ html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipu
 .sheet.buy .btn{margin-top:8px}
 .crmaker{display:grid;gap:2px;padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid rgba(58,42,24,.18)}.crmaker b{font:700 28px/1.1 "Grenze Gotisch","Grenze",serif!important}.crmaker b a{color:#7c1f1f;text-decoration:none}.crmaker p a{color:#7c1f1f;font-weight:700}
 .foot .mdx{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:2px}
+/* geen zoom bij snel dubbel tikken tijdens het spelen */
+html,body,button,a,.pc,.vcell{touch-action:manipulation}
+/* VIP slok geven: een smalle regel in plaats van een groot blok */
+.giftbtn{width:auto!important;display:inline-flex!important;align-items:baseline!important;gap:8px!important;margin:2px 0 4px!important;padding:7px 14px!important;border-radius:999px!important}
+.giftbtn svg.ic{width:16px!important;height:16px!important;align-self:center}
+.giftbtn b{display:inline!important;font-size:14.5px!important}.giftbtn small{font-size:12px!important}
+/* Vier Kanten: het vierkant past altijd op het scherm, zonder scrollen */
+.rhead:has(+ .vk){display:none}
+.vk{width:min(300px,100%,calc((100svh - 360px) / 1.4 + 32px));min-width:210px;max-width:none!important;padding:8px!important;gap:4px!important;margin:8px auto!important;box-sizing:border-box}
+.vk .pc{font-size:min(4.4vw,16px)}
+.vk + .two{gap:10px}.vk + .two .bigopt{min-height:58px!important;font-size:19px!important;padding:6px 12px}
+.vk + .two + .sub{margin:6px 0 0;font-size:13px}
+.vk .vmid{min-width:0;overflow:hidden}
+.weiger{width:auto!important;display:inline-flex!important;align-items:baseline!important;gap:8px!important;margin:2px 6px 4px 0!important;padding:7px 14px!important;border-radius:999px!important}
+.weiger svg.ic{width:16px!important;height:16px!important;align-self:center}.weiger b{display:inline!important;font-size:14.5px!important}.weiger small{font-size:12px!important}
+.vk + .me{margin-top:4px;padding:10px 14px}.vk + .me .big{font-size:34px;min-width:44px}.vk + .me b{font-size:16px}.vk + .me small{font-size:12.5px;line-height:1.35}
+.vbig{font:400 40px/1 "Bowlby One",serif;color:#ffd7a0}
+.vpass{font-size:12px;line-height:1.3;color:#f3e3c0;font-weight:600}
+.weiger,.giftbtn{padding:6px 11px!important;gap:6px!important}.weiger b,.giftbtn b{font-size:13.5px!important}.weiger small,.giftbtn small{font-size:11.5px!important}
+.vk .vq.ko{color:#ffb4a6!important}.vk .vq.ok{color:#c4efb4!important}
+@media (max-width:420px){.weiger small{display:none}}
+/* geheime kaart (Boer en Boerinnen, Ik snap er geen bal van): past op het scherm */
+.bcard{width:max(160px,min(72vw,260px,calc((100svh - 400px) * .714)));margin:8px auto 12px;container-type:inline-size}
+.bcard .bface{padding:min(20px,7.7cqw);gap:min(12px,4.6cqw)}.bcard .bfront b{font-size:min(36px,13.8cqw)!important}.bcard .bfront span{font-size:min(17px,6.6cqw)!important}.bcard .bfront small,.bcard .bback small{font-size:min(13.5px,5.2cqw)!important}.bcard .bback b,.bcard .bback strong,.bcard .bback em{font-size:min(18px,7cqw)!important}
+/* kleine schermen: antwoordknoppen lager, zodat alles zonder scrollen past */
+@media (max-height:760px){.bigopt{min-height:62px!important;font-size:19px!important;padding:6px 12px!important}.two{gap:10px}}
 </style>
 </head>
 <body>
@@ -2312,6 +2338,7 @@ const UPDATES = [
       'Statistieken per dag met grafiek: hoeveel potjes en slokken, voor jou en je vrienden',
       'Het Meedoen-venster springt niet meer vanzelf open. Met een QR-code doe je meteen mee',
       'Premium en VIP zijn te koop: vul je gegevens in, betaal via een betaalverzoek en het staat meteen aan',
+      'Spellen passen op je telefoonscherm: geen scrollen meer naar de knoppen en geen inzoomen bij snel tikken',
       'Telefoon zoomt niet meer in als je snel twee keer tikt, bijvoorbeeld in het menu',
       'Bovenbalk en speluitleg in een spel ook in perkamentstijl','Nieuw menu onderin met Home, Zoeken, Uitleg, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
@@ -2386,7 +2413,7 @@ function giftHtml(){
   if(!S || !isVip() || !['play', 'result'].includes(S.phase)) return '';
   const others = S.players.filter(p => p.id!==myId); if(!others.length) return '';
   const left = giftsLeft();
-  if(!ui.gift) return `<button class="giftbtn" data-a="giftOpen" ${left ? '' : 'disabled'}>${ic('crown')}<span><b>Geef een slok</b><small>${left ? `VIP · nog ${left} van ${GIFT_WEEK} keer deze week` : 'Deze week op. Maandag weer 4 nieuwe'}</small></span></button>`;
+  if(!ui.gift) return `<button class="giftbtn" data-a="giftOpen" ${left ? '' : 'disabled'}>${ic('crown')}<b>Geef een slok</b><small>${left ? `nog ${left}` : 'op'}</small></button>`;
   const n = ui.giftN || 1;
   return `<div class="giftbox"><b>Wie krijgt er een slok?</b><small>Nog ${left} keer deze week, maximaal ${GIFT_MAX} slokken per keer</small>
     <div class="giftn">${[1, 2].map(k => `<button class="${n===k ? 'on' : ''}" data-a="giftN" data-v="${k}">${k} ${sl(k)}</button>`).join('')}</div>
@@ -2395,7 +2422,7 @@ function giftHtml(){
 }
 function weigerHtml(){
   const n = canWeiger(); if(!n) return '';
-  return `<button class="weiger" data-a="weiger">${ic('crown')}<span><b>Weiger ${n} ${sl(n)}</b><small>VIP-weigerkaart · ${WEIGER_COST} van je ${credits()} credits</small></span></button>`;
+  return `<button class="weiger" data-a="weiger">${ic('crown')}<b>Weiger ${n} ${sl(n)}</b><small>${WEIGER_COST} credits</small></button>`;
 }
 async function premFromUrl(){
   const c = params.get('premium'); if(!c) return;
@@ -5625,10 +5652,16 @@ function viewVk(r){
   }).join('');
   const nextCost = sip(vkOpenCount() + (r.st==='guess' ? 1 : 0));
   const dots = n => `<span class="vdots">${[0,1].map(i => `<i class="${i<n ? 'on' : ''}"></i>`).join('')}</span>`;
-  let mid = `${potHtml(V.deck.length)}<div class="vwho">${av(r.who)}<b>${isMe ? 'Jij' : esc(nm(r.who))}</b>${dots(r.st==='shown' ? Math.min(2, r.streak) : r.streak)}</div>`;
+  let mid = `${r.st==='guess' ? potHtml(V.deck.length) : ''}<div class="vwho">${av(r.who)}<b>${isMe ? 'Jij' : esc(nm(r.who))}</b>${dots(r.st==='shown' ? Math.min(2, r.streak) : r.streak)}</div>`;
   if(r.st==='guess') mid += `<p class="vq">${vkQuestion(r)}</p><small class="vcost">Fout kost nu ${nextCost} ${sl(nextCost)}</small>`;
-  else mid += `<p class="vq ${r.ok ? 'ok' : 'ko'}">${r.ok ? 'Goed geraden' : 'Fout geraden'}</p>`;
   const passTxt = r.st==='shown' ? (r.streak>=2 ? (r.pass ? `Twee goed: de pot gaat naar ${r.pass===myId ? 'jou' : esc(nm(r.pass))}` : 'Twee goed achter elkaar') : r.ok ? (isMe ? 'Nog één goed en je geeft de pot door' : 'Nog één goed en de pot gaat door') : (isMe ? 'Je blijft aan de beurt' : esc(nm(r.who))+' blijft aan de beurt')) : '';
+  if(r.st!=='guess'){
+    const f = r.fail;
+    mid += `<p class="vq ${r.ok ? 'ok' : 'ko'}">${r.ok ? 'Goed geraden' : 'Fout geraden'}</p>`;
+    if(f) mid += `<b class="vbig">${f.n}</b><small class="vcost">${isMe ? sl(f.n)+' drinken' : esc(nm(r.who))+' drinkt'}${f.capped ? ', maximum bereikt' : ''}<br>${f.open} kaarten open</small>`;
+    else mid += `<small class="vpass">${r.v==='hoger' ? 'Hoger' : r.v==='lager' ? 'Lager' : r.v==='binnen' ? 'Binnen' : 'Buiten'}: ${cardName(V.cards[r.pos])}</small>`;
+    mid += `<small class="vpass">${passTxt}</small>`;
+  }
   h += `<div class="vk">${cells}<div class="vmid">${mid}</div></div>`;
   if(r.st==='guess'){
     if(isMe || host){
@@ -5637,11 +5670,6 @@ function viewVk(r){
       h += `<div class="two" style="grid-template-columns:1fr 1fr">${o.map(([v, l, c]) => `<button class="bigopt ${c}" data-a="ans" data-v="${v}">${l}</button>`).join('')}</div>`;
       h += `<p class="sub center">${r.kind==='hl' ? 'Gelijk is fout.' : 'Binnen is ertussenin. Gelijk aan een van de twee is fout.'}</p>`;
     } else h += waitBox(`${esc(nm(r.who))} is aan de beurt`, vkQuestion(r));
-  } else if(!r.ok){
-    const f = r.fail;
-    h += `<div class="me red"><div class="row"><div class="big">${f.n}</div><div><b>${isMe ? sl(f.n)+' drinken' : esc(nm(r.who))+' drinkt'}</b><small>${f.capped ? DRV+' Rustig aan: maximum bereikt. ' : ''}Er liggen ${f.open} kaarten open, dus ${f.open} ${sl(f.open)}. Daarna komen er nieuwe kaarten op de open kaarten. ${passTxt}.</small></div></div></div>`;
-  } else {
-    h += `<div class="me green"><div class="row"><div class="big">${ic('check')}</div><div><b>${isMe ? 'Goed geraden' : esc(nm(r.who))+' raadt goed'}</b><small>${r.v==='hoger' || r.v==='lager' ? (r.v==='hoger' ? 'Hoger' : 'Lager') : (r.v==='binnen' ? 'Binnen' : 'Buiten')}: ${cardName(V.cards[r.pos])}. ${passTxt}.</small></div></div></div>`;
   }
   return h;
 }
