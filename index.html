@@ -1861,6 +1861,12 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .atag{color:#f1d7a8!important}
 .tabbar{background:rgba(18,16,14,.94)!important;border-top:1.5px solid rgba(224,172,69,.25)!important}
 .tabbar button.on{color:var(--gold)!important}
+.gart.pic{aspect-ratio:1/1!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important;overflow:visible}
+.gart.pic:before,.gart.pic:after{display:none!important}
+.gart.pic img{position:static;width:100%!important;height:100%!important;object-fit:contain;transform:none!important;filter:none!important}
+.home .gcard .gart.pic,.ggrid .gcard .gart.pic{padding:8px 8px 0}
+.gart.pic.big{aspect-ratio:16/10!important;background:var(--wine)!important;padding:14px;border-bottom:2.5px solid var(--outline)!important}
+.amtrack .gart.pic{width:104px;flex-basis:104px}
 </style>
 </head>
 <body>
@@ -2023,7 +2029,7 @@ const anyLocked = k => premLocked(k) || vipLocked(k);
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
   {d:'2026-12-15', t:'Nieuw spel: Ik snap er geen bal van', items:['Iedereen krijgt hetzelfde woord, op één na. Wie snapt er geen bal van?','Vier varianten: Imposter, Mr. Snap er geen bal van, Allebei en Chaos','441 woorden in 17 categorieën','Grotere letters op de geheime kaarten']},
-  {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw logo: de Slokkie-joker','Middeleeuwse stijl met een eigen achtergrond','Nieuw welkomstscherm, inloggen en account maken','Nieuw lettertype en eigen getekende plaatjes','Het bordspel heet nu Drinkopoly','Nieuw menu onderin met Home, Zoeken, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
+  {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw logo: de Slokkie-joker','Middeleeuwse stijl met een eigen achtergrond','Nieuwe getekende plaatjes voor elk spel','Nieuw welkomstscherm, inloggen en account maken','Nieuw lettertype en eigen getekende plaatjes','Het bordspel heet nu Drinkopoly','Nieuw menu onderin met Home, Zoeken, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
   {d:'2026-12-09', t:'Nieuwe look en spellen', items:['Helemaal nieuw ontwerp en een nieuw logo','Nieuwe spellen: Boer en Boerinnen en Vier Kanten','Vier nieuwe minigames en honderden extra vragen','Rijmodus voor wie nog moet rijden']}
 ];
@@ -5758,7 +5764,9 @@ const ART = {
   snap: ['#5b6e2a', `<circle cx="66" cy="66" r="40" fill="${ART_C}" stroke="none"/><path d="M66 50 l15 11 -6 18 h-18 l-6 -18z" fill="${ART_D}" stroke="none"/><path d="M66 50 v-16 M81 61 l15 -5 M75 79 l9 13 M57 79 l-9 13 M51 61 l-15 -5" stroke="${ART_D}" stroke-width="3"/><path d="M108 26 a14 14 0 1 1 20 12 c-5 3 -6 6 -6 11" stroke-width="7"/><circle cx="122" cy="64" r="4.5" fill="${ART_C}" stroke="none"/>`],
   classic:['#9c3446', `<rect x="30" y="70" width="32" height="36" rx="4" fill="${ART_C}" stroke="none" opacity=".75"/><rect x="64" y="50" width="32" height="56" rx="4" fill="${ART_C}" stroke="none"/><rect x="98" y="80" width="32" height="26" rx="4" fill="${ART_C}" stroke="none" opacity=".55"/><path d="M80 14 l5 10 11 1.5 -8 7.5 2 11 -10 -5.5 -10 5.5 2 -11 -8 -7.5 11 -1.5z" fill="${ART_C}" stroke="none"/><text x="80" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="${ART_D}" stroke="none" font-family="Grenze, serif">1</text>`]
 };
+const PICS = ['bord','vier','snap','rad','bus','ub','br','boer','wof','dow','mini','classic'];
 function gArt(k, cls=''){
+  if(PICS.includes(k)) return `<span class="gart pic ${cls}"><img src="img/g-${k}.webp?v=1" alt="" loading="lazy" width="440" height="443"></span>`;
   const a = ART[k] || ['#444', ''];
   return `<span class="gart art ${cls}" style="--tone:${a[0]}"><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="${ART_C}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${a[1]}</g></svg></span>`;
 }
