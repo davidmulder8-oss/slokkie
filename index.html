@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141311">
-<link rel="icon" type="image/png" href="icon-512.png?v=3">
-<link rel="apple-touch-icon" href="apple-touch-icon.png?v=3">
+<link rel="icon" type="image/png" href="icon-512.png?v=4">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <meta name="description" content="Slokkie: voor de niet nuchtere avonden. Het drankspel dat iedereen op de eigen telefoon speelt.">
 <title>Slokkie</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1740,7 +1740,7 @@ img.cf{width:26px!important;height:26px!important}
 
 /* nieuw logo: kaartje plus woordmerk */
 .logo{display:flex;flex-direction:column;align-items:center;gap:12px;margin:24px auto 0!important}
-.logo img.lg{width:150px!important;height:auto;filter:none!important;transform:none}
+.logo img.lg{width:200px!important;height:auto;filter:none!important;transform:none}
 .logo .wm{font-size:30px;font-weight:600;letter-spacing:-.02em;color:var(--cream);line-height:1}
 
 /* foto-covers van de spelvormen */
@@ -5718,7 +5718,7 @@ const floaties = () => [['beer','f1'],['shots','f2'],['cards','f3'],['dice','f4'
 function viewAuth(){
   const ps = Object.values(profiles()).sort((a,b) => (b.used||0)-(a.used||0));
   const f = ui.form || (ui.form = {name:'', pass:'', avatar:''});
-  let h = `<section><h1 class="logo"><img class="lg" src="logo.webp?v=3" alt="" width="600" height="542"><span class="wm">Slokkie</span></h1><p class="tag">Voor de niet nuchtere avonden.</p>`;
+  let h = `<section><h1 class="logo"><img class="lg" src="logo.webp?v=4" alt="" width="700" height="630"><span class="wm">Slokkie</span></h1><p class="tag">Voor de niet nuchtere avonden.</p>`;
   if(ui.auth==='new'){
     h += `<h2>Registreren</h2>
       <label class="avpick">${f.avatar ? `<img class="av xl" alt="" src="${f.avatar}">` : `<i class="av xl" style="background:var(--card2);color:var(--mute)">${ic('camera')}</i>`}<span>${f.avatar ? 'Andere foto' : 'Foto kiezen'}</span><input type="file" accept="image/*" data-file="new" hidden></label>
@@ -5769,7 +5769,7 @@ function homeMain(){
   const st = PROF.stats || {games:0, drunk:0, given:0};
   if(ui.joinCode && ui.join===undefined) ui.join = true;
   const F = 'bord', M = MODES[F];
-  return `<div class="hhead"><img src="logo.webp?v=3" alt="" width="44" height="40"><b>Slokkie</b>
+  return `<div class="hhead"><img src="logo.webp?v=4" alt="" width="44" height="40"><b>Slokkie</b>
       <button class="joinpill" data-a="joinOpen">${ic('cheers')} Meedoen</button>
       <label class="avpick small">${profAv(PROF,'lg')}<input type="file" accept="image/*" data-file="me" hidden></label></div>
     ${ui.err && !ui.join ? `<p class="err">${esc(ui.err)}</p>` : ''}
@@ -6349,7 +6349,7 @@ function snapCard(r, id){
   const front = w==null ? `<small>Jij bent</small><b>De imposter</b><span>Jij hebt geen woord. De categorie is <i class="sc">${esc(r.c)}</i>. Luister goed en bluf mee.</span>`
     : `<small>Jouw woord</small><b>${esc(w)}</b><span>Zeg straks één woord dat hierbij past. Niet te makkelijk, maar ook niet te vaag.</span>`;
   return `<button class="bcard ${open ? 'open' : ''}" data-a="snapFlip" aria-label="Je woord">
-    <span class="bface bback"><img src="logo.webp?v=3" alt=""><small>Tik om je woord te zien</small></span>
+    <span class="bface bback"><img src="logo.webp?v=4" alt=""><small>Tik om je woord te zien</small></span>
     <span class="bface bfront ${w==null ? 'gold' : ''}">${front}<small>Tik om de kaart weer om te draaien</small></span>
   </button>`;
 }
@@ -6394,7 +6394,7 @@ function boerRoleCard(r, id){
     : 'Je hebt geen speciale rol. Doe normaal, of juist een beetje verdacht, en zet de Teller op het verkeerde been.';
   const open = ui.boerOpen===rkey();
   return `<button class="bcard ${open ? 'open' : ''}" data-a="boerFlip" aria-label="Je rol">
-    <span class="bface bback"><img src="logo.webp?v=3" alt=""><small>Tik om je rol te bekijken</small></span>
+    <span class="bface bback"><img src="logo.webp?v=4" alt=""><small>Tik om je rol te bekijken</small></span>
     <span class="bface bfront ${isBoer ? 'gold' : ''}"><small>Jouw rol</small><b>${role==='Teller' ? 'De Teller' : isBoer ? 'De '+role : 'Burger'}</b><span>${txt}</span><small>Tik om de kaart weer om te draaien</small></span>
   </button>`;
 }
