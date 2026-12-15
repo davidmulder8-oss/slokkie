@@ -2001,6 +2001,8 @@ html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipu
 .canta.kar.on{opacity:1}.canta.kar.gone{opacity:0;transition:opacity .3s}
 .canta.kar img{display:block;width:100%;height:auto;filter:drop-shadow(1px 3px 2px rgba(30,18,6,.5));animation:kwob .18s ease-in-out infinite alternate;transform-origin:50% 95%}
 @keyframes kwob{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(4deg) translateY(-7%)}}
+.musbtn{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--wine);padding:0}
+.musbtn svg.ic{width:18px!important;height:18px!important}
 </style>
 </head>
 <body>
@@ -2167,6 +2169,7 @@ const UPDATES = [
   {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw logo: de Slokkie-joker','Openingsscherm met de drinkende koning','Nieuwe stijl: een verlucht handschrift op perkament','Nieuwe lettertypes in middeleeuwse stijl','Nieuwe getekende plaatjes voor elk spel','Nieuw welkomstscherm, inloggen en account maken','Uitleg in het menu: de koning legt elk spel uit','De ridder voor Premium en de koning voor VIP','Het bordspel heet nu Drinkopoly, met een bord in perkamentstijl',
       'Drinkopoly in 3D: gekanteld bord met kastelen, paleizen, ridderpionnen en nieuwe figuren',
       'De dronken Canta is nu een dronken ossenkar',
+      'Muziek in het menu: een middeleeuws kroegdeuntje, aan en uit te zetten bovenaan Home',
       'Telefoon zoomt niet meer in als je snel twee keer tikt, bijvoorbeeld in het menu',
       'Bovenbalk en speluitleg in een spel ook in perkamentstijl','Nieuw menu onderin met Home, Zoeken, Uitleg, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
@@ -2300,6 +2303,23 @@ const sip = n => { const i = S && S.set ? S.set.intensity : 'normal'; return i==
 
 /* geluidjes (WebAudio, geen bestanden) */
 const SND = { on: store.get('sound', true), ctx: null };
+/* menumuziek: speelt buiten een spel (menu en lobby), zacht in- en uitfaden */
+const MUS = { on: store.get('music', true), el: null, vol: 0, t: null };
+function musWant(){ return MUS.on && !document.hidden && !(S && S.phase && S.phase!=='lobby' && S.phase!=='closed'); }
+function musSync(){
+  const want = musWant();
+  if(want && !MUS.el){ MUS.el = new Audio('snd/taverne.mp3?v=1'); MUS.el.loop = true; MUS.el.volume = 0; MUS.el.preload = 'auto'; }
+  if(!MUS.el) return;
+  if(want && MUS.el.paused){ const p = MUS.el.play(); if(p && p.catch) p.catch(() => {}); }
+  clearInterval(MUS.t);
+  MUS.t = setInterval(() => { const goal = want ? .32 : 0; MUS.vol += Math.sign(goal - MUS.vol) * .02; if(Math.abs(goal - MUS.vol) < .021) MUS.vol = goal;
+    try{ MUS.el.volume = Math.max(0, Math.min(1, MUS.vol)); }catch(e){}
+    if(MUS.vol===goal){ clearInterval(MUS.t); if(!want) MUS.el.pause(); } }, 60);
+}
+let musLast = null;
+setInterval(() => { const w = musWant(); if(w!==musLast){ musLast = w; musSync(); } else if(w && MUS.el && MUS.el.paused) musSync(); }, 800);
+document.addEventListener('pointerdown', () => { if(musWant() && (!MUS.el || MUS.el.paused)) musSync(); }, {passive:true});
+document.addEventListener('visibilitychange', () => { musLast = null; });
 function ac(){
   if(!SND.ctx){ try{ SND.ctx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; } }
   if(SND.ctx.state==='suspended') SND.ctx.resume().catch(() => {});
@@ -6021,6 +6041,7 @@ function homeMain(){
   if(ui.joinCode && ui.join===undefined) ui.join = true;
   const F = 'bord', M = MODES[F];
   return `<div class="hhead"><img src="logo.webp?v=4" alt="" width="44" height="40"><b>Slokkie</b>
+      <button class="musbtn" data-a="music" aria-label="Muziek ${MUS.on ? 'uit' : 'aan'}zetten">${ic(MUS.on ? 'music' : 'mute')}</button>
       <button class="joinpill" data-a="joinOpen">${ic('cheers')} Meedoen</button>
       <label class="avpick small">${profAv(PROF,'lg')}<input type="file" accept="image/*" data-file="me" hidden></label></div>
     ${ui.err && !ui.join ? `<p class="err">${esc(ui.err)}</p>` : ''}
@@ -7236,6 +7257,7 @@ const A = {
   ulPrev(){ if(ui.uli>0){ ui.uli--; ui.said = ui.ul+'-'+ui.uli; render(); } },
   tab(d){ ui.tab = d.v; ui.prem = null; render(); scrollTo(0,0); },
   zc(d){ ui.zc = ui.zc===d.v ? '' : d.v; render(); },
+  music(){ MUS.on = !MUS.on; store.set('music', MUS.on); musLast = null; musSync(); render(); },
   sound(){ SND.on = !SND.on; store.set('sound', SND.on); if(SND.on){ ac(); setTimeout(() => sfx('join'), 30); } render(); },
   // host
   set(d){
