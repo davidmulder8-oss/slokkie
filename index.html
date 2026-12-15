@@ -2114,6 +2114,10 @@ html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipu
 .hhead .joinpill{font-size:14px!important;padding:8px 10px!important;gap:5px!important}.hhead .joinpill svg.ic{width:16px!important;height:16px!important}.hhead>img{width:38px!important;height:auto!important}
 @media (max-width:400px){.hhead>b{font-size:29px!important}}
 .tksteps{margin:10px 0 0;padding-left:20px;font-size:13.5px;line-height:1.45;color:var(--mute)}.tksteps a{color:var(--wine,#7c1f1f);font-weight:700}
+.sheet.buy .bfl{display:grid;gap:4px;margin:0 0 10px;text-align:left}
+.sheet.buy .bfl span{font-size:13px;font-weight:700;color:var(--mute)}
+.sheet.buy .inp{width:100%}
+.sheet.buy .btn{margin-top:8px}
 </style>
 </head>
 <body>
@@ -2171,7 +2175,7 @@ function setProfile(p){
   me.name = p ? p.name : ''; me.gender = p ? (p.gender || '') : ''; me.drive = p ? !!p.drive : false; me.avatar = p ? (p.avatar || '') : '';
   if(p) store.set('session', p.id); else store.del('session');
   setTimeout(() => { if(PROF) frConnect(); else frClose(); }, 0);
-  if(p){ premMigrate(p); if(typeof vipCredits==="function") vipCredits(); }
+  if(p){ premMigrate(p); premRevoke(); if(typeof vipCredits==="function") vipCredits(); }
 }
 function updateProfile(fn){
   if(!PROF) return;
@@ -2270,8 +2274,10 @@ const PREMIUM = {
   // link: de Tikkie-link (https://tikkie.me/pay/...). Een Tikkie verloopt: zet hier dan een nieuwe neer.
   // contact: waar de koper na het betalen zijn code haalt, bijvoorbeeld https://wa.me/316xxxxxxxx of een Instagram-link
   contact: '',
-  premium: {link:'', price:'€1,99', hash:'f784a687d078ca73a43d29da34f8c323cea4eeb435e0a8b90923ca22662a52e9'},
-  vip:     {link:'', price:'€4,99', hash:'9adcdf8988e5cfdd50bac60ea98fea4011574a9dcb191845c56b0c46b59f67e9'}
+  // bestellingen komen per e-mail binnen; daarna controleer je de betaling in je bankapp
+  orderMail: 'davidmulder8@gmail.com',
+  premium: {link:'https://betaalverzoek.rabobank.nl/betaalverzoek/?id=gyhfauVsRzSdIj1-iptLYg', price:'€1,99', hash:'f784a687d078ca73a43d29da34f8c323cea4eeb435e0a8b90923ca22662a52e9'},
+  vip:     {link:'https://betaalverzoek.rabobank.nl/betaalverzoek/?id=kPkMPXBVR9uzmULhRDY3eQ', price:'€4,99', hash:'9adcdf8988e5cfdd50bac60ea98fea4011574a9dcb191845c56b0c46b59f67e9'}
 };
 // Premium en VIP horen bij het account op deze telefoon (PROF.tier). Met de code zet je het terug op een andere telefoon
 const tierOf = () => PROF ? (PROF.tier || '') : '';
@@ -2303,6 +2309,7 @@ const UPDATES = [
       'Vrienden: voeg vrienden toe met hun code, zie wie er online is en nodig ze uit zonder QR-code',
       'Statistieken per dag met grafiek: hoeveel potjes en slokken, voor jou en je vrienden',
       'Het Meedoen-venster springt niet meer vanzelf open. Met een QR-code doe je meteen mee',
+      'Premium en VIP zijn te koop: vul je gegevens in, betaal via een betaalverzoek en het staat meteen aan',
       'Telefoon zoomt niet meer in als je snel twee keer tikt, bijvoorbeeld in het menu',
       'Bovenbalk en speluitleg in een spel ook in perkamentstijl','Nieuw menu onderin met Home, Zoeken, Uitleg, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
@@ -2334,6 +2341,13 @@ function premSet(tier){
   vipCredits();
 }
 // oude aankoop op de telefoon (van voor accounts) gaat naar het eerste account dat inlogt
+/* Niet betaald? Zet de vriendencode van die koper hier neer. Bij de volgende keer openen gaat Premium of VIP van dat account af */
+const REVOKED = [];
+function premRevoke(){
+  if(!PROF || !PROF.tier || !PROF.fc || !REVOKED.includes(PROF.fc)) return;
+  updateProfile(p => { delete p.tier; p.revoked = Date.now(); });
+  setTimeout(() => toast('Je Premium of VIP is stopgezet: we hebben je betaling niet gevonden'), 600);
+}
 function premMigrate(p){
   const dev = store.get('vip', false)===true ? 'vip' : store.get('premium', false)===true ? 'premium' : store.get('pendingTier', '');
   if(!dev || !p) return;
@@ -2392,7 +2406,7 @@ function shopHtml(){
   const vip = isVip(), prem = isPrem();
   const pItems = PREMIUM.modes.map(k => MODES[k] ? 'Het bordspel ' + MODES[k].l : k).concat(['Alle vragen: zonder Premium speel je met 70%', 'Ik snap er geen bal van met alle varianten: Mr. Snap er geen bal van, Allebei en Chaos', 'Slokken op Rustig of Extreem zetten']);
   const tk = o => /tikkie/i.test(o.link || '');
-  const buy = (o, own, nm2) => own ? `<div class="owned">${ic('check')} In je bezit</div>` : o.link ? `<a class="btn green" href="${esc(o.link)}" target="_blank" rel="noopener" data-a="tikkieGo" data-v="${nm2}">${tk(o) ? 'Betalen met Tikkie' : 'Kopen'} · ${esc(o.price)}</a>${tk(o) ? `<ol class="tksteps"><li>Betaal ${esc(o.price)} via Tikkie</li><li>${PREMIUM.contact ? `<a href="${esc(PREMIUM.contact)}" target="_blank" rel="noopener">Stuur ons een berichtje</a>` : 'Stuur ons een berichtje'} met je naam en ${nm2}, dan krijg je je code</li><li>Vul de code hieronder in bij Al betaald?</li></ol>` : ''}` : `<div class="owned soon">Binnenkort te koop</div>`;
+  const buy = (o, own, nm2) => own ? `<div class="owned">${ic('check')} In je bezit</div>` : o.link ? `<button class="btn green" data-a="buyOpen" data-v="${nm2==='VIP' ? 'vip' : 'premium'}">Kopen · ${esc(o.price)}</button>${false ? `<ol class="tksteps"><li>Betaal ${esc(o.price)} via Tikkie</li><li>${PREMIUM.contact ? `<a href="${esc(PREMIUM.contact)}" target="_blank" rel="noopener">Stuur ons een berichtje</a>` : 'Stuur ons een berichtje'} met je naam en ${nm2}, dan krijg je je code</li><li>Vul de code hieronder in bij Al betaald?</li></ol>` : ''}` : `<div class="owned soon">Binnenkort te koop</div>`;
   return `<div class="prod">
       <div class="prod-h"><img class="prod-p" src="img/ridder.webp?v=1" alt="Premium-ridder"><div><b>Slokkie Premium</b><small>Eenmalig ${esc(PREMIUM.premium.price)}, voor altijd</small></div></div>
       <ul class="premul">${pItems.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${buy(PREMIUM.premium, prem, 'Premium')}</div>
@@ -2404,6 +2418,24 @@ function shopHtml(){
     <div class="prod plain"><b>Al betaald?</b><small>Vul je code in om je aankoop op je account te zetten. Nieuwe telefoon? Log in en vul dezelfde code opnieuw in.</small>
       <div class="premrow"><input id="premcode" placeholder="Je code" autocomplete="off" autocapitalize="characters"><button class="btn" data-a="premCode">Ontgrendel</button></div></div>
     <p class="hint">Gratis speel je alle andere spellen, met 70% van de vragen, de Imposter-variant en het normale aantal slokken. Geen abonnement. Alleen de host heeft Premium nodig, de rest speelt gewoon mee.</p>`;
+}
+// bestellen: eerst gegevens, dan betalen bij de bank, dan 'Ik heb betaald' (mailt de bestelling en zet het aan)
+const BUYF = [['bn', 'Naam op je bankrekening', 'Zoals die bij je betaling staat', 'name'], ['em', 'E-mailadres', 'naam@voorbeeld.nl', 'email'], ['st', 'Straat en huisnummer', 'Kerkstraat 12', 'street-address'], ['pc', 'Postcode en plaats', '1234 AB Utrecht', 'address-level2']];
+function viewBuy(){
+  const t = ui.buy, o = PREMIUM[t], L = t==='vip' ? 'Slokkie VIP' : 'Slokkie Premium', v = ui.val || {};
+  if(!o) return '';
+  if(ui.buyStep===2) return '<div class="sheetbg"><div class="sheet prem buy" role="dialog" aria-label="Betalen"><small class="premk">Stap 2 van 2</small><h2>Betalen</h2>'
+    + '<p class="sub">De betaalpagina van de bank is geopend. Betaal daar ' + esc(o.price) + ' voor ' + L + '.</p>'
+    + '<button class="btn ghost" data-a="buyPay">Betaalpagina opnieuw openen</button>'
+    + '<p class="sub">Klaar met betalen? Tik dan hieronder. Je mailapp opent met je bestelling: druk daar op Versturen. ' + L + ' staat dan meteen aan op je account.</p>'
+    + '<button class="btn cream" data-a="buyDone">Ik heb betaald</button>'
+    + '<p class="hint">We controleren elke betaling. Is er niet betaald, dan zetten we ' + L + ' weer stop.</p><button class="btn ghost" data-a="buyClose">Annuleren</button></div></div>';
+  return '<div class="sheetbg"><div class="sheet prem buy" role="dialog" aria-label="Bestellen"><small class="premk">Stap 1 van 2</small><h2>' + L + ' · ' + esc(o.price) + '</h2>'
+    + '<p class="sub">Vul je gegevens in. Daarmee koppelen we je betaling aan je account.</p>'
+    + BUYF.map(([k, l, ph, ac]) => '<label class="bfl"><span>' + l + '</span><input class="inp" data-keep="b' + k + '" value="' + esc(v['b' + k] || '') + '" placeholder="' + esc(ph) + '" autocomplete="' + ac + '"' + (k==='em' ? ' type="email" inputmode="email"' : '') + ' maxlength="80"></label>').join('')
+    + (ui.buyErr ? '<p class="err">' + esc(ui.buyErr) + '</p>' : '')
+    + '<button class="btn cream" data-a="buyNext">Verder naar betalen</button><button class="btn ghost" data-a="buyClose">Annuleren</button>'
+    + '<p class="hint">Je gegevens gaan alleen naar Slokkie, om je betaling te controleren.</p></div></div>';
 }
 function viewPremium(){
   const what = PREMIUM.modes.map(k => MODES[k] ? MODES[k].l : k).concat(isVip() ? ['Vroege toegang tot nieuwe updates'] : []);
@@ -7302,6 +7334,7 @@ function boerLobby(){
     `<p class="hint">Minimaal 4 spelers. Elke ronde is iemand anders de Teller.</p>`;
 }
 function viewMenu(){
+  if(ui.buy) return viewBuy();
   if(ui.prem) return viewPremium();
   if(ui.join && !role && PROF) return viewJoin();
   if(ui.menu && ui.rules && !(role && S)) return viewRules(ui.rules);
@@ -7565,6 +7598,24 @@ const A = {
   async premCode(){ const el = $('#premcode'); const t = await premCheck(el && el.value); if(t){ premSet(t); ui.prem = 'ok'; render(); } else toast('Deze code klopt niet'); },
   weiger(){ const n = canWeiger(); if(!n) return; store.set(ck('credits'), credits() - WEIGER_COST); act({t:'weiger'}); toast('Weigerkaart gespeeld: '+n+' '+sl(n)+' geweigerd'); },
   // de klik-afhandeling houdt links tegen, dus de Tikkie zelf openen
+  buyOpen(d){ if(!PROF){ toast('Log eerst in'); return; } ui.buy = d.v==='vip' ? 'vip' : 'premium'; ui.buyStep = 1; ui.buyErr = ''; ui.val = ui.val || {}; if(!ui.val.bem && PROF.email) ui.val.bem = PROF.email; render(); },
+  buyClose(){ ui.buy = null; ui.buyStep = 0; ui.buyErr = ''; render(); },
+  buyNext(){
+    const v = ui.val || {}, f = k => String(v['b' + k] || '').trim();
+    ui.buyErr = !f('bn') ? 'Vul de naam op je bankrekening in.' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f('em')) ? 'Vul een geldig e-mailadres in.' : !f('st') ? 'Vul je straat en huisnummer in.' : !f('pc') ? 'Vul je postcode en plaats in.' : '';
+    if(ui.buyErr){ render(); return; }
+    ui.buyStep = 2; render(); A.buyPay();
+  },
+  buyPay(){ const o = PREMIUM[ui.buy]; if(o && o.link) window.open(o.link, '_blank', 'noopener'); },
+  buyDone(){
+    const t = ui.buy, o = PREMIUM[t], v = ui.val || {}, f = k => String(v['b' + k] || '').trim(), L = t==='vip' ? 'Slokkie VIP' : 'Slokkie Premium';
+    if(!o || !PROF) return;
+    const body = ['Nieuwe bestelling: ' + L + ' (' + o.price + ')', '', 'Naam op bankrekening: ' + f('bn'), 'E-mailadres: ' + f('em'), 'Adres: ' + f('st') + ', ' + f('pc'), '', 'Account in Slokkie: ' + PROF.name, 'Vriendencode: ' + myFc(), 'Datum: ' + new Date().toLocaleString('nl-NL'), '', 'Niet betaald? Zet de vriendencode in REVOKED om het stop te zetten.'].join('\n');
+    updateProfile(p => { p.email = f('em'); p.order = {t, at:Date.now()}; });
+    premSet(t);
+    try{ location.href = 'mailto:' + PREMIUM.orderMail + '?subject=' + encodeURIComponent(L + ' bestelling: ' + f('bn')) + '&body=' + encodeURIComponent(body); }catch(e){}
+    ui.buy = null; ui.buyStep = 0; ui.prem = 'ok'; render();
+  },
   tikkieGo(d){ const o = PREMIUM[d.v==='VIP' ? 'vip' : 'premium']; if(o && o.link) window.open(o.link, '_blank', 'noopener'); },
   giftOpen(){ ui.gift = !ui.gift; ui.giftN = ui.giftN || 1; render(); },
   giftN(d){ ui.giftN = Math.min(GIFT_MAX, Math.max(1, +d.v || 1)); render(); },
@@ -7692,7 +7743,7 @@ const A = {
 };
 
 document.addEventListener('click', e => {
-  if(e.target.classList && e.target.classList.contains('sheetbg')){ ui.menu = false; ui.prem = null; ui.join = false; render(); return; }
+  if(e.target.classList && e.target.classList.contains('sheetbg')){ ui.menu = false; ui.prem = null; ui.join = false; ui.buy = null; render(); return; }
   const tb = e.target.closest('[data-tut]'); if(tb){ sfx('tap'); tutStep(+tb.dataset.tut); return; }
   const inMenu = !!e.target.closest('#menu');
   const el = e.target.closest('[data-a]');
