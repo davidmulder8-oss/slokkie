@@ -2014,6 +2014,15 @@ html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipu
 .bspr img{width:100%;height:100%;object-fit:contain;object-position:50% 100%}
 .bspr .bsh{-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:50% 100%;mask-position:50% 100%}
 .bspr.start,.bspr.jail{width:10.6%;height:11.4%}
+/* midden van het bord: wandtapijt met een vel perkament */
+.bmid{background:url(img/bord-midden.webp?v=1) center/cover no-repeat!important;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(58,42,24,.5),inset 0 0 18px rgba(30,18,6,.35)!important;justify-content:center!important;gap:4%!important;padding:24% 11% 21%!important}
+.bmhead{display:flex;align-items:center;justify-content:center;gap:6px}
+.bmlogo{width:auto;height:38px;filter:drop-shadow(0 2px 2px rgba(30,18,6,.35))}
+.bmhead .blogo{font-size:26px!important;line-height:1;text-shadow:0 1px 0 rgba(255,244,220,.6)}
+.bmid .bdks{gap:4px!important;width:100%;justify-content:center}
+.bmid .bdk{flex:1 1 0;min-width:0}
+.bmid .bdk small{color:#4a3622!important;font-weight:600!important}
+.bmid .bdround{color:#4a3622!important;margin:0}
 </style>
 </head>
 <body>
@@ -2182,6 +2191,7 @@ const UPDATES = [
       'De dronken Canta is nu een dronken ossenkar',
       'Muziek in het menu: een middeleeuws kroegdeuntje, aan en uit te zetten bovenaan Home',
       'Drinkopoly: scherpere plaatjes, gebouwen staan rechtop op het bord met schaduw',
+      'Het midden van het bord is nu een wandtapijt met het Slokkie-logo en de kaartstapels op perkament',
       'Telefoon zoomt niet meer in als je snel twee keer tikt, bijvoorbeeld in het menu',
       'Bovenbalk en speluitleg in een spel ook in perkamentstijl','Nieuw menu onderin met Home, Zoeken, Uitleg, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
@@ -4988,7 +4998,7 @@ function viewBd(r){
   const decks = BD_DECKS.map(([k, l]) => `<div class="bdk ${r.card && r.card.deck===k && !anim ? 'hot' : ''}" style="--c:${k==='drank' ? BD_T.drank.c : BD_T[k].c}"><span>${bdPic(k)}</span><small>${l}</small></div>`).join('');
   const mods = [B.happy ? 'Happy hour: dubbele huur' : '', B.dry ? 'Drooglegging: geen huur' : ''].filter(Boolean).join(' · ');
   const pawns = B.order.map(id => { const [x, y] = bdPawnXY(id), pl = P(id); return pl ? `<span class="pawn ${id===r.who ? 'act' : ''}" data-pw="${id}" style="left:${x}%;top:${y}%;z-index:${10 + Math.round(y)};--c:${pl.color}"><i class="psh"></i>${PAWN_SVG}${id===r.who ? '<b class="pmark"></b>' : ''}</span>` : ''; }).join('');
-  h += `<div class="bview">${PAWN_DEFS}<div class="bboard" style="transform:${BDA.css || 'none'};--tilt:${BDA.tilt || 0}deg">${cells}<div class="bmid"><b class="blogo">Slokkie</b><div class="bdks">${decks}</div>${B.pot ? `<p class="bdpot">${ic('coin')} Kotspot <b>${B.pot}</b></p>` : ''}<p class="bdround">Ronde ${B.round}/${B.max}${mods ? `<br><b>${mods}</b>` : ''}</p></div><div class="skids">${(B.skids||[]).filter(k => hnow() - k.at < 30000).map(k => bdSkid(k.i, k.d, k.at)).join('')}</div><div class="pawns">${bdSprites()}${pawns}</div></div>${dice}${hud}</div>`;
+  h += `<div class="bview">${PAWN_DEFS}<div class="bboard" style="transform:${BDA.css || 'none'};--tilt:${BDA.tilt || 0}deg">${cells}<div class="bmid"><div class="bmhead"><img class="bmlogo" src="logo.webp?v=4" alt="" draggable="false"><b class="blogo">Slokkie</b></div><div class="bdks">${decks}</div>${B.pot ? `<p class="bdpot">${ic('coin')} Kotspot <b>${B.pot}</b></p>` : ''}<p class="bdround">Ronde ${B.round}/${B.max}${mods ? `<br><b>${mods}</b>` : ''}</p></div><div class="skids">${(B.skids||[]).filter(k => hnow() - k.at < 30000).map(k => bdSkid(k.i, k.d, k.at)).join('')}</div><div class="pawns">${bdSprites()}${pawns}</div></div>${dice}${hud}</div>`;
   h += `<div class="bdtabs"><button class="chip ${ui.bdTab==='props' ? 'on' : ''}" data-a="bdtab" data-v="props">${ic('home')} Eigendommen</button><button class="chip ${ui.bdTab==='log' ? 'on' : ''}" data-a="bdtab" data-v="log">${ic('info')} Verloop</button></div>`;
   if(ui.bdSel!=null) h += bdCellInfo(ui.bdSel);
   if(ui.bdTab==='props') h += bdPropsList();
