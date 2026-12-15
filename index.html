@@ -1996,6 +1996,11 @@ html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipu
 .pawn .pb.p3{filter:drop-shadow(1px 2px 1px rgba(30,18,6,.6)) drop-shadow(3px 6px 4px rgba(30,18,6,.3))!important}
 .npcp.fig img,.bdevi.fig img{filter:drop-shadow(1px 3px 3px rgba(40,24,8,.35))}
 .bdk span{overflow:hidden}.bdk span .bimg{width:100%!important;height:100%!important;object-fit:contain}
+/* de dronken ossenkar */
+.canta.kar{width:15%;aspect-ratio:auto;height:auto;opacity:0;transform:translate(-50%,-72%) rotateX(calc(var(--tilt) * -1)) scaleX(var(--f,1));transform-origin:50% 90%}
+.canta.kar.on{opacity:1}.canta.kar.gone{opacity:0;transition:opacity .3s}
+.canta.kar img{display:block;width:100%;height:auto;filter:drop-shadow(1px 3px 2px rgba(30,18,6,.5));animation:kwob .18s ease-in-out infinite alternate;transform-origin:50% 95%}
+@keyframes kwob{from{transform:rotate(-5deg) translateY(0)}to{transform:rotate(4deg) translateY(-7%)}}
 </style>
 </head>
 <body>
@@ -2161,6 +2166,7 @@ const UPDATES = [
   {d:'2026-12-15', t:'Nieuw spel: Ik snap er geen bal van', items:['Iedereen krijgt hetzelfde woord, op één na. Wie snapt er geen bal van?','Vier varianten: Imposter, Mr. Snap er geen bal van, Allebei en Chaos','441 woorden in 17 categorieën','Grotere letters op de geheime kaarten']},
   {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw logo: de Slokkie-joker','Openingsscherm met de drinkende koning','Nieuwe stijl: een verlucht handschrift op perkament','Nieuwe lettertypes in middeleeuwse stijl','Nieuwe getekende plaatjes voor elk spel','Nieuw welkomstscherm, inloggen en account maken','Uitleg in het menu: de koning legt elk spel uit','De ridder voor Premium en de koning voor VIP','Het bordspel heet nu Drinkopoly, met een bord in perkamentstijl',
       'Drinkopoly in 3D: gekanteld bord met kastelen, paleizen, ridderpionnen en nieuwe figuren',
+      'De dronken Canta is nu een dronken ossenkar',
       'Telefoon zoomt niet meer in als je snel twee keer tikt, bijvoorbeeld in het menu',
       'Bovenbalk en speluitleg in een spel ook in perkamentstijl','Nieuw menu onderin met Home, Zoeken, Uitleg, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
@@ -3988,7 +3994,7 @@ function bdVote(r, label, q, subj, opts, then, extra){
 // ---------- willekeurige gebeurtenissen ----------
 // w is het gewicht (de kans), canta wordt apart ingepland (minstens 2 keer per spel)
 const BD_EV = {
-  canta:  {l:'De dronken Canta', i:'car', w:0, fig:'gast', c:'#d9442b', d:'Een dronken Canta rijdt iemand van de baan, terug naar Start.'},
+  canta:  {l:'De dronken ossenkar', i:'car', w:0, fig:'gast', c:'#d9442b', d:'Een dronken ossenkar rijdt iemand van de baan, terug naar Start.'},
   uber:   {l:'De Uber is er!', i:'car', w:4, fig:'gast', c:'#f2c230', d:'Een gele Uber haalt iedereen op en zet iedereen af bij Start.'},
   kots:   {l:'Kots-explosie', i:'skull', w:2, fig:'gast', c:'#5fbf3a', d:'Iemand trekt het niet meer: 40 munten vliegen in de kotspot. Wie op Jackpot landt, wint de pot.'},
   politie:{l:'Politiecontrole', i:'stopwatch', w:5, fig:'wout', c:'#2f6fca', d:'Blaastest! Haal de opdracht, anders 2 rondes de cel in.'},
@@ -4058,10 +4064,10 @@ function bdCanta(r){
   const now = Date.now();
   path.forEach((i, k) => { if(k>4) B.skids.push({i, at:now + 1900 + k*140, d:path[Math.min(k+1, path.length-1)]}); });
   r.mvs.push({k:++B.seq, canta:{who, from, path}, at:now});
-  bdNote(r, 'De dronken Canta!', `Toet toet! Een dronken Canta scheurt over het bord en rijdt ${nm(who)} van de baan. ${nm(who)} moet terug naar Start.`, 'bad');
+  bdNote(r, 'De dronken ossenkar!', `Pas op! Een dronken ossenkar dendert over het bord en rijdt ${nm(who)} van de baan. ${nm(who)} moet terug naar Start.`, 'bad');
   Object.assign(r.ev, {ic:'car', evc:'#d9442b', rare:'Gegarandeerd', fig:'gast'});
-  bdLog(`De dronken Canta ramde ${nm(who)} terug naar Start`);
-  if(S.cm) S.cm.note = `De dronken Canta ramt ${nm(who)} terug naar Start`;
+  bdLog(`De dronken ossenkar ramde ${nm(who)} terug naar Start`);
+  if(S.cm) S.cm.note = `De dronken ossenkar ramt ${nm(who)} terug naar Start`;
 }
 function bdEvent(r){
   const B = S.bd;
@@ -4950,7 +4956,7 @@ function viewBd(r){
   if(ui.bdSel!=null) h += bdCellInfo(ui.bdSel);
   if(ui.bdTab==='props') h += bdPropsList();
   if(ui.bdTab==='log') h += `<div class="bdlog">${B.log.map(t => `<p>${esc(t)}</p>`).join('') || '<p>Nog niets gebeurd.</p>'}</div>`;
-  h += anim ? `<div class="bdev wait"><p>${(r.mvs||[]).some(m => m.canta && !BDA.done.has(m.k)) ? 'Toet toet! De dronken Canta scheurt over het bord...' : (r.mvs||[]).some(m => m.ev && !BDA.done.has(m.k)) ? esc(BD_EV[(r.mvs.find(m => m.ev && !BDA.done.has(m.k))).ev.id].l) + '...' : r.dice ? `${esc(nm(r.who))} gooit ${r.dice.join(' en ')}` : 'Even kijken...'}</p></div>` : bdPanel(r);
+  h += anim ? `<div class="bdev wait"><p>${(r.mvs||[]).some(m => m.canta && !BDA.done.has(m.k)) ? 'Pas op! De dronken ossenkar dendert over het bord...' : (r.mvs||[]).some(m => m.ev && !BDA.done.has(m.k)) ? esc(BD_EV[(r.mvs.find(m => m.ev && !BDA.done.has(m.k))).ev.id].l) + '...' : r.dice ? `${esc(nm(r.who))} gooit ${r.dice.join(' en ')}` : 'Even kijken...'}</p></div>` : bdPanel(r);
   return h;
 }
 function bdCellInfo(i){
@@ -5073,6 +5079,7 @@ function bdFx(a){
   if(BDA.gid!==S.bd.gid){ BDA.gid = S.bd.gid; BDA.done.clear(); }
   // oude zetten (na herladen of later binnenkomen) niet opnieuw afspelen
   if(BDA.seen!==r.t0){ BDA.seen = r.t0; (r.mvs||[]).forEach(m => { if(hnow() - m.at > 6000) BDA.done.add(m.k); }); }
+  if(BDA.run && BDA.keep) BDA.keep();
   if(!BDA.run){
     const m = (r.mvs||[]).find(x => !BDA.done.has(x.k));
     if(m){ bdAnimate(r, m); return; }
@@ -5116,37 +5123,39 @@ function bdAnimate(r, m){
     if(id===r.who){ const hb = q('.bdhere'), p = BDA.pos[id]; if(hb && p!=null){ hb.style.setProperty('--c', bdSqColor(p)); hb.querySelector('b').textContent = bdName(p); const im = hb.querySelector('img'); if(im) im.outerHTML = bdPic(p, 'bsm'); } } };
   const cam = c => { if(ui.bdAll) c = null; BDA.cam = c; const b = q('.bboard'); if(b) bdSetCam(b, c); };
   const walk = on => { const b = q('.bboard'); if(b) b.classList.toggle('walk', on); };
-  const finish = () => { BDA.done.add(m.k); BDA.run = null; BDA.cam = null; BDA.dice = false; BDA.pos = {}; render(); const app = document.querySelector('#app'); if(app) bdFx(app); if(!BDA.run) bdScroll(); };
+  const finish = () => { BDA.done.add(m.k); BDA.run = null; BDA.keep = null; BDA.cam = null; BDA.dice = false; BDA.pos = {}; render(); const app = document.querySelector('#app'); if(app) bdFx(app); if(!BDA.run) bdScroll(); };
   if(calm()){ finish(); return; }
   let t = 0; const at = (ms, f) => setTimeout(f, ms);
   if(m.canta){
     const C = m.canta, vic = C.who, path = C.path, hitK = Math.max(1, path.indexOf(C.from));
     BDA.pos[vic] = C.from; render();
     walk(false);
-    const view = q('.bview'), layer = q('.pawns'), skl = q('.skids'); if(!layer || !view){ finish(); return; }
+    let view = q('.bview'), layer = q('.pawns'), skl = q('.skids'); if(!layer || !view){ finish(); return; }
     // 1. alarm: knipperende rand, waarschuwingsbalk, uitzoomen
     const fx = document.createElement('div'); fx.className = 'ctfx'; view.appendChild(fx);
     const banner = (t1, t2, cls) => { const e = document.createElement('div'); e.className = 'ctban ' + (cls || ''); e.innerHTML = `<b>${t1}</b>${t2 ? `<small>${t2}</small>` : ''}`; fx.appendChild(e); return e; };
     fx.classList.add('alarm');
-    const b1 = banner('TOET TOET!', 'De dronken Canta komt eraan'); bdFig(fx, 'gast', 'Ik rij nog prima hoor!', 1500);
+    const b1 = banner('PAS OP!', 'De dronken ossenkar komt eraan'); bdFig(fx, 'gast', 'Ik rij nog prima hoor!', 1500);
     cam({s:1.15, at:null, t:36}); sfx('siren'); sfx('canta');
     view.classList.remove('shake'); void view.offsetWidth; view.classList.add('shake');
     // 2. de auto
-    const car = document.createElement('span'); car.className = 'canta canta3'; car.innerHTML = cantaModel('red'); layer.appendChild(car);
-    const bw = (q('.bboard') || {}).clientWidth || 360; car.style.fontSize = (bw / 340).toFixed(3) + 'px';
+    const car = document.createElement('span'); car.className = 'canta kar'; car.innerHTML = '<img src="img/kar.webp?v=1" alt="" draggable="false">'; layer.appendChild(car);
+    // als het scherm tussendoor ververst: kar en waarschuwing terugzetten in het nieuwe bord
+    const keep = () => { const L = q('.pawns'), V = q('.bview'), K = q('.skids'); if(L && L!==layer){ layer = L; L.appendChild(car); } if(V && V!==view){ view = V; V.appendChild(fx); } if(K) skl = K; const b = q('.bboard'); if(b && BDA.cam) bdSetCam(b, BDA.cam); };
+    const atK = (ms, f) => at(ms, () => { keep(); f(); }); BDA.keep = keep;
     let head = null;
     const xy = i => { const [row, col] = bdXY(i); return [(col + .5) / 11 * 100, (row + .5) / 11 * 100]; };
     const aim = (a, b) => { const [r1, c1] = bdXY(a), [r2, c2] = bdXY(b); if(r1===r2 && c1===c2) return;
-      let ang = Math.atan2(r2 - r1, c2 - c1) * 180 / Math.PI; if(head!=null){ while(ang - head > 180) ang -= 360; while(ang - head < -180) ang += 360; } head = ang; car.style.setProperty('--h', ang + 'deg'); };
+      if(c2!==c1) car.style.setProperty('--f', c2 > c1 ? 1 : -1); };
     const goTo = i => { const [x, y] = xy(i); car.style.left = x + '%'; car.style.top = y + '%'; };
     const smoke = i => { const [x, y] = xy(i); const e = document.createElement('i'); e.className = 'cpuff'; e.style.left = x + '%'; e.style.top = y + '%'; layer.appendChild(e); setTimeout(() => e.remove(), 900); };
     goTo(path[0]); aim(path[0], path[1]);
     t = 1500;
-    at(t, () => { b1.classList.add('out'); car.classList.add('on'); sfx('screech'); cam({s:BD_ZOOM - .5, at:path[2], t:30}); });
+    atK(t, () => { b1.classList.add('out'); car.classList.add('on'); sfx('screech'); cam({s:BD_ZOOM - .5, at:path[2], t:30}); });
     const STEP = 135, SLOW = 520;
     for(let k=1; k<path.length; k++){
       t += STEP + (k===hitK + 1 ? SLOW : 0);
-      at(t, () => {
+      atK(t, () => {
         aim(path[k-1], path[k]); goTo(path[k]); smoke(path[k-1]);
         cam({s:BD_ZOOM - (k===hitK ? .1 : .5), at:path[Math.min(k + 1, path.length - 1)], t:k===hitK ? 18 : 30});
         if(k>4 && skl) skl.insertAdjacentHTML('beforeend', bdSkid(path[k], path[Math.min(k+1, path.length-1)], hnow()));
@@ -5162,11 +5171,11 @@ function bdAnimate(r, m){
         if(k===hitK + 2) sfx('screech');
       });
     }
-    t += 220; at(t, () => { car.classList.add('gone'); fx.classList.remove('alarm'); });
+    t += 220; atK(t, () => { car.classList.add('gone'); fx.classList.remove('alarm'); });
     // 4. terug naar Start
-    t += 200; at(t, () => { cam({s:BD_ZOOM + .4, at:0, t:12}); banner('TERUG NAAR START!', esc(nm(vic)) + ' is van de baan gereden', 'red'); });
-    t += 700; at(t, () => landFx(vic, 0));
-    t += 1300; at(t, () => { car.remove(); fx.remove(); finish(); });
+    t += 200; atK(t, () => { cam({s:BD_ZOOM + .4, at:0, t:12}); banner('TERUG NAAR START!', esc(nm(vic)) + ' is van de baan gereden', 'red'); });
+    t += 700; atK(t, () => landFx(vic, 0));
+    t += 1300; atK(t, () => { car.remove(); fx.remove(); finish(); });
     return;
   }
   if(m.ev){
@@ -6706,7 +6715,7 @@ const RULES = {
   bord: {
     doel: 'Verzamel 5 trofeeën en haal daarna de finish op Start. Win de finale en je bent de kampioen.',
     nodig: ['2 tot 6 spelers, ieder met een eigen telefoon', 'Drankjes uit jullie eigen voorraad, die kies je in de lobby. Meedoen zonder alcohol kan altijd.'],
-    hoe: ['Om de beurt gooi je twee dobbelstenen. Je pion loopt vanzelf vakje voor vakje over het bord.', 'Gebieden zoals cafés en clubs kun je kopen. Wie erop landt, betaalt jou huur.', 'Heb je een complete kleurset, dan krijg je dubbele huur en kun je upgraden naar Bar, Club en VIP.', 'Kans, Chaos, Jackpot, Drank en Sabotage laten je een kaart trekken van de stapels in het midden.', 'Op Duel daag je iemand uit voor een minigame: quiz, waar of niet waar, dobbelduel, snelste vinger of drankenquiz. De winnaar krijgt een trofee.', 'Op Teleport kies je waar je heen flitst. Bonus geeft een cadeautje. In de Gevangenis zit je vast tot je een vraag goed hebt of een vrijkaart gebruikt.', 'Kom je langs Start, dan krijg je 50 munten. Per rondje over het bord verdien je maximaal 2 trofeeën.', 'Heb je 5 trofeeën en kom je bij Start, dan volgt de finale tegen de speler met de meeste trofeeën na jou.', 'Pas op voor de dronken Canta! Minstens twee keer per spel scheurt hij over het bord. Wie hij raakt, moet terug naar Start.', 'Tik op een vakje voor uitleg. Onder het bord vind je alle eigendommen en het verloop.'],
+    hoe: ['Om de beurt gooi je twee dobbelstenen. Je pion loopt vanzelf vakje voor vakje over het bord.', 'Gebieden zoals cafés en clubs kun je kopen. Wie erop landt, betaalt jou huur.', 'Heb je een complete kleurset, dan krijg je dubbele huur en kun je upgraden naar Bar, Club en VIP.', 'Kans, Chaos, Jackpot, Drank en Sabotage laten je een kaart trekken van de stapels in het midden.', 'Op Duel daag je iemand uit voor een minigame: quiz, waar of niet waar, dobbelduel, snelste vinger of drankenquiz. De winnaar krijgt een trofee.', 'Op Teleport kies je waar je heen flitst. Bonus geeft een cadeautje. In de Gevangenis zit je vast tot je een vraag goed hebt of een vrijkaart gebruikt.', 'Kom je langs Start, dan krijg je 50 munten. Per rondje over het bord verdien je maximaal 2 trofeeën.', 'Heb je 5 trofeeën en kom je bij Start, dan volgt de finale tegen de speler met de meeste trofeeën na jou.', 'Pas op voor de dronken ossenkar! Minstens twee keer per spel scheurt hij over het bord. Wie hij raakt, moet terug naar Start.', 'Tik op een vakje voor uitleg. Onder het bord vind je alle eigendommen en het verloop.'],
     verlies: ['Huur, sabotage en verloren duels kosten munten. Onder 0 munten kom je niet.', 'Verlies je de finale, dan lever je een trofee in en moet je opnieuw naar de finish.', 'Haalt niemand de finish binnen het maximale aantal rondes, dan wint wie de meeste trofeeën heeft, daarna reputatie en munten.', 'Drinken is nooit verplicht. Bij drankkaarten kun je altijd overslaan of munten betalen.'],
     kort: ['Gooi, loop en koop gebieden', 'Win duels voor trofeeën', '5 trofeeën en dan naar Start', 'Win de finale']
   },
