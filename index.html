@@ -2113,6 +2113,7 @@ html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipu
 .hhead .avpick .av{width:42px!important;height:42px!important;font-size:17px!important}.hhead .musbtn{width:38px!important;height:38px!important}
 .hhead .joinpill{font-size:14px!important;padding:8px 10px!important;gap:5px!important}.hhead .joinpill svg.ic{width:16px!important;height:16px!important}.hhead>img{width:38px!important;height:auto!important}
 @media (max-width:400px){.hhead>b{font-size:29px!important}}
+.tksteps{margin:10px 0 0;padding-left:20px;font-size:13.5px;line-height:1.45;color:var(--mute)}.tksteps a{color:var(--wine,#7c1f1f);font-weight:700}
 </style>
 </head>
 <body>
@@ -2266,7 +2267,9 @@ const TYPES = {
 const PREMIUM = {
   modes: ['bord'],                // spelvormen die alleen met premium te spelen zijn
   dowx: true,                     // de geheime modus bij Doen of Waarheid alleen met premium
-  // link: de Stripe-betaallink (https://buy.stripe.com/...). Terugsturen naar ?premium=CODE
+  // link: de Tikkie-link (https://tikkie.me/pay/...). Een Tikkie verloopt: zet hier dan een nieuwe neer.
+  // contact: waar de koper na het betalen zijn code haalt, bijvoorbeeld https://wa.me/316xxxxxxxx of een Instagram-link
+  contact: '',
   premium: {link:'', price:'€1,99', hash:'f784a687d078ca73a43d29da34f8c323cea4eeb435e0a8b90923ca22662a52e9'},
   vip:     {link:'', price:'€4,99', hash:'9adcdf8988e5cfdd50bac60ea98fea4011574a9dcb191845c56b0c46b59f67e9'}
 };
@@ -2388,13 +2391,14 @@ async function premFromUrl(){
 function shopHtml(){
   const vip = isVip(), prem = isPrem();
   const pItems = PREMIUM.modes.map(k => MODES[k] ? 'Het bordspel ' + MODES[k].l : k).concat(['Alle vragen: zonder Premium speel je met 70%', 'Ik snap er geen bal van met alle varianten: Mr. Snap er geen bal van, Allebei en Chaos', 'Slokken op Rustig of Extreem zetten']);
-  const buy = (o, own) => own ? `<div class="owned">${ic('check')} In je bezit</div>` : o.link ? `<a class="btn green" href="${esc(o.link)}">Kopen voor ${esc(o.price)}</a>` : `<div class="owned soon">Binnenkort te koop</div>`;
+  const tk = o => /tikkie/i.test(o.link || '');
+  const buy = (o, own, nm2) => own ? `<div class="owned">${ic('check')} In je bezit</div>` : o.link ? `<a class="btn green" href="${esc(o.link)}" target="_blank" rel="noopener" data-a="tikkieGo" data-v="${nm2}">${tk(o) ? 'Betalen met Tikkie' : 'Kopen'} · ${esc(o.price)}</a>${tk(o) ? `<ol class="tksteps"><li>Betaal ${esc(o.price)} via Tikkie</li><li>${PREMIUM.contact ? `<a href="${esc(PREMIUM.contact)}" target="_blank" rel="noopener">Stuur ons een berichtje</a>` : 'Stuur ons een berichtje'} met je naam en ${nm2}, dan krijg je je code</li><li>Vul de code hieronder in bij Al betaald?</li></ol>` : ''}` : `<div class="owned soon">Binnenkort te koop</div>`;
   return `<div class="prod">
       <div class="prod-h"><img class="prod-p" src="img/ridder.webp?v=1" alt="Premium-ridder"><div><b>Slokkie Premium</b><small>Eenmalig ${esc(PREMIUM.premium.price)}, voor altijd</small></div></div>
-      <ul class="premul">${pItems.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${buy(PREMIUM.premium, prem)}</div>
+      <ul class="premul">${pItems.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${buy(PREMIUM.premium, prem, 'Premium')}</div>
     <div class="prod vip">
       <div class="prod-h"><img class="prod-p" src="img/vipkoning.webp?v=1" alt="VIP-koning"><div><b>Slokkie VIP</b><small>Eenmalig ${esc(PREMIUM.vip.price)}, voor altijd</small></div></div>
-      <ul class="premul"><li>Alles van Premium zit erbij</li><li>Een gouden naam: iedereen ziet dat je supporter bent</li><li>De supportersbadge: het VIP-icoontje naast je naam</li><li>Je naam in de credits van Slokkie</li><li>Elke maand 100 credits. Weiger 1 keer per ronde je slokken voor 10 credits</li><li>4 keer per week iemand een slok geven zonder dat je er iets voor hoeft te doen, maximaal 2 per keer</li><li>Nieuwe updates spelen voordat ze uitkomen</li></ul>${buy(PREMIUM.vip, vip)}
+      <ul class="premul"><li>Alles van Premium zit erbij</li><li>Een gouden naam: iedereen ziet dat je supporter bent</li><li>De supportersbadge: het VIP-icoontje naast je naam</li><li>Je naam in de credits van Slokkie</li><li>Elke maand 100 credits. Weiger 1 keer per ronde je slokken voor 10 credits</li><li>4 keer per week iemand een slok geven zonder dat je er iets voor hoeft te doen, maximaal 2 per keer</li><li>Nieuwe updates spelen voordat ze uitkomen</li></ul>${buy(PREMIUM.vip, vip, 'VIP')}
       ${vip ? `<div class="credrow"><span><b>${credits()}</b> credits</span><small>Volgende 100 op 1 ${MAANDEN[NEXT_UPDATE().getMonth()]}</small></div>
       <button class="togrow" data-a="weigerToggle"><span>Weigerkaart in spellen</span><i class="tg ${weigerOn() ? 'on' : ''}"></i></button>` : ''}</div>
     <div class="prod plain"><b>Al betaald?</b><small>Vul je code in om je aankoop op je account te zetten. Nieuwe telefoon? Log in en vul dezelfde code opnieuw in.</small>
@@ -7560,6 +7564,8 @@ const A = {
   premClose(){ ui.prem = null; render(); },
   async premCode(){ const el = $('#premcode'); const t = await premCheck(el && el.value); if(t){ premSet(t); ui.prem = 'ok'; render(); } else toast('Deze code klopt niet'); },
   weiger(){ const n = canWeiger(); if(!n) return; store.set(ck('credits'), credits() - WEIGER_COST); act({t:'weiger'}); toast('Weigerkaart gespeeld: '+n+' '+sl(n)+' geweigerd'); },
+  // de klik-afhandeling houdt links tegen, dus de Tikkie zelf openen
+  tikkieGo(d){ const o = PREMIUM[d.v==='VIP' ? 'vip' : 'premium']; if(o && o.link) window.open(o.link, '_blank', 'noopener'); },
   giftOpen(){ ui.gift = !ui.gift; ui.giftN = ui.giftN || 1; render(); },
   giftN(d){ ui.giftN = Math.min(GIFT_MAX, Math.max(1, +d.v || 1)); render(); },
   giftTo(d){
