@@ -2157,6 +2157,11 @@ input,textarea,select{font-size:max(16px,1em)!important}
 .gart.pic img{display:block;width:100%!important;height:100%!important;max-width:100%;min-width:0}
 img{max-width:100%}
 .shelf .gcard{min-width:0;width:144px}
+/* iPhone: de achtergrondplaat zoomde verder in bij elke scroll. Vaste hoogte van het scherm, los van de pagina, en body is geen scrollvak meer */
+html{overflow-x:hidden}
+body{overflow-x:visible!important}
+@supports (overflow:clip){html,body{overflow-x:clip!important}}
+body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100vw!important;height:100vh!important;height:100lvh!important;background-attachment:scroll!important;transform:translateZ(0);will-change:transform}
 </style>
 </head>
 <body>
