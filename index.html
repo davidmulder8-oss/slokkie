@@ -2072,6 +2072,7 @@ html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipu
 .crnames{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.crnames span{padding:4px 10px;border-radius:999px;background:#fff8e6;color:#8a5a0e;font-weight:700;box-shadow:inset 0 0 0 1px rgba(184,134,42,.5)}
 .credits .crme{color:#8a5a0e;font-weight:700}
 .tog.radio.locked{opacity:.7}
+.seg button.locked{opacity:.75;display:inline-flex;align-items:center;justify-content:center;gap:4px}.seg button.locked svg.ic{width:14px!important;height:14px!important}
 </style>
 </head>
 <body>
@@ -2254,6 +2255,7 @@ const UPDATES = [
       'Premium en VIP horen nu bij je account. Op een nieuwe telefoon log je in en vul je je code opnieuw in',
       'VIP: 4 keer per week iemand een slok geven, maximaal 2 per keer',
       'VIP-supporters krijgen een gouden naam met kroontje en komen in de credits',
+      'Intensiteit Pittig heet nu Extreem. Rustig en Extreem zitten in Premium',
       'Telefoon zoomt niet meer in als je snel twee keer tikt, bijvoorbeeld in het menu',
       'Bovenbalk en speluitleg in een spel ook in perkamentstijl','Nieuw menu onderin met Home, Zoeken, Uitleg, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
@@ -2341,7 +2343,7 @@ async function premFromUrl(){
 }
 function shopHtml(){
   const vip = isVip(), prem = isPrem();
-  const pItems = PREMIUM.modes.map(k => MODES[k] ? 'Het bordspel ' + MODES[k].l : k).concat(['Alle vragen: zonder Premium speel je met 70%', 'Ik snap er geen bal van met alle varianten: Mr. Snap er geen bal van, Allebei en Chaos']);
+  const pItems = PREMIUM.modes.map(k => MODES[k] ? 'Het bordspel ' + MODES[k].l : k).concat(['Alle vragen: zonder Premium speel je met 70%', 'Ik snap er geen bal van met alle varianten: Mr. Snap er geen bal van, Allebei en Chaos', 'Slokken op Rustig of Extreem zetten']);
   const buy = (o, own) => own ? `<div class="owned">${ic('check')} In je bezit</div>` : o.link ? `<a class="btn green" href="${esc(o.link)}">Kopen voor ${esc(o.price)}</a>` : `<div class="owned soon">Binnenkort te koop</div>`;
   return `<div class="prod">
       <div class="prod-h"><img class="prod-p" src="img/ridder.webp?v=1" alt="Premium-ridder"><div><b>Slokkie Premium</b><small>Eenmalig ${esc(PREMIUM.premium.price)}, voor altijd</small></div></div>
@@ -2353,7 +2355,7 @@ function shopHtml(){
       <button class="togrow" data-a="weigerToggle"><span>Weigerkaart in spellen</span><i class="tg ${weigerOn() ? 'on' : ''}"></i></button>` : ''}</div>
     <div class="prod plain"><b>Al betaald?</b><small>Vul je code in om je aankoop op je account te zetten. Nieuwe telefoon? Log in en vul dezelfde code opnieuw in.</small>
       <div class="premrow"><input id="premcode" placeholder="Je code" autocomplete="off" autocapitalize="characters"><button class="btn" data-a="premCode">Ontgrendel</button></div></div>
-    <p class="hint">Gratis speel je alle andere spellen, met 70% van de vragen en de Imposter-variant. Geen abonnement. Alleen de host heeft Premium nodig, de rest speelt gewoon mee.</p>`;
+    <p class="hint">Gratis speel je alle andere spellen, met 70% van de vragen, de Imposter-variant en het normale aantal slokken. Geen abonnement. Alleen de host heeft Premium nodig, de rest speelt gewoon mee.</p>`;
 }
 function viewPremium(){
   const what = PREMIUM.modes.map(k => MODES[k] ? MODES[k].l : k).concat(isVip() ? ['Vroege toegang tot nieuwe updates'] : []);
@@ -2420,7 +2422,8 @@ const cardHtml = (c, cls='', ak='', dl='') => { const A = (ak ? ` data-anim="${a
 const potHtml = (n, lbl='Pot') => `<div class="pot ${n ? '' : 'empty'}"><div class="stack">${n>2 ? '<i class="pc back"></i>' : ''}${n>1 ? '<i class="pc back"></i>' : ''}<div class="pc back top"></div></div><small>${lbl}<b>${n}</b></small></div>`;
 const cardName = c => `${VAL(cv(c))}${SYM[cs(c)]}`;
 
-const sip = n => { const i = S && S.set ? S.set.intensity : 'normal'; return i==='rustig' ? Math.max(1, Math.round(n/2)) : i==='pittig' ? n+1 : n; };
+const intLocked = k => freeLim() && k!=='normal';
+const sip = n => { const i = S && S.set && !intLocked(S.set.intensity) ? S.set.intensity : 'normal'; return i==='rustig' ? Math.max(1, Math.round(n/2)) : i==='pittig' ? n+1 : n; };
 
 /* geluidjes (WebAudio, geen bestanden) */
 const SND = { on: store.get('sound', true), ctx: null };
@@ -6255,8 +6258,8 @@ function viewLobby(){
     if(S.mode==='br') h += `<p class="hint">Zet zes glazen op een rij, genummerd 1 tot en met 6. Leeg glas gegooid: vullen. Vol glas gegooid: leegdrinken.</p>`;
     if(S.mode==='vier') h += `<h3>Aantal vierkanten</h3><div class="seg">${[1,2,3].map(n => `<button class="${vkSquares()===n?'on':''}" data-a="set" data-k="vk" data-v="${n}">${n}</button>`).join('')}</div><p class="hint">Elk vierkant heeft 12 kaarten om te raden. Naast een hoek raad je hoger of lager, de middelste kaart van een zijde is binnen of buiten. Je blijft aan de beurt tot je er twee achter elkaar goed hebt. Fout: ${sip(1)===1 ? 'één slok' : sip(1)+' slokken'} per open kaart.</p>`;
     if(S.mode!=='bus' && S.mode!=='vier' && S.mode!=='ub' && S.mode!=='bord') h += `<h3>${S.mode==='br' ? 'Aantal worpen' : S.mode==='wof' ? 'Aantal vragen' : S.mode==='dow' ? 'Aantal beurten' : 'Aantal rondes'}</h3><div class="seg">${[10,15,20,30].map(n => `<button class="${s.rounds===n?'on':''}" data-a="set" data-k="rounds" data-v="${n}">${n}</button>`).join('')}</div>`;
-    h += `<h3>Intensiteit</h3><div class="seg">${[['rustig','Rustig'],['normal','Normaal'],['pittig','Pittig']].map(([k,l]) => `<button class="${s.intensity===k?'on':''}" data-a="set" data-k="intensity" data-v="${k}">${l}</button>`).join('')}</div>
-      <p class="hint">${s.intensity==='rustig' ? 'Alle slokken gehalveerd, minimaal 1.' : s.intensity==='pittig' ? 'Overal 1 slok extra.' : 'De standaard slokken.'}</p>`;
+    h += `<h3>Intensiteit</h3><div class="seg">${[['rustig','Rustig'],['normal','Normaal'],['pittig','Extreem']].map(([k,l]) => `<button class="${(intLocked(s.intensity) ? 'normal' : s.intensity)===k?'on':''} ${intLocked(k) ? 'locked' : ''}" data-a="set" data-k="intensity" data-v="${k}">${intLocked(k) ? ic('lock') : ''}${l}</button>`).join('')}</div>
+      <p class="hint">${s.intensity==='rustig' ? 'Alle slokken gehalveerd, minimaal 1.' : s.intensity==='pittig' ? 'Overal 1 slok extra.' : 'De standaard slokken.'}${freeLim() ? ' Rustig en Extreem zitten in Premium.' : ''}</p>`;
     if(S.mode==='mini') h += `<h3>Minigames</h3>${Object.keys(MINI).map(k => `<button class="tog ${(s.mini||{})[k]?'on':''}" data-a="set" data-k="mini" data-v="${k}"><span>${MINI[k].e} ${MINI[k].l}<small>${MINI[k].d}</small></span><i class="sw"></i></button>`).join('')}<p class="hint">Bij elke minigame drinkt de verliezer. Bij een gelijke uitslag drinken alle verliezers.</p>`;
     if(S.mode==='wof') h += `<p class="hint">${MV.welOfNiet.length} spannende stellingen over relaties, geheimen en vriendschap. Iedereen kiest stiekem JA of NEE. De minderheid krijgt een strafpunt (${sip(1)} ${sl(sip(1))}). Bij gelijke verdeling niemand. Geen vraag komt twee keer.</p>`;
     if(S.mode==='classic') h += `<h3>Rondetypes</h3>${Object.keys(TYPES).map(k => `<button class="tog ${s.types[k]?'on':''}" data-a="set" data-k="type" data-v="${k}"><span>${TYPES[k].e} ${TYPES[k].l}</span><i class="sw"></i></button>`).join('')}`;
@@ -6273,7 +6276,7 @@ function viewLobby(){
     h += `<h3>Instellingen</h3><div class="summary">
       Spelvorm: <b>${M.l}${S.mode==='dow' ? (s.dow==='extreem' ? ' · Extreme Spicy' : s.dow==='spicy' ? ' · Spicy' : ' · Normaal') : ''}</b><br>
       ${S.mode==='bord' ? `Maximaal: <b>${bdCfg().rounds} rondes</b><br>Drank: <b>${bdStock().map(x => BD_DR[x.k].l).join(', ')}</b><br>Slokken: <b>${BD_SLOKSET[bdCfg().slok].l}</b><br>` : S.mode==='vier' ? `Vierkanten: <b>${vkSquares()}</b><br>` : S.mode==='ub' ? `U-boten: <b>${ubSet()}</b><br>` : S.mode==='br' ? `Worpen: <b>${s.rounds}</b><br>` : S.mode!=='bus' ? `Rondes: <b>${s.rounds}</b><br>` : ''}
-      Intensiteit: <b>${{rustig:'Rustig',normal:'Normaal',pittig:'Pittig'}[s.intensity]}</b>
+      Intensiteit: <b>${{rustig:'Rustig',normal:'Normaal',pittig:'Extreem'}[intLocked(s.intensity) ? 'normal' : s.intensity]}</b>
     </div>
     <div class="waitbox"><div class="spinner"></div><b>Wachten op de host</b><span>Het spel begint zodra de host op Start tikt.</span></div>
     <button class="link" data-a="leave">Spel verlaten</button>`;
@@ -7412,6 +7415,7 @@ const A = {
     if(d.k==='mode' && anyLocked(d.v)){ ui.prem = true; render(); return; }
     if(d.k==='dow' && d.v==='extreem' && dowxLocked()){ ui.prem = true; render(); return; }
     if(d.k==='snap' && snapLocked(d.v)){ ui.prem = true; render(); return; }
+    if(d.k==='intensity' && intLocked(d.v)){ ui.prem = true; render(); return; }
     if(d.k==='mode'){ S.mode = d.v; if(d.v==='wof' && s.rounds>20) s.rounds = 20; }
     else if(d.k==='rounds') s.rounds = +d.v;
     else if(d.k==='snap'){ if(SNAP_VAR[d.v]) s.snap = d.v; }
