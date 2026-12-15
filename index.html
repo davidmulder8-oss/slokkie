@@ -2148,6 +2148,15 @@ html,body,button,a,.pc,.vcell{touch-action:manipulation}
 @media (max-height:760px){.bigopt{min-height:62px!important;font-size:19px!important;padding:6px 12px!important}.two{gap:10px}}
 /* iPhone zoomt in bij invoervelden onder 16px en zoomt daarna niet terug */
 input,textarea,select{font-size:max(16px,1em)!important}
+/* Safari: spelplaatjes (440px breed) mochten hun kaart oprekken zodra ze laadden. Kolommen en plaatjes staan nu vast */
+.ggrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.gcard,.gcard>*{min-width:0;max-width:100%}
+.gart{display:block;width:100%;min-width:0;box-sizing:border-box}
+.gart.art{display:flex}
+.gart img{max-width:100%}
+.gart.pic img{display:block;width:100%!important;height:100%!important;max-width:100%;min-width:0}
+img{max-width:100%}
+.shelf .gcard{min-width:0;width:144px}
 </style>
 </head>
 <body>
