@@ -975,7 +975,7 @@ h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!importan
 /* strak bord: overal dezelfde tegel */
 .bview{background:#141210!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)!important}
 .bboard{gap:2px!important;padding:4px!important;border-radius:12px!important;background:#1e2a22!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)!important}
-.bboard .bc{padding:0!important;justify-content:flex-start!important;gap:0!important;border-radius:4px!important;color:#2a2520!important;background:url(img/bt-prop.webp) center/100% 100% no-repeat transparent!important;box-shadow:none!important}
+.bboard .bc{padding:0!important;justify-content:flex-start!important;gap:0!important;border-radius:4px!important;color:#2a2520!important;background:url(img/bt-prop.webp?v=3) center/100% 100% no-repeat transparent!important;box-shadow:none!important}
 .bboard .bc::before{display:none!important}
 .bboard .bc .bband{display:flex;align-items:center;justify-content:center;align-self:stretch;margin:8% 8% 0;min-height:22%;padding:1px .5px;border-radius:2px 2px 1px 1px;background:var(--c);color:#fff;font-size:3.2px;line-height:1.05;font-weight:800;text-align:center;overflow-wrap:anywhere;text-shadow:none}
 .bboard .bc .bpic{flex:1 1 0;min-height:0;width:100%;display:grid;place-items:center;padding:3% 10% 10%}
@@ -986,7 +986,7 @@ h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!importan
 .bboard .bc.land{animation:bland3 1s ease-in-out 2}
 @keyframes bland3{50%{filter:brightness(1.12) drop-shadow(0 0 3px var(--c))}}
 .blogo{font-size:20px!important;transform:none!important;letter-spacing:.06em;color:rgba(244,227,184,.75)!important;text-shadow:none!important}
-.bdk span{background:url(img/bt-prop.webp) center/100% 100% no-repeat!important;box-shadow:0 3px 6px rgba(0,0,0,.3)!important;border-radius:6px;padding:12% 10%}
+.bdk span{background:url(img/bt-prop.webp?v=3) center/100% 100% no-repeat!important;box-shadow:0 3px 6px rgba(0,0,0,.3)!important;border-radius:6px;padding:12% 10%}
 .bdk span .bimg{width:100%!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
 .bdk small{color:rgba(255,255,255,.55)!important;font-weight:600!important}
 .bview{perspective:760px;perspective-origin:50% 30%}
@@ -1019,8 +1019,8 @@ h3{font-size:14px!important;font-weight:500!important;color:var(--mute)!importan
 .pawn .psh{transform:translateX(-50%) rotateX(var(--tilt));transform-origin:50% 100%}
 .pawn .pb.p3{display:block;isolation:isolate;filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.5))}
 .p3>i{position:absolute;inset:0}
-.p3c{background:var(--c);-webkit-mask:url(img/pawn3d.webp) 0 0/100% 100% no-repeat;mask:url(img/pawn3d.webp) 0 0/100% 100% no-repeat}
-.p3s{background:url(img/pawn3d.webp) 0 0/100% 100% no-repeat;mix-blend-mode:hard-light}
+.p3c{background:var(--c);-webkit-mask:url(img/pawn3d.webp?v=3) 0 0/100% 100% no-repeat;mask:url(img/pawn3d.webp?v=3) 0 0/100% 100% no-repeat}
+.p3s{background:url(img/pawn3d.webp?v=3) 0 0/100% 100% no-repeat;mix-blend-mode:hard-light}
 .pawn.hop .pb{animation:phop2 .3s cubic-bezier(.3,.7,.4,1)!important}
 @keyframes phop2{0%{transform:scale(1.12,.86) rotate(0)}40%{transform:translateY(-70%) scale(.92,1.1) rotate(var(--lean,0deg))}78%{transform:translateY(0) scale(1.14,.84) rotate(calc(var(--lean,0deg) * .4))}100%{transform:none}}
 .pawn.landed .pb{animation:pland .6s cubic-bezier(.25,1.6,.4,1)}
@@ -1986,6 +1986,16 @@ html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipu
 .tstage{background:radial-gradient(120% 120% at 50% 0%,#f6ead0 0%,#e6d3aa 85%)!important;box-shadow:inset 0 0 0 1px rgba(58,42,24,.35),inset 0 0 0 4px #f1e3c3,inset 0 0 0 5px rgba(184,134,42,.6)!important}
 .cp h4{color:var(--txt)!important}.cp small{color:var(--wine)!important}
 .tnb.nx,.sheet .btn.cream{background:var(--wine)!important;color:#fbf3e0!important}
+/* Drinkopoly 3D: gekanteld bord met dikte en echte schaduwen */
+.bview{perspective:1100px!important;perspective-origin:50% 40%!important}
+.bboard{box-shadow:inset 0 0 0 1.5px var(--outline),0 1px 0 #a8834a,0 2px 0 #a07a40,0 3px 0 #96703a,0 4px 0 #8c6734,0 5px 0 #7a5a2c,0 14px 22px rgba(58,38,16,.45)!important}
+.bboard .bc{box-shadow:inset 0 0 0 .5px rgba(58,42,24,.35),0 1px 0 rgba(90,62,30,.45),0 2px 3px rgba(40,26,10,.25)!important}
+.bboard .bc .bpic .bimg,.bpic .bimg{filter:drop-shadow(.6px 1.4px .8px rgba(40,24,8,.55)) drop-shadow(1.5px 3px 2.5px rgba(40,24,8,.25))!important}
+.bdk span .bimg{filter:drop-shadow(1px 2px 1.5px rgba(40,24,8,.5)) drop-shadow(2px 5px 4px rgba(40,24,8,.25))!important}
+.bdk span{box-shadow:0 2px 0 #9b7a45,0 3px 0 #86663a,0 8px 10px rgba(40,24,8,.35)!important}
+.pawn .pb.p3{filter:drop-shadow(1px 2px 1px rgba(30,18,6,.6)) drop-shadow(3px 6px 4px rgba(30,18,6,.3))!important}
+.npcp.fig img,.bdevi.fig img{filter:drop-shadow(1px 3px 3px rgba(40,24,8,.35))}
+.bdk span{overflow:hidden}.bdk span .bimg{width:100%!important;height:100%!important;object-fit:contain}
 </style>
 </head>
 <body>
@@ -2150,6 +2160,7 @@ const anyLocked = k => premLocked(k) || vipLocked(k);
 const UPDATES = [
   {d:'2026-12-15', t:'Nieuw spel: Ik snap er geen bal van', items:['Iedereen krijgt hetzelfde woord, op één na. Wie snapt er geen bal van?','Vier varianten: Imposter, Mr. Snap er geen bal van, Allebei en Chaos','441 woorden in 17 categorieën','Grotere letters op de geheime kaarten']},
   {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw logo: de Slokkie-joker','Openingsscherm met de drinkende koning','Nieuwe stijl: een verlucht handschrift op perkament','Nieuwe lettertypes in middeleeuwse stijl','Nieuwe getekende plaatjes voor elk spel','Nieuw welkomstscherm, inloggen en account maken','Uitleg in het menu: de koning legt elk spel uit','De ridder voor Premium en de koning voor VIP','Het bordspel heet nu Drinkopoly, met een bord in perkamentstijl',
+      'Drinkopoly in 3D: gekanteld bord met kastelen, paleizen, ridderpionnen en nieuwe figuren',
       'Telefoon zoomt niet meer in als je snel twee keer tikt, bijvoorbeeld in het menu',
       'Bovenbalk en speluitleg in een spel ook in perkamentstijl','Nieuw menu onderin met Home, Zoeken, Uitleg, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
@@ -3861,7 +3872,7 @@ const BD_NPC = {
       {t:'Nieuwe cocktail van het huis, iedereen proeft mee: 1 slok voor de hele tafel.', all:1}],
     win:['Prachtig. Jij hebt smaak.', 'Bravo, dat was een lastige.', 'Dat is kunst.'],
     lose:['Nee, schat. Proef nog eens.', 'Dat zit er niet in. Drink maar.', 'Bijna. Maar bijna is niet goed.']},
-  portier:{n:'De portier', i:'shield', c:'#3b3f58',
+  portier:{n:'De portier', i:'shield', c:'#3b3f58', fig:'portier',
     hi:['Jou ken ik niet. Eerst laten zien wat je kunt.', 'Ho ho, niet zo snel. Wat kom je doen?', 'Vol is vol. Tenzij je me overtuigt.', 'Je schoenen zijn niet goed. Maar misschien kun je iets anders.', 'Naam? Die staat hier niet. Nog niet.'],
     opts:[['deur', 'Overtuig de portier', 'Lukt het: 40 munten. Anders 2 slokken en 20 munten'], ['lijst', 'Naam op de lijst', 'Vraag goed: 30 munten. Fout: 2 slokken'], ['vipdeur', 'Via de VIP-ingang', '40 munten voor een VIP-pas']],
     moods:[{t:'Jij komt er vanavond niet in. 2 slokken op de stoep, en dan door.', slok:2},
@@ -3869,7 +3880,7 @@ const BD_NPC = {
       {t:'Ik herken je! Gratis binnen, en hier 30 munten voor de bar.', n:30}],
     win:['Oké. Kom maar binnen.', 'Netjes. Jij mag door.', 'Goed dan. Maar ik hou je in de gaten.'],
     lose:['Volgende.', 'Niet vanavond, vriend.', 'Dat overtuigt me niet.']},
-  dj:{n:'De DJ', i:'music', c:'#d6407a',
+  dj:{n:'De DJ', i:'music', c:'#d6407a', fig:'dj',
     hi:['Is dit een feestje of een begrafenis? Ik heb een opdracht.', 'Volgende plaat is voor jou. Ben je er klaar voor?', 'Handen in de lucht! En jij, kom eens hier.', 'Ik zag je dansen. Dat kan beter.'],
     opts:[['stil', 'De muziek valt stil', 'Wie het laatst bevriest, drinkt 3'], ['zing', 'Zing het refrein', 'Goed: 3 slokken uitdelen. Fout: 3 slokken'], ['special', 'Speciale ronde', 'Een ronde lang +1 slok op elke opdracht'], ['dans', 'Win een dansbattle', '60 munten, verliezer 2 slokken']],
     moods:[{t:'Feestnummer! Iedereen 2 slokken en handen in de lucht.', all:2},
@@ -4787,7 +4798,7 @@ const BDA = {done:new Set(), run:null, pos:{}, cam:null, css:'', dice:false, see
 const bdColor = id => (P(id) || {}).color || '#888';
 const bdSqColor = i => BD_BOARD[i]==='prop' ? BD_SETS[BD_PROPS[i].set].c : BD_T[BD_BOARD[i]].c;
 // 3D-plaatje van een vakje (index) of een soort vakje / kaartstapel (naam)
-function bdPic(x, cls=''){ const g = typeof x==='number' ? (BD_BOARD[x]==='prop' ? BD_PROPS[x].g : BD_T[BD_BOARD[x]].g) : BD_T[x].g; return `<img class="bimg ${cls}" src="img/bd-${g}.webp" alt="" draggable="false">`; }
+function bdPic(x, cls=''){ const g = typeof x==='number' ? (BD_BOARD[x]==='prop' ? BD_PROPS[x].g : BD_T[BD_BOARD[x]].g) : BD_T[x].g; return `<img class="bimg ${cls}" src="img/bd-${g}.webp?v=3" alt="" draggable="false">`; }
 function bdSqIcon(i){
   const t = BD_BOARD[i];
   if(t==='prop') return BD_PROPS[i].i;
@@ -4810,18 +4821,18 @@ function bdCamCss(cam){
   if(!cam || !cam.s || cam.s<=1.01) return `rotateX(${(cam && cam.t) || 0}deg) scale(1) translate(0%,0%)`;
   let cx = 50, cy = 50; if(cam.at!=null){ const [row, col] = bdXY(cam.at); cx = (col + .5) / 11 * 100; cy = (row + .5) / 11 * 100; }
   // het bord vult bijna het hele beeld, de pion blijft dicht bij het midden
-  const lim = Math.min(50, 50 - 50 / cam.s + 13), cl = v => Math.max(-lim, Math.min(lim, v));
+  const lim = Math.min(50, 50 - 50 / cam.s + 4), cl = v => Math.max(-lim, Math.min(lim, v));
   return `${cam.t ? `rotateX(${cam.t}deg) ` : 'rotateX(0deg) '}scale(${cam.s}) translate(${cl(50 - cx).toFixed(2)}%,${cl(50 - cy).toFixed(2)}%)`;
 }
 function bdCamFor(r){
-  if(ui.bdAll) return null;
+  if(ui.bdAll) return {s:.93, at:null, t:24};
   if(BDA.cam) return BDA.cam;
-  if(!r) return null;
+  if(!r) return {s:.93, at:null, t:24};
   // een kaart getrokken: even naar de stapels in het midden kijken
-  if(r.focus!=null && r.st!=='npc') return {s:BD_ZOOM + .3, at:bdP(r.focus).pos, t:12};
-  if(r.card && r.card.deck && r.st!=='roll') return {s:1.6, at:null, t:16};
-  if(r.at!=null && r.st!=='roll' && r.st!=='jail') return {s:BD_ZOOM + .3, at:r.at, t:10};
-  return {s:BD_ZOOM, at:bdP(r.who).pos, t:20};
+  if(r.focus!=null && r.st!=='npc') return {s:BD_ZOOM + .3, at:bdP(r.focus).pos, t:24};
+  if(r.card && r.card.deck && r.st!=='roll') return {s:1.6, at:null, t:28};
+  if(r.at!=null && r.st!=='roll' && r.st!=='jail') return {s:BD_ZOOM + .3, at:r.at, t:24};
+  return {s:BD_ZOOM, at:bdP(r.who).pos, t:24};
 }
 // 3D-dobbelsteen: welke draaiing laat welk getal naar voren zien
 const DROT = {1:[0,0], 2:[0,-90], 3:[-90,0], 4:[90,0], 5:[0,90], 6:[0,180]};
@@ -4907,7 +4918,7 @@ function bdBubble(id, text, ms, tone){
 // poppetje dat in beeld springt met een tekstballon (plat over het bord)
 function bdFig(fx, fig, text, ms){
   if(!fx) return; const e = document.createElement('div'); e.className = 'figpop';
-  e.innerHTML = `<img src="img/npc-${fig}.webp" alt=""><p>${esc(text)}</p>`; fx.appendChild(e);
+  e.innerHTML = `<img src="img/npc-${fig}.webp?v=3" alt=""><p>${esc(text)}</p>`; fx.appendChild(e);
   setTimeout(() => e.classList.add('out'), ms || 2400); setTimeout(() => e.remove(), (ms || 2400) + 400);
 }
 function bdPending(r){ return (r.mvs||[]).some(m => !BDA.done.has(m.k)); }
@@ -4961,8 +4972,8 @@ function bdPanel(r){
   let h = `<div class="bdev ${r.ev ? 'pop' : ''}" style="--c:${col}">`;
   const notes = (r.notes || []).slice(0, -1).slice(-2);
   if(notes.length) h += `<div class="bdnotes">${notes.map(n => `<p><b>${esc(n.title)}</b> ${esc(n.text)}</p>`).join('')}</div>`;
-  if(r.ev && r.st!=='npc') h += r.ev.fig ? `<div class="npc big ev" style="--c:${r.ev.evc}"><div class="npcp fig"><img src="img/npc-${r.ev.fig}.webp" alt=""></div><div class="npcb"><small>Gebeurtenis · ${esc(r.ev.rare)}</small><b>${esc(r.ev.title)}</b><p class="${r.ev.tone}">${esc(r.ev.text)}</p></div></div>`
-    : r.ev.ic ? `<div class="bdh pic evh" style="--e:${r.ev.evc}"><span>${r.ev.fig ? `<b class="bdevi fig"><img src="img/npc-${r.ev.fig}.webp" alt=""></b>` : `<b class="bdevi">${ic(r.ev.ic)}</b>`}</span><div><small>Gebeurtenis · ${esc(r.ev.rare)}</small><b>${esc(r.ev.title)}</b></div></div><p class="bdt ${r.ev.tone}">${esc(r.ev.text)}</p>`
+  if(r.ev && r.st!=='npc') h += r.ev.fig ? `<div class="npc big ev" style="--c:${r.ev.evc}"><div class="npcp fig"><img src="img/npc-${r.ev.fig}.webp?v=3" alt=""></div><div class="npcb"><small>Gebeurtenis · ${esc(r.ev.rare)}</small><b>${esc(r.ev.title)}</b><p class="${r.ev.tone}">${esc(r.ev.text)}</p></div></div>`
+    : r.ev.ic ? `<div class="bdh pic evh" style="--e:${r.ev.evc}"><span>${r.ev.fig ? `<b class="bdevi fig"><img src="img/npc-${r.ev.fig}.webp?v=3" alt=""></b>` : `<b class="bdevi">${ic(r.ev.ic)}</b>`}</span><div><small>Gebeurtenis · ${esc(r.ev.rare)}</small><b>${esc(r.ev.title)}</b></div></div><p class="bdt ${r.ev.tone}">${esc(r.ev.text)}</p>`
     : `<div class="bdh pic"><span>${bdPic(r.card && r.card.deck ? r.card.deck : sq)}</span><div><small>${esc(bdName(sq))}</small><b>${esc(r.ev.title)}</b></div></div><p class="bdt ${r.ev.tone}">${esc(r.ev.text)}</p>`;
   h += bdSlokView(r);
   const wait = t => `<p class="sub center">${t}</p>`;
@@ -4971,7 +4982,7 @@ function bdPanel(r){
     h += boss ? `<button class="bigopt o-org wide" data-a="ans" data-v="roll">${ic('dice')} Gooi de dobbelstenen</button>${mine ? '' : wait('Als host kun je gooien namens '+who+'.')}` : wait(who+' gooit zo.');
   } else if(r.st==='npc' && r.npc){
     const n = r.npc, N = BD_NPC[n.k];
-    h += N.fig ? `<div class="npc big" style="--c:${N.c}"><div class="npcp fig"><img src="img/npc-${N.fig}.webp" alt=""><b>${ic(N.i)}</b></div><div class="npcb"><small>${esc(N.n)} · ${esc(BD_PROPS[n.pos].l)}</small><p>${esc(n.line)}</p></div></div>`
+    h += N.fig ? `<div class="npc big" style="--c:${N.c}"><div class="npcp fig"><img src="img/npc-${N.fig}.webp?v=3" alt=""><b>${ic(N.i)}</b></div><div class="npcb"><small>${esc(N.n)} · ${esc(BD_PROPS[n.pos].l)}</small><p>${esc(n.line)}</p></div></div>`
       : `<div class="npc" style="--c:${N.c}"><div class="npcp">${bdPic(n.pos)}<b>${ic(N.i)}</b></div><div class="npcb"><small>${esc(N.n)} · ${esc(BD_PROPS[n.pos].l)}</small><p>${esc(n.line)}</p></div></div>`;
     if(!boss) h += wait(who + ' praat met ' + N.n.toLowerCase() + '.');
     else if(n.mood) h += bdChoice([['n:ok', 'Verder', 'pri']]);
