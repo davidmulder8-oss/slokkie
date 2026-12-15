@@ -2073,6 +2073,46 @@ html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipu
 .credits .crme{color:#8a5a0e;font-weight:700}
 .tog.radio.locked{opacity:.7}
 .seg button.locked{opacity:.75;display:inline-flex;align-items:center;justify-content:center;gap:4px}.seg button.locked svg.ic{width:14px!important;height:14px!important}
+/* vrienden */
+.tabbar{grid-template-columns:repeat(6,1fr)!important;padding-left:4px!important;padding-right:4px!important}
+.tabbar button span{font-size:10.5px!important}
+.frme{display:grid;gap:6px;margin:8px 0 12px;padding:16px;border-radius:18px;background:linear-gradient(160deg,#f8edd4,#efdfbb);box-shadow:inset 0 0 0 1px rgba(184,134,42,.55);color:#2e2012}
+.frme small{color:#7c1f1f;font-weight:800}.frme p{margin:0;color:#5a4630;font-size:13.5px;line-height:1.4}
+.frcode{display:flex;align-items:center;gap:10px}.frcode b{flex:1;font:700 30px/1 "Grenze Gotisch","Grenze",serif;letter-spacing:.12em;color:#2e2012}
+.frcode .btn{width:auto;flex:none;padding:8px 14px;display:inline-flex;gap:6px;align-items:center}
+.fradd{display:flex;gap:8px}.fradd .inp{flex:1;min-width:0;text-transform:uppercase;letter-spacing:.12em}.fradd .btn{width:auto;flex:none;padding:0 16px}
+.frlist{display:grid;gap:8px}
+.frrow{display:grid;gap:8px;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.frmain{display:flex;align-items:center;gap:12px;background:none;border:0;padding:0;text-align:left;color:inherit;font:inherit;width:100%}
+.frmain span{flex:1;min-width:0}.frmain b{display:block;font-size:16px}.frmain small{display:block;color:var(--mute);font-size:13px}
+.frrow.on .frmain small{color:#2f6b3a;font-weight:700}
+.fav{position:relative;display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:#7c1f1f;color:#f6ead0;font:700 17px/1 "Figtree",system-ui,sans-serif;font-style:normal}
+.fav.sm{width:26px;height:26px;font-size:12px}
+.fav em{position:absolute;right:-1px;bottom:-1px;width:12px;height:12px;border-radius:50%;background:#a99a84;box-shadow:0 0 0 2px var(--card,#f6ead0)}
+.frrow.on .fav em,.frinvb .fav em{background:#3c9a4e}
+.frjoin{width:auto!important;justify-self:start;padding:8px 16px!important}
+.frinv{display:flex;align-items:center;gap:8px;margin:8px 0;padding:10px 12px;border-radius:16px;background:#7c1f1f;color:#f6ead0}
+.frinv span{flex:1;font-size:14px;line-height:1.3}.frinv .btn{width:auto;flex:none;padding:8px 12px}
+.frx{background:none;border:0;color:#f6ead0;padding:4px;display:grid;place-items:center}.frx svg.ic{width:18px!important;height:18px!important}
+.frseg{margin-bottom:10px}
+.frstat{padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
+.snums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.snums b{display:block;font:700 24px/1.1 "Figtree",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--txt)}.snums small{color:var(--mute);font-size:12px}
+.schart{margin-top:10px}
+.slegend{display:flex;gap:14px;font-size:12.5px;color:var(--mute);margin-bottom:4px}
+.slegend span::before{content:"";display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.slegend .ls::before{background:#7c1f1f}.slegend .lg::before{background:#b8862a}.slegend b{color:var(--txt);font-variant-numeric:tabular-nums}
+.schart svg{display:block;width:100%;height:auto;overflow:visible}
+.sgrid line{stroke:rgba(58,42,24,.14);stroke-width:1}.sgrid text,.sx text{fill:#8b765a;font:10px "Figtree",system-ui,sans-serif}
+.sa{fill:rgba(124,31,31,.09)}.sl{fill:none;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}.sl.s{stroke:#7c1f1f}.sl.g{stroke:#b8862a;stroke-dasharray:0}
+.sd.s circle{fill:#7c1f1f}.sd.g circle{fill:#b8862a}
+.frrow .sblock{padding-top:4px;border-top:1px solid var(--line)}
+.frhint{display:flex;align-items:center;gap:6px}.frhint svg.ic{width:16px!important;height:16px!important}
+.frinvb.sent{opacity:.6}
+.hhead{gap:8px!important;max-width:100%;min-width:0}.hhead>b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hhead .joinpill{flex:none;padding-left:12px!important;padding-right:12px!important}.hhead .musbtn,.hhead .avpick{flex:none}
+.hhead .avpick .av{width:42px!important;height:42px!important;font-size:17px!important}.hhead .musbtn{width:38px!important;height:38px!important}
+.hhead .joinpill{font-size:14px!important;padding:8px 10px!important;gap:5px!important}.hhead .joinpill svg.ic{width:16px!important;height:16px!important}.hhead>img{width:38px!important;height:auto!important}
+@media (max-width:400px){.hhead>b{font-size:29px!important}}
 </style>
 </head>
 <body>
@@ -2129,6 +2169,7 @@ function setProfile(p){
   TOKEN = p ? p.token : null;
   me.name = p ? p.name : ''; me.gender = p ? (p.gender || '') : ''; me.drive = p ? !!p.drive : false; me.avatar = p ? (p.avatar || '') : '';
   if(p) store.set('session', p.id); else store.del('session');
+  setTimeout(() => { if(PROF) frConnect(); else frClose(); }, 0);
   if(p){ premMigrate(p); if(typeof vipCredits==="function") vipCredits(); }
 }
 function updateProfile(fn){
@@ -2166,7 +2207,7 @@ let S = null;         // spelstand
 let myId = null;
 let offset = 0;       // hosttijd - eigen tijd
 let netOk = false;
-const ui = { err:'', joinCode:(params.get('code')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4), code:'', sent:null, val:{}, mem:{}, menu:false, verbPick:null };
+const ui = { err:'', joinCode:(params.get('code')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4), linkCode:(params.get('code')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4), code:'', sent:null, val:{}, mem:{}, menu:false, verbPick:null };
 const hnow = () => Date.now() + offset;
 
 const P = id => S && S.players.find(p => p.id===id);
@@ -2256,6 +2297,9 @@ const UPDATES = [
       'VIP: 4 keer per week iemand een slok geven, maximaal 2 per keer',
       'VIP-supporters krijgen een gouden naam met kroontje en komen in de credits',
       'Intensiteit Pittig heet nu Extreem. Rustig en Extreem zitten in Premium',
+      'Vrienden: voeg vrienden toe met hun code, zie wie er online is en nodig ze uit zonder QR-code',
+      'Statistieken per dag met grafiek: hoeveel potjes en slokken, voor jou en je vrienden',
+      'Het Meedoen-venster springt niet meer vanzelf open. Met een QR-code doe je meteen mee',
       'Telefoon zoomt niet meer in als je snel twee keer tikt, bijvoorbeeld in het menu',
       'Bovenbalk en speluitleg in een spel ook in perkamentstijl','Nieuw menu onderin met Home, Zoeken, Uitleg, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
@@ -5818,7 +5862,9 @@ function onState(){
       q.stats.games++; q.stats.drunk += p.drunk; q.stats.given += p.given;
       q.counted = (q.counted || []).concat(S.gid).slice(-30);
     });
+    statAdd(p.drunk);
   }
+  frSync();
 }
 const FX = {};
 function fxState(){
@@ -6165,25 +6211,152 @@ function viewAuth(){
     <div class="abtns">${err}<button class="btn cream" data-a="newProfile">Account maken</button><button class="btn ghost" data-a="loginForm">Inloggen</button></div>
     <p class="foot">Je account blijft op deze telefoon. Geen e-mail nodig.<br>18+ Drink onbewust</p></section>`;
 }
+
+/* ---------- Vrienden: vriendencode, online zien, uitnodigen en statistieken ----------
+   Zonder eigen server. Elk account zet een kaartje (retained) op slokkie/v1/u/<code>/p met naam, online en
+   de statistieken per dag. Uitnodigingen en verzoeken gaan naar slokkie/v1/u/<code>/i */
+Object.assign(ICONS, {users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>', share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/>'});
+const FTOP = c => 'slokkie/v1/u/' + c;
+const FR = {mq:null, code:'', info:{}, seen:{}, inv:[], got:{}, beat:null, rt:null, key:''};
+const FR_ON = 120000;
+function myFc(){
+  if(!PROF) return '';
+  if(!PROF.fc) updateProfile(p => { p.fc = Array.from(crypto.getRandomValues(new Uint8Array(6)), b => LETTERS[b % LETTERS.length]).join(''); });
+  return PROF.fc || '';
+}
+const friends = () => (PROF && PROF.friends) || [];
+const dkey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+// na elk potje: dag bijhouden (potjes, slokken); maximaal 90 dagen
+function statAdd(drunk){
+  updateProfile(p => { const D = p.days = p.days || {}, k = dkey(); D[k] = D[k] || [0, 0]; D[k][0]++; D[k][1] += drunk || 0; const ks = Object.keys(D).sort(); while(ks.length > 90) delete D[ks.shift()]; });
+  frPublish();
+}
+function myCard(on){
+  const st = PROF.stats || {games:0, drunk:0};
+  const lobby = on && S && S.phase==='lobby' && S.code ? {c:S.code, m:(MODES[S.mode] || {}).l || ''} : null;
+  return {n:PROF.name, v:isVip() ? 1 : 0, on:on ? 1 : 0, t:Date.now(), g:st.games || 0, s:st.drunk || 0, d:PROF.days || {}, l:lobby, p:!!(S && S.phase && S.phase!=='lobby')};
+}
+function frPublish(only){
+  if(!FR.mq || !PROF) return;
+  const on = document.visibilityState!=='hidden', msg = JSON.stringify(myCard(on));
+  (only ? [only] : FR.mq).forEach(c => { try{ if(c.connected) c.publish(FTOP(FR.code) + '/p', msg, {retain:true}); }catch(e){} });
+}
+function frClose(){ clearInterval(FR.beat); (FR.mq || []).forEach(c => { try{ frPublish(c); c.end(true); }catch(e){} }); FR.mq = null; FR.code = ''; FR.info = {}; FR.seen = {}; }
+function frConnect(){
+  if(LOCAL || typeof mqtt==='undefined' || !PROF) return;
+  const me = myFc(); if(!me || (FR.mq && FR.code===me)) return;
+  if(FR.mq) frClose();
+  FR.code = me;
+  FR.mq = BROKERS.map(url => {
+    const c = mqtt.connect(url, Object.assign(MQOPT(), {will:{topic:FTOP(me) + '/p', payload:JSON.stringify(myCard(false)), retain:true, qos:0}}));
+    c.on('connect', () => { c.subscribe(FTOP(me) + '/i'); friends().forEach(f => c.subscribe(FTOP(f) + '/p')); frPublish(c); });
+    c.on('message', (t, buf, pk) => frMsg(t, buf, pk));
+    c.on('error', () => {});
+    return c;
+  });
+  clearInterval(FR.beat); FR.beat = setInterval(() => frPublish(), 45000);
+}
+function frMsg(t, buf, pk){
+  let m; try{ m = JSON.parse(buf.toString()); }catch(e){ return; }
+  const parts = t.split('/'), code = parts[3], kind = parts[4];
+  if(kind==='p'){
+    if(!m || !m.n || !friends().includes(code)) return;
+    const old = FR.info[code]; if(old && old.t > m.t) return;
+    FR.info[code] = m;
+    if(m.on && !(pk && pk.retain)) FR.seen[code] = Date.now(); else if(m.on && Date.now() - m.t < FR_ON) FR.seen[code] = Date.now() - Math.max(0, Date.now() - m.t);
+    frRender(); return;
+  }
+  if(kind==='i' && m && m.f && m.at){
+    const id = m.f + ':' + m.at; if(FR.got[id]) return; FR.got[id] = 1;
+    if(Date.now() - m.at > 15 * 60000) return;
+    if(m.t==='inv' && /^[A-Z]{4}$/.test(m.code || '')){ FR.inv = [m].concat(FR.inv.filter(x => x.f!==m.f)).slice(0, 5); toast(m.n + ' nodigt je uit voor ' + (m.mode || 'een spel')); }
+    if(m.t==='add' && !friends().includes(m.f)){ FR.inv = [m].concat(FR.inv.filter(x => !(x.f===m.f && x.t==='add'))).slice(0, 5); toast(m.n + ' heeft je toegevoegd als vriend'); }
+    frRender();
+  }
+}
+// opnieuw tekenen, maar niet terwijl iemand een code typt
+function frRender(){ clearTimeout(FR.rt); FR.rt = setTimeout(() => { const a = document.activeElement; if(a && a.id==='frcode') return; if(!role || (S && S.phase==='lobby')) render(); }, 250); }
+function frSend(code, m){ const msg = JSON.stringify(Object.assign({f:FR.code, n:PROF.name, at:Date.now()}, m)); (FR.mq || []).forEach(c => { try{ if(c.connected) c.publish(FTOP(code) + '/i', msg); }catch(e){} }); }
+const frOnline = c => { const i = FR.info[c]; return !!(i && i.on && FR.seen[c] && Date.now() - FR.seen[c] < FR_ON); };
+function ago(t){ const m = Math.round((Date.now() - t) / 60000); if(m < 2) return 'net nog'; if(m < 60) return m + ' min geleden'; const h = Math.round(m / 60); if(h < 24) return h + ' uur geleden'; const d = Math.round(h / 24); return d===1 ? 'gisteren' : d + ' dagen geleden'; }
+// bij elke nieuwe stand: kaartje bijwerken als de lobby of het spel verandert
+function frSync(){ const k = (S ? S.code + S.phase + S.mode : '') + role; if(k!==FR.key){ FR.key = k; frPublish(); } }
+document.addEventListener('visibilitychange', () => { frPublish(); if(document.visibilityState==='visible' && PROF && !FR.mq) frConnect(); });
+
+// lijngrafiek per dag: potjes en slokken
+function statChart(days, n){
+  const D = days || {}, xs = [];
+  for(let i = n - 1; i >= 0; i--){ const d = new Date(); d.setDate(d.getDate() - i); const v = D[dkey(d)] || [0, 0]; xs.push({d, g:v[0], s:v[1]}); }
+  const W = 320, Hh = 120, pl = 26, pr = 8, pt = 10, pb = 22, mx = Math.max(4, ...xs.map(x => x.s), ...xs.map(x => x.g));
+  const X = i => pl + i * (W - pl - pr) / Math.max(1, n - 1), Y = v => pt + (Hh - pt - pb) * (1 - v / mx);
+  const line = k => xs.map((x, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(x[k]).toFixed(1)).join(' ');
+  const area = k => line(k) + ' L' + X(n - 1).toFixed(1) + ' ' + Y(0) + ' L' + X(0).toFixed(1) + ' ' + Y(0) + ' Z';
+  const grid = [0, .5, 1].map(f => { const v = Math.round(mx * f), y = Y(v); return '<line x1="' + pl + '" x2="' + (W - pr) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (pl - 5) + '" y="' + (y + 3.5) + '" text-anchor="end">' + v + '</text>'; }).join('');
+  const step = n > 14 ? 7 : n > 7 ? 2 : 1;
+  const lab = xs.map((x, i) => (i % step===0 || i===n - 1) && (i===n - 1 || n - 1 - i >= step / 2) ? '<text x="' + X(i).toFixed(1) + '" y="' + (Hh - 6) + '" text-anchor="middle">' + (i===n - 1 ? 'nu' : x.d.getDate() + '/' + (x.d.getMonth() + 1)) + '</text>' : '').join('');
+  const dots = k => xs.map((x, i) => x[k] ? '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(x[k]).toFixed(1) + '" r="2.6"/>' : '').join('');
+  const tot = k => xs.reduce((a, x) => a + x[k], 0);
+  return '<div class="schart"><div class="slegend"><span class="ls">Slokken <b>' + tot('s') + '</b></span><span class="lg">Potjes <b>' + tot('g') + '</b></span></div><svg viewBox="0 0 ' + W + ' ' + Hh + '" role="img" aria-label="Slokken en potjes per dag"><g class="sgrid">' + grid + '</g><path class="sa" d="' + area('s') + '"/><path class="sl s" d="' + line('s') + '"/><path class="sl g" d="' + line('g') + '"/><g class="sd s">' + dots('s') + '</g><g class="sd g">' + dots('g') + '</g><g class="sx">' + lab + '</g></svg></div>';
+}
+function statBlock(card, open){
+  const n = ui.frRange || 7;
+  return '<div class="sblock"><div class="snums"><span><b>' + (card.g || 0) + '</b><small>potjes</small></span><span><b>' + (card.s || 0) + '</b><small>slokken</small></span><span><b>' + (card.g ? (card.s / card.g).toFixed(1).replace('.', ',') : '0') + '</b><small>per potje</small></span></div>' + (open ? statChart(card.d, n) : '') + '</div>';
+}
+function frInvites(){
+  if(!FR.inv.length) return '';
+  return FR.inv.map(m => m.t==='inv'
+    ? '<div class="frinv"><span><b>' + esc(m.n) + '</b> nodigt je uit' + (m.mode ? ' voor ' + esc(m.mode) : '') + '</span><button class="btn cream" data-a="frJoin" data-v="' + esc(m.code) + '">Meedoen</button><button class="frx" data-a="frDismiss" data-v="' + esc(m.f) + '" aria-label="Weg">' + ic('cross') + '</button></div>'
+    : '<div class="frinv"><span><b>' + esc(m.n) + '</b> heeft je toegevoegd als vriend</span><button class="btn cream" data-a="frAddBack" data-v="' + esc(m.f) + '">Terug toevoegen</button><button class="frx" data-a="frDismiss" data-v="' + esc(m.f) + '" aria-label="Weg">' + ic('cross') + '</button></div>').join('');
+}
+function homeVrienden(){
+  const me = myFc(), fs = friends(), n = ui.frRange || 7;
+  const sorted = fs.slice().sort((a, b) => frOnline(b) - frOnline(a) || ((FR.info[a] || {}).n || '').localeCompare((FR.info[b] || {}).n || ''));
+  const row = c => { const i = FR.info[c], on = frOnline(c), op = ui.frOpen===c, nmx = i ? esc(i.n) : 'Nog niet gezien';
+    const st = !i ? 'Code ' + c + ' · wacht op hun app' : on ? (i.l ? 'In de lobby van ' + esc(i.l.m) : i.p ? 'Is aan het spelen' : 'Online') : 'Laatst online ' + ago(i.t);
+    return '<div class="frrow ' + (on ? 'on' : '') + '"><button class="frmain" data-a="frOpen" data-v="' + c + '"><i class="fav">' + ini(i ? i.n : '?') + '<em></em></i><span><b class="' + (i && i.v ? 'vipname' : '') + '">' + nmx + (i && i.v ? '<img class="vipk" src="img/vipkoning.webp?v=1" alt="VIP">' : '') + '</b><small>' + st + '</small></span></button>'
+      + (on && i.l ? '<button class="btn cream frjoin" data-a="frJoin" data-v="' + esc(i.l.c) + '">Meedoen</button>' : '')
+      + (op ? (i ? statBlock(i, true) : '<p class="sub">Zodra ' + c + ' de app opent, zie je hier hun statistieken.</p>') + '<button class="link" data-a="frDel" data-v="' + c + '">Vriend verwijderen</button>' : '') + '</div>'; };
+  return '<div class="hhead"><img src="logo.webp?v=4" alt="" width="44" height="40"><b>Vrienden</b></div>'
+    + frInvites()
+    + '<div class="frme"><small>Jouw vriendencode</small><div class="frcode"><b>' + me + '</b><button class="btn ghost" data-a="frShare">' + ic('share') + ' Delen</button></div><p>Geef deze code aan je vrienden. Dan zie je elkaar online en kun je elkaar uitnodigen, zonder QR-code.</p></div>'
+    + '<div class="fradd"><input id="frcode" class="inp" maxlength="6" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ABCDEF" aria-label="Vriendencode"><button class="btn cream" data-a="frAdd">Toevoegen</button></div>'
+    + (ui.frErr ? '<p class="err">' + esc(ui.frErr) + '</p>' : '')
+    + '<h2 class="hsec">Je vrienden' + (fs.length ? ' (' + fs.filter(frOnline).length + ' online)' : '') + '</h2>'
+    + (fs.length ? '<div class="frlist">' + sorted.map(row).join('') + '</div>' : '<p class="sub">Nog geen vrienden. Vul hierboven de code van een vriend in.</p>')
+    + '<h2 class="hsec">Jouw statistieken</h2><div class="seg frseg">' + [[7, 'Week'], [30, 'Maand'], [90, '3 maanden']].map(([k, l]) => '<button class="' + (n===k ? 'on' : '') + '" data-a="frRange" data-v="' + k + '">' + l + '</button>').join('') + '</div>'
+    + '<div class="frstat">' + statBlock(myCard(true), true) + '</div>'
+    + '<p class="foot">Je naam en statistieken zijn zichtbaar voor wie jouw code heeft.</p>';
+}
+// in de lobby: online vrienden uitnodigen
+function frLobby(){
+  if(!PROF || !friends().length || !S || !S.code) return '';
+  const inGame = new Set(S.players.map(p => p.name));
+  const on = friends().filter(c => frOnline(c) && !inGame.has((FR.info[c] || {}).n));
+  if(!on.length) return '<p class="hint frhint">' + ic('users') + ' Geen vrienden online om uit te nodigen.</p>';
+  return '<h3>Vrienden uitnodigen</h3><div class="ubwho">' + on.map(c => { const sent = (ui.frSent || {})[c]===S.code; return '<button class="chip frinvb ' + (sent ? 'sent' : '') + '" data-a="frInvite" data-v="' + c + '" ' + (sent ? 'disabled' : '') + '><i class="fav sm">' + ini(FR.info[c].n) + '<em></em></i>' + esc(FR.info[c].n) + (sent ? ' · uitgenodigd' : '') + '</button>'; }).join('') + '</div>';
+}
+
 function tabbar(){
-  const T = [['home','home','Home'],['zoek','search','Zoeken'],['uitleg','info','Uitleg'],['shop','bag','Shop'],['updates','news','Updates']];
+  const T = [['home','home','Home'],['vrienden','users','Vrienden'],['zoek','search','Zoeken'],['uitleg','info','Uitleg'],['shop','bag','Shop'],['updates','news','Updates']];
   return `<nav class="tabbar" aria-label="Menu">${T.map(([k,i,l]) => `<button class="${(ui.tab||'home')===k ? 'on' : ''}" data-a="tab" data-v="${k}" aria-label="${l}">${ic(i)}<span>${l}</span></button>`).join('')}</nav>`;
 }
 function viewHome(){
   if(!PROF) return viewAuth();
   const t = ui.tab || 'home';
-  const body = t==='zoek' ? homeZoek() : t==='uitleg' ? homeUitleg() : t==='shop' ? homeShop() : t==='updates' ? homeUpdates() : homeMain();
+  const body = t==='vrienden' ? homeVrienden() : t==='zoek' ? homeZoek() : t==='uitleg' ? homeUitleg() : t==='shop' ? homeShop() : t==='updates' ? homeUpdates() : homeMain();
   return `<section class="home">${body}</section>`;
 }
 function homeMain(){
   const st = PROF.stats || {games:0, drunk:0, given:0};
-  if(ui.joinCode && ui.join===undefined) ui.join = true;
+  // via een QR-code of link: meteen meedoen, zonder venster. Het venster opent alleen met de knop bovenin
+  if(ui.linkCode){ const c = ui.linkCode; ui.linkCode = ''; if(c.length===4) setTimeout(() => { ui.joinCode = c; ui.err = ''; C.wasIn = false; clientJoin(c); }, 0); }
   const F = 'bord', M = MODES[F];
   return `<div class="hhead"><img src="logo.webp?v=4" alt="" width="44" height="40"><b>Slokkie</b>
       <button class="musbtn" data-a="music" aria-label="Muziek ${MUS.on ? 'uit' : 'aan'}zetten">${ic(MUS.on ? 'music' : 'mute')}</button>
       <button class="joinpill" data-a="joinOpen">${ic('cheers')} Meedoen</button>
       <label class="avpick small">${profAv(PROF,'lg')}<input type="file" accept="image/*" data-file="me" hidden></label></div>
     ${ui.err && !ui.join ? `<p class="err">${esc(ui.err)}</p>` : ''}
+    ${frInvites()}
     <button class="hero" data-a="createWith" data-v="${F}">${gArt(F, 'big')}<span class="hero-t"><small>Uitgelicht</small><b>${M.l}</b><span>${M.d}</span><i class="hero-cta">Speel nu</i></span></button>
     ${CATS.map(([c, l]) => { const ks = Object.keys(MODES).filter(k => MODES[k].cat===c && k!==F || (c==='origineel' && k===F && false)); return ks.length ? `<h2 class="hsec">${l}</h2><div class="ggrid">${ks.map(k => gameCard(k, false, `data-a="createWith" data-v="${k}"`)).join('')}</div>` : ''; }).join('')}
     <div class="hcard me"><div class="pc-info"><b class="${isVip() ? 'vipname' : ''}">${esc(PROF.name)}${isVip() ? ` <i class="viptag"><img src="img/vipkoning.webp?v=1" alt="">VIP</i>` : isPrem() ? ` <i class="viptag prem"><img src="img/ridder.webp?v=1" alt="">Premium</i>` : ''}</b><small>${st.games} ${st.games===1?'potje':'potjes'} · ${st.drunk} gedronken · ${st.given} uitgedeeld${isVip() ? ' · '+credits()+' credits' : isPrem() ? ' · Premium' : ''}</small></div><button class="mini" data-a="logout">Uitloggen</button></div>
@@ -6238,7 +6411,7 @@ function viewLobby(){
     ${navigator.share ? `<button class="mini" data-a="share">Link delen</button>` : `<button class="mini" data-a="copy">Link kopiëren</button>`}
   </div>
   <h3>Spelers (${S.players.length})</h3>
-  <div class="chips">${S.players.map(q => `<button class="chip ${q.on?'':'off'} ${q.id===myId?'self':''}" data-anim="pl-${S.code}-${q.id}" ${host && q.id!==myId ? `data-a="kick" data-id="${q.id}"` : ''}>${av(q.id)}${q.vip ? `<span class="vipname">${esc(q.name)}</span><i class="viptag"><img src="img/vipkoning.webp?v=1" alt="">VIP</i>` : esc(q.name)}${q.drive?' '+DRV:''}${S.mode==='dow' ? gIcon(q.g) : ''}</button>`).join('')}</div>
+  <div class="chips">${S.players.map(q => `<button class="chip ${q.on?'':'off'} ${q.id===myId?'self':''}" data-anim="pl-${S.code}-${q.id}" ${host && q.id!==myId ? `data-a="kick" data-id="${q.id}"` : ''}>${av(q.id)}${q.vip ? `<span class="vipname">${esc(q.name)}</span><i class="viptag"><img src="img/vipkoning.webp?v=1" alt="">VIP</i>` : esc(q.name)}${q.drive?' '+DRV:''}${S.mode==='dow' ? gIcon(q.g) : ''}</button>`).join('')}</div>${frLobby()}
   ${host && S.players.length>1 ? `<p class="hint">Tik op een speler om die uit het spel te halen.</p>` : ''}
   <div style="height:12px"></div>
   <button class="tog ${p && p.drive ? 'on' : ''}" data-a="drive"><span>${DRV} Ik moet nog rijden<small>Rustig aan: max 4 slokken per ronde, in de piramide van Bussen max 10. Moet je echt nog rijden? Drink dan fris.</small></span><i class="sw"></i></button>`;
@@ -7404,6 +7577,25 @@ const A = {
     const n = uitlegLines(ui.ul).length; if((ui.uli||0) < n-1){ ui.uli = (ui.uli||0) + 1; render(); }
   },
   ulPrev(){ if(ui.uli>0){ ui.uli--; ui.said = ui.ul+'-'+ui.uli; render(); } },
+  frAdd(){
+    const el = $('#frcode'), c = (el ? el.value : '').toUpperCase().replace(/[^A-Z]/g, '');
+    ui.frErr = '';
+    if(c.length!==6) ui.frErr = 'Een vriendencode heeft 6 letters.';
+    else if(c===myFc()) ui.frErr = 'Dat is je eigen code.';
+    else if(friends().includes(c)) ui.frErr = 'Die vriend heb je al.';
+    if(ui.frErr){ render(); return; }
+    updateProfile(p => { p.friends = (p.friends || []).concat(c); });
+    (FR.mq || []).forEach(m => { try{ m.subscribe(FTOP(c) + '/p'); }catch(e){} });
+    frSend(c, {t:'add'}); ui.frOpen = c; toast('Vriend toegevoegd'); render();
+  },
+  frAddBack(d){ if(!/^[A-Z]{6}$/.test(d.v) || friends().includes(d.v)) return; updateProfile(p => { p.friends = (p.friends || []).concat(d.v); }); (FR.mq || []).forEach(m => { try{ m.subscribe(FTOP(d.v) + '/p'); }catch(e){} }); FR.inv = FR.inv.filter(x => x.f!==d.v); toast('Vriend toegevoegd'); render(); },
+  frDel(d){ if(!confirm('Deze vriend verwijderen?')) return; updateProfile(p => { p.friends = (p.friends || []).filter(x => x!==d.v); }); (FR.mq || []).forEach(m => { try{ m.unsubscribe(FTOP(d.v) + '/p'); }catch(e){} }); delete FR.info[d.v]; ui.frOpen = null; render(); },
+  frOpen(d){ ui.frOpen = ui.frOpen===d.v ? null : d.v; render(); },
+  frRange(d){ ui.frRange = +d.v || 7; render(); },
+  frDismiss(d){ FR.inv = FR.inv.filter(x => x.f!==d.v); render(); },
+  frJoin(d){ if(!PROF || !/^[A-Z]{4}$/.test(d.v || '')) return; FR.inv = FR.inv.filter(x => x.code!==d.v); ui.joinCode = d.v; ui.err = ''; C.wasIn = false; clientJoin(d.v); },
+  frInvite(d){ if(!S || !S.code) return; frSend(d.v, {t:'inv', code:S.code, mode:(MODES[S.mode] || {}).l || ''}); ui.frSent = Object.assign(ui.frSent || {}, {[d.v]:S.code}); toast('Uitnodiging verstuurd'); render(); },
+  async frShare(){ const c = myFc(), t = 'Voeg me toe op Slokkie! Mijn vriendencode is ' + c + '. ' + location.origin + location.pathname; try{ if(navigator.share){ await navigator.share({text:t}); return; } }catch(e){ return; } try{ await navigator.clipboard.writeText(c); toast('Code gekopieerd'); }catch(e){ toast('Je code is ' + c); } },
   tab(d){ ui.tab = d.v; ui.prem = null; render(); scrollTo(0,0); },
   zc(d){ ui.zc = ui.zc===d.v ? '' : d.v; render(); },
   music(){ MUS.on = !MUS.on; store.set('music', MUS.on); musLast = null; musSync(); render(); },
@@ -7557,9 +7749,9 @@ document.addEventListener('change', async e => {
   if(PROF && lastGame && lastGame.pid===PROF.id && Date.now() - lastGame.at < 8*3600*1000){
     if(lastGame.role==='host'){
       const saved = store.get('host');
-      if(saved && saved.S && saved.S.code===lastGame.code && saved.S.phase!=='closed' && (!linkCode || linkCode===lastGame.code)){ hostResume(saved); return; }
+      if(saved && saved.S && saved.S.code===lastGame.code && saved.S.phase!=='closed' && (!linkCode || linkCode===lastGame.code)){ ui.linkCode = ''; hostResume(saved); return; }
     } else if(!linkCode || linkCode===lastGame.code){
-      C.wasIn = true; clientJoin(lastGame.code); return;
+      ui.linkCode = ''; C.wasIn = true; clientJoin(lastGame.code); return;
     }
   }
   render();
