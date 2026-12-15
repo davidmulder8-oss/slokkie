@@ -2054,6 +2054,24 @@ html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipu
 .bmhead .blogo{font-size:22px!important}
 .bmid .bdk small{font-size:8px!important}
 .bmid .bdround{font-size:10px!important}
+/* VIP: kroontje achter de naam, slokken geven, credits */
+.vipk{height:1.15em;width:auto;margin:-.2em 0 -.15em 3px;vertical-align:middle}
+.giftbtn{display:flex;align-items:center;gap:12px;width:100%;margin:6px 0 12px;padding:10px 14px;border-radius:16px;border:1px solid rgba(184,134,42,.6);background:linear-gradient(160deg,#f8edd4,#efdfbb);color:#2e2012;text-align:left;font:inherit}
+.giftbtn svg.ic{width:24px!important;height:24px!important;flex:none;color:#8a5a0e}
+.giftbtn b{display:block;font-size:16px;color:#7c1f1f}.giftbtn small{color:#6a5640;font-size:12.5px}
+.giftbtn:disabled{opacity:.6}
+.giftbox{display:grid;gap:8px;margin:6px 0 12px;padding:12px 14px;border-radius:16px;background:linear-gradient(160deg,#f8edd4,#efdfbb);box-shadow:inset 0 0 0 1px rgba(184,134,42,.6);color:#2e2012}
+.giftbox>b{font-size:16px;color:#7c1f1f}.giftbox>small{color:#6a5640}
+.giftn{display:flex;gap:8px}.giftn button{flex:1;padding:8px;border-radius:10px;border:1px solid rgba(58,42,24,.3);background:#fff8e6;color:#2e2012;font:700 14px/1 "Figtree",system-ui,sans-serif}
+.giftn button.on{background:#7c1f1f;border-color:#7c1f1f;color:#f6ead0}
+.giftbox .chip{background:#fff8e6!important;color:#2e2012!important}
+.weigerfx{background:#f3e3c0!important;color:#7c1f1f!important;box-shadow:inset 0 0 0 1px rgba(184,134,42,.55)}
+.weigerfx.gift.me{font-size:17px;padding:14px;background:#7c1f1f!important;color:#f6ead0!important}
+.credits{display:grid;gap:4px;margin:0 0 14px;padding:16px;border-radius:18px;background:linear-gradient(160deg,#f8edd4,#efdfbb);box-shadow:inset 0 0 0 1px rgba(184,134,42,.55);color:#2e2012}
+.credits small{color:#7c1f1f;font-weight:800}.credits b{font-size:19px}.credits p{margin:4px 0 0;color:#5a4630;font-size:14px}
+.crnames{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.crnames span{padding:4px 10px;border-radius:999px;background:#fff8e6;color:#8a5a0e;font-weight:700;box-shadow:inset 0 0 0 1px rgba(184,134,42,.5)}
+.credits .crme{color:#8a5a0e;font-weight:700}
+.tog.radio.locked{opacity:.7}
 </style>
 </head>
 <body>
@@ -2110,6 +2128,7 @@ function setProfile(p){
   TOKEN = p ? p.token : null;
   me.name = p ? p.name : ''; me.gender = p ? (p.gender || '') : ''; me.drive = p ? !!p.drive : false; me.avatar = p ? (p.avatar || '') : '';
   if(p) store.set('session', p.id); else store.del('session');
+  if(p){ premMigrate(p); if(typeof vipCredits==="function") vipCredits(); }
 }
 function updateProfile(fn){
   if(!PROF) return;
@@ -2158,6 +2177,7 @@ const av = (id, cls='') => {
   if(src && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src)) return `<img class="av ${cls}" alt="" src="${src}" style="border-color:${p?p.color:'#777'}">`;
   return `<i class="av ${cls}" style="background:${p?p.color:'#777'}">${ini(p?p.name:'?')}</i>`;
 };
+const vn = id => { const p = P(id), n = esc(p ? p.name : '?'); return p && p.vip ? `<span class="vipname">${n}<img class="vipk" src="img/vipkoning.webp?v=1" alt="VIP"></span>` : n; };
 const ICONS = {"left":"<path d=\"M15 5l-7 7 7 7\"/>","beer":"<path d=\"M17 11h1a3 3 0 0 1 0 6h-1\"/><path d=\"M9 12v6\"/><path d=\"M13 12v6\"/><path d=\"M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z\"/><path d=\"M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","cross":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","question":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","thumbup":"<path d=\"M7 10v12\"/><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"/>","thumbdown":"<path d=\"M17 14V2\"/><path d=\"M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","trophy":"<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"/><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"/><path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"/><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"/>","star":"<path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/>","fire":"<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>","skull":"<circle cx=\"9\" cy=\"12\" r=\"1\"/><circle cx=\"15\" cy=\"12\" r=\"1\"/><path d=\"M8 20v2h8v-2\"/><path d=\"m12.5 17-.5-1-.5 1h1z\"/><path d=\"M16 20a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20\"/>","dice":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 8h.01\"/><path d=\"M8 8h.01\"/><path d=\"M8 16h.01\"/><path d=\"M16 16h.01\"/><path d=\"M12 12h.01\"/>","ace":"<path d=\"M5 9c-1.5 1.5-3 3.2-3 5.5A5.5 5.5 0 0 0 7.5 20c1.8 0 3-.5 4.5-2 1.5 1.5 2.7 2 4.5 2a5.5 5.5 0 0 0 5.5-5.5c0-2.3-1.5-4-3-5.5l-7-7-7 7Z\"/><path d=\"M12 18v4\"/>","cards":"<rect x=\"3\" y=\"7\" width=\"13\" height=\"15\" rx=\"2\"/><path d=\"M8 3h11a2 2 0 0 1 2 2v13\"/>","stopwatch":"<path d=\"M10 2h4\"/><path d=\"m12 14 3-3\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","gauge":"<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>","flag":"<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\"/><path d=\"M4 22v-7\"/>","crown":"<path d=\"M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.29l4.27-3.66a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.66a1 1 0 0 0 1.52-.29z\"/><path d=\"M5 21h14\"/>","lock":"<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","unlock":"<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 9.9-1\"/>","gear":"<path d=\"M4 6h10\"/><path d=\"M18 6h2\"/><path d=\"M4 12h4\"/><path d=\"M12 12h8\"/><path d=\"M4 18h12\"/><path d=\"M20 18h0\"/><circle cx=\"16\" cy=\"6\" r=\"2\"/><circle cx=\"10\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/>","sound":"<path d=\"M11 4.7a.7.7 0 0 0-1.2-.5L6.41 7.59A1.4 1.4 0 0 1 5.42 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.42a1.4 1.4 0 0 1 1 .41l3.38 3.39A.7.7 0 0 0 11 19.3z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.36 18.36a9 9 0 0 0 0-12.73\"/>","mute":"<path d=\"M11 4.7a.7.7 0 0 0-1.2-.5L6.41 7.59A1.4 1.4 0 0 1 5.42 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.42a1.4 1.4 0 0 1 1 .41l3.38 3.39A.7.7 0 0 0 11 19.3z\"/><path d=\"m22 9-6 6\"/><path d=\"m16 9 6 6\"/>","shuffle":"<path d=\"m18 14 4 4-4 4\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 18h1.97a4 4 0 0 0 3.3-1.7l5.45-8.6a4 4 0 0 1 3.3-1.7H22\"/><path d=\"M2 6h1.97a4 4 0 0 1 3.6 2.2\"/><path d=\"M22 18h-6.04a4 4 0 0 1-3.3-1.8l-.36-.45\"/>","home":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","exit":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/>","refresh":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","party":"<path d=\"M5.8 11.3 2 22l10.7-3.79\"/><path d=\"M4 3h.01\"/><path d=\"M22 8h.01\"/><path d=\"M15 2h.01\"/><path d=\"M22 20h.01\"/><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\"/><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\"/>","cheers":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>","shots":"<path d=\"M5.12 4.1A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .99 1.1L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-1.99-1.79z\"/><path d=\"M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0\"/>","car":"<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/><circle cx=\"7\" cy=\"17\" r=\"2\"/><path d=\"M9 17h6\"/><circle cx=\"17\" cy=\"17\" r=\"2\"/>","camera":"<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","heart":"<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/>","bus":"<path d=\"M8 6v6\"/><path d=\"M15 6v6\"/><path d=\"M2 12h19.6\"/><path d=\"M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/><path d=\"M9 18h5\"/><circle cx=\"16\" cy=\"18\" r=\"2\"/>","up":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","down":"<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>","zip":"<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>"};
 Object.assign(ICONS, {
   scan:'<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
@@ -2208,8 +2228,11 @@ const PREMIUM = {
   premium: {link:'', price:'€1,99', hash:'f784a687d078ca73a43d29da34f8c323cea4eeb435e0a8b90923ca22662a52e9'},
   vip:     {link:'', price:'€4,99', hash:'9adcdf8988e5cfdd50bac60ea98fea4011574a9dcb191845c56b0c46b59f67e9'}
 };
-const isVip = () => store.get('vip', false) === true;
-const isPrem = () => isVip() || store.get('premium', false) === true;
+// Premium en VIP horen bij het account op deze telefoon (PROF.tier). Met de code zet je het terug op een andere telefoon
+const tierOf = () => PROF ? (PROF.tier || '') : '';
+const isVip = () => tierOf()==='vip';
+const isPrem = () => isVip() || tierOf()==='premium';
+const ck = k => k + ':' + (PROF ? PROF.id : '-');
 /* VIP vroege toegang: geef een spelvorm vip:'2027-01-01'. Tot die datum speelt alleen VIP hem. */
 const today = () => new Date().toISOString().slice(0,10);
 const vipLocked = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip && !isVip()); };
@@ -2228,11 +2251,16 @@ const UPDATES = [
       'Slokmoment in Drinkopoly weer leesbaar, op perkament',
       'Midden van het Drinkopoly-bord in hoge kwaliteit',
       'Middeleeuwse miniaturen in de uitleg van Drinkopoly en op het winnaarsscherm',
+      'Premium en VIP horen nu bij je account. Op een nieuwe telefoon log je in en vul je je code opnieuw in',
+      'VIP: 4 keer per week iemand een slok geven, maximaal 2 per keer',
+      'VIP-supporters krijgen een gouden naam met kroontje en komen in de credits',
       'Telefoon zoomt niet meer in als je snel twee keer tikt, bijvoorbeeld in het menu',
       'Bovenbalk en speluitleg in een spel ook in perkamentstijl','Nieuw menu onderin met Home, Zoeken, Uitleg, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
   {d:'2026-12-09', t:'Nieuwe look en spellen', items:['Helemaal nieuw ontwerp en een nieuw logo','Nieuwe spellen: Boer en Boerinnen en Vier Kanten','Vier nieuwe minigames en honderden extra vragen','Rijmodus voor wie nog moet rijden']}
 ];
+/* VIP-supporters in de credits: namen hier toevoegen als iemand VIP koopt */
+const VIP_CREDITS = [];
 const NEXT_UPDATE = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth() + 1, 1); };
 const MAANDEN = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
 const datum = d => { const x = typeof d==='string' ? new Date(d+'T12:00:00') : d; return x.getDate()+' '+MAANDEN[x.getMonth()]+(x.getFullYear()!==new Date().getFullYear() ? ' '+x.getFullYear() : ''); };
@@ -2240,19 +2268,39 @@ const datum = d => { const x = typeof d==='string' ? new Date(d+'T12:00:00') : d
 const shopOpen = () => !!PREMIUM.premium.link;
 const premLocked = k => shopOpen() && !isPrem() && PREMIUM.modes.includes(k);
 const dowxLocked = () => shopOpen() && PREMIUM.dowx && !isPrem();
+// zonder Premium: 70% van de vragen en alleen de Imposter-variant
+const freeLim = () => shopOpen() && !isPrem();
+const FREE_PCT = 70;
+const freeIdx = i => (i * 37 + 11) % 100 < FREE_PCT;
+const snapLocked = k => freeLim() && k!=='imp';
 // geeft 'vip', 'premium' of '' terug
 async function premCheck(code){
   code = String(code || '').trim().toUpperCase(); if(!code) return '';
   try{ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code)); const h = Array.from(new Uint8Array(b), x => x.toString(16).padStart(2,'0')).join(''); return h===PREMIUM.vip.hash ? 'vip' : h===PREMIUM.premium.hash ? 'premium' : ''; }catch(e){ return ''; }
 }
-function premSet(tier){ if(tier==='vip') store.set('vip', true); if(tier) store.set('premium', true); vipCredits(); }
+function premSet(tier){
+  if(!tier) return;
+  if(!PROF){ store.set('pendingTier', tier==='vip' || store.get('pendingTier', '')==='vip' ? 'vip' : tier); return; }
+  updateProfile(p => { if(p.tier!=='vip') p.tier = tier; });
+  vipCredits();
+}
+// oude aankoop op de telefoon (van voor accounts) gaat naar het eerste account dat inlogt
+function premMigrate(p){
+  const dev = store.get('vip', false)===true ? 'vip' : store.get('premium', false)===true ? 'premium' : store.get('pendingTier', '');
+  if(!dev || !p) return;
+  const ps = profiles(); if(!ps[p.id]) return;
+  store.del('vip'); store.del('premium'); store.del('pendingTier');
+  if(ps[p.id].tier!=='vip') ps[p.id].tier = dev;
+  saveProfiles(ps); PROF = ps[p.id];
+}
+
 /* VIP-credits: elke maand 100 erbij. Een weigerkaart kost 10. Alleen op deze telefoon. */
 const WEIGER_COST = 10, CREDITS_MONTH = 100;
-const credits = () => store.get('credits', 0);
+const credits = () => store.get(ck('credits'), 0);
 function vipCredits(){
   if(!isVip()) return;
   const m = new Date().toISOString().slice(0,7);
-  if(store.get('creditMonth', '')!==m){ store.set('credits', credits() + CREDITS_MONTH); store.set('creditMonth', m); }
+  if(store.get(ck('creditMonth'), '')!==m){ store.set(ck('credits'), credits() + CREDITS_MONTH); store.set(ck('creditMonth'), m); }
 }
 const weigerOn = () => store.get('weigerOn', true) !== false;
 const wkey = () => S ? S.mode+':'+(S.mode==='bord' && S.bd ? S.bd.round : S.n) : '';
@@ -2264,6 +2312,21 @@ function canWeiger(){
   if(!p || !p.vip || !L || L.k!==wkey() || L.done) return 0;
   if((S.refused||{})[myId]===wkey()) return 0;
   return L.n;
+}
+/* VIP: 4 keer per week iemand een slok geven, maximaal 2 per keer. Telt per account op deze telefoon */
+const GIFT_WEEK = 4, GIFT_MAX = 2;
+const weekKey = () => { const d = new Date(), t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return t.getUTCFullYear() + '-' + Math.ceil(((t - y) / 864e5 + 1) / 7); };
+const giftsLeft = () => { const g = store.get(ck('gifts'), {}); return Math.max(0, GIFT_WEEK - (g.w===weekKey() ? g.n : 0)); };
+function giftHtml(){
+  if(!S || !isVip() || !['play', 'result'].includes(S.phase)) return '';
+  const others = S.players.filter(p => p.id!==myId); if(!others.length) return '';
+  const left = giftsLeft();
+  if(!ui.gift) return `<button class="giftbtn" data-a="giftOpen" ${left ? '' : 'disabled'}>${ic('crown')}<span><b>Geef een slok</b><small>${left ? `VIP · nog ${left} van ${GIFT_WEEK} keer deze week` : 'Deze week op. Maandag weer 4 nieuwe'}</small></span></button>`;
+  const n = ui.giftN || 1;
+  return `<div class="giftbox"><b>Wie krijgt er een slok?</b><small>Nog ${left} keer deze week, maximaal ${GIFT_MAX} slokken per keer</small>
+    <div class="giftn">${[1, 2].map(k => `<button class="${n===k ? 'on' : ''}" data-a="giftN" data-v="${k}">${k} ${sl(k)}</button>`).join('')}</div>
+    <div class="ubwho">${others.map(p => `<button class="chip" data-a="giftTo" data-id="${p.id}" ${capLeft(p.id)<=0 ? 'disabled' : ''}>${av(p.id)}${vn(p.id)}</button>`).join('')}</div>
+    <button class="link" data-a="giftOpen">Annuleren</button></div>`;
 }
 function weigerHtml(){
   const n = canWeiger(); if(!n) return '';
@@ -2278,19 +2341,19 @@ async function premFromUrl(){
 }
 function shopHtml(){
   const vip = isVip(), prem = isPrem();
-  const pItems = PREMIUM.modes.map(k => MODES[k] ? MODES[k].l : k);
+  const pItems = PREMIUM.modes.map(k => MODES[k] ? 'Het bordspel ' + MODES[k].l : k).concat(['Alle vragen: zonder Premium speel je met 70%', 'Ik snap er geen bal van met alle varianten: Mr. Snap er geen bal van, Allebei en Chaos']);
   const buy = (o, own) => own ? `<div class="owned">${ic('check')} In je bezit</div>` : o.link ? `<a class="btn green" href="${esc(o.link)}">Kopen voor ${esc(o.price)}</a>` : `<div class="owned soon">Binnenkort te koop</div>`;
   return `<div class="prod">
       <div class="prod-h"><img class="prod-p" src="img/ridder.webp?v=1" alt="Premium-ridder"><div><b>Slokkie Premium</b><small>Eenmalig ${esc(PREMIUM.premium.price)}, voor altijd</small></div></div>
       <ul class="premul">${pItems.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${buy(PREMIUM.premium, prem)}</div>
     <div class="prod vip">
       <div class="prod-h"><img class="prod-p" src="img/vipkoning.webp?v=1" alt="VIP-koning"><div><b>Slokkie VIP</b><small>Eenmalig ${esc(PREMIUM.vip.price)}, voor altijd</small></div></div>
-      <ul class="premul"><li>Alles van Premium</li><li>Een gouden VIP-naam met kroon: iedereen ziet dat je supporter bent</li><li>Elke maand 100 credits. Weiger 1 keer per ronde je slokken voor 10 credits</li><li>Nieuwe updates spelen voordat ze uitkomen</li></ul>${buy(PREMIUM.vip, vip)}
+      <ul class="premul"><li>Alles van Premium zit erbij</li><li>Een gouden naam: iedereen ziet dat je supporter bent</li><li>De supportersbadge: het VIP-icoontje naast je naam</li><li>Je naam in de credits van Slokkie</li><li>Elke maand 100 credits. Weiger 1 keer per ronde je slokken voor 10 credits</li><li>4 keer per week iemand een slok geven zonder dat je er iets voor hoeft te doen, maximaal 2 per keer</li><li>Nieuwe updates spelen voordat ze uitkomen</li></ul>${buy(PREMIUM.vip, vip)}
       ${vip ? `<div class="credrow"><span><b>${credits()}</b> credits</span><small>Volgende 100 op 1 ${MAANDEN[NEXT_UPDATE().getMonth()]}</small></div>
       <button class="togrow" data-a="weigerToggle"><span>Weigerkaart in spellen</span><i class="tg ${weigerOn() ? 'on' : ''}"></i></button>` : ''}</div>
-    <div class="prod plain"><b>Al betaald?</b><small>Vul je code in om je aankoop op deze telefoon te zetten.</small>
+    <div class="prod plain"><b>Al betaald?</b><small>Vul je code in om je aankoop op je account te zetten. Nieuwe telefoon? Log in en vul dezelfde code opnieuw in.</small>
       <div class="premrow"><input id="premcode" placeholder="Je code" autocomplete="off" autocapitalize="characters"><button class="btn" data-a="premCode">Ontgrendel</button></div></div>
-    <p class="hint">Geen abonnement. Alleen de host heeft Premium nodig, de rest speelt gewoon mee.</p>`;
+    <p class="hint">Gratis speel je alle andere spellen, met 70% van de vragen en de Imposter-variant. Geen abonnement. Alleen de host heeft Premium nodig, de rest speelt gewoon mee.</p>`;
 }
 function viewPremium(){
   const what = PREMIUM.modes.map(k => MODES[k] ? MODES[k].l : k).concat(isVip() ? ['Vroege toegang tot nieuwe updates'] : []);
@@ -2726,6 +2789,13 @@ function hostMsg(conn, m){
   if(m.t==='gender'){ if(m.g==='boy' || m.g==='girl'){ p.g = m.g; push(); } return; }
   if(m.t==='answer'){ onAnswer(id, m); if(changed && S.phase!=='result') push(); return; }
   if(m.t==='give'){ onGive(id, m.to); return; }
+  if(m.t==='gift'){
+    const n = Math.min(GIFT_MAX, Math.max(1, Math.round(+m.n) || 1));
+    if(!p.vip || !P(m.to) || m.to===id) return;
+    const k = addSips(m.to, n); if(!k) return;
+    S.giftFx = {from:id, to:m.to, n:k, at:Date.now()};
+    push(); return;
+  }
   if(m.t==='weiger'){
     const L = (S.lastS||{})[id]; S.refused = S.refused || {};
     if(!p.vip || !L || L.done || L.k!==wkey() || S.refused[id]===wkey()) return;
@@ -2812,7 +2882,8 @@ function hostTeardown(){
 const active = () => S.players.filter(p => p.on);
 function draw(kind, arr){
   let d = H.decks[kind];
-  if(!d || !d.length || d.some(i => i>=arr.length)) d = H.decks[kind] = shuffle([...arr.keys()]);
+  const lim = freeLim() && !kind.startsWith('bd') && arr.length >= 10;
+  if(!d || !d.length || d.some(i => i>=arr.length || (lim && !freeIdx(i)))) d = H.decks[kind] = shuffle([...arr.keys()].filter(i => !lim || freeIdx(i)));
   return arr[d.pop()];
 }
 function radList(){
@@ -3519,7 +3590,7 @@ const SNAP_VAR = {
   beide: ['Allebei', 'Eén imposter én één Mr. Snap er geen bal van in dezelfde ronde. Vanaf 4 spelers.'],
   chaos: ['Chaos', 'Elke ronde een verrassing: imposter, Mr. Snap of allebei. Niemand weet wat er speelt.']
 };
-const snapVar = () => SNAP_VAR[S.set.snap] ? S.set.snap : 'imp';
+const snapVar = () => SNAP_VAR[S.set.snap] && !snapLocked(S.set.snap) ? S.set.snap : 'imp';
 function makeSnap(ids, t0){
   let v = snapVar(); const n = ids.length;
   if(v==='chaos') v = pick(n>=4 ? ['imp','mr','beide'] : ['imp','mr']);
@@ -3739,7 +3810,7 @@ function viewUb(r){
     h += `<button class="bigopt o-blue wide" style="margin-top:10px" data-a="ans" data-v="mis">Ik schonk ernaast</button>`;
     if(host){
       const others = S.players.filter(p => p.on && p.id!==myId);
-      if(others.length) h += `<h3>Iemand anders?</h3><p class="sub">Tik op wie hem liet zinken.</p><div class="ubwho">${others.map(p => `<button class="chip" data-a="ans" data-v="sink:${p.id}">${av(p.id)}${esc(p.name)}</button>`).join('')}</div>`;
+      if(others.length) h += `<h3>Iemand anders?</h3><p class="sub">Tik op wie hem liet zinken.</p><div class="ubwho">${others.map(p => `<button class="chip" data-a="ans" data-v="sink:${p.id}">${av(p.id)}${vn(p.id)}</button>`).join('')}</div>`;
     }
   } else {
     h += `<div class="me red"><div class="row"><div class="big">${ic('beer')}</div><div><b>${isMe ? 'Drink de U-boot leeg' : esc(nm(r.who))+' drinkt de U-boot leeg'}</b><small>${r.capped ? DRV+' Rustig aan: maximum bereikt. ' : ''}${r.how==='sink' ? 'Het shotje is gezonken.' : 'Ernaast geschonken.'} Drink het glas met het shotje leeg. In de stand telt dit als ${UB_GLAS} slokken.</small></div></div></div>`;
@@ -5053,7 +5124,7 @@ function bdPropsList(){
     return `<div class="bdprow"><span>${ic(BD_PROPS[i].i)} ${BD_PROPS[i].l}</span><span>${pr ? `<i class="bown" style="background:${bdColor(pr.o)}"></i>${esc(nm(pr.o))} · ${BD_LVL[pr.l]} · huur ${bdRent(+i)}` : `vrij · ${BD_PROPS[i].p}`}</span></div>`; }).join('')}</div>`).join('')}</div>`;
 }
 function bdChoice(list){ return `<div class="bdch">${list.map(([v, l, cls]) => `<button class="btn ${cls||''}" data-a="ans" data-v="${v}">${l}</button>`).join('')}</div>`; }
-function bdTargets(r){ return `<div class="ubwho">${bdOthers(r.who).map(id => `<button class="chip" data-a="ans" data-v="d:${id}">${av(id)}${esc(nm(id))}</button>`).join('')}</div>`; }
+function bdTargets(r){ return `<div class="ubwho">${bdOthers(r.who).map(id => `<button class="chip" data-a="ans" data-v="d:${id}">${av(id)}${vn(id)}</button>`).join('')}</div>`; }
 function bdPanel(r){
   const me = bdP(r.who), mine = r.who===myId, boss = mine, who = esc(nm(r.who));
   const sq = r.at!=null ? r.at : me.pos, t = r.sq || BD_BOARD[sq];
@@ -5114,7 +5185,7 @@ function bdSlokView(r){
   return r.sl.map((m, mi) => {
     let h = `<div class="slk"><div class="slkh"><i>${ic('cheers')}</i><div><small>${pts ? 'Puntenvariant' : 'Slokmoment'}${m.boost ? ' · speciale ronde +1' : ''}</small><b>${esc(m.title)}</b></div></div>`;
     if(m.text) h += `<p>${esc(m.text)}</p>`;
-    if(m.pick && !m.list.length) h += boss ? `<p class="sub">${m.pick.duo ? 'Kies je drinkmaatje' : 'Wijs iemand aan'} (${m.pick.n} ${sl(m.pick.n)})</p><div class="ubwho">${bdOthers(r.who).map(id => `<button class="chip" data-a="ans" data-v="sp:${mi}:${id}">${av(id)}${esc(nm(id))}</button>`).join('')}</div>` : `<p class="sub">${esc(nm(r.who))} wijst zo iemand aan.</p>`;
+    if(m.pick && !m.list.length) h += boss ? `<p class="sub">${m.pick.duo ? 'Kies je drinkmaatje' : 'Wijs iemand aan'} (${m.pick.n} ${sl(m.pick.n)})</p><div class="ubwho">${bdOthers(r.who).map(id => `<button class="chip" data-a="ans" data-v="sp:${mi}:${id}">${av(id)}${vn(id)}</button>`).join('')}</div>` : `<p class="sub">${esc(nm(r.who))} wijst zo iemand aan.</p>`;
     if(m.list.length) h += `<div class="slkl">${m.list.map((e, ei) => {
       const lab = pts ? `${e.paid} munten naar de kotspot` : e.af ? `afgekocht voor ${e.af} munten` : e.k < e.n ? (e.k ? `${e.k} ${sl(e.k)}, rijdt: max bereikt` : 'rijdt: max bereikt') : `${e.n} ${sl(e.n)}`;
       const can = e.id===myId && !pts && !e.af && e.k > 0, cost = e.k * BD_AF;
@@ -5996,7 +6067,8 @@ function viewApp(){
   let h = '';
   if(role==='player' && !netOk) h += `<div class="banner"><span>Verbinding kwijt, opnieuw verbinden…</span><button class="mini" data-a="leave">Verlaten</button></div>`;
   if(role==='host' && !netOk && !LOCAL) h += `<div class="banner"><span>Verbinden met de server…</span></div>`;
-  h += weigerHtml();
+  h += weigerHtml() + giftHtml();
+  if(S.giftFx && Date.now() - S.giftFx.at < 9000){ const G = S.giftFx; h += `<div class="weigerfx gift ${G.to===myId ? 'me' : ''}" data-anim="gf${G.at}">${ic('crown')} ${G.to===myId ? `${esc(nm(G.from))} geeft jou ${G.n} ${sl(G.n)}. Drinken!` : `${esc(nm(G.from))} geeft ${esc(nm(G.to))} ${G.n} ${sl(G.n)}`}</div>`; }
   if(S.weigerFx && Date.now() - S.weigerFx.at < 6000 && S.weigerFx.id!==myId) h += `<div class="weigerfx" data-anim="wf${S.weigerFx.at}">${ic('crown')} ${esc(nm(S.weigerFx.id))} speelt een VIP-weigerkaart: ${S.weigerFx.n} ${sl(S.weigerFx.n)} geweigerd</div>`;
   if(S.phase==='lobby') h += viewLobby();
   else if(S.phase==='play') h += viewPlay();
@@ -6140,6 +6212,7 @@ function homeUpdates(){
   const nx = NEXT_UPDATE(), days = Math.ceil((nx - new Date()) / 864e5);
   return `<h1 class="htitle">Updates</h1>
     <div class="nextup"><small>Volgende update</small><b>${datum(nx)}</b><span>Nog ${days} ${days===1 ? 'dag' : 'dagen'}. ${isVip() ? 'Als VIP speel je nieuwe dingen al eerder.' : 'VIP-leden spelen nieuwe dingen al eerder.'}</span>${isVip() ? '' : `<button class="mini" data-a="tab" data-v="shop">Word VIP</button>`}</div>
+    <div class="credits"><small>Met dank aan</small><b>Onze VIP-supporters</b>${VIP_CREDITS.length ? `<div class="crnames">${VIP_CREDITS.map(n => `<span>${esc(n)}</span>`).join('')}</div>` : `<p>Hier komen de namen van iedereen die Slokkie als VIP steunt.</p>`}${isVip() && PROF && !VIP_CREDITS.includes(PROF.name) ? `<p class="crme">Jij bent VIP: jouw naam komt erbij in de volgende update.</p>` : ''}</div>
     <div class="ulog">${UPDATES.map(u => `<article><time>${datum(u.d)}</time><h2>${esc(u.t)}</h2><ul>${u.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></article>`).join('')}</div>
     <div class="soonbox">${ic('users')}<div><b>In de maak</b><small>Een vriendenmenu: voeg vrienden toe en nodig ze snel uit.</small></div></div>`;
 }
@@ -6267,7 +6340,7 @@ function viewPlay(){
   } else if(r.type==='likely'){
     h += `<p class="pre">Wie is het meest waarschijnlijk om…</p><div class="q">${esc(r.q)}?</div>`;
     if(mine) h += waitBox('Gestemd', `Je stemde op ${esc(nm(mine.v))}. Wachten op de rest…`);
-    else h += `<div class="pgrid">${r.ids.map(id => `<button class="pbtn" data-a="ans" data-v="${id}">${av(id)}<span>${esc(nm(id))}</span></button>`).join('')}</div>`;
+    else h += `<div class="pgrid">${r.ids.map(id => `<button class="pbtn" data-a="ans" data-v="${id}">${av(id)}<span>${vn(id)}</span></button>`).join('')}</div>`;
   } else if(r.type==='never'){
     h += `<p class="pre">Ik heb nog nooit…</p><div class="q">${esc(r.q)}</div>`;
     if(mine) h += waitBox(mine.v===0 ? 'Wel gedaan' : 'Nooit gedaan');
@@ -6334,7 +6407,7 @@ function viewPyr(){
     const lay = res && res.laid.some(l => l.id===myId) ? cv(res.c) : 0;
     h += `<h3>Jouw kaarten</h3><div class="hand">${hand.map(x => { const k = x.u && cv(x.c)===lay ? ` data-lay="ly${S.gid}${B.flip}${x.c}"` : ''; return cardHtml(x.c, x.u ? 'used' : '').replace('<div class="pc', '<div'+k+' class="pc'); }).join('')}</div>`;
   }
-  h += `<h3>Kaarten over</h3><div class="chips">${B.ids.filter(id => P(id)).map(id => `<span class="chip">${av(id)}${esc(nm(id))} · ${(B.hands[id]||[]).filter(x => !x.u).length}</span>`).join('')}</div>`;
+  h += `<h3>Kaarten over</h3><div class="chips">${B.ids.filter(id => P(id)).map(id => `<span class="chip">${av(id)}${vn(id)} · ${(B.hands[id]||[]).filter(x => !x.u).length}</span>`).join('')}</div>`;
   return h;
 }
 
@@ -6361,7 +6434,7 @@ function viewRide(){
   } else {
     h += `<div class="me green"><div class="row"><div class="big">${art('party')}</div><div><b>${isDrv ? 'Je bent uit de bus' : esc(nm(drv))+' is uit de bus'}</b><small>Na ${R.tries} ${R.tries===1?'poging':'pogingen'} en ${R.total} ${sl(R.total)}.</small></div></div></div>`;
   }
-  h += `<h3>Kaarten over na de piramide</h3><div class="chips">${B.ids.filter(id => P(id)).map(id => `<span class="chip">${av(id)}${esc(nm(id))} · ${(B.hands[id]||[]).filter(x => !x.u).length}</span>`).join('')}</div>`;
+  h += `<h3>Kaarten over na de piramide</h3><div class="chips">${B.ids.filter(id => P(id)).map(id => `<span class="chip">${av(id)}${vn(id)} · ${(B.hands[id]||[]).filter(x => !x.u).length}</span>`).join('')}</div>`;
   return h;
 }
 
@@ -6379,7 +6452,7 @@ function personal(res, onlyGive){
     const others = S.players.filter(p => p.id!==myId);
     const buddy = g.mode==='buddy';
     h += `<div class="me yellow"><div class="row"><div class="big">${buddy ? art('cheers') : left}</div><div><b>${buddy ? 'Kies een drinkmaatje' : sl(left)+' uitdelen'}</b><small>${esc(g.why)} · ${buddy ? `jullie drinken allebei ${g.n}` : 'tik op een speler voor elke slok'}</small></div></div>
-      <div class="givegrid">${others.map(p => capLeft(p.id)<=0 ? `<button class="givebtn" disabled>${av(p.id)}<span>${esc(p.name)}<small>${DRV} max bereikt</small></span></button>` : `<button class="givebtn" data-a="give" data-id="${p.id}">${av(p.id)}<span>${esc(p.name)}${p.drive?' '+DRV:''}</span></button>`).join('')}</div></div>`;
+      <div class="givegrid">${others.map(p => capLeft(p.id)<=0 ? `<button class="givebtn" disabled>${av(p.id)}<span>${vn(p.id)}<small>${DRV} max bereikt</small></span></button>` : `<button class="givebtn" data-a="give" data-id="${p.id}">${av(p.id)}<span>${vn(p.id)}${p.drive?' '+DRV:''}</span></button>`).join('')}</div></div>`;
   } else if(done.length && !n){
     const g = done[0];
     h += `<div class="me yellow"><div class="row"><div class="big">✓</div><div><b>${g.mode==='buddy' ? 'Drinkmaatje gekozen' : 'Uitgedeeld'}</b><small>${esc(g.why)}</small></div></div></div>`;
@@ -6479,13 +6552,13 @@ function viewEnd(){
     h += `<div class="busnote">${ic('bus')} ${esc(nm(S.bus.driver))} ${R.st==='win' ? `is uit de bus na ${R.tries} ${R.tries===1?'poging':'pogingen'} (${R.total} ${sl(R.total)})` : `zat nog in de bus (${R.total} ${sl(R.total)})`}</div>`;
   }
   h += `<h3>Eindstand</h3><div class="etab"><div class="erow th"><span>#</span><span>Speler</span><span class="center">Gedronken</span><span class="center">${S.mode==='boer' ? 'Punten' : ['wof','dow'].includes(S.mode) ? 'Straf­punten' : 'Uitgedeeld'}</span></div>
-    ${rows.map((p,i) => `<div class="erow ${i===0 && p.drunk ? 'first' : ''}"><span class="rk">${i+1}</span><span class="who">${av(p.id)}${esc(p.name)}${p.drive?' '+DRV:''}</span><span class="num">${p.drunk}</span><span class="num g">${S.mode==='boer' ? ((S.score||{})[p.id]||0) : ['wof','dow'].includes(S.mode) ? ((S.pen||{})[p.id]||0) : p.given}</span></div>`).join('')}</div>`;
+    ${rows.map((p,i) => `<div class="erow ${i===0 && p.drunk ? 'first' : ''}"><span class="rk">${i+1}</span><span class="who">${av(p.id)}${vn(p.id)}${p.drive?' '+DRV:''}</span><span class="num">${p.drunk}</span><span class="num g">${S.mode==='boer' ? ((S.score||{})[p.id]||0) : ['wof','dow'].includes(S.mode) ? ((S.pen||{})[p.id]||0) : p.given}</span></div>`).join('')}</div>`;
   if(hist.length){
     h += `<h3>Alles wat er gebeurd is</h3><div class="hist">${hist.map(e => {
       const d = Object.entries(e.d||{}).filter(x => x[1]>0).sort((a,b) => b[1]-a[1]);
       const t = d.reduce((a,x) => a+x[1], 0);
       return `<details><summary><span class="hn disp">${e.n}</span><span class="ht"><b>${esc(e.label)}</b><small>${esc(e.text || e.note || '')}</small></span><span class="hs">${t} ${ic('beer')}</span></summary>
-        <div class="hd">${e.note && e.text ? `<p>${esc(e.note)}</p>` : ''}${d.length ? `<div class="chips">${d.map(([id,n]) => `<span class="chip">${av(id)}${esc(nm(id))} · ${n}</span>`).join('')}</div>` : '<p>Niemand hoefde te drinken.</p>'}</div></details>`;
+        <div class="hd">${e.note && e.text ? `<p>${esc(e.note)}</p>` : ''}${d.length ? `<div class="chips">${d.map(([id,n]) => `<span class="chip">${av(id)}${vn(id)} · ${n}</span>`).join('')}</div>` : '<p>Niemand hoefde te drinken.</p>'}</div></details>`;
     }).join('')}</div>`;
   }
   if(role!=='host') h += waitBox('Wachten op de host', 'Nog een potje of afsluiten?') + `<button class="link" data-a="leave">Spel verlaten</button>`;
@@ -6531,7 +6604,7 @@ function viewMini(r){
         const el = eligible(r), n = el.filter(id => r.ready[id]).length;
         h = head(label, r) + `<div class="q center" style="margin-top:18px">Vinger klaar?</div><p class="sub center">Als iedereen klaar is, komt er na 2 tot 7 seconden een signaal. Wie het langzaamst tikt, verliest.</p>`;
         h += r.ready[myId] ? waitBox('Jij bent klaar', 'Wachten tot iedereen klaar is…') : `<button class="btn cream pulse" data-a="ready">${ic('thumbup')} Ik ben klaar</button>`;
-        return h + `<h3>Klaar (${n}/${el.length})</h3><div class="chips">${r.ids.map(id => `<span class="chip ${r.ready[id] ? '' : 'off'}">${av(id)}${esc(nm(id))}${r.ready[id] ? ' ✓' : ''}</span>`).join('')}</div>`;
+        return h + `<h3>Klaar (${n}/${el.length})</h3><div class="chips">${r.ids.map(id => `<span class="chip ${r.ready[id] ? '' : 'off'}">${av(id)}${vn(id)}${r.ready[id] ? ' ✓' : ''}</span>`).join('')}</div>`;
       }
       const go = T >= r.goAt;
       h = head(label, {});
@@ -6569,7 +6642,7 @@ function viewMini(r){
       h += `<p class="pre center">${sp ? 'Het verboden woord voor '+esc(nm(r.target)) : 'Het verboden woord is'}</p><div class="bigword">${ic('mute')} ${esc(r.word)}</div>`;
       h += `<p class="sub center">${sp ? 'Laat '+esc(nm(r.target))+' dit woord zeggen zonder dat het opvalt. '+esc(nm(r.target))+' ziet het woord niet.' : 'Niemand mag dit woord zeggen. Praat gewoon verder… Wie het zegt, verliest.'}</p>`;
       if(sp) h += `<button class="btn red" data-a="said" data-id="${r.target}">${ic('cross')} ${esc(nm(r.target))} zei het</button>`;
-      else if(ui.verbPick===rkey()) h += `<h3>Wie zei het?</h3><div class="pgrid">${r.ids.map(id => `<button class="pbtn" data-a="said" data-id="${id}">${av(id)}<span>${esc(nm(id))}</span></button>`).join('')}</div><button class="link" data-a="verbPick">Annuleren</button>`;
+      else if(ui.verbPick===rkey()) h += `<h3>Wie zei het?</h3><div class="pgrid">${r.ids.map(id => `<button class="pbtn" data-a="said" data-id="${id}">${av(id)}<span>${vn(id)}</span></button>`).join('')}</div><button class="link" data-a="verbPick">Annuleren</button>`;
       else h += `<button class="btn red" data-a="verbPick">${ic('cross')} Iemand zei het</button>`;
       return h;
     }
@@ -6619,7 +6692,7 @@ function viewMini(r){
       if(!r.alive.includes(myId)) h += waitBox('Je ligt eruit', 'Kijk maar wie er wint…');
       else if(mine) h += waitBox(`${RPS[mine.v][0]} ${RPS[mine.v][1]}`, 'Wachten op de rest…');
       else h += `<div class="q center" style="margin-top:14px">Kies</div><div class="rps">${RPS.map((x,i) => `<button data-a="ans" data-v="${i}"><span>${x[0]}</span>${x[1]}</button>`).join('')}</div>`;
-      return h + `<h3>Nog in het spel (${r.alive.length})</h3><div class="chips">${r.alive.map(id => `<span class="chip">${av(id)}${esc(nm(id))}${r.ans[id] ? ' ✓' : ''}</span>`).join('')}</div>`;
+      return h + `<h3>Nog in het spel (${r.alive.length})</h3><div class="chips">${r.alive.map(id => `<span class="chip">${av(id)}${vn(id)}${r.ans[id] ? ' ✓' : ''}</span>`).join('')}</div>`;
     }
     case 'wnw': {
       h = head(label, r) + `<div class="fact">${esc(r.f)}</div>`;
@@ -6668,7 +6741,7 @@ function miniResView(res){
       h += `<div class="splitlbl"><span>JA · ${res.ja.length} (${pj}%) ${tag('ja')}</span><span>${tag('nee')} NEE · ${res.nee.length} (${pn}%)</span></div>`;
       h += `<div class="split">${pj ? `<div class="ja" style="flex:${pj}">${pj}%</div>` : ''}${pn ? `<div class="nee" style="flex:${pn}">${pn}%</div>` : ''}${!n ? '<div class="none">Geen stemmen</div>' : ''}</div>`;
       const all = res.ja.map(id => [id,'ja']).concat(res.nee.map(id => [id,'nee']));
-      return h + `<div class="votes">${all.map(([id,k],i) => `<div class="vote ${k} ${res.minority===k ? 'min' : ''}" style="animation-delay:${.35+i*.12}s">${av(id)}<span>${esc(nm(id))}</span><b>${k.toUpperCase()}</b></div>`).join('')}</div>`;
+      return h + `<div class="votes">${all.map(([id,k],i) => `<div class="vote ${k} ${res.minority===k ? 'min' : ''}" style="animation-delay:${.35+i*.12}s">${av(id)}<span>${vn(id)}</span><b>${k.toUpperCase()}</b></div>`).join('')}</div>`;
     }
   }
   return '';
@@ -6677,7 +6750,7 @@ function miniResView(res){
 /* ---------- Ik snap er geen bal van: schermen ---------- */
 function snapLobby(){
   const v = snapVar();
-  return `<h3>Spelvariant</h3>${Object.keys(SNAP_VAR).map(k => `<button class="tog radio ${v===k ? 'on' : ''}" data-a="set" data-k="snap" data-v="${k}"><span>${SNAP_VAR[k][0]}<small>${SNAP_VAR[k][1]}</small></span><i class="sw"></i></button>`).join('')}
+  return `<h3>Spelvariant</h3>${Object.keys(SNAP_VAR).map(k => `<button class="tog radio ${v===k && !snapLocked(k) ? 'on' : ''} ${snapLocked(k) ? 'locked' : ''}" data-a="set" data-k="snap" data-v="${k}"><span>${SNAP_VAR[k][0]}${snapLocked(k) ? ' <i class="zb">Premium</i>' : ''}<small>${SNAP_VAR[k][1]}</small></span><i class="sw"></i></button>`).join('')}
     <p class="hint">Minimaal 3 spelers. Ruim 400 woorden, geen woord komt twee keer.</p>`;
 }
 function snapCard(r, id){
@@ -6700,14 +6773,14 @@ function viewSnap(r){
   }
   if(r.stage==='talk'){
     return h + `<div class="bstage"><p>Om de beurt zeg je hardop één woord dat bij jouw woord past</p><div class="bbig">${esc(nm(r.order[0]))} begint</div></div>
-      <div class="snaporder">${r.order.map((id,i) => `<span>${i+1}. ${av(id)}${esc(nm(id))}</span>`).join('')}</div>` + snapCard(r, myId) +
+      <div class="snaporder">${r.order.map((id,i) => `<span>${i+1}. ${av(id)}${vn(id)}</span>`).join('')}</div>` + snapCard(r, myId) +
       `<p class="hint center">${role==='host' ? 'Is iedereen geweest? Tik op Naar het stemmen. Wil je nog een rondje, ga dan gewoon nog een keer de kring rond.' : 'De host start het stemmen.'}</p>`;
   }
   if(r.stage==='vote'){
     const el = r.ids.filter(id => { const p = P(id); return p && p.on; }), n = el.filter(id => r.votes[id]).length;
     if(r.votes[myId]) return h + waitBox('Stem binnen', `Je stemde op ${esc(nm(r.votes[myId]))}. Wachten op de rest (${n}/${el.length})`);
     return h + `<div class="q center" style="margin-top:16px">Wie snapt er geen bal van?</div><p class="sub center">Stem op de speler die volgens jou niet hetzelfde woord had.</p>
-      <div class="pgrid">${r.ids.filter(id => id!==myId).map(id => `<button class="pbtn" data-a="snapVote" data-id="${id}">${av(id)}<span>${esc(nm(id))}</span></button>`).join('')}</div>
+      <div class="pgrid">${r.ids.filter(id => id!==myId).map(id => `<button class="pbtn" data-a="snapVote" data-id="${id}">${av(id)}<span>${vn(id)}</span></button>`).join('')}</div>
       <p class="count">${n}/${el.length} gestemd · <span data-dl="${r.until}"></span> sec</p>`;
   }
   return h;
@@ -6758,7 +6831,7 @@ function viewBoer(r){
     if(isT || (host && tellerOff)){
       const opts = r.ids.filter(id => id!==r.teller);
       return h + `<div class="q center" style="margin-top:16px">Wie is de geheime drinker?</div><p class="sub center">${r.boeren.length>1 ? 'Er zijn '+r.boeren.length+' geheime drinkers. Wijs er één aan.' : 'Wijs één speler aan.'}${!isT ? ' De Teller is offline, dus jij kiest als host.' : ''}</p>
-        <div class="pgrid">${opts.map(id => `<button class="pbtn" data-a="boerPick" data-id="${id}">${av(id)}<span>${esc(nm(id))}</span></button>`).join('')}</div>
+        <div class="pgrid">${opts.map(id => `<button class="pbtn" data-a="boerPick" data-id="${id}">${av(id)}<span>${vn(id)}</span></button>`).join('')}</div>
         <p class="count"><span data-dl="${r.until}"></span> seconden</p>`;
     }
     return h + `<div class="bstage"><div class="bbig">${esc(nm(r.teller))} kiest</div><p>Wie heeft er stiekem gedronken? Houd je gezicht in de plooi.</p><div class="btimer disp" data-dl="${r.until}"></div></div>`;
@@ -7093,14 +7166,14 @@ function viewDow(r){
   if(r.stage==='pick'){
     h += `<div class="dowturn" style="margin-bottom:6px"><div class="disp" style="font-size:22px">${isMe ? 'Jij kiest doen' : esc(nm(who))+' kiest doen'}</div></div>`;
     h += `<div class="dowcard ${r.spicy ? 'spicy' : ''} doen" data-anim="dk${r.t0}"><div class="dc-top"><span class="dc-kind">DOEN</span></div><div class="dc-q">${esc(r.q)}</div></div>`;
-    if(can) h += `<h3>${isMe ? 'Wie vind jij het knapst?' : 'Kies namens '+esc(nm(who))}</h3><div class="pgrid">${r.pool.map(id => `<button class="pbtn" data-a="dowPick" data-id="${id}">${av(id)}<span>${esc(nm(id))}</span></button>`).join('')}</div>${r.opp ? '' : '<p class="hint">Er is niemand van het andere geslacht online, dus je kiest uit iedereen.</p>'}`;
+    if(can) h += `<h3>${isMe ? 'Wie vind jij het knapst?' : 'Kies namens '+esc(nm(who))}</h3><div class="pgrid">${r.pool.map(id => `<button class="pbtn" data-a="dowPick" data-id="${id}">${av(id)}<span>${vn(id)}</span></button>`).join('')}</div>${r.opp ? '' : '<p class="hint">Er is niemand van het andere geslacht online, dus je kiest uit iedereen.</p>'}`;
     else h += waitBox(esc(nm(who))+' kiest de knapste persoon…', 'Spannend');
     return h;
   }
   if(r.stage==='wheel'){
     const el = Math.max(0, Math.min(2600, hnow() - r.ts));
     return h + `<div class="dowturn" style="margin-bottom:0"><div class="disp" style="font-size:22px">${esc(nm(who))} kiest doen</div></div>
-      <div class="slot"><div class="slot-win"><div class="reel" style="--to:-${(r.reel.length-1)*72}px;animation-delay:-${Math.round(el/100)*100}ms">${r.reel.map(id => `<div class="si">${av(id)}<span>${esc(nm(id))}</span></div>`).join('')}</div></div>
+      <div class="slot"><div class="slot-win"><div class="reel" style="--to:-${(r.reel.length-1)*72}px;animation-delay:-${Math.round(el/100)*100}ms">${r.reel.map(id => `<div class="si">${av(id)}<span>${vn(id)}</span></div>`).join('')}</div></div>
       <p>${r.opp ? 'Het rad kiest iemand van het andere geslacht…' : 'Het rad kiest een speler…'}</p></div>`;
   }
   if(ROOM_ST.includes(r.stage)){
@@ -7310,7 +7383,16 @@ const A = {
   joinClose(){ ui.join = false; ui.err = ''; render(); },
   premClose(){ ui.prem = null; render(); },
   async premCode(){ const el = $('#premcode'); const t = await premCheck(el && el.value); if(t){ premSet(t); ui.prem = 'ok'; render(); } else toast('Deze code klopt niet'); },
-  weiger(){ const n = canWeiger(); if(!n) return; store.set('credits', credits() - WEIGER_COST); act({t:'weiger'}); toast('Weigerkaart gespeeld: '+n+' '+sl(n)+' geweigerd'); },
+  weiger(){ const n = canWeiger(); if(!n) return; store.set(ck('credits'), credits() - WEIGER_COST); act({t:'weiger'}); toast('Weigerkaart gespeeld: '+n+' '+sl(n)+' geweigerd'); },
+  giftOpen(){ ui.gift = !ui.gift; ui.giftN = ui.giftN || 1; render(); },
+  giftN(d){ ui.giftN = Math.min(GIFT_MAX, Math.max(1, +d.v || 1)); render(); },
+  giftTo(d){
+    if(!S || !isVip() || giftsLeft()<=0 || !P(d.id)) return;
+    const n = Math.min(GIFT_MAX, ui.giftN || 1), w = weekKey(), g = store.get(ck('gifts'), {});
+    store.set(ck('gifts'), {w, n:(g.w===w ? g.n : 0) + 1});
+    act({t:'gift', to:d.id, n}); ui.gift = false;
+    toast(`${nm(d.id)} krijgt ${n} ${sl(n)} van jou`); render();
+  },
   weigerToggle(){ store.set('weigerOn', !weigerOn()); render(); },
   ulOpen(d){ ui.ul = d.v; ui.uli = 0; ui.said = null; render(); scrollTo(0,0); },
   ulClose(){ ui.ul = null; render(); },
@@ -7329,6 +7411,7 @@ const A = {
     const s = S.set;
     if(d.k==='mode' && anyLocked(d.v)){ ui.prem = true; render(); return; }
     if(d.k==='dow' && d.v==='extreem' && dowxLocked()){ ui.prem = true; render(); return; }
+    if(d.k==='snap' && snapLocked(d.v)){ ui.prem = true; render(); return; }
     if(d.k==='mode'){ S.mode = d.v; if(d.v==='wof' && s.rounds>20) s.rounds = 20; }
     else if(d.k==='rounds') s.rounds = +d.v;
     else if(d.k==='snap'){ if(SNAP_VAR[d.v]) s.snap = d.v; }
