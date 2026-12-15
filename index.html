@@ -2,7 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#efe2c4">
 <link rel="icon" type="image/png" href="icon-512.png?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
@@ -2146,6 +2146,8 @@ html,body,button,a,.pc,.vcell{touch-action:manipulation}
 .bcard .bface{padding:min(20px,7.7cqw);gap:min(12px,4.6cqw)}.bcard .bfront b{font-size:min(36px,13.8cqw)!important}.bcard .bfront span{font-size:min(17px,6.6cqw)!important}.bcard .bfront small,.bcard .bback small{font-size:min(13.5px,5.2cqw)!important}.bcard .bback b,.bcard .bback strong,.bcard .bback em{font-size:min(18px,7cqw)!important}
 /* kleine schermen: antwoordknoppen lager, zodat alles zonder scrollen past */
 @media (max-height:760px){.bigopt{min-height:62px!important;font-size:19px!important;padding:6px 12px!important}.two{gap:10px}}
+/* iPhone zoomt in bij invoervelden onder 16px en zoomt daarna niet terug */
+input,textarea,select{font-size:max(16px,1em)!important}
 </style>
 </head>
 <body>
