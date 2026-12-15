@@ -618,9 +618,6 @@ body.hastabs #app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 .home .gtxt small{font-size:13.5px}
 .htitle{font:400 32px "Bowlby One";margin:8px 0 4px}
 .hsub{color:var(--mute);margin:0 0 12px;font-size:16px}
-.zoek{position:relative;margin:10px 0 12px}
-.zoek svg.ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px!important;height:20px!important;color:var(--mute)}
-.zoek input{width:100%;min-height:52px;padding:0 16px 0 44px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:17px}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:14px;font-weight:700}
@@ -2074,8 +2071,23 @@ html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipu
 .tog.radio.locked{opacity:.7}
 .seg button.locked{opacity:.75;display:inline-flex;align-items:center;justify-content:center;gap:4px}.seg button.locked svg.ic{width:14px!important;height:14px!important}
 /* vrienden */
-.tabbar{grid-template-columns:repeat(6,1fr)!important;padding-left:4px!important;padding-right:4px!important}
-.tabbar button span{font-size:10.5px!important}
+.tabbar{grid-template-columns:repeat(5,1fr)!important;padding-left:4px!important;padding-right:4px!important}
+.tabbar button span{font-size:11px!important}
+/* Home: snel naar een soort spel */
+.catnav{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:4px -16px 0;padding:10px 16px;background:rgba(245,234,210,.96);border-bottom:1px solid rgba(74,50,24,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.catnav::-webkit-scrollbar{display:none}
+.catnav button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(74,50,24,.28);background:transparent;color:#4a3218;font:700 14px "Figtree",system-ui,sans-serif;white-space:nowrap}
+.catnav button small{font-weight:600;opacity:.6;margin-left:4px}
+.catnav button.on{background:var(--wine);border-color:var(--wine);color:#fff4d6}
+.home .hsec[id]{scroll-margin-top:72px}
+.hlink{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(74,50,24,.22);background:rgba(255,248,232,.7);color:#2c1d0e;text-align:left}
+.hlink>svg.ic{width:26px!important;height:26px!important;flex:none;color:var(--wine)}
+.hlink span{flex:1;min-width:0}
+.hlink b{display:block;font-size:16px}
+.hlink small{display:block;color:#6b5538;font-size:13px}
+.hlink i{font-style:normal;color:var(--wine);font-weight:800}
+.hacc{display:flex;justify-content:space-between;gap:12px;margin-top:10px}
+.hacc .link{font-size:14px!important;white-space:nowrap;margin:0!important;padding:8px 0!important;width:auto!important}
 .frme{display:grid;gap:6px;margin:8px 0 12px;padding:16px;border-radius:18px;background:linear-gradient(160deg,#f8edd4,#efdfbb);box-shadow:inset 0 0 0 1px rgba(184,134,42,.55);color:#2e2012}
 .frme small{color:#7c1f1f;font-weight:800}.frme p{margin:0;color:#5a4630;font-size:13.5px;line-height:1.4}
 .frcode{display:flex;align-items:center;gap:10px}.frcode b{flex:1;font:700 30px/1 "Grenze Gotisch","Grenze",serif;letter-spacing:.12em;color:#2e2012}
@@ -2438,6 +2450,8 @@ const UPDATES = [
       'Inloggen met Enter op je toetsenbord stuurt je niet meer terug naar het begin',
       'Vriendverzoeken komen ook aan als je vriend offline is. Voeg je iemand toe, dan worden jullie vanzelf elkaars vriend',
       'Online en laatst online bij vrienden klopt nu, ook als je de app hard afsluit',
+      'Makkelijker navigeren: op Home spring je met de knoppen bovenin meteen naar Originals, Klassiekers, Eerlijk en spannend, Party of je account',
+      'Zoeken is weg uit het menu onderin. Uitleg staat nu per soort spel',
       'Bovenbalk en speluitleg in een spel ook in perkamentstijl','Nieuw menu onderin met Home, Zoeken, Uitleg, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
   {d:'2026-12-09', t:'Nieuwe look en spellen', items:['Helemaal nieuw ontwerp en een nieuw logo','Nieuwe spellen: Boer en Boerinnen en Vier Kanten','Vier nieuwe minigames en honderden extra vragen','Rijmodus voor wie nog moet rijden']}
@@ -6111,7 +6125,7 @@ function uitlegLines(k){
 function homeUitleg(){
   const k = ui.ul;
   if(!k || !RULES[k]) return `<h2 class="htitle">Uitleg</h2><p class="sub">Kies een spel. De koning legt het je uit.</p>
-    <div class="zlist">${Object.keys(MODES).filter(x => RULES[x]).map(x => `<button class="zrow" data-a="ulOpen" data-v="${x}">${gArt(x)}<span class="ztxt"><b>${MODES[x].l}</b><small>${esc(MODES[x].d)}</small></span></button>`).join('')}</div>`;
+    ${CATS.map(([c, l]) => { const ks = Object.keys(MODES).filter(x => RULES[x] && MODES[x].cat===c); return ks.length ? `<h2 class="hsec">${l}</h2><div class="zlist">${ks.map(x => `<button class="zrow" data-a="ulOpen" data-v="${x}">${gArt(x)}<span class="ztxt"><b>${MODES[x].l}</b><small>${esc(MODES[x].d)}</small></span></button>`).join('')}</div>` : ''; }).join('')}`;
   const L = uitlegLines(k), i = Math.min(ui.uli||0, L.length-1), last = i===L.length-1;
   return `<div class="atop"><button class="aback" data-a="ulClose" aria-label="Terug">${ic('left')}</button><span class="ulstep">${i+1} / ${L.length}</span></div>
     <h2 class="htitle">${MODES[k].l}</h2>
@@ -6380,6 +6394,7 @@ function viewAuth(){
    Zonder eigen server. Elk account zet een kaartje (retained) op slokkie/v1/u/<code>/p met naam, online en
    de statistieken per dag. Uitnodigingen en verzoeken gaan naar slokkie/v1/u/<code>/i */
 Object.assign(ICONS, {users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>', share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/>'});
+Object.assign(ICONS, {right:'<path d="M9 5l7 7-7 7"/>'});
 const FTOP = c => 'slokkie/v1/u/' + c;
 const FR = {mq:null, code:'', info:{}, seen:{}, inv:[], got:{}, beat:null, rt:null, key:'', last:null};
 const FR_ON = 120000;
@@ -6526,13 +6541,13 @@ function frLobby(){
 }
 
 function tabbar(){
-  const T = [['home','home','Home'],['vrienden','users','Vrienden'],['zoek','search','Zoeken'],['uitleg','info','Uitleg'],['shop','bag','Shop'],['updates','news','Updates']];
+  const T = [['home','home','Home'],['vrienden','users','Vrienden'],['uitleg','info','Uitleg'],['shop','bag','Shop'],['updates','news','Updates']];
   return `<nav class="tabbar" aria-label="Menu">${T.map(([k,i,l]) => `<button class="${(ui.tab||'home')===k ? 'on' : ''}" data-a="tab" data-v="${k}" aria-label="${l}">${ic(i)}<span>${l}</span></button>`).join('')}</nav>`;
 }
 function viewHome(){
   if(!PROF) return viewAuth();
   const t = ui.tab || 'home';
-  const body = t==='vrienden' ? homeVrienden() : t==='zoek' ? homeZoek() : t==='uitleg' ? homeUitleg() : t==='shop' ? homeShop() : t==='updates' ? homeUpdates() : homeMain();
+  const body = t==='vrienden' ? homeVrienden() : t==='uitleg' ? homeUitleg() : t==='shop' ? homeShop() : t==='updates' ? homeUpdates() : homeMain();
   return `<section class="home">${body}</section>`;
 }
 function homeMain(){
@@ -6546,12 +6561,13 @@ function homeMain(){
       <label class="avpick small">${profAv(PROF,'lg')}<input type="file" accept="image/*" data-file="me" hidden></label></div>
     ${ui.err && !ui.join ? `<p class="err">${esc(ui.err)}</p>` : ''}
     ${frInvites()}
+    <nav class="catnav" aria-label="Soort spel">${CATS.filter(([c]) => Object.keys(MODES).some(k => MODES[k].cat===c && k!==F)).map(([c, l], i) => `<button class="${i ? '' : 'on'}" data-a="jump" data-v="${c}">${l}<small>${Object.keys(MODES).filter(k => MODES[k].cat===c && k!==F).length}</small></button>`).join('')}<button data-a="jump" data-v="account">Jouw account</button></nav>
     <button class="hero" data-a="createWith" data-v="${F}">${gArt(F, 'big')}<span class="hero-t"><small>Uitgelicht</small><b>${M.l}</b><span>${M.d}</span><i class="hero-cta">Speel nu</i></span></button>
-    ${CATS.map(([c, l]) => { const ks = Object.keys(MODES).filter(k => MODES[k].cat===c && k!==F || (c==='origineel' && k===F && false)); return ks.length ? `<h2 class="hsec">${l}</h2><div class="ggrid">${ks.map(k => gameCard(k, false, `data-a="createWith" data-v="${k}"`)).join('')}</div>` : ''; }).join('')}
+    ${CATS.map(([c, l]) => { const ks = Object.keys(MODES).filter(k => MODES[k].cat===c && k!==F); return ks.length ? `<h2 class="hsec" id="cat-${c}">${l}</h2><div class="ggrid">${ks.map(k => gameCard(k, false, `data-a="createWith" data-v="${k}"`)).join('')}</div>` : ''; }).join('')}
+    <button class="hlink" data-a="tab" data-v="uitleg">${ic('info')}<span><b>Hoe werkt een spel?</b><small>De koning legt elk spel stap voor stap uit</small></span><i>${ic('right')}</i></button>
+    <h2 class="hsec" id="cat-account">Jouw account</h2>
     <div class="hcard me"><div class="pc-info"><b class="${isVip() ? 'vipname' : ''}">${esc(PROF.name)}${isVip() ? ` <i class="viptag"><img src="img/vipkoning.webp?v=1" alt="">VIP</i>` : isPrem() ? ` <i class="viptag prem"><img src="img/ridder.webp?v=1" alt="">Premium</i>` : ''}</b><small>${st.games} ${st.games===1?'potje':'potjes'} · ${st.drunk} gedronken · ${st.given} uitgedeeld${isVip() ? ' · '+credits()+' credits' : isPrem() ? ' · Premium' : ''}</small></div><button class="mini" data-a="logout">Uitloggen</button></div>
-    <h2 class="hsec">Hoe werkt het?</h2>
-    <div class="howrow">${Object.keys(MODES).filter(k => TUTS[k]).map(k => `<button data-a="rules" data-v="${k}">${ic('info')} ${MODES[k].l}</button>`).join('')}</div>
-    <button class="link" data-a="delProfile">Profiel verwijderen</button>
+    <div class="hacc"><button class="link" data-a="tab" data-v="vrienden">Mijn statistieken</button><button class="link" data-a="delProfile">Profiel verwijderen</button></div>
     <p class="foot">Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · 18+ Drink onbewust</p>`;
 }
 function viewJoin(){
@@ -6559,16 +6575,6 @@ function viewJoin(){
     <input id="code" class="inp code" maxlength="4" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ABCD" aria-label="Spelcode" value="${esc(ui.joinCode)}">
     ${ui.err ? `<p class="err">${esc(ui.err)}</p>` : ''}
     <button class="btn cream" data-a="join">${ic('cheers')} Meedoen</button><button class="btn ghost" data-a="joinClose">Annuleren</button></div></div>`;
-}
-function homeZoek(){
-  const q = (ui.q || '').trim().toLowerCase();
-  const hit = k => { const M = MODES[k], R = RULES[k]; return (!ui.zc || M.cat===ui.zc) && (!q || (M.l+' '+M.d+' '+(R ? R.doel : '')).toLowerCase().includes(q)); };
-  const ks = Object.keys(MODES).filter(hit);
-  return `<h1 class="htitle">Zoeken</h1>
-    <div class="zoek">${ic('search')}<input id="zoek" type="search" placeholder="Zoek een spel" autocomplete="off" value="${esc(ui.q || '')}"></div>
-    <div class="chips">${CATS.map(([c, l]) => `<button class="${ui.zc===c ? 'on' : ''}" data-a="zc" data-v="${c}">${l}</button>`).join('')}</div>
-    ${ks.length ? `<div class="zlist">${ks.map(k => { const M = MODES[k]; return `<button class="zrow" data-a="createWith" data-v="${k}">${gArt(k)}<span class="ztxt"><b>${M.l}${vipLocked(k) ? ' <i class="zb vip">VIP</i>' : premLocked(k) ? ' <i class="zb">Premium</i>' : ''}</b><small>${M.d}</small></span></button>`; }).join('')}</div>` : `<p class="empty">Niets gevonden voor "${esc(ui.q)}"</p>`}
-    <div class="soonbox">${ic('users')}<div><b>Vrienden</b><small>Binnenkort zoek je hier ook je vrienden.</small></div></div>`;
 }
 function homeShop(){
   return `<h1 class="htitle">Shop</h1><p class="hsub">Eén keer betalen, geen abonnement.</p>${shopHtml()}`;
@@ -6578,8 +6584,7 @@ function homeUpdates(){
   return `<h1 class="htitle">Updates</h1>
     <div class="nextup"><small>Volgende update</small><b>${datum(nx)}</b><span>Nog ${days} ${days===1 ? 'dag' : 'dagen'}. ${isVip() ? 'Als VIP speel je nieuwe dingen al eerder.' : 'VIP-leden spelen nieuwe dingen al eerder.'}</span>${isVip() ? '' : `<button class="mini" data-a="tab" data-v="shop">Word VIP</button>`}</div>
     <div class="credits"><div class="crmaker"><small>Gemaakt door</small><b><a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a></b><p>Slokkie is bedacht, ontworpen en gebouwd door Muldex. Kijk op <a href="https://muldex.nl" target="_blank" rel="noopener">muldex.nl</a></p></div><small>Met dank aan</small><b>Onze VIP-supporters</b>${VIP_CREDITS.length ? `<div class="crnames">${VIP_CREDITS.map(n => `<span>${esc(n)}</span>`).join('')}</div>` : `<p>Hier komen de namen van iedereen die Slokkie als VIP steunt.</p>`}${isVip() && PROF && !VIP_CREDITS.includes(PROF.name) ? `<p class="crme">Jij bent VIP: jouw naam komt erbij in de volgende update.</p>` : ''}</div>
-    <div class="ulog">${UPDATES.map(u => `<article><time>${datum(u.d)}</time><h2>${esc(u.t)}</h2><ul>${u.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></article>`).join('')}</div>
-    <div class="soonbox">${ic('users')}<div><b>In de maak</b><small>Een vriendenmenu: voeg vrienden toe en nodig ze snel uit.</small></div></div>`;
+    <div class="ulog">${UPDATES.map(u => `<article><time>${datum(u.d)}</time><h2>${esc(u.t)}</h2><ul>${u.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></article>`).join('')}</div>`;
 }
 function viewConnecting(){
   return `<section class="center" style="padding-top:80px">
@@ -7841,8 +7846,8 @@ const A = {
   frJoin(d){ if(!PROF || !/^[A-Z]{4}$/.test(d.v || '')) return; FR.inv = FR.inv.filter(x => x.code!==d.v); ui.joinCode = d.v; ui.err = ''; C.wasIn = false; clientJoin(d.v); },
   frInvite(d){ if(!S || !S.code) return; frSend(d.v, {t:'inv', code:S.code, mode:(MODES[S.mode] || {}).l || ''}); ui.frSent = Object.assign(ui.frSent || {}, {[d.v]:S.code}); toast('Uitnodiging verstuurd'); render(); },
   async frShare(){ const c = myFc(), t = 'Voeg me toe op Slokkie! Mijn vriendencode is ' + c + '. ' + location.origin + location.pathname; try{ if(navigator.share){ await navigator.share({text:t}); return; } }catch(e){ return; } try{ await navigator.clipboard.writeText(c); toast('Code gekopieerd'); }catch(e){ toast('Je code is ' + c); } },
-  tab(d){ ui.tab = d.v; ui.prem = null; render(); scrollTo(0,0); },
-  zc(d){ ui.zc = ui.zc===d.v ? '' : d.v; render(); },
+  tab(d){ ui.tab = d.v; ui.prem = null; if(d.v==='uitleg') ui.ul = null; render(); scrollTo(0,0); },
+  jump(d){ const el = document.getElementById('cat-' + d.v); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); },
   music(){ MUS.on = !MUS.on; store.set('music', MUS.on); musLast = null; musSync(); render(); },
   sound(){ SND.on = !SND.on; store.set('sound', SND.on); if(SND.on){ ac(); setTimeout(() => sfx('join'), 30); } render(); },
   // host
@@ -7953,7 +7958,6 @@ document.addEventListener('input', e => {
   const id = e.target.id;
   if(e.target.dataset && e.target.dataset.keep) ui.val[e.target.dataset.keep] = e.target.value;
   if(ui.form && (id==='pname' || id==='ppass' || id==='lpass' || id==='lname')){ if(id==='pname' || id==='lname') ui.form.name = e.target.value; else ui.form.pass = e.target.value; }
-  if(id==='zoek'){ ui.q = e.target.value; render(); return; }
   if(e.target.id==='code'){
     const v = e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
     if(v!==e.target.value) e.target.value = v;
@@ -7986,6 +7990,13 @@ document.addEventListener('change', async e => {
   for(let i=0;i<18;i++) h += `<span style="--l:${(Math.random()*94).toFixed(1)}%;--s:${(22+Math.random()*28).toFixed(0)}px;--t:${(9+Math.random()*9).toFixed(1)}s;--d:-${(Math.random()*18).toFixed(1)}s;--b:${(Math.random()*90).toFixed(0)}%">${i%5===4 ? '😘' : '💋'}</span>`;
   k.innerHTML = h;
 })();
+addEventListener('scroll', () => {
+  const nav = document.querySelector('.catnav'); if(!nav) return;
+  let cur = null; document.querySelectorAll('.home .hsec[id^="cat-"]').forEach(h => { if(h.getBoundingClientRect().top < 120) cur = h.id.slice(4); });
+  if(innerHeight + scrollY >= document.documentElement.scrollHeight - 8){ const hs = document.querySelectorAll('.home .hsec[id^="cat-"]'); if(hs.length) cur = hs[hs.length - 1].id.slice(4); }
+  if(!cur) cur = (nav.querySelector('button') || {}).dataset.v;
+  nav.querySelectorAll('button').forEach(b => { const on = b.dataset.v===cur; if(on!==b.classList.contains('on')){ b.classList.toggle('on', on); if(on) nav.scrollTo({left:b.offsetLeft - 16, behavior:'smooth'}); } });
+}, {passive:true});
 (function boot(){
   const sid = store.get('session'); const sp = sid && profiles()[sid];
   if(sp){ setProfile(sp); setTimeout(accPull, 1500); }
