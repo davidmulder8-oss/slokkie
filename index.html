@@ -1968,6 +1968,24 @@ body:before{background:linear-gradient(rgba(239,226,196,.8),rgba(239,226,196,.84
 .bdst{color:var(--mute)!important}.bdtr u{background:rgba(58,42,24,.18)!important}.bdtr u.on{background:#b8862a!important}
 .bdpot{color:#3d6326!important;background:rgba(79,122,53,.15)!important}
 .bview::after{background:radial-gradient(circle at 50% 50%,rgba(0,0,0,0) 30%,rgba(58,42,24,.45))!important}
+/* geen dubbeltik-zoom op telefoons, menu scrolt niet door naar de pagina */
+html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipulation}
+.sheetbg,.sheet{overscroll-behavior:contain}
+/* bovenbalk in een spel: perkament */
+#top{background:rgba(239,226,196,.94)!important;border-bottom:1px solid rgba(58,42,24,.22)!important;box-shadow:0 1px 0 rgba(184,134,42,.35)}
+.codechip{background:#faf2df!important;color:var(--txt)!important;border:1px solid rgba(58,42,24,.3)!important}
+.rnd{color:var(--mute)!important}
+.sndbtn{color:var(--txt)!important;border-color:rgba(58,42,24,.3)!important;background:#faf2df!important}
+.mine{background:#faf2df!important;box-shadow:inset 0 0 0 1px rgba(58,42,24,.3)}
+.mine .n{color:var(--wine)!important}
+.mine svg.ic{background:#efe2c4!important;color:var(--mute)!important}
+.mine.bump{box-shadow:0 0 0 2px #b8862a,inset 0 0 0 1px rgba(58,42,24,.3)!important}
+/* knoppen op het bord en uitleg-demo */
+.bdzm{background:rgba(250,242,223,.92)!important;color:var(--txt)!important;border:1px solid rgba(58,42,24,.35)!important}
+.bdhere{background:rgba(250,242,223,.94)!important;color:var(--txt)!important;border:1px solid rgba(58,42,24,.3)}
+.tstage{background:radial-gradient(120% 120% at 50% 0%,#f6ead0 0%,#e6d3aa 85%)!important;box-shadow:inset 0 0 0 1px rgba(58,42,24,.35),inset 0 0 0 4px #f1e3c3,inset 0 0 0 5px rgba(184,134,42,.6)!important}
+.cp h4{color:var(--txt)!important}.cp small{color:var(--wine)!important}
+.tnb.nx,.sheet .btn.cream{background:var(--wine)!important;color:#fbf3e0!important}
 </style>
 </head>
 <body>
@@ -2131,7 +2149,9 @@ const anyLocked = k => premLocked(k) || vipLocked(k);
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
   {d:'2026-12-15', t:'Nieuw spel: Ik snap er geen bal van', items:['Iedereen krijgt hetzelfde woord, op één na. Wie snapt er geen bal van?','Vier varianten: Imposter, Mr. Snap er geen bal van, Allebei en Chaos','441 woorden in 17 categorieën','Grotere letters op de geheime kaarten']},
-  {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw logo: de Slokkie-joker','Openingsscherm met de drinkende koning','Nieuwe stijl: een verlucht handschrift op perkament','Nieuwe lettertypes in middeleeuwse stijl','Nieuwe getekende plaatjes voor elk spel','Nieuw welkomstscherm, inloggen en account maken','Uitleg in het menu: de koning legt elk spel uit','De ridder voor Premium en de koning voor VIP','Het bordspel heet nu Drinkopoly, met een bord in perkamentstijl','Nieuw menu onderin met Home, Zoeken, Uitleg, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
+  {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw logo: de Slokkie-joker','Openingsscherm met de drinkende koning','Nieuwe stijl: een verlucht handschrift op perkament','Nieuwe lettertypes in middeleeuwse stijl','Nieuwe getekende plaatjes voor elk spel','Nieuw welkomstscherm, inloggen en account maken','Uitleg in het menu: de koning legt elk spel uit','De ridder voor Premium en de koning voor VIP','Het bordspel heet nu Drinkopoly, met een bord in perkamentstijl',
+      'Telefoon zoomt niet meer in als je snel twee keer tikt, bijvoorbeeld in het menu',
+      'Bovenbalk en speluitleg in een spel ook in perkamentstijl','Nieuw menu onderin met Home, Zoeken, Uitleg, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
   {d:'2026-12-09', t:'Nieuwe look en spellen', items:['Helemaal nieuw ontwerp en een nieuw logo','Nieuwe spellen: Boer en Boerinnen en Vier Kanten','Vier nieuwe minigames en honderden extra vragen','Rijmodus voor wie nog moet rijden']}
 ];
