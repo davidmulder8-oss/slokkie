@@ -594,7 +594,7 @@ body.spice .tbar i{background:linear-gradient(90deg,#ff8a24,#ff4d5e)}
 .tg.on{background:var(--green)}
 .tg.on:after{transform:translateX(18px)}
 body.hastabs #app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);max-width:560px;margin:0 auto;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(20,19,17,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);max-width:560px;margin:0 auto;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:rgba(20,19,17,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line)}
 .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;min-height:52px;justify-content:center;background:none;border:0;color:var(--mute2);font-size:12px;font-weight:700;border-radius:12px}
 .tabbar button svg.ic{width:24px!important;height:24px!important}
 .tabbar button.on{color:var(--acc)}
@@ -1867,9 +1867,37 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .home .gcard .gart.pic,.ggrid .gcard .gart.pic{padding:8px 8px 0}
 .gart.pic.big{aspect-ratio:16/10!important;background:var(--wine)!important;padding:14px;border-bottom:2.5px solid var(--outline)!important}
 .amtrack .gart.pic{width:104px;flex-basis:104px}
+#splash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#141311 url(bg.webp?v=1) center/min(100vw,560px) auto;transition:opacity .5s ease}
+#splash:before{content:"";position:absolute;inset:0;background:rgba(14,12,11,.84)}
+#splash>*{position:relative}
+#splash img{width:min(70vw,280px);height:auto;animation:spIn .8s cubic-bezier(.2,1.4,.4,1) both,slok 1.1s .8s ease-in-out}
+#splash b{font:700 54px/1 "Grenze Gotisch","Grenze",serif;color:#fcf2e1;animation:spIn .7s .25s both}
+#splash i{width:46px;height:3px;border-radius:3px;background:var(--gold,#d4a03a);animation:spBar 1.4s .3s ease-in-out both}
+#splash.out{opacity:0;pointer-events:none}
+@keyframes spIn{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
+@keyframes slok{0%,100%{transform:rotate(0)}40%{transform:rotate(-5deg) translateY(-3px)}70%{transform:rotate(-3deg)}}
+@keyframes spBar{from{width:0}to{width:120px}}
+.tabbar button span{font-size:11px!important}
+#splash b{font-family:"Grenze Gotisch","Grenze",serif!important;font-weight:700!important}
+.say{font-family:"Figtree",sans-serif!important}
+.ulstep{color:var(--mute);font-size:14px;font-weight:600}
+.ulstage{position:relative;display:flex;flex-direction:column;align-items:center;margin:14px 0 8px}
+.say{position:relative;width:100%;min-height:150px;text-align:left;background:#f6e7c8;color:#17151f;border:2.5px solid #17151f;border-radius:20px;padding:18px 18px 20px;font:600 19px/1.45 "Figtree",sans-serif;box-shadow:0 4px 0 #17151f;margin-bottom:22px;cursor:pointer}
+.say:after{content:"";position:absolute;left:46%;bottom:-17px;width:26px;height:26px;background:#f6e7c8;border-right:2.5px solid #17151f;border-bottom:2.5px solid #17151f;transform:rotate(45deg) skew(8deg,8deg);border-bottom-right-radius:4px}
+.koning{width:min(74vw,300px);height:auto;transform-origin:50% 90%}
+.koning.talk{animation:praat .26s ease-in-out infinite alternate}
+@keyframes praat{0%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(.6deg) translateY(-2px)}100%{transform:rotate(1.2deg) translateY(-1px) scale(1.01)}}
+@media (prefers-reduced-motion:reduce){.koning.talk,#splash img{animation:none}}
+.ulnav{display:flex;gap:10px;margin-top:8px}
+.ulnav .btn{flex:1;margin:0!important}
+.prod-p{width:64px;height:64px;object-fit:contain;flex:0 0 64px}
+.prod-h{align-items:center!important}
+.viptag img,.gprem img{height:1.6em;width:auto;vertical-align:middle;margin:-.35em .15em -.3em 0}
+.viptag.prem{color:#c9d3e6!important}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><img src="img/koning.webp?v=1" alt=""><b>Slokkie</b><i></i></div>
 <div id="kiss" aria-hidden="true"></div>
 <div id="top"></div>
 <main id="app"></main>
@@ -2029,7 +2057,7 @@ const anyLocked = k => premLocked(k) || vipLocked(k);
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
   {d:'2026-12-15', t:'Nieuw spel: Ik snap er geen bal van', items:['Iedereen krijgt hetzelfde woord, op één na. Wie snapt er geen bal van?','Vier varianten: Imposter, Mr. Snap er geen bal van, Allebei en Chaos','441 woorden in 17 categorieën','Grotere letters op de geheime kaarten']},
-  {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw logo: de Slokkie-joker','Middeleeuwse stijl met een eigen achtergrond','Nieuwe getekende plaatjes voor elk spel','Nieuw welkomstscherm, inloggen en account maken','Nieuw lettertype en eigen getekende plaatjes','Het bordspel heet nu Drinkopoly','Nieuw menu onderin met Home, Zoeken, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
+  {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw logo: de Slokkie-joker','Middeleeuwse stijl met een eigen achtergrond','Nieuwe getekende plaatjes voor elk spel','Uitleg in het menu: de koning legt elk spel uit','De ridder voor Premium en de koning voor VIP','Nieuw welkomstscherm, inloggen en account maken','Nieuw lettertype en eigen getekende plaatjes','Het bordspel heet nu Drinkopoly','Nieuw menu onderin met Home, Zoeken, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
   {d:'2026-12-09', t:'Nieuwe look en spellen', items:['Helemaal nieuw ontwerp en een nieuw logo','Nieuwe spellen: Boer en Boerinnen en Vier Kanten','Vier nieuwe minigames en honderden extra vragen','Rijmodus voor wie nog moet rijden']}
 ];
@@ -2081,10 +2109,10 @@ function shopHtml(){
   const pItems = PREMIUM.modes.map(k => MODES[k] ? MODES[k].l : k);
   const buy = (o, own) => own ? `<div class="owned">${ic('check')} In je bezit</div>` : o.link ? `<a class="btn green" href="${esc(o.link)}">Kopen voor ${esc(o.price)}</a>` : `<div class="owned soon">Binnenkort te koop</div>`;
   return `<div class="prod">
-      <div class="prod-h"><span class="prod-i">${ic('star')}</span><div><b>Slokkie Premium</b><small>Eenmalig ${esc(PREMIUM.premium.price)}, voor altijd</small></div></div>
+      <div class="prod-h"><img class="prod-p" src="img/ridder.webp?v=1" alt="Premium-ridder"><div><b>Slokkie Premium</b><small>Eenmalig ${esc(PREMIUM.premium.price)}, voor altijd</small></div></div>
       <ul class="premul">${pItems.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${buy(PREMIUM.premium, prem)}</div>
     <div class="prod vip">
-      <div class="prod-h"><span class="prod-i">${ic('crown')}</span><div><b>Slokkie VIP</b><small>Eenmalig ${esc(PREMIUM.vip.price)}, voor altijd</small></div></div>
+      <div class="prod-h"><img class="prod-p" src="img/vipkoning.webp?v=1" alt="VIP-koning"><div><b>Slokkie VIP</b><small>Eenmalig ${esc(PREMIUM.vip.price)}, voor altijd</small></div></div>
       <ul class="premul"><li>Alles van Premium</li><li>Een gouden VIP-naam met kroon: iedereen ziet dat je supporter bent</li><li>Elke maand 100 credits. Weiger 1 keer per ronde je slokken voor 10 credits</li><li>Nieuwe updates spelen voordat ze uitkomen</li></ul>${buy(PREMIUM.vip, vip)}
       ${vip ? `<div class="credrow"><span><b>${credits()}</b> credits</span><small>Volgende 100 op 1 ${MAANDEN[NEXT_UPDATE().getMonth()]}</small></div>
       <button class="togrow" data-a="weigerToggle"><span>Weigerkaart in spellen</span><i class="tg ${weigerOn() ? 'on' : ''}"></i></button>` : ''}</div>
@@ -5587,12 +5615,48 @@ function screenKey(){
   if(!S) return 'conn';
   return S.phase+'|'+S.n+'|'+rkey()+'|'+(S.bus ? S.bus.stage+(S.bus.sumRow||0) : '');
 }
+setTimeout(() => { const sp = document.getElementById('splash'); if(sp){ sp.classList.add('out'); setTimeout(() => sp.remove(), 600); } }, 1700);
+/* uitleg: de koning met het bierglas vertelt */
+function uitlegLines(k){
+  const M = MODES[k], R = RULES[k]; if(!R) return [];
+  const L = ['Proost! Ik leg je '+M.l+' uit.', R.doel, 'Wat heb je nodig? '+R.nodig.join('. ')+'.'];
+  R.hoe.forEach(t => L.push(t));
+  L.push('En wanneer moet je drinken?');
+  R.verlies.forEach(t => L.push(t));
+  L.push('Dat was het. Snap je het? Dan gaan we spelen. Proost!');
+  return L;
+}
+function homeUitleg(){
+  const k = ui.ul;
+  if(!k || !RULES[k]) return `<h2 class="htitle">Uitleg</h2><p class="sub">Kies een spel. De koning legt het je uit.</p>
+    <div class="zlist">${Object.keys(MODES).filter(x => RULES[x]).map(x => `<button class="zrow" data-a="ulOpen" data-v="${x}">${gArt(x)}<span class="ztxt"><b>${MODES[x].l}</b><small>${esc(MODES[x].d)}</small></span></button>`).join('')}</div>`;
+  const L = uitlegLines(k), i = Math.min(ui.uli||0, L.length-1), last = i===L.length-1;
+  return `<div class="atop"><button class="aback" data-a="ulClose" aria-label="Terug">${ic('left')}</button><span class="ulstep">${i+1} / ${L.length}</span></div>
+    <h2 class="htitle">${MODES[k].l}</h2>
+    <div class="ulstage">
+      <button class="say" data-a="ulNext" data-key="${k}-${i}" data-t="${esc(L[i])}" aria-live="polite">${esc(L[i])}</button>
+      <img class="koning" src="img/koning.webp?v=1" alt="De koning" width="700" height="621">
+    </div>
+    <div class="ulnav">${i>0 ? `<button class="btn ghost" data-a="ulPrev">Vorige</button>` : ''}${last ? `<button class="btn cream" data-a="createWith" data-v="${k}">Speel ${MODES[k].l}</button>` : `<button class="btn cream" data-a="ulNext">Verder</button>`}</div>`;
+}
+function sayFx(a){
+  const el = a.querySelector('.say'); if(!el) return;
+  const key = el.dataset.key, t = el.dataset.t, kon = a.querySelector('.koning');
+  clearInterval(ui.sayT);
+  if(ui.said===key){ el.textContent = t; return; }
+  let n = 0; el.textContent = ''; kon && kon.classList.add('talk'); ui.saying = key;
+  ui.sayT = setInterval(() => {
+    n += 1; el.textContent = t.slice(0, n);
+    if(n>=t.length){ clearInterval(ui.sayT); ui.said = key; ui.saying = null; kon && kon.classList.remove('talk'); }
+  }, 32);
+}
 function postApp(){
   const a = $('#app'), k = screenKey();
   if(k!==ui.sk){ ui.sk = k; a.classList.remove('enter'); void a.offsetWidth; a.classList.add('enter'); clearTimeout(ui.enT); ui.enT = setTimeout(() => a.classList.remove('enter'), 1200); }
   a.querySelectorAll('[data-anim]').forEach(el => { const x = el.dataset.anim; if(!ANIMS.has(x)){ ANIMS.add(x); el.classList.add('anim'); } });
   const xb = a.querySelector('.xtb.anim'); if(xb && ui.xtSnd!==xb.dataset.anim){ ui.xtSnd = xb.dataset.anim; sfx('whistle'); buzz([120,80,120,80,400]); }
   cardFx(a);
+  sayFx(a);
   brFx(a);
   bdFx(a);
 }
@@ -5772,7 +5836,7 @@ function gArt(k, cls=''){
 }
 function gameCard(k, on, act){
   const M = MODES[k];
-  return `<button class="gcard ${on ? 'on' : ''} ${anyLocked(k) ? 'locked' : ''}" ${act} style="--tone:${M.tone}">${vipLocked(k) ? `<span class="gprem vip">${ic('crown')} VIP</span>` : premLocked(k) ? `<span class="gprem">${ic('lock')} Premium</span>` : ''}${gArt(k)}${M.tag ? `<span class="gtag">${M.tag}</span>` : ''}<span class="gtick">${ic('check')}</span><span class="gtxt"><b>${M.l}</b><small>${M.d}</small></span></button>`;
+  return `<button class="gcard ${on ? 'on' : ''} ${anyLocked(k) ? 'locked' : ''}" ${act} style="--tone:${M.tone}">${vipLocked(k) ? `<span class="gprem vip"><img src="img/vipkoning.webp?v=1" alt=""> VIP</span>` : premLocked(k) ? `<span class="gprem"><img src="img/ridder.webp?v=1" alt=""> Premium</span>` : ''}${gArt(k)}${M.tag ? `<span class="gtag">${M.tag}</span>` : ''}<span class="gtick">${ic('check')}</span><span class="gtxt"><b>${M.l}</b><small>${M.d}</small></span></button>`;
 }
 function catalog(sel){
   return CATS.map(([c, l]) => {
@@ -5829,13 +5893,13 @@ function viewAuth(){
     <p class="foot">Je account blijft op deze telefoon. Geen e-mail nodig.<br>18+ Drink onbewust</p></section>`;
 }
 function tabbar(){
-  const T = [['home','home','Home'],['zoek','search','Zoeken'],['shop','bag','Shop'],['updates','news','Updates']];
+  const T = [['home','home','Home'],['zoek','search','Zoeken'],['uitleg','info','Uitleg'],['shop','bag','Shop'],['updates','news','Updates']];
   return `<nav class="tabbar" aria-label="Menu">${T.map(([k,i,l]) => `<button class="${(ui.tab||'home')===k ? 'on' : ''}" data-a="tab" data-v="${k}" aria-label="${l}">${ic(i)}<span>${l}</span></button>`).join('')}</nav>`;
 }
 function viewHome(){
   if(!PROF) return viewAuth();
   const t = ui.tab || 'home';
-  const body = t==='zoek' ? homeZoek() : t==='shop' ? homeShop() : t==='updates' ? homeUpdates() : homeMain();
+  const body = t==='zoek' ? homeZoek() : t==='uitleg' ? homeUitleg() : t==='shop' ? homeShop() : t==='updates' ? homeUpdates() : homeMain();
   return `<section class="home">${body}</section>`;
 }
 function homeMain(){
@@ -5848,7 +5912,7 @@ function homeMain(){
     ${ui.err && !ui.join ? `<p class="err">${esc(ui.err)}</p>` : ''}
     <button class="hero" data-a="createWith" data-v="${F}">${gArt(F, 'big')}<span class="hero-t"><small>Uitgelicht</small><b>${M.l}</b><span>${M.d}</span><i class="hero-cta">Speel nu</i></span></button>
     ${CATS.map(([c, l]) => { const ks = Object.keys(MODES).filter(k => MODES[k].cat===c && k!==F || (c==='origineel' && k===F && false)); return ks.length ? `<h2 class="hsec">${l}</h2><div class="ggrid">${ks.map(k => gameCard(k, false, `data-a="createWith" data-v="${k}"`)).join('')}</div>` : ''; }).join('')}
-    <div class="hcard me"><div class="pc-info"><b class="${isVip() ? 'vipname' : ''}">${esc(PROF.name)}${isVip() ? ` <i class="viptag">${ic('crown')}VIP</i>` : ''}</b><small>${st.games} ${st.games===1?'potje':'potjes'} · ${st.drunk} gedronken · ${st.given} uitgedeeld${isVip() ? ' · '+credits()+' credits' : isPrem() ? ' · Premium' : ''}</small></div><button class="mini" data-a="logout">Uitloggen</button></div>
+    <div class="hcard me"><div class="pc-info"><b class="${isVip() ? 'vipname' : ''}">${esc(PROF.name)}${isVip() ? ` <i class="viptag"><img src="img/vipkoning.webp?v=1" alt="">VIP</i>` : isPrem() ? ` <i class="viptag prem"><img src="img/ridder.webp?v=1" alt="">Premium</i>` : ''}</b><small>${st.games} ${st.games===1?'potje':'potjes'} · ${st.drunk} gedronken · ${st.given} uitgedeeld${isVip() ? ' · '+credits()+' credits' : isPrem() ? ' · Premium' : ''}</small></div><button class="mini" data-a="logout">Uitloggen</button></div>
     <h2 class="hsec">Hoe werkt het?</h2>
     <div class="howrow">${Object.keys(MODES).filter(k => TUTS[k]).map(k => `<button data-a="rules" data-v="${k}">${ic('info')} ${MODES[k].l}</button>`).join('')}</div>
     <button class="link" data-a="delProfile">Profiel verwijderen</button>
@@ -5899,7 +5963,7 @@ function viewLobby(){
     ${navigator.share ? `<button class="mini" data-a="share">Link delen</button>` : `<button class="mini" data-a="copy">Link kopiëren</button>`}
   </div>
   <h3>Spelers (${S.players.length})</h3>
-  <div class="chips">${S.players.map(q => `<button class="chip ${q.on?'':'off'} ${q.id===myId?'self':''}" data-anim="pl-${S.code}-${q.id}" ${host && q.id!==myId ? `data-a="kick" data-id="${q.id}"` : ''}>${av(q.id)}${q.vip ? `<span class="vipname">${esc(q.name)}</span><i class="viptag">${ic('crown')}VIP</i>` : esc(q.name)}${q.drive?' '+DRV:''}${S.mode==='dow' ? gIcon(q.g) : ''}</button>`).join('')}</div>
+  <div class="chips">${S.players.map(q => `<button class="chip ${q.on?'':'off'} ${q.id===myId?'self':''}" data-anim="pl-${S.code}-${q.id}" ${host && q.id!==myId ? `data-a="kick" data-id="${q.id}"` : ''}>${av(q.id)}${q.vip ? `<span class="vipname">${esc(q.name)}</span><i class="viptag"><img src="img/vipkoning.webp?v=1" alt="">VIP</i>` : esc(q.name)}${q.drive?' '+DRV:''}${S.mode==='dow' ? gIcon(q.g) : ''}</button>`).join('')}</div>
   ${host && S.players.length>1 ? `<p class="hint">Tik op een speler om die uit het spel te halen.</p>` : ''}
   <div style="height:12px"></div>
   <button class="tog ${p && p.drive ? 'on' : ''}" data-a="drive"><span>${DRV} Ik moet nog rijden<small>Rustig aan: max 4 slokken per ronde, in de piramide van Bussen max 10. Moet je echt nog rijden? Drink dan fris.</small></span><i class="sw"></i></button>`;
@@ -7049,6 +7113,13 @@ const A = {
   async premCode(){ const el = $('#premcode'); const t = await premCheck(el && el.value); if(t){ premSet(t); ui.prem = 'ok'; render(); } else toast('Deze code klopt niet'); },
   weiger(){ const n = canWeiger(); if(!n) return; store.set('credits', credits() - WEIGER_COST); act({t:'weiger'}); toast('Weigerkaart gespeeld: '+n+' '+sl(n)+' geweigerd'); },
   weigerToggle(){ store.set('weigerOn', !weigerOn()); render(); },
+  ulOpen(d){ ui.ul = d.v; ui.uli = 0; ui.said = null; render(); scrollTo(0,0); },
+  ulClose(){ ui.ul = null; render(); },
+  ulNext(){
+    if(ui.saying){ clearInterval(ui.sayT); const el = $('.say'); if(el) el.textContent = el.dataset.t; ui.said = ui.saying; ui.saying = null; const k = $('.koning'); if(k) k.classList.remove('talk'); return; }
+    const n = uitlegLines(ui.ul).length; if((ui.uli||0) < n-1){ ui.uli = (ui.uli||0) + 1; render(); }
+  },
+  ulPrev(){ if(ui.uli>0){ ui.uli--; ui.said = ui.ul+'-'+ui.uli; render(); } },
   tab(d){ ui.tab = d.v; ui.prem = null; render(); scrollTo(0,0); },
   zc(d){ ui.zc = ui.zc===d.v ? '' : d.v; render(); },
   sound(){ SND.on = !SND.on; store.set('sound', SND.on); if(SND.on){ ac(); setTimeout(() => sfx('join'), 30); } render(); },
