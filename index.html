@@ -2118,6 +2118,8 @@ html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipu
 .sheet.buy .bfl span{font-size:13px;font-weight:700;color:var(--mute)}
 .sheet.buy .inp{width:100%}
 .sheet.buy .btn{margin-top:8px}
+.crmaker{display:grid;gap:2px;padding-bottom:12px;margin-bottom:10px;border-bottom:1px solid rgba(58,42,24,.18)}.crmaker b{font:700 28px/1.1 "Grenze Gotisch","Grenze",serif!important}.crmaker b a{color:#7c1f1f;text-decoration:none}.crmaker p a{color:#7c1f1f;font-weight:700}
+.foot .mdx{color:inherit;font-weight:800;text-decoration:underline;text-underline-offset:2px}
 </style>
 </head>
 <body>
@@ -6245,7 +6247,7 @@ function viewAuth(){
     <div class="amarq" aria-hidden="true"><div class="amtrack">${tiles}</div></div>
     <p class="acount">${ks.length} spellen · iedereen speelt op zijn eigen telefoon</p>
     <div class="abtns">${err}<button class="btn cream" data-a="newProfile">Account maken</button><button class="btn ghost" data-a="loginForm">Inloggen</button></div>
-    <p class="foot">Je account blijft op deze telefoon. Geen e-mail nodig.<br>18+ Drink onbewust</p></section>`;
+    <p class="foot">Je account blijft op deze telefoon. Geen e-mail nodig.<br>Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · 18+ Drink onbewust</p></section>`;
 }
 
 /* ---------- Vrienden: vriendencode, online zien, uitnodigen en statistieken ----------
@@ -6399,7 +6401,7 @@ function homeMain(){
     <h2 class="hsec">Hoe werkt het?</h2>
     <div class="howrow">${Object.keys(MODES).filter(k => TUTS[k]).map(k => `<button data-a="rules" data-v="${k}">${ic('info')} ${MODES[k].l}</button>`).join('')}</div>
     <button class="link" data-a="delProfile">Profiel verwijderen</button>
-    <p class="foot">18+ Drink onbewust</p>`;
+    <p class="foot">Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · 18+ Drink onbewust</p>`;
 }
 function viewJoin(){
   return `<div class="sheetbg"><div class="sheet joinsheet" role="dialog" aria-label="Meedoen"><h2>Meedoen</h2><p class="sub">Vul de code in die op het scherm van de host staat.</p>
@@ -6424,7 +6426,7 @@ function homeUpdates(){
   const nx = NEXT_UPDATE(), days = Math.ceil((nx - new Date()) / 864e5);
   return `<h1 class="htitle">Updates</h1>
     <div class="nextup"><small>Volgende update</small><b>${datum(nx)}</b><span>Nog ${days} ${days===1 ? 'dag' : 'dagen'}. ${isVip() ? 'Als VIP speel je nieuwe dingen al eerder.' : 'VIP-leden spelen nieuwe dingen al eerder.'}</span>${isVip() ? '' : `<button class="mini" data-a="tab" data-v="shop">Word VIP</button>`}</div>
-    <div class="credits"><small>Met dank aan</small><b>Onze VIP-supporters</b>${VIP_CREDITS.length ? `<div class="crnames">${VIP_CREDITS.map(n => `<span>${esc(n)}</span>`).join('')}</div>` : `<p>Hier komen de namen van iedereen die Slokkie als VIP steunt.</p>`}${isVip() && PROF && !VIP_CREDITS.includes(PROF.name) ? `<p class="crme">Jij bent VIP: jouw naam komt erbij in de volgende update.</p>` : ''}</div>
+    <div class="credits"><div class="crmaker"><small>Gemaakt door</small><b><a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a></b><p>Slokkie is bedacht, ontworpen en gebouwd door Muldex. Kijk op <a href="https://muldex.nl" target="_blank" rel="noopener">muldex.nl</a></p></div><small>Met dank aan</small><b>Onze VIP-supporters</b>${VIP_CREDITS.length ? `<div class="crnames">${VIP_CREDITS.map(n => `<span>${esc(n)}</span>`).join('')}</div>` : `<p>Hier komen de namen van iedereen die Slokkie als VIP steunt.</p>`}${isVip() && PROF && !VIP_CREDITS.includes(PROF.name) ? `<p class="crme">Jij bent VIP: jouw naam komt erbij in de volgende update.</p>` : ''}</div>
     <div class="ulog">${UPDATES.map(u => `<article><time>${datum(u.d)}</time><h2>${esc(u.t)}</h2><ul>${u.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></article>`).join('')}</div>
     <div class="soonbox">${ic('users')}<div><b>In de maak</b><small>Een vriendenmenu: voeg vrienden toe en nodig ze snel uit.</small></div></div>`;
 }
