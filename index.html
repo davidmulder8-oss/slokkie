@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#141311">
+<meta name="theme-color" content="#efe2c4">
 <link rel="icon" type="image/png" href="icon-512.png?v=4">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <meta name="description" content="Slokkie: voor de niet nuchtere avonden. Het drankspel dat iedereen op de eigen telefoon speelt.">
@@ -1840,7 +1840,7 @@ img.cf{width:26px!important;height:26px!important}
 /* ---- middeleeuwse stijl, in de lijn van het logo ---- */
 :root{--acc:#e0ac45;--gold:#d4a03a;--wine:#8c1d2c;--royal:#24508f;--outline:#17151f;--card:rgba(27,24,22,.94);--card2:#2a2622;--line:rgba(224,172,69,.16)}
 body{background:transparent!important}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(13,11,10,.91),rgba(13,11,10,.93)),url(bg.webp?v=2) center/cover no-repeat}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(13,11,10,.91),rgba(13,11,10,.93)),url(bg.webp?v=3) center/cover no-repeat}
 .disp,h2,.htitle,.hsec,.hh,.hhead b,.hero-t b,.gtxt b,.ztxt b,.prod-h b,.ulog h2,.nextup b,.dc-q,.dowbtn,.bigcode,.inp.code,.codechip span,.dowmode b,.dowturn .disp,.q,.wofq,.bigword,.etitle,.kname,.sheet.prem h2,.joinsheet h2,.premok+h2,.xtb-sub,.roomtm,.atitle,.snapwords b,.bfront b,.verdict,.bbig{font-family:"Grenze","Figtree",serif!important;font-weight:800!important;letter-spacing:0!important}
 .awm,.hhead>b,.logo .wm{font-family:"Grenze Gotisch","Grenze",serif!important;font-weight:700!important;letter-spacing:.01em!important}
 .awm{font-size:58px!important}
@@ -1867,7 +1867,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .home .gcard .gart.pic,.ggrid .gcard .gart.pic{padding:8px 8px 0}
 .gart.pic.big{aspect-ratio:16/10!important;background:var(--wine)!important;padding:14px;border-bottom:2.5px solid var(--outline)!important}
 .amtrack .gart.pic{width:104px;flex-basis:104px}
-#splash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#141311 url(bg.webp?v=2) center/cover no-repeat;transition:opacity .5s ease}
+#splash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#141311 url(bg.webp?v=3) center/cover no-repeat;transition:opacity .5s ease}
 #splash:before{content:"";position:absolute;inset:0;background:rgba(13,11,10,.9)}
 #splash>*{position:relative}
 #splash img{width:min(70vw,280px);height:auto;animation:spIn .8s cubic-bezier(.2,1.4,.4,1) both,slok 1.1s .8s ease-in-out}
@@ -1894,6 +1894,69 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .prod-h{align-items:center!important}
 .viptag img,.gprem img{height:1.6em;width:auto;vertical-align:middle;margin:-.35em .15em -.3em 0}
 .viptag.prem{color:#c9d3e6!important}
+/* ================= Perkament: het verluchte handschrift ================= */
+:root{
+  --bg:#efe2c4;--card:#faf2df;--card2:#efe2c2;--line:rgba(74,50,24,.2);
+  --txt:#2a1f14;--mute:#6a5741;--mute2:#8b765a;
+  --cream:#2a1f14;--ink:#faf2df;
+  --acc:#a8741a;--gold:#b8862a;--yellow:#a8741a;--red:#a3312b;--green:#4f7a35;
+  --wine:#8e2a24;--royal:#2f4f86;--outline:#3a2a18;
+}
+html{background:var(--bg)!important}
+body,body.spice,body.dowspicy{background:transparent!important;color:var(--txt)}
+body:before{background:linear-gradient(rgba(239,226,196,.8),rgba(239,226,196,.84)),url(bg.webp?v=3) center/cover no-repeat!important}
+.gcard,.hero,.acard,.hcard,.prod,.zrow,.dl .row,.waitbox,.howrow button,.joinpill,.aback,.tog,.seg{background:var(--card)!important;border-color:rgba(74,50,24,.28)!important;color:var(--txt)!important}
+.gcard,.hero,.acard,.hcard,.prod{box-shadow:0 2px 0 rgba(74,50,24,.18)!important}
+.gcard.on{border-color:var(--wine)!important;background:#f6e6c6!important}
+.btn.cream,.hero-cta{background:var(--wine)!important;color:#fbf3e0!important;border:2px solid var(--outline)!important;box-shadow:0 3px 0 var(--outline)!important}
+.btn.ghost,.btn:not(.cream):not(.green):not(.red){background:var(--card)!important;color:var(--txt)!important;border:1.5px solid rgba(74,50,24,.35)!important}
+.inp,.acard .inp,.premrow input{background:#fffaf0!important;color:var(--txt)!important;border:1.5px solid rgba(74,50,24,.3)!important}
+.inp::placeholder{color:#a3906f!important}
+.tabbar{background:rgba(245,234,210,.97)!important;border-top:1.5px solid rgba(74,50,24,.3)!important}
+.tabbar button{color:#8b765a!important}
+.tabbar button.on{color:var(--wine)!important}
+.seg button{color:var(--mute)!important}
+.seg button.on{background:var(--wine)!important;color:#fbf3e0!important}
+.tog.on .sw,.tg.on{background:var(--green)!important}
+.hsec,.htitle,.atitle,h2,h3{color:var(--txt)!important}
+.hero-t small{color:var(--wine)!important}
+.gtag,.gprem{background:rgba(42,31,20,.82)!important;color:#fbf3e0!important}
+.err{background:#f6d9d2!important;color:#8e2a24!important;border-color:rgba(142,42,36,.35)!important}
+.hint,.sub,.foot,.acount{color:var(--mute)!important}
+.alink{color:var(--wine)!important}
+.ahero{box-shadow:inset 0 0 0 6px var(--wine),inset 0 0 0 8px #d9a944,0 8px 24px rgba(74,50,24,.3)!important}
+.gart.pic.big{background:var(--royal)!important}
+#splash{background:#efe2c4 url(bg.webp?v=3) center/cover no-repeat!important}
+#splash:before{background:rgba(239,226,196,.78)!important}
+#splash b{color:var(--txt)!important}
+.say{background:#fffaf0!important}
+.say:after{background:#fffaf0!important}
+.joinpill svg.ic{color:var(--wine)!important}
+.hhead>b,.awm{color:inherit}
+.awm{color:#fbf3e0!important}
+.viptag.prem{color:var(--royal)!important}
+.sheet{background:var(--bg)!important;color:var(--txt)}
+.sheetbg{background:rgba(42,31,20,.45)!important}
+.verdict.t{background:#dfe8c8!important;color:#3d6326!important;border:2px solid #3d6326}
+.verdict.f{background:#f3d3c8!important;color:#8e2a24!important;border:2px solid #8e2a24}
+.bback{background:var(--wine)!important;border:2.5px solid var(--outline)!important;box-shadow:inset 0 0 0 7px var(--wine),inset 0 0 0 9px #d9a944,0 12px 30px rgba(74,50,24,.35)!important}
+.bback small{color:#f1d7a8!important}
+.bfront:not(.gold){background:#fffaf0!important;color:#2a1f14!important;border:2.5px solid var(--outline)}
+.dowbtn.doen{background:var(--wine)!important;color:#fbf3e0!important;border:2.5px solid var(--outline)!important}
+.dowbtn.waar{background:var(--royal)!important;color:#fbf3e0!important;border:2.5px solid var(--outline)!important}
+.av{color:#2a1f14!important}
+.vipname{color:#8a5a0e!important}
+.bfront.gold{color:#fbf3e0!important}
+.wofq .tagl{background:rgba(163,49,43,.12)!important;color:#8e2a24!important}
+.yn .nee,.split .nee{background:var(--royal)!important;color:#fbf3e0!important}
+.dowmode{color:#fbf3e0!important;border:2px solid var(--outline)!important}
+.dowmode.normaal{background:var(--royal)!important}
+.dowmode.spicy{background:var(--wine)!important}
+.dowmode small{color:#f1e2c4!important}
+.dowmode.on{box-shadow:0 0 0 3px #d9a944!important}
+.ko,.vq.ko{color:#a3312b!important}.ok,.vq.ok{color:#3d6326!important}
+.dowres.ok{background:#dfe8c8!important;color:#3d6326!important}.dowres.ko{background:#f3d3c8!important;color:#8e2a24!important}
+.bg b{color:var(--mute)!important}.bg .gl{border-color:rgba(58,42,24,.55)!important;border-top-color:transparent!important}
 </style>
 </head>
 <body>
@@ -2057,7 +2120,7 @@ const anyLocked = k => premLocked(k) || vipLocked(k);
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
   {d:'2026-12-15', t:'Nieuw spel: Ik snap er geen bal van', items:['Iedereen krijgt hetzelfde woord, op één na. Wie snapt er geen bal van?','Vier varianten: Imposter, Mr. Snap er geen bal van, Allebei en Chaos','441 woorden in 17 categorieën','Grotere letters op de geheime kaarten']},
-  {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw logo: de Slokkie-joker','Openingsscherm met de drinkende koning','Middeleeuwse stijl met een wandschildering als achtergrond','Nieuwe lettertypes in middeleeuwse stijl','Nieuwe getekende plaatjes voor elk spel','Nieuw welkomstscherm, inloggen en account maken','Uitleg in het menu: de koning legt elk spel uit','De ridder voor Premium en de koning voor VIP','Het bordspel heet nu Drinkopoly','Nieuw menu onderin met Home, Zoeken, Uitleg, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
+  {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw logo: de Slokkie-joker','Openingsscherm met de drinkende koning','Nieuwe stijl: een verlucht handschrift op perkament','Nieuwe lettertypes in middeleeuwse stijl','Nieuwe getekende plaatjes voor elk spel','Nieuw welkomstscherm, inloggen en account maken','Uitleg in het menu: de koning legt elk spel uit','De ridder voor Premium en de koning voor VIP','Het bordspel heet nu Drinkopoly','Nieuw menu onderin met Home, Zoeken, Uitleg, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
   {d:'2026-12-09', t:'Nieuwe look en spellen', items:['Helemaal nieuw ontwerp en een nieuw logo','Nieuwe spellen: Boer en Boerinnen en Vier Kanten','Vier nieuwe minigames en honderden extra vragen','Rijmodus voor wie nog moet rijden']}
 ];
