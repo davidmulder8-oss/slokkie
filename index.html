@@ -2015,7 +2015,7 @@ html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipu
 .bspr .bsh{-webkit-mask-size:contain;mask-size:contain;-webkit-mask-position:50% 100%;mask-position:50% 100%}
 .bspr.start,.bspr.jail{width:10.6%;height:11.4%}
 /* midden van het bord: wandtapijt met een vel perkament */
-.bmid{background:url(img/bord-midden.webp?v=1) center/cover no-repeat!important;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(58,42,24,.5),inset 0 0 18px rgba(30,18,6,.35)!important;justify-content:center!important;gap:4%!important;padding:24% 11% 21%!important}
+.bmid{background:url(img/bord-midden.webp?v=2) center/cover no-repeat!important;border-radius:6px;box-shadow:inset 0 0 0 1px rgba(58,42,24,.5),inset 0 0 18px rgba(30,18,6,.35)!important;justify-content:center!important;gap:4%!important;padding:24% 11% 21%!important}
 .bmhead{display:flex;align-items:center;justify-content:center;gap:6px}
 .bmlogo{width:auto;height:38px;filter:drop-shadow(0 2px 2px rgba(30,18,6,.35))}
 .bmhead .blogo{font-size:26px!important;line-height:1;text-shadow:0 1px 0 rgba(255,244,220,.6)}
@@ -2023,6 +2023,26 @@ html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipu
 .bmid .bdk{flex:1 1 0;min-width:0}
 .bmid .bdk small{color:#4a3622!important;font-weight:600!important}
 .bmid .bdround{color:#4a3622!important;margin:0}
+/* middeleeuwse speelkaarten */
+.pc.img{background:var(--ci) center/100% 100% no-repeat!important;color:transparent!important;box-shadow:0 1px 0 rgba(90,64,34,.5),0 6px 12px rgba(40,24,8,.3)!important}
+.pc.img>*{visibility:hidden}
+.pc.back{background:url(img/kaart/back.webp?v=1) center/100% 100% no-repeat!important;box-shadow:0 1px 0 rgba(60,20,16,.6),0 6px 12px rgba(40,24,8,.3)!important;border:0!important}
+.pc.back::after{content:none!important}
+/* kaarttafels: eikenhouten taverne-tafel in plaats van groen vilt */
+.table,.pyr,.ridebox,.vk{background:repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 7px,rgba(0,0,0,.07) 7px 8px,rgba(255,220,160,.04) 8px 13px),repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 38px,rgba(20,10,2,.35) 38px 40px),radial-gradient(130% 120% at 50% 0%,#7a4f2a 0%,#5a3818 60%,#3f260f 100%)!important;box-shadow:inset 0 0 0 2px #b8862a,inset 0 0 0 4px #3f260f,inset 0 6px 18px rgba(0,0,0,.35),0 4px 10px rgba(40,24,8,.3)!important;color:#f6ead0}
+.table small,.pyr small,.ridebox small,.vk small,.table .pot small b,.ridebox .sub{color:#f3e3c0!important}
+.pc.next{border-color:rgba(243,227,192,.45)!important;color:rgba(243,227,192,.7)!important;background:rgba(0,0,0,.12)!important}
+/* slokmoment in perkament */
+.slk{background:radial-gradient(120% 90% at 50% 40%,#f8edd4 0%,#efdfbb 70%,#e2cc9c 100%)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(58,42,24,.35),inset 0 0 0 4px #efe0bf,inset 0 0 0 5px #b8862a,0 4px 10px rgba(40,24,8,.25)!important;color:#2e2012!important;padding:14px 14px 12px!important}
+.slkh>i{background:#7c1f1f!important;color:#f6ead0!important;box-shadow:0 2px 0 #4f1010}
+.slkh small{color:#7c1f1f!important;letter-spacing:.02em}
+.slkh b{color:#2e2012!important;font-family:"Grenze Gotisch","Grenze",serif!important;font-weight:700;font-size:20px!important}
+.slk>p{color:#3a2a18!important}.slk>p.sub{color:#5a4630!important}
+.slke{background:rgba(255,248,230,.55)!important;box-shadow:inset 0 0 0 1px rgba(58,42,24,.18)}
+.slke b{color:#2e2012!important}.slke small{color:#7c1f1f!important}.slke.af small{color:#8a7a62!important}
+.slkb{border-color:rgba(58,42,24,.35)!important;color:#2e2012!important;background:rgba(255,248,230,.6)!important}
+.slkf{color:#6a5640!important}
+.slk .chip{background:#f6ead0!important;color:#2e2012!important;border:1px solid rgba(58,42,24,.3)!important}
 </style>
 </head>
 <body>
@@ -2192,6 +2212,9 @@ const UPDATES = [
       'Muziek in het menu: een middeleeuws kroegdeuntje, aan en uit te zetten bovenaan Home',
       'Drinkopoly: scherpere plaatjes, gebouwen staan rechtop op het bord met schaduw',
       'Het midden van het bord is nu een wandtapijt met het Slokkie-logo en de kaartstapels op perkament',
+      'Nieuwe middeleeuwse speelkaarten met koningen, koninginnen en ridders',
+      'Kaarten liggen nu op een houten taverne-tafel in plaats van groen vilt',
+      'Slokmoment in Drinkopoly weer leesbaar, op perkament',
       'Telefoon zoomt niet meer in als je snel twee keer tikt, bijvoorbeeld in het menu',
       'Bovenbalk en speluitleg in een spel ook in perkamentstijl','Nieuw menu onderin met Home, Zoeken, Uitleg, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
@@ -2317,7 +2340,7 @@ const newDeck = (n=1) => { const d=[]; for(let k=0;k<n;k++) for(const s of 'HDSC
 const cardHtml = (c, cls='', ak='', dl='') => { const A = (ak ? ` data-anim="${ak}"` : '') + (dl ? ` data-from="${dl.split(':')[0]}" data-deal="${dl.slice(dl.indexOf(':')+1)}"` : '');
   if(!c) return `<div class="pc back ${cls}"${A}></div>`;
   const v = VAL(cv(c)), y = SYM[cs(c)], ci = `<i class="ci">${v}<small>${y}</small></i>`;
-  return `<div class="pc ${isRed(c)?'r':''} ${cv(c)>10 && cv(c)<14 ? 'face' : ''} ${cls}"${A}>${ci}<b>${v}</b><span>${y}</span>${ci.replace('ci','ci br')}</div>`; };
+  return `<div class="pc img ${isRed(c)?'r':''} ${cv(c)>10 && cv(c)<14 ? 'face' : ''} ${cls}"${A} style="--ci:url(img/kaart/${c}.webp?v=1)" aria-label="${v}${y}">${ci}<b>${v}</b><span>${y}</span>${ci.replace('ci','ci br')}</div>`; };
 const potHtml = (n, lbl='Pot') => `<div class="pot ${n ? '' : 'empty'}"><div class="stack">${n>2 ? '<i class="pc back"></i>' : ''}${n>1 ? '<i class="pc back"></i>' : ''}<div class="pc back top"></div></div><small>${lbl}<b>${n}</b></small></div>`;
 const cardName = c => `${VAL(cv(c))}${SYM[cs(c)]}`;
 
