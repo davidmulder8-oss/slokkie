@@ -2224,8 +2224,86 @@ function setProfile(p){
 function updateProfile(fn){
   if(!PROF) return;
   const ps = profiles(); const p = ps[PROF.id]; if(!p) return;
-  fn(p); saveProfiles(ps); PROF = p;
+  fn(p); p.upd = Date.now(); saveProfiles(ps); PROF = p;
   me.name = p.name; me.gender = p.gender || ''; me.drive = !!p.drive; me.avatar = p.avatar || '';
+  accPush();
+}
+/* ---------- account in de cloud: op elke telefoon inloggen met naam en wachtwoord ----------
+   De sleutel komt uit naam + wachtwoord. Het profiel staat versleuteld (AES-GCM) als vast bericht op
+   slokkie/v1/acc/<id>. Zonder het wachtwoord kan niemand het lezen. */
+async function accKey(name, pass){
+  const enc = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', enc.encode(pass), 'PBKDF2', false, ['deriveBits']);
+  return hex(await crypto.subtle.deriveBits({name:'PBKDF2', salt:enc.encode('slokkie-acc:' + name.trim().toLowerCase()), iterations:120000, hash:'SHA-256'}, key, 512));
+}
+const accTopic = k => 'slokkie/v1/acc/' + k.slice(0, 32);
+const unhex = h => new Uint8Array((h.match(/../g) || []).map(x => parseInt(x, 16)));
+async function accCrypt(k, data, dec){
+  const key = await crypto.subtle.importKey('raw', unhex(k.slice(64)), 'AES-GCM', false, [dec ? 'decrypt' : 'encrypt']);
+  if(dec){ const b = unhex(data); return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM', iv:b.slice(0, 12)}, key, b.slice(12)))); }
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  return hex(iv) + hex(await crypto.subtle.encrypt({name:'AES-GCM', iv}, key, new TextEncoder().encode(JSON.stringify(data))));
+}
+// profiel versleuteld wegzetten (via de vriendenverbinding, die staat altijd open als je ingelogd bent)
+function accPush(now){
+  clearTimeout(accPush.t);
+  if(!PROF || !PROF.ck) return;
+  accPush.t = setTimeout(async () => {
+    const p = PROF; if(!p || !p.ck) return;
+    const cs = (FR.mq || []).filter(c => c.connected); if(!cs.length) return;
+    const d = Object.assign({}, p); delete d.salt; delete d.hash; delete d.ck;
+    let msg; try{ msg = await accCrypt(p.ck, d); }catch(e){ return; }
+    cs.forEach(c => { try{ c.publish(accTopic(p.ck), msg, {retain:true, qos:1}); }catch(e){} });
+  }, now ? 0 : 2500);
+}
+// profiel ophalen; geeft null als er niks is
+function accFetch(k){
+  return new Promise(res => {
+    if(LOCAL || typeof mqtt==='undefined') return res(null);
+    let best = null, left = BROKERS.length, end = false;
+    const cs = [];
+    const fin = () => { if(end) return; end = true; clearTimeout(to); cs.forEach(c => { try{ c.end(true); }catch(e){} }); res(best); };
+    const to = setTimeout(fin, 8000);
+    BROKERS.forEach(url => {
+      let done = false; const one = () => { if(done) return; done = true; if(--left <= 0) fin(); };
+      const c = mqtt.connect(url, Object.assign(MQOPT(), {reconnectPeriod:0}));
+      cs.push(c);
+      c.on('connect', () => c.subscribe(accTopic(k), () => setTimeout(one, 2500)));
+      c.on('message', async (t, buf) => {
+        try{ const d = await accCrypt(k, buf.toString(), true); if(d && d.id && d.name && (!best || (d.upd || 0) > (best.upd || 0))) best = d; }catch(e){}
+        one();
+      });
+      c.on('error', one); c.on('close', () => setTimeout(one, 300));
+    });
+  });
+}
+// twee versies van hetzelfde account samenvoegen: nieuwste wint, tellers en vrienden gaan bij elkaar
+function accMerge(a, b){
+  const [n, o] = (a.upd || 0) >= (b.upd || 0) ? [a, b] : [b, a];
+  const r = Object.assign({}, o, n);
+  const sa = n.stats || {}, sb = o.stats || {};
+  r.stats = {games:Math.max(sa.games || 0, sb.games || 0), drunk:Math.max(sa.drunk || 0, sb.drunk || 0), given:Math.max(sa.given || 0, sb.given || 0)};
+  const D = Object.assign({}, o.days || {});
+  Object.entries(n.days || {}).forEach(([k, v]) => { const w = D[k] || [0, 0]; D[k] = [Math.max(v[0], w[0]), Math.max(v[1], w[1])]; });
+  r.days = D;
+  r.friends = Array.from(new Set((n.friends || []).concat(o.friends || [])));
+  r.counted = Array.from(new Set((n.counted || []).concat(o.counted || []))).slice(-200);
+  const rank = t => t==='vip' ? 2 : t==='premium' ? 1 : 0;
+  if(!n.revoked) r.tier = rank(n.tier) >= rank(o.tier) ? n.tier : o.tier;
+  if(!r.tier) delete r.tier;
+  return r;
+}
+// na inloggen: nieuwere versie van een andere telefoon binnenhalen
+async function accPull(){
+  const p = PROF; if(!p || !p.ck) return;
+  const d = await accFetch(p.ck);
+  if(!PROF || PROF.id!==p.id) return;
+  if(!d){ accPush(true); return; }
+  const ps = profiles(), cur = ps[p.id]; if(!cur) return;
+  const m = accMerge(cur, d); m.id = cur.id; m.salt = cur.salt; m.hash = cur.hash; m.ck = cur.ck; m.upd = Math.max(cur.upd || 0, d.upd || 0);
+  if(JSON.stringify(m)===JSON.stringify(cur)) return;
+  ps[p.id] = m; saveProfiles(ps); setProfile(m); render();
+  accPush(true);
 }
 function fileToAvatar(file){
   return new Promise((res, rej) => {
@@ -2356,6 +2434,10 @@ const UPDATES = [
       'Premium en VIP zijn te koop: vul je gegevens in, betaal via een betaalverzoek en het staat meteen aan',
       'Spellen passen op je telefoonscherm: geen scrollen meer naar de knoppen en geen inzoomen bij snel tikken',
       'Telefoon zoomt niet meer in als je snel twee keer tikt, bijvoorbeeld in het menu',
+      'Inloggen werkt op elke telefoon: log in met je naam en wachtwoord en je vrienden, statistieken en Premium gaan mee',
+      'Inloggen met Enter op je toetsenbord stuurt je niet meer terug naar het begin',
+      'Vriendverzoeken komen ook aan als je vriend offline is. Voeg je iemand toe, dan worden jullie vanzelf elkaars vriend',
+      'Online en laatst online bij vrienden klopt nu, ook als je de app hard afsluit',
       'Bovenbalk en speluitleg in een spel ook in perkamentstijl','Nieuw menu onderin met Home, Zoeken, Uitleg, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
   {d:'2026-12-09', t:'Nieuwe look en spellen', items:['Helemaal nieuw ontwerp en een nieuw logo','Nieuwe spellen: Boer en Boerinnen en Vier Kanten','Vier nieuwe minigames en honderden extra vragen','Rijmodus voor wie nog moet rijden']}
@@ -6262,11 +6344,11 @@ function viewAuth(){
         <label class="lbl">Ik ben</label>
         <div class="seg">${['boy','girl'].map(g => `<button class="${f.gender===g ? 'on' : ''}" data-a="formGender" data-v="${g}">${GENL[g]}</button>`).join('')}</div>
       </div>${err}
-      <button class="btn cream" data-a="doCreate">Account maken</button>
+      <button class="btn cream" data-a="doCreate" ${ui.busy ? 'disabled' : ''}>${ui.busy || 'Account maken'}</button>
       <p class="hint center">Al een account? <button class="alink" data-a="loginForm">Inloggen</button></p></section>`;
   }
   if(ui.auth==='login'){
-    let h = `<section class="auth aform">${top('Welkom terug', 'Log in en speel verder waar je gebleven was.')}`;
+    let h = `<section class="auth aform">${top('Welkom terug', 'Log in met je naam en wachtwoord, ook op een andere telefoon.')}`;
     if(ps.length) h += `<p class="lbl">Op deze telefoon</p><div class="aprofs">${ps.map(p => `<button data-a="pickProfile" data-id="${p.id}">${profAv(p,'lg')}<span>${esc(p.name)}</span></button>`).join('')}</div>`;
     return h + `<div class="acard">
         <label class="lbl" for="lname">Naam</label>
@@ -6274,7 +6356,7 @@ function viewAuth(){
         <label class="lbl" for="lpass">Wachtwoord</label>
         <input id="lpass" class="inp" type="password" autocomplete="current-password" placeholder="Wachtwoord" value="${esc(f.pass)}">
       </div>${err}
-      <button class="btn cream" data-a="doLoginName">Inloggen</button>
+      <button class="btn cream" data-a="doLoginName" ${ui.busy ? 'disabled' : ''}>${ui.busy || 'Inloggen'}</button>
       <p class="hint center">Nog geen account? <button class="alink" data-a="newProfile">Account maken</button></p></section>`;
   }
   if(ui.auth && ui.auth.login){
@@ -6291,7 +6373,7 @@ function viewAuth(){
     <div class="amarq" aria-hidden="true"><div class="amtrack">${tiles}</div></div>
     <p class="acount">${ks.length} spellen · iedereen speelt op zijn eigen telefoon</p>
     <div class="abtns">${err}<button class="btn cream" data-a="newProfile">Account maken</button><button class="btn ghost" data-a="loginForm">Inloggen</button></div>
-    <p class="foot">Je account blijft op deze telefoon. Geen e-mail nodig.<br>Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · 18+ Drink onbewust</p></section>`;
+    <p class="foot">Log op elke telefoon in met je naam en wachtwoord. Geen e-mail nodig.<br>Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · 18+ Drink onbewust</p></section>`;
 }
 
 /* ---------- Vrienden: vriendencode, online zien, uitnodigen en statistieken ----------
@@ -6299,7 +6381,7 @@ function viewAuth(){
    de statistieken per dag. Uitnodigingen en verzoeken gaan naar slokkie/v1/u/<code>/i */
 Object.assign(ICONS, {users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>', share:'<path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/>'});
 const FTOP = c => 'slokkie/v1/u/' + c;
-const FR = {mq:null, code:'', info:{}, seen:{}, inv:[], got:{}, beat:null, rt:null, key:''};
+const FR = {mq:null, code:'', info:{}, seen:{}, inv:[], got:{}, beat:null, rt:null, key:'', last:null};
 const FR_ON = 120000;
 function myFc(){
   if(!PROF) return '';
@@ -6319,19 +6401,26 @@ function myCard(on){
   return {n:PROF.name, v:isVip() ? 1 : 0, on:on ? 1 : 0, t:Date.now(), g:st.games || 0, s:st.drunk || 0, d:PROF.days || {}, l:lobby, p:!!(S && S.phase && S.phase!=='lobby')};
 }
 function frPublish(only){
-  if(!FR.mq || !PROF) return;
-  const on = document.visibilityState!=='hidden', msg = JSON.stringify(myCard(on));
+  if(!FR.mq || !PROF || PROF.fc!==FR.code) return;
+  const on = document.visibilityState!=='hidden', card = myCard(on), msg = JSON.stringify(card);
+  FR.last = card;
   (only ? [only] : FR.mq).forEach(c => { try{ if(c.connected) c.publish(FTOP(FR.code) + '/p', msg, {retain:true}); }catch(e){} });
 }
-function frClose(){ clearInterval(FR.beat); (FR.mq || []).forEach(c => { try{ frPublish(c); c.end(true); }catch(e){} }); FR.mq = null; FR.code = ''; FR.info = {}; FR.seen = {}; }
+// afsluiten (uitloggen of ander account): eerst laten weten dat je offline bent
+function frClose(){
+  clearInterval(FR.beat);
+  const off = FR.last && FR.code ? JSON.stringify(Object.assign({}, FR.last, {on:0, l:null, p:false, t:Date.now()})) : '';
+  (FR.mq || []).forEach(c => { try{ if(off && c.connected) c.publish(FTOP(FR.code) + '/p', off, {retain:true}, () => c.end()); else c.end(true); setTimeout(() => { try{ c.end(true); }catch(e){} }, 3000); }catch(e){} });
+  FR.mq = null; FR.code = ''; FR.info = {}; FR.seen = {}; FR.last = null;
+}
 function frConnect(){
   if(LOCAL || typeof mqtt==='undefined' || !PROF) return;
   const me = myFc(); if(!me || (FR.mq && FR.code===me)) return;
   if(FR.mq) frClose();
   FR.code = me;
   FR.mq = BROKERS.map(url => {
-    const c = mqtt.connect(url, Object.assign(MQOPT(), {will:{topic:FTOP(me) + '/p', payload:JSON.stringify(myCard(false)), retain:true, qos:0}}));
-    c.on('connect', () => { c.subscribe(FTOP(me) + '/i'); friends().forEach(f => c.subscribe(FTOP(f) + '/p')); frPublish(c); });
+    const c = mqtt.connect(url, MQOPT());
+    c.on('connect', () => { c.subscribe([FTOP(me) + '/i', FTOP(me) + '/r/+']); friends().forEach(f => c.subscribe(FTOP(f) + '/p')); frPublish(c); accPush(); });
     c.on('message', (t, buf, pk) => frMsg(t, buf, pk));
     c.on('error', () => {});
     return c;
@@ -6348,6 +6437,14 @@ function frMsg(t, buf, pk){
     if(m.on && !(pk && pk.retain)) FR.seen[code] = Date.now(); else if(m.on && Date.now() - m.t < FR_ON) FR.seen[code] = Date.now() - Math.max(0, Date.now() - m.t);
     frRender(); return;
   }
+  if(kind==='r'){
+    const from = parts[5];
+    if(m && m.f===from && /^[A-Z]{6}$/.test(from)) frGot(from, m.n);
+    // verzoek verwerkt: weghalen
+    if(from && FR.code) (FR.mq || []).forEach(c => { try{ if(c.connected) c.publish(t, '', {retain:true}); }catch(e){} });
+    return;
+  }
+  if(kind==='i' && m && m.t==='add' && /^[A-Z]{6}$/.test(m.f || '')){ frGot(m.f, m.n); return; }
   if(kind==='i' && m && m.f && m.at){
     const id = m.f + ':' + m.at; if(FR.got[id]) return; FR.got[id] = 1;
     if(Date.now() - m.at > 15 * 60000) return;
@@ -6356,6 +6453,16 @@ function frMsg(t, buf, pk){
     frRender();
   }
 }
+function frGot(code, name){
+  if(!PROF || code===PROF.fc || friends().includes(code)) return;
+  updateProfile(p => { p.friends = (p.friends || []).concat(code); });
+  (FR.mq || []).forEach(c => { try{ c.subscribe(FTOP(code) + '/p'); }catch(e){} });
+  FR.inv = FR.inv.filter(x => x.f!==code);
+  toast((name || 'Iemand') + ' is nu je vriend');
+  frRender();
+}
+// verzoek blijft staan tot de ander de app opent
+function frRequest(code){ const msg = JSON.stringify({f:FR.code, n:PROF.name, at:Date.now()}); (FR.mq || []).forEach(c => { try{ if(c.connected) c.publish(FTOP(code) + '/r/' + FR.code, msg, {retain:true, qos:1}); }catch(e){} }); }
 // opnieuw tekenen, maar niet terwijl iemand een code typt
 function frRender(){ clearTimeout(FR.rt); FR.rt = setTimeout(() => { const a = document.activeElement; if(a && a.id==='frcode') return; if(!role || (S && S.phase==='lobby')) render(); }, 250); }
 function frSend(code, m){ const msg = JSON.stringify(Object.assign({f:FR.code, n:PROF.name, at:Date.now()}, m)); (FR.mq || []).forEach(c => { try{ if(c.connected) c.publish(FTOP(code) + '/i', msg); }catch(e){} }); }
@@ -6394,14 +6501,14 @@ function homeVrienden(){
   const me = myFc(), fs = friends(), n = ui.frRange || 7;
   const sorted = fs.slice().sort((a, b) => frOnline(b) - frOnline(a) || ((FR.info[a] || {}).n || '').localeCompare((FR.info[b] || {}).n || ''));
   const row = c => { const i = FR.info[c], on = frOnline(c), op = ui.frOpen===c, nmx = i ? esc(i.n) : 'Nog niet gezien';
-    const st = !i ? 'Code ' + c + ' · wacht op hun app' : on ? (i.l ? 'In de lobby van ' + esc(i.l.m) : i.p ? 'Is aan het spelen' : 'Online') : 'Laatst online ' + ago(i.t);
+    const st = !i ? 'Code ' + c + ' · verschijnt zodra die de app opent' : on ? (i.l ? 'In de lobby van ' + esc(i.l.m) : i.p ? 'Is aan het spelen' : 'Online') : 'Laatst online ' + ago(i.t);
     return '<div class="frrow ' + (on ? 'on' : '') + '"><button class="frmain" data-a="frOpen" data-v="' + c + '"><i class="fav">' + ini(i ? i.n : '?') + '<em></em></i><span><b class="' + (i && i.v ? 'vipname' : '') + '">' + nmx + (i && i.v ? '<img class="vipk" src="img/vipkoning.webp?v=1" alt="VIP">' : '') + '</b><small>' + st + '</small></span></button>'
       + (on && i.l ? '<button class="btn cream frjoin" data-a="frJoin" data-v="' + esc(i.l.c) + '">Meedoen</button>' : '')
       + (op ? (i ? statBlock(i, true) : '<p class="sub">Zodra ' + c + ' de app opent, zie je hier hun statistieken.</p>') + '<button class="link" data-a="frDel" data-v="' + c + '">Vriend verwijderen</button>' : '') + '</div>'; };
   return '<div class="hhead"><img src="logo.webp?v=4" alt="" width="44" height="40"><b>Vrienden</b></div>'
     + frInvites()
     + '<div class="frme"><small>Jouw vriendencode</small><div class="frcode"><b>' + me + '</b><button class="btn ghost" data-a="frShare">' + ic('share') + ' Delen</button></div><p>Geef deze code aan je vrienden. Dan zie je elkaar online en kun je elkaar uitnodigen, zonder QR-code.</p></div>'
-    + '<div class="fradd"><input id="frcode" class="inp" maxlength="6" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ABCDEF" aria-label="Vriendencode"><button class="btn cream" data-a="frAdd">Toevoegen</button></div>'
+    + '<div class="fradd"><input id="frcode" class="inp" data-enter="frAdd" maxlength="6" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ABCDEF" aria-label="Vriendencode"><button class="btn cream" data-a="frAdd">Toevoegen</button></div>'
     + (ui.frErr ? '<p class="err">' + esc(ui.frErr) + '</p>' : '')
     + '<h2 class="hsec">Je vrienden' + (fs.length ? ' (' + fs.filter(frOnline).length + ' online)' : '') + '</h2>'
     + (fs.length ? '<div class="frlist">' + sorted.map(row).join('') + '</div>' : '<p class="sub">Nog geen vrienden. Vul hierboven de code van een vriend in.</p>')
@@ -7544,8 +7651,17 @@ const A = {
     const f = ui.form || {}, name = (f.name||'').trim().toLowerCase();
     if(!name){ ui.err = 'Vul je naam in.'; render(); return; }
     const p = Object.values(profiles()).find(q => q.name.toLowerCase()===name);
-    if(!p){ ui.err = 'Geen profiel met die naam op deze telefoon. Registreer je eerst.'; render(); return; }
-    ui.auth = {login:p.id}; return A.doLogin();
+    if(p){ ui.auth = {login:p.id}; return A.doLogin(true); }
+    // niet op deze telefoon: account uit de cloud halen
+    const pass = f.pass || '';
+    if(!pass){ ui.err = 'Vul je wachtwoord in.'; render(); return; }
+    if(ui.busy) return;
+    ui.busy = 'Account zoeken...'; ui.err = ''; render();
+    let d = null, ck = '';
+    try{ ck = await accKey(f.name, pass); d = await accFetch(ck); }catch(e){}
+    ui.busy = '';
+    if(!d){ ui.err = 'Geen account gevonden met deze naam en dit wachtwoord. Nog geen account? Maak er een.'; if(ui.form) ui.form.pass = ''; render(); return; }
+    A.accRestore(d, ck, pass);
   },
   authBack(){ ui.auth = null; ui.form = null; ui.err = ''; render(); },
   async doCreate(){
@@ -7555,21 +7671,47 @@ const A = {
     if(f.gender!=='boy' && f.gender!=='girl'){ ui.err = 'Kies of je een jongen of een meisje bent.'; render(); return; }
     const ps = profiles();
     if(Object.values(ps).some(p => p.name.toLowerCase()===name.toLowerCase())){ ui.err = 'Er is al een profiel met die naam op deze telefoon. Log daarmee in.'; render(); return; }
+    if(ui.busy) return;
     try{
+      ui.busy = 'Account maken...'; ui.err = ''; render();
+      const ck = await accKey(name, pass);
+      // bestaat dit account (zelfde naam en wachtwoord) al op een andere telefoon? Dan terugzetten
+      const ex = await accFetch(ck);
+      ui.busy = '';
+      if(ex) return A.accRestore(ex, ck, pass);
       const salt = rid(16), id = 'u'+rid(6);
-      const p = {id, name, salt, hash:await hashPw(pass, salt), avatar:f.avatar || '', gender:f.gender, token:rid(12), drive:false, stats:{games:0, drunk:0, given:0}, counted:[], used:Date.now()};
+      const p = {id, name, salt, hash:await hashPw(pass, salt), ck, upd:Date.now(), avatar:f.avatar || '', gender:f.gender, token:rid(12), drive:false, stats:{games:0, drunk:0, given:0}, counted:[], used:Date.now()};
       ps[id] = p; saveProfiles(ps);
       ui.auth = null; ui.form = null; ui.err = ''; setProfile(p); render();
       toast('Welkom, '+name);
-    }catch(e){ ui.err = 'Profiel maken lukte niet in deze browser.'; render(); }
+    }catch(e){ ui.busy = ''; ui.err = 'Profiel maken lukte niet in deze browser.'; render(); }
   },
-  async doLogin(){
+  async doLogin(byName){
+    if(ui.auth==='login' && byName!==true) return A.doLoginName();
     const p = profiles()[ui.auth && ui.auth.login]; if(!p) return A.authBack();
     const pass = (ui.form && ui.form.pass) || '';
+    if(!pass){ ui.err = 'Vul je wachtwoord in.'; render(); return; }
     let ok = false; try{ ok = (await hashPw(pass, p.salt))===p.hash; }catch(e){}
     if(!ok){ ui.err = 'Wachtwoord klopt niet.'; ui.form.pass = ''; render(); return; }
-    const ps = profiles(); ps[p.id].used = Date.now(); saveProfiles(ps);
+    const ps = profiles(); ps[p.id].used = Date.now();
+    if(!ps[p.id].ck){ try{ ps[p.id].ck = await accKey(p.name, pass); }catch(e){} }
+    saveProfiles(ps);
     ui.auth = null; ui.form = null; ui.err = ''; setProfile(ps[p.id]); render();
+    accPull();
+  },
+  // account van een andere telefoon op deze telefoon zetten
+  async accRestore(d, ck, pass){
+    const ps = profiles();
+    Object.values(ps).forEach(q => { if(q.id!==d.id && q.name.toLowerCase()===d.name.toLowerCase()) delete ps[q.id]; });
+    const old = ps[d.id];
+    const salt = rid(16), p = old ? accMerge(old, d) : Object.assign({}, d);
+    p.id = d.id; p.salt = salt; p.hash = await hashPw(pass, salt); p.ck = ck; p.used = Date.now();
+    if(!p.token) p.token = rid(12);
+    if(!p.stats) p.stats = {games:0, drunk:0, given:0};
+    if(!p.counted) p.counted = [];
+    ps[p.id] = p; saveProfiles(ps);
+    ui.auth = null; ui.form = null; ui.err = ''; setProfile(p); render();
+    toast('Welkom terug, ' + p.name);
   },
   logout(){ setProfile(null); ui.err = ''; render(); },
   delProfile(){
@@ -7689,9 +7831,9 @@ const A = {
     if(ui.frErr){ render(); return; }
     updateProfile(p => { p.friends = (p.friends || []).concat(c); });
     (FR.mq || []).forEach(m => { try{ m.subscribe(FTOP(c) + '/p'); }catch(e){} });
-    frSend(c, {t:'add'}); ui.frOpen = c; toast('Vriend toegevoegd'); render();
+    frRequest(c); ui.frOpen = c; toast('Vriend toegevoegd'); render();
   },
-  frAddBack(d){ if(!/^[A-Z]{6}$/.test(d.v) || friends().includes(d.v)) return; updateProfile(p => { p.friends = (p.friends || []).concat(d.v); }); (FR.mq || []).forEach(m => { try{ m.subscribe(FTOP(d.v) + '/p'); }catch(e){} }); FR.inv = FR.inv.filter(x => x.f!==d.v); toast('Vriend toegevoegd'); render(); },
+  frAddBack(d){ if(!/^[A-Z]{6}$/.test(d.v) || friends().includes(d.v)) return; updateProfile(p => { p.friends = (p.friends || []).concat(d.v); }); (FR.mq || []).forEach(m => { try{ m.subscribe(FTOP(d.v) + '/p'); }catch(e){} }); frRequest(d.v); FR.inv = FR.inv.filter(x => x.f!==d.v); toast('Vriend toegevoegd'); render(); },
   frDel(d){ if(!confirm('Deze vriend verwijderen?')) return; updateProfile(p => { p.friends = (p.friends || []).filter(x => x!==d.v); }); (FR.mq || []).forEach(m => { try{ m.unsubscribe(FTOP(d.v) + '/p'); }catch(e){} }); delete FR.info[d.v]; ui.frOpen = null; render(); },
   frOpen(d){ ui.frOpen = ui.frOpen===d.v ? null : d.v; render(); },
   frRange(d){ ui.frRange = +d.v || 7; render(); },
@@ -7826,6 +7968,7 @@ document.addEventListener('keydown', e => {
   if(id==='code'){ e.preventDefault(); A.join(); }
   else if(id==='lpass'){ e.preventDefault(); A.doLogin(); }
   else if(id==='ppass'){ e.preventDefault(); A.doCreate(); }
+  else if(id==='lname' || id==='pname'){ e.preventDefault(); const nx = $(id==='lname' ? '#lpass' : '#ppass'); if(nx) nx.focus(); }
 });
 document.addEventListener('change', async e => {
   const t = e.target.dataset && e.target.dataset.file; if(!t || !e.target.files || !e.target.files[0]) return;
@@ -7845,7 +7988,7 @@ document.addEventListener('change', async e => {
 })();
 (function boot(){
   const sid = store.get('session'); const sp = sid && profiles()[sid];
-  if(sp) setProfile(sp);
+  if(sp){ setProfile(sp); setTimeout(accPull, 1500); }
   const lastGame = store.get('last');
   premFromUrl(); vipCredits();
   const linkCode = ui.joinCode;
