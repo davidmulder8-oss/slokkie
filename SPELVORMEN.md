@@ -72,10 +72,11 @@ deep almost black background with a faint <kleur> tint, softly vignetted. Subjec
 ## Vier Kanten
 
 - 16 kaarten uit één kaartspel in een vierkant, de vier hoeken liggen open (`VK_POS`, `VK_CORNERS`).
-- Volgorde staat in `VK_TURNS`: per zijde eerst de twee kaarten naast de hoeken (hoger of lager dan die hoek), de middelste altijd als laatste (binnen of buiten de twee ernaast). Gelijk is fout.
+- Wie aan de beurt is, tikt zelf een dichte kaart aan die naast een open kaart ligt (`vkCan`, `vkNb`). Eén open buur: hoger of lager dan die kaart. Twee open buren: binnen of buiten. Gelijk is fout.
 - Je blijft aan de beurt tot je twee kaarten achter elkaar goed hebt, dan gaat de pot naar de volgende speler (`S.vk.cur`, `S.vk.streak`).
-- Fout: één slok per kaart die op dat moment open ligt, de net gedraaide kaart telt mee. Daarna komt er op elke open kaart een nieuwe kaart uit de pot (`vkRelay`, `S.vk.lay`).
-- In de lobby kies je 1, 2 of 3 vierkanten (`S.set.vk`), elk vierkant is 12 kaarten om te raden.
+- Fout: één slok per open kaart die aan de gedraaide kaart vastzit, langs de rand en zonder onderbreking. De gedraaide kaart telt mee (`vkChain`). Precies die kaarten krijgen een nieuwe kaart uit de pot, dicht. Een hoek krijgt een nieuwe open kaart, zodat je er weer vanaf kunt spelen (`vkRelay`, `S.vk.lay`).
+- Een vierkant is klaar als alle 16 kaarten open liggen. Het aantal beurten is dus niet vast.
+- In de lobby kies je 1, 2 of 3 vierkanten (`S.set.vk`), elk vierkant begint met de vier hoeken open.
 
 ## Bier Roulette
 

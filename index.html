@@ -2163,17 +2163,23 @@ html,body,button,a,.pc,.vcell{touch-action:manipulation}
 .giftbtn b{display:inline!important;font-size:14.5px!important}.giftbtn small{font-size:12px!important}
 /* Vier Kanten: het vierkant past altijd op het scherm, zonder scrollen */
 .rhead:has(+ .vk){display:none}
-.vk{width:min(300px,100%,calc((100svh - 360px) / 1.4 + 32px));min-width:210px;max-width:none!important;padding:8px!important;gap:4px!important;margin:8px auto!important;box-sizing:border-box}
+.vk{width:min(420px,100%,calc((100svh - 300px) / 1.3 + 32px));min-width:210px;max-width:none!important;padding:8px!important;gap:4px!important;margin:8px auto!important;box-sizing:border-box}
 .vk .pc{font-size:min(4.4vw,16px)}
 .vk + .two{gap:10px}.vk + .two .bigopt{min-height:58px!important;font-size:19px!important;padding:6px 12px}
 .vk + .two + .sub{margin:6px 0 0;font-size:13px}
 .vk .vmid{min-width:0;overflow:hidden}
+.vk .vpick{padding:0;border:0;background:none;cursor:pointer;border-radius:8px;animation:vkpulse 1.4s ease-in-out infinite}
+.vk .vpick .pc{box-shadow:0 0 0 3px #e0ac45,0 0 14px rgba(224,172,69,.75)!important}
+.vk .vpick:active{transform:scale(.94)}
+.vk .vcan .pc{box-shadow:0 0 0 2px rgba(224,172,69,.6)!important}
+@keyframes vkpulse{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
 .weiger{width:auto!important;display:inline-flex!important;align-items:baseline!important;gap:8px!important;margin:2px 6px 4px 0!important;padding:7px 14px!important;border-radius:999px!important}
 .weiger svg.ic{width:16px!important;height:16px!important;align-self:center}.weiger b{display:inline!important;font-size:14.5px!important}.weiger small{font-size:12px!important}
 .vk + .me{margin-top:4px;padding:10px 14px}.vk + .me .big{font-size:34px;min-width:44px}.vk + .me b{font-size:16px}.vk + .me small{font-size:12.5px;line-height:1.35}
 .vbig{font:400 40px/1 "Bowlby One",serif;color:#ffd7a0}
 .vpass{font-size:12px;line-height:1.3;color:#f3e3c0;font-weight:600}
 .weiger,.giftbtn{padding:6px 11px!important;gap:6px!important}.weiger b,.giftbtn b{font-size:13.5px!important}.weiger small,.giftbtn small{font-size:11.5px!important}
+.vk .vq{color:#fbf1dc!important;font-size:16px!important;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 .vk .vq.ko{color:#ffb4a6!important}.vk .vq.ok{color:#c4efb4!important}
 @media (max-width:420px){.weiger small{display:none}}
 /* geheime kaart (Boer en Boerinnen, Ik snap er geen bal van): past op het scherm */
@@ -2670,6 +2676,8 @@ const UPDATES = [
       'Gratis spelen gaat nu met een korte advertentie van 10 seconden voor het spel begint. Met Premium of VIP speel je zonder reclame',
       'Cadeaucodes voor Premium: vul ze in onder Shop bij Al betaald?',
       'Shop staat weer in de balk onderin',
+      'Vier Kanten: tik zelf op de kaart die je speelt, naast een open kaart. Fout kost een slok per open kaart die eraan vastzit, en precies die kaarten gaan dicht',
+      'Opdrachtkaarten en slokken in de nieuwe perkamentstijl',
       'Zoeken is weg uit het menu onderin. Uitleg staat nu per soort spel',
       'Slokkie heeft een eigen adres: slokkiespel.nl',
       'Rustiger menu onderin: Spelen, Vrienden, Uitleg en Meer. Je account, de Shop en Updates staan onder Meer',
@@ -3118,7 +3126,7 @@ function roundTitle(){
   if(S.mode==='bord') return S.bd && S.bd.ti===0 && !r.extra && r.st==='roll' ? ['Ronde '+S.bd.round, 'Drinkopoly'] : null;
   if(S.mode==='br') return S.n===1 ? ['Bier Roulette', 'Zet zes glazen klaar'] : null;
   if(S.mode==='ub') return r.fresh ? ['U-boot '+S.n, 'Zet een nieuwe U-boot klaar'] : null;
-  if(S.mode==='vier') return r.k===0 && S.vk ? ['Vierkant '+S.vk.sq, 'Vier Kanten'] : null;
+  if(S.mode==='vier') return r.first && S.vk ? ['Vierkant '+S.vk.sq, 'Vier Kanten'] : null;
   const lab = (TYPES[r.type] || MINI[r.type] || {}).l || (MODES[S.mode] || {}).l || '';
   const word = S.mode==='wof' ? 'Vraag' : S.mode==='dow' ? 'Beurt' : 'Ronde';
   return [word+' '+S.n, S.mode==='dow' && r.who ? nm(r.who) : lab];
@@ -5925,8 +5933,9 @@ function bdAnimate(r, m){
 // 16 kaarten in een vierkant van 5 bij 5: plek 0 is linksboven, daarna met de klok mee
 const VK_POS = [[0,0],[0,1],[0,2],[0,3],[0,4],[1,4],[2,4],[3,4],[4,4],[4,3],[4,2],[4,1],[4,0],[3,0],[2,0],[1,0]];
 const VK_CORNERS = [0,4,8,12];
-// per zijde: eerst de twee kaarten naast een hoek (hoger of lager dan die hoek), als laatste de middelste (binnen of buiten de twee ernaast)
-const VK_TURNS = [[1,'hl',[0]],[3,'hl',[4]],[2,'bb',[1,3]],[5,'hl',[4]],[7,'hl',[8]],[6,'bb',[5,7]],[9,'hl',[8]],[11,'hl',[12]],[10,'bb',[9,11]],[13,'hl',[12]],[15,'hl',[0]],[14,'bb',[13,15]]];
+// je kiest zelf een dichte kaart die naast een open kaart ligt. Eén open buur: hoger of lager. Twee open buren: binnen of buiten
+const vkNb = i => [(i + 15) % 16, (i + 1) % 16];
+const vkCan = i => !S.vk.open[i] && vkNb(i).some(j => S.vk.open[j]);
 const vkSquares = () => Math.max(1, Math.min(3, +((S.set && S.set.vk) || 1)));
 function vierStart(){
   S.vk = {sq:0, turn:-1, deck:[], cards:[], open:[], cur:null, streak:0};
@@ -5940,11 +5949,20 @@ function vkSquare(){
   V.open = V.cards.map((c, i) => VK_CORNERS.includes(i));
   V.lay = V.cards.map(() => 0);
 }
-// fout geraden: op elke open kaart komt een nieuwe kaart uit de pot
-function vkRelay(){
-  const V = S.vk;
-  V.open.forEach((o, i) => { if(!o) return; if(!V.deck.length) V.deck = newDeck(1); V.cards[i] = V.deck.pop(); V.lay[i] = (V.lay[i]||0) + 1; });
+// de open kaarten die aan elkaar vastzitten (langs de rand), samen met kaart pos
+function vkChain(pos){
+  const V = S.vk, out = [pos];
+  if(V.open.every(Boolean)) return V.open.map((o, i) => i);
+  for(let i = (pos + 15) % 16; V.open[i] && i!==pos; i = (i + 15) % 16) out.push(i);
+  for(let i = (pos + 1) % 16; V.open[i] && i!==pos && !out.includes(i); i = (i + 1) % 16) out.push(i);
+  return out;
 }
+// fout geraden: de kaarten die aan elkaar vastzaten krijgen een nieuwe kaart, dicht. Een hoek krijgt een nieuwe open kaart, zodat je daar weer vanaf kunt spelen
+function vkRelay(chain){
+  const V = S.vk;
+  (chain || []).forEach(i => { if(!V.deck.length) V.deck = newDeck(1); V.cards[i] = V.deck.pop(); V.lay[i] = (V.lay[i]||0) + 1; V.open[i] = VK_CORNERS.includes(i); });
+}
+const vkFull = () => S.vk.open.every(Boolean);
 function vkNextPlayer(){
   const list = S.players; if(!list.length) return myId;
   let i = S.vk.turn;
@@ -5953,27 +5971,40 @@ function vkNextPlayer(){
 }
 const vkOpenCount = () => S.vk.open.filter(Boolean).length;
 function vkTurn(){
-  if(S.n >= S.total){ goEnd(); return; }
+  const V0 = S.vk;
+  let first = false;
+  if(S.r && S.r.type==='vk' && S.r.ok===false && S.r.fail) vkRelay(S.r.fail.chain);
+  // vierkant vol open: volgend vierkant of klaar
+  if(!V0.cards.length || vkFull()){ if(V0.sq >= vkSquares()){ goEnd(); return; } vkSquare(); first = true; }
   S.n++;
-  const k = (S.n - 1) % 12;
-  if(k===0) vkSquare();
-  else if(S.r && S.r.type==='vk' && S.r.ok===false) vkRelay();
+  const k = S.n - 1;
+  S.total = S.n - 1 + V0.open.filter(o => !o).length + 12 * (vkSquares() - V0.sq);
   // je blijft aan de beurt tot je twee kaarten achter elkaar goed hebt, dan gaat de pot naar de volgende
   const V = S.vk, cp = V.cur && P(V.cur);
   if(!(cp && cp.on && V.streak < 2)){ V.cur = vkNextPlayer(); V.streak = 0; }
-  const [pos, kind, ref] = VK_TURNS[k], who = V.cur, t0 = Date.now();
-  S.r = {type:'vk', t0, k, pos, kind, ref, who, st:'guess', streak:V.streak, ids:active().map(p => p.id)};
+  const who = V.cur, t0 = Date.now();
+  S.r = {type:'vk', t0, k, first, pos:null, kind:null, ref:[], who, st:'pick', streak:V.streak, ids:active().map(p => p.id)};
   S.res = null; S.phase = 'play';
   bucket(`Kaart ${k+1} · ${nm(who)}`, vkQuestion(S.r));
   push();
 }
 function vkQuestion(r){
+  if(r.st==='pick') return 'Tik op een dichte kaart naast een open kaart';
   const V = S.vk, a = cardName(V.cards[r.ref[0]]);
   return r.kind==='hl' ? `Hoger of lager dan ${a}?` : `Binnen of buiten ${a} en ${cardName(V.cards[r.ref[1]])}?`;
 }
 function vkAct(id, v){
-  const r = S.r, V = S.vk; if(!r || r.type!=='vk' || r.st!=='guess') return;
+  const r = S.r, V = S.vk; if(!r || r.type!=='vk') return;
   if(id!==r.who && !(id===myId && proxy())) return;
+  // eerst kiezen welke kaart je speelt
+  if(r.st==='pick'){
+    const i = +String(v).replace('pick:', '');
+    if(!/^pick:\d+$/.test(String(v)) || i<0 || i>15 || !vkCan(i)) return;
+    const on = vkNb(i).filter(j => V.open[j]);
+    r.pos = i; r.ref = on; r.kind = on.length===2 ? 'bb' : 'hl'; r.st = 'guess';
+    push(); return;
+  }
+  if(r.st!=='guess') return;
   const ok1 = r.kind==='hl' ? ['hoger','lager'] : ['binnen','buiten']; if(!ok1.includes(v)) return;
   const x = cv(V.cards[r.pos]);
   let ok;
@@ -5984,8 +6015,8 @@ function vkAct(id, v){
   V.streak = ok ? V.streak + 1 : 0; r.streak = V.streak;
   if(V.streak >= 2){ const L = S.players; r.pass = null; for(let j=1;j<=L.length;j++){ const p = L[(V.turn + j) % L.length]; if(p && p.on){ r.pass = p.id; break; } } }
   if(!ok){
-    const open = vkOpenCount(), want = sip(open), n = addSips(r.who, want);
-    r.fail = {open, n, capped:n<want};
+    const chain = vkChain(r.pos), want = sip(chain.length), n = addSips(r.who, want);
+    r.fail = {open:chain.length, chain, n, capped:n<want};
     if(S.cm) S.cm.note = `${nm(r.who)} fout bij ${cardName(V.cards[r.pos])}: ${n} ${sl(n)}`;
   } else if(S.cm) S.cm.note = `${nm(r.who)} goed bij ${cardName(V.cards[r.pos])}`;
   push();
@@ -5993,29 +6024,37 @@ function vkAct(id, v){
 function viewVk(r){
   const V = S.vk; if(!V || !V.cards.length) return '';
   const isMe = r.who===myId, host = proxy();
-  let h = `<div class="rhead"><span class="pill">${ic('cards')} Vier Kanten</span><span class="pill">${vkSquares()>1 ? 'Vierkant '+V.sq+' · ' : ''}Kaart ${r.k+1}/12</span></div>`;
+  let h = `<div class="rhead"><span class="pill">${ic('cards')} Vier Kanten</span><span class="pill">${vkSquares()>1 ? 'Vierkant '+V.sq+' · ' : ''}${V.open.filter(Boolean).length}/16 open</span></div>`;
   const cells = VK_POS.map(([row, col], i) => {
     const open = V.open[i], tgt = i===r.pos, ref = r.ref.includes(i);
     const cls = (tgt && r.st==='shown' ? (r.ok ? 'vok' : 'vko') : '') + (ref && r.st==='guess' ? ' hl' : '');
+    const pick = r.st==='pick' && vkCan(i);
     const corner = VK_CORNERS.includes(i);
     const lay = (V.lay && V.lay[i]) || 0;
     const dl = open ? (lay ? `pot:vn${S.gid}${V.sq}-${i}-${lay}` : corner ? `pot:vc${S.gid}${V.sq}-${i}` : `self:vf${S.gid}${V.sq}-${i}`) : `pot:vd${S.gid}${V.sq}-${i}`;
     const card = cardHtml(open ? V.cards[i] : null, cls, '', dl);
-    return `<div class="vcell ${tgt && r.st==='guess' ? 'tgt' : ''}" style="grid-area:${row+1}/${col+1}">${card}</div>`;
+    if(pick && (isMe || host)) return `<button class="vcell vpick" data-a="ans" data-v="pick:${i}" aria-label="Speel deze kaart" style="grid-area:${row+1}/${col+1}">${card}</button>`;
+    return `<div class="vcell ${tgt && r.st==='guess' ? 'tgt' : ''} ${pick ? 'vcan' : ''}" style="grid-area:${row+1}/${col+1}">${card}</div>`;
   }).join('');
-  const nextCost = sip(vkOpenCount() + (r.st==='guess' ? 1 : 0));
+  let nextCost = 0;
+  if(r.st==='guess'){ const was = V.open[r.pos]; V.open[r.pos] = true; nextCost = sip(vkChain(r.pos).length); V.open[r.pos] = was; }
   const dots = n => `<span class="vdots">${[0,1].map(i => `<i class="${i<n ? 'on' : ''}"></i>`).join('')}</span>`;
-  let mid = `${r.st==='guess' ? potHtml(V.deck.length) : ''}<div class="vwho">${av(r.who)}<b>${isMe ? 'Jij' : esc(nm(r.who))}</b>${dots(r.st==='shown' ? Math.min(2, r.streak) : r.streak)}</div>`;
+  let mid = `${r.st!=='shown' ? potHtml(V.deck.length) : ''}<div class="vwho">${av(r.who)}<b>${isMe ? 'Jij' : esc(nm(r.who))}</b>${dots(r.st==='shown' ? Math.min(2, r.streak) : r.streak)}</div>`;
+  if(r.st==='pick') mid += `<p class="vq">${isMe || host ? 'Kies je kaart' : esc(nm(r.who)) + ' kiest een kaart'}</p><small class="vcost">Fout kost een slok per open kaart die eraan vastzit</small>`;
   if(r.st==='guess') mid += `<p class="vq">${vkQuestion(r)}</p><small class="vcost">Fout kost nu ${nextCost} ${sl(nextCost)}</small>`;
   const passTxt = r.st==='shown' ? (r.streak>=2 ? (r.pass ? `Twee goed: de pot gaat naar ${r.pass===myId ? 'jou' : esc(nm(r.pass))}` : 'Twee goed achter elkaar') : r.ok ? (isMe ? 'Nog één goed en je geeft de pot door' : 'Nog één goed en de pot gaat door') : (isMe ? 'Je blijft aan de beurt' : esc(nm(r.who))+' blijft aan de beurt')) : '';
-  if(r.st!=='guess'){
+  if(r.st==='shown'){
     const f = r.fail;
     mid += `<p class="vq ${r.ok ? 'ok' : 'ko'}">${r.ok ? 'Goed geraden' : 'Fout geraden'}</p>`;
-    if(f) mid += `<b class="vbig">${f.n}</b><small class="vcost">${isMe ? sl(f.n)+' drinken' : esc(nm(r.who))+' drinkt'}${f.capped ? ', maximum bereikt' : ''}<br>${f.open} kaarten open</small>`;
+    if(f) mid += `<b class="vbig">${f.n}</b><small class="vcost">${isMe ? sl(f.n)+' drinken' : esc(nm(r.who))+' drinkt'}${f.capped ? ', maximum bereikt' : ''}<br>${f.open} ${f.open===1 ? 'kaart' : 'kaarten'} aan elkaar, die gaan dicht</small>`;
     else mid += `<small class="vpass">${r.v==='hoger' ? 'Hoger' : r.v==='lager' ? 'Lager' : r.v==='binnen' ? 'Binnen' : 'Buiten'}: ${cardName(V.cards[r.pos])}</small>`;
     mid += `<small class="vpass">${passTxt}</small>`;
   }
   h += `<div class="vk">${cells}<div class="vmid">${mid}</div></div>`;
+  if(r.st==='pick'){
+    if(isMe || host) h += `<p class="sub center">${isMe ? 'Jij kiest' : 'Als VIP-host kies je namens ' + esc(nm(r.who))}: tik op een van de oplichtende kaarten. Ligt er aan twee kanten een open kaart, dan wordt het binnen of buiten.</p>`;
+    else h += waitBox(`${esc(nm(r.who))} kiest een kaart`, 'Tik straks zelf op een dichte kaart naast een open kaart');
+  }
   if(r.st==='guess'){
     if(isMe || host){
       if(!isMe) h += `<p class="sub center">Als VIP-host kun je kiezen namens ${esc(nm(r.who))}.</p>`;
@@ -7968,7 +8007,7 @@ function viewBar(){
     else if(r.type==='bd') prim = null;
     else if(r.type==='br') prim = r.st==='shown' ? ['brNext', S.n>=S.total ? ic('flag')+' Naar eindstand' : 'Volgende worp'] : null;
     else if(r.type==='ub') prim = r.st==='sunk' ? ['ubNext', S.n>=S.total ? ic('flag')+' Naar eindstand' : 'Nieuwe U-boot'] : null;
-    else if(r.type==='vk') prim = r.st==='shown' ? ['vkNext', S.n>=S.total ? ic('flag')+' Naar eindstand' : S.n%12===0 ? 'Nieuw vierkant' : r.streak>=2 ? 'Pot doorgeven' : 'Volgende kaart'] : null;
+    else if(r.type==='vk') prim = r.st==='shown' ? ['vkNext', vkFull() && S.vk.sq>=vkSquares() ? ic('flag')+' Naar eindstand' : vkFull() ? 'Nieuw vierkant' : r.streak>=2 ? 'Pot doorgeven' : 'Volgende kaart'] : null;
     else if(r.type==='rad' && r.stage==='dare') prim = null;
     else if(r.type==='dow') prim = null;
     else if(r.type==='snap') prim = r.stage==='deal' ? ['snapNext','Iedereen heeft gekeken'] : r.stage==='talk' ? ['snapNext','Naar het stemmen'] : ['snapNext','Stemmen afsluiten'];
