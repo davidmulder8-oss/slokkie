@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Slokkie beheer</title>
+<link rel="icon" href="apple-touch-icon.png">
+<style>
+:root{--bg:#f3e9d6;--card:#fbf5e8;--line:rgba(74,50,24,.14);--txt:#2a1d12;--mute:#6b5a48;--wine:#8c1d2c;--green:#2f6a3b;--red:#a3271b;--gold:#a8721a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:20px 16px 60px}
+h1{font:800 28px/1.1 Georgia,serif;margin:0}
+h2{font:800 20px/1.2 Georgia,serif;margin:28px 0 10px}
+.top{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap}
+.top small{color:var(--mute)}
+button,.btn{font:inherit;font-weight:700;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);padding:8px 12px;cursor:pointer;min-height:40px}
+button.pri{background:var(--wine);color:#fff4d6;border-color:var(--wine)}
+button.ok{background:var(--green);color:#fff;border-color:var(--green)}
+button.no{background:var(--red);color:#fff;border-color:var(--red)}
+button:disabled{opacity:.5;cursor:default}
+input{font:inherit;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;min-height:44px}
+.login{max-width:360px;margin:15vh auto;display:grid;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat small{display:block;color:var(--mute);font-size:13px}
+.stat b{font-size:28px;font-variant-numeric:tabular-nums}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.chart{display:flex;align-items:flex-end;gap:3px;height:140px}
+.chart div{flex:1;background:var(--wine);border-radius:3px 3px 0 0;min-height:2px;position:relative}
+.chart div.z{background:rgba(74,50,24,.15)}
+.chart div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--txt);color:#fff;font-size:12px;padding:2px 6px;border-radius:6px;white-space:nowrap}
+.axis{display:flex;justify-content:space-between;color:var(--mute);font-size:12px;margin-top:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:700px){.two{grid-template-columns:1fr}}
+.rank{display:grid;gap:6px}
+.rank div{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:14px}
+.rank i{grid-column:1/-1;height:6px;border-radius:4px;background:rgba(74,50,24,.1);overflow:hidden}
+.rank i b{display:block;height:100%;background:var(--gold)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:middle}
+td.n{font-variant-numeric:tabular-nums;text-align:right}
+.wrap{overflow-x:auto}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(74,50,24,.08)}
+.tag.vip{background:#f3dc9b;color:#6b4a07}.tag.premium{background:#e5d6f0;color:#4b2a63}
+.tag.open{background:#fbe3b4;color:#6b4a07}.tag.paid{background:#d9ecd5;color:var(--green)}.tag.unpaid,.tag.blk{background:#f4d2cc;color:var(--red)}
+.acts{display:flex;gap:6px;flex-wrap:wrap}
+.acts button{min-height:34px;padding:4px 10px;font-size:13px}
+.filter{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.muted{color:var(--mute)}
+.err{color:var(--red);font-weight:700}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+(function(){
+const API = new URLSearchParams(location.search).get('accapi') || 'https://slokkie-acc.slokkie.workers.dev';
+const $ = s => document.querySelector(s), app = $('#app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let KEY = localStorage.getItem('slokkie-beheer') || '', D = null, err = '', q = '', busy = false;
+async function api(body){
+  const r = await fetch(API + '/admin', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(Object.assign({key:KEY}, body))});
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok) throw new Error(j.err || 'Er ging iets mis');
+  return j;
+}
+async function load(){
+  busy = true; render();
+  try{ D = await api({op:'overview'}); err = ''; localStorage.setItem('slokkie-beheer', KEY); }
+  catch(e){ err = e.message; if(/beheercode/.test(err)){ KEY = ''; localStorage.removeItem('slokkie-beheer'); D = null; } }
+  busy = false; render();
+}
+const fmtD = t => t ? new Date(t).toLocaleString('nl-NL', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : '';
+const sum = (arr, f) => arr.reduce((a, x) => a + f(x), 0);
+const TL = {premium:'Premium', vip:'VIP'}, SL = {open:'Open', paid:'Betaald', unpaid:'Niet betaald'};
+function render(){
+  if(!KEY){
+    app.innerHTML = `<form class="login" id="lf"><h1>Slokkie beheer</h1><p class="muted">Vul je beheercode in.</p>
+      <input id="key" type="password" autocomplete="current-password" placeholder="Beheercode" aria-label="Beheercode">
+      ${err ? `<p class="err">${esc(err)}</p>` : ''}<button class="pri">Inloggen</button></form>`;
+    $('#lf').onsubmit = e => { e.preventDefault(); KEY = $('#key').value.trim(); if(KEY) load(); };
+    return;
+  }
+  if(!D){ app.innerHTML = `<p class="muted">${busy ? 'Laden...' : esc(err)}</p>`; return; }
+  const days = D.days, today = days[0], wk = days.slice(0, 7), users = D.users;
+  const now = Date.now(), act7 = users.filter(u => u.last && now - u.last < 7 * 864e5).length;
+  const paying = users.filter(u => u.tier || u.lt).length, open = D.orders.filter(o => o.st === 'open').length;
+  const modes = {}, players = {};
+  days.forEach(d => { Object.entries(d.m || {}).forEach(([k, v]) => modes[k] = (modes[k] || 0) + v); Object.entries(d.u || {}).forEach(([k, v]) => players[k] = (players[k] || 0) + v); });
+  const rank = o => { const e = Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 10), mx = e.length ? e[0][1] : 1;
+    return e.length ? `<div class="rank">${e.map(([k, v]) => `<div><span>${esc(k)}</span><b>${v}</b><i><b style="width:${v / mx * 100}%"></b></i></div>`).join('')}</div>` : '<p class="muted">Nog geen potjes.</p>'; };
+  const rev = days.slice().reverse(), mx = Math.max(1, ...rev.map(d => d.t));
+  const ql = q.toLowerCase();
+  const us = users.filter(u => !ql || String(u.nm).toLowerCase().includes(ql)).sort((a, b) => (b.blk - a.blk) || ((b.tier || b.lt ? 1 : 0) - (a.tier || a.lt ? 1 : 0)) || (b.last || 0) - (a.last || 0));
+  app.innerHTML = `<div class="top"><div><h1>Slokkie beheer</h1><small>Bijgewerkt ${fmtD(now)}</small></div><div class="acts"><button id="rl" ${busy ? 'disabled' : ''}>${busy ? 'Laden...' : 'Vernieuwen'}</button><button id="lo">Uitloggen</button></div></div>
+  ${err ? `<p class="err">${esc(err)}</p>` : ''}
+  <div class="stats">
+    <div class="stat"><small>Potjes vandaag</small><b>${today.t}</b></div>
+    <div class="stat"><small>Potjes deze 7 dagen</small><b>${sum(wk, d => d.t)}</b></div>
+    <div class="stat"><small>Potjes 30 dagen</small><b>${sum(days, d => d.t)}</b></div>
+    <div class="stat"><small>Accounts</small><b>${users.length}</b></div>
+    <div class="stat"><small>Actief deze week</small><b>${act7}</b></div>
+    <div class="stat"><small>Premium of VIP</small><b>${paying}</b></div>
+    <div class="stat"><small>Open bestellingen</small><b>${open}</b></div>
+  </div>
+  <h2>Potjes per dag</h2>
+  <div class="card"><div class="chart">${rev.map(d => `<div class="${d.t ? '' : 'z'}" style="height:${d.t / mx * 100}%" data-t="${d.date.slice(8)}-${d.date.slice(5, 7)}: ${d.t}"></div>`).join('')}</div>
+    <div class="axis"><span>${rev[0].date.slice(8)}-${rev[0].date.slice(5, 7)}</span><span>vandaag</span></div></div>
+  <div class="two"><div><h2>Meest gespeeld (30 dagen)</h2><div class="card">${rank(modes)}</div></div><div><h2>Wie start de meeste potjes</h2><div class="card">${rank(players)}</div></div></div>
+  <h2>Bestellingen Premium en VIP</h2>
+  <div class="card wrap">${D.orders.length ? `<table><tr><th>Datum</th><th>Account</th><th>Wat</th><th>Naam bank</th><th>E-mail</th><th>Status</th><th></th></tr>
+    ${D.orders.map(o => `<tr><td>${fmtD(o.at)}</td><td><b>${esc(o.nm)}</b></td><td><span class="tag ${o.tier}">${TL[o.tier] || o.tier}</span></td><td>${esc(o.bn)}</td><td>${esc(o.email)}</td><td><span class="tag ${o.st}">${SL[o.st] || o.st}</span></td>
+      <td><div class="acts"><button class="ok" data-mark="${o.id}" data-st="paid" ${o.st === 'paid' ? 'disabled' : ''}>Betaald</button><button class="no" data-mark="${o.id}" data-st="unpaid" ${o.st === 'unpaid' ? 'disabled' : ''}>Niet betaald</button></div></td></tr>`).join('')}</table>` : '<p class="muted">Nog geen bestellingen.</p>'}
+    <p class="muted">Niet betaald blokkeert het account. De speler ziet dan de poortwachter tot je op Betaald klikt.</p></div>
+  <h2>Spelers</h2>
+  <div class="card wrap"><div class="filter"><input id="q" placeholder="Zoek op naam" value="${esc(q)}" aria-label="Zoek speler"><span class="muted">${us.length} van ${users.length}</span></div>
+    <table><tr><th>Naam</th><th class="n">Potjes</th><th>Laatst gespeeld</th><th>Laatst open</th><th class="n">Munten</th><th>Status</th><th></th></tr>
+    ${us.slice(0, 400).map(u => `<tr><td><b>${esc(u.nm)}</b>${u.mail ? '' : ' <span class="muted">(geen mail)</span>'}</td><td class="n">${u.plays || 0}</td><td>${fmtD(u.last)}</td><td>${esc(u.seen || '')}</td><td class="n">${u.coins || 0}</td>
+      <td>${u.blk ? '<span class="tag blk">Geblokkeerd</span> ' : ''}${u.tier ? `<span class="tag ${u.tier}">${TL[u.tier]}</span>` : u.lt ? `<span class="tag ${u.lt}">${TL[u.lt]}</span> <span class="muted">alleen op telefoon</span>` : '<span class="muted">Gratis</span>'}</td>
+      <td><div class="acts">${u.blk ? `<button class="ok" data-u="${esc(u.n)}" data-act="unblock">Vrijgeven</button>` : `<button class="no" data-u="${esc(u.n)}" data-act="block">Blokkeren</button>`}</div></td></tr>`).join('')}</table></div>`;
+  $('#rl').onclick = load;
+  $('#lo').onclick = () => { KEY = ''; D = null; localStorage.removeItem('slokkie-beheer'); render(); };
+  const qi = $('#q'); qi.oninput = () => { q = qi.value; const p = qi.selectionStart; render(); const n = $('#q'); n.focus(); n.setSelectionRange(p, p); };
+  app.querySelectorAll('[data-mark]').forEach(b => b.onclick = async () => {
+    if(b.dataset.st === 'unpaid' && !confirm('Niet betaald: dit account wordt geblokkeerd. Doorgaan?')) return;
+    b.disabled = true; try{ await api({op:'mark', id:b.dataset.mark, st:b.dataset.st}); await load(); }catch(e){ err = e.message; render(); }
+  });
+  app.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => {
+    if(b.dataset.act === 'block' && !confirm('Account blokkeren? De speler ziet de poortwachter.')) return;
+    b.disabled = true; try{ await api({op:'user', n:b.dataset.u, act:b.dataset.act}); await load(); }catch(e){ err = e.message; render(); }
+  });
+}
+render(); if(KEY) load();
+})();
+</script>
+</body>
+</html>

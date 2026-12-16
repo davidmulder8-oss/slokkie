@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /beheer.html
 
 # AI-assistenten en zoekmachines zijn welkom
 User-agent: GPTBot

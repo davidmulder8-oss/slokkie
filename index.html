@@ -2293,6 +2293,15 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .adbox b{font:800 28px/1.05 "Grenze","Figtree",serif}
 .adbox p{margin:0 0 6px;font-size:15px;line-height:1.45;color:var(--mute)}
 .adprem{justify-self:center;font-size:14px}
+.blkbg{position:fixed;inset:0;z-index:200;background:var(--bg);overflow-y:auto;display:grid;place-items:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
+.blkcard{width:100%;max-width:420px;display:grid;justify-items:center;gap:8px;text-align:center}
+.blkcard img{height:200px;width:auto}
+.blkcard small{font-size:12px;font-weight:800;color:var(--acc)}
+.blkcard .blkh{font:800 32px/1.05 "Grenze","Figtree",serif;margin-top:4px}
+.blkcard .blkbig{margin:0 0 4px;font:800 26px/1.1 "Grenze","Figtree",serif;color:var(--wine)}
+.blkcard p{margin:0 0 8px;font-size:15px;line-height:1.45;color:var(--mute)}
+.blkcard .btn{width:100%;justify-content:center;text-decoration:none}
+.blkcard a.btn.cream{color:#fff4d6}
 .adbox a.btn{text-decoration:none;color:#fff4d6;justify-content:center}
 </style>
 </head>
@@ -2405,6 +2414,10 @@ function accApply(j){
   if(!PROF || !j || typeof j.coins!=='number') return;
   const o = PROF, same = o.coins===j.coins && o.ren===j.ren && JSON.stringify(o.owned || [])===JSON.stringify(j.owned || []) && JSON.stringify(o.rw || {})===JSON.stringify(j.rw || {});
   if(!same) updateProfile(q => { q.coins = j.coins; q.owned = j.owned || []; q.ren = j.ren || 0; q.rw = j.rw || {}; });
+  // niet betaald: de beheerder heeft het account geblokkeerd. Betaald: Premium of VIP van de server
+  if(j.blk && !PROF.blk) updateProfile(q => { q.blk = j.blk; delete q.tier; });
+  else if(!j.blk && PROF.blk) updateProfile(q => { delete q.blk; });
+  if(!j.blk && (j.tier==='vip' || j.tier==='premium') && PROF.tier!=='vip' && PROF.tier!==j.tier) updateProfile(q => { q.tier = j.tier; });
 }
 // Nederlandse datum en dag, voor de weekendbeloning
 function nlNow(){
@@ -2417,9 +2430,9 @@ function nlNow(){
 const accSyncDay = {};
 async function accMailSync(){
   const p = PROF; if(!p || !p.ck) return;
-  const day = nlNow().date; if(accSyncDay[p.id]===day) return; accSyncDay[p.id] = day;
+  if(Date.now() - (accSyncDay[p.id] || 0) < 3e5) return; accSyncDay[p.id] = Date.now();
   try{
-    const j = await accApi('/register', {name:p.name, ck:p.ck, email:p.email || '', fc:myFc()});
+    const j = await accApi('/register', {name:p.name, ck:p.ck, email:p.email || '', fc:myFc(), lt:p.tier || ''});
     if(!PROF || PROF.id!==p.id) return;
     accApply(j);
     if(p.email && !p.mailOk || p.mailErr || p.nameFree) updateProfile(q => { if(q.email) q.mailOk = 1; delete q.mailErr; delete q.nameFree; });
@@ -2670,7 +2683,7 @@ if(RESET_TOKEN){
   }, 0);
 }
 /* VIP-supporters in de credits: namen hier toevoegen als iemand VIP koopt */
-const VIP_CREDITS = ['David Mulder', 'Ruben Mansfelder', 'Muldex Marketing'];
+const VIP_CREDITS = ['David Mulder', 'Muldex Marketing'];
 const NEXT_UPDATE = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth() + 1, 1); };
 const MAANDEN = ['januari','februari','maart','april','mei','juni','juli','augustus','september','oktober','november','december'];
 const datum = d => { const x = typeof d==='string' ? new Date(d+'T12:00:00') : d; return x.getDate()+' '+MAANDEN[x.getMonth()]+(x.getFullYear()!==new Date().getFullYear() ? ' '+x.getFullYear() : ''); };
@@ -3366,6 +3379,7 @@ function allIn(r){
 }
 
 function hostStart(){
+  try{ accApi('/play', {mode:(MODES[S.mode] || {}).l || S.mode, name:PROF ? PROF.name : '', ck:PROF ? PROF.ck || '' : '', n:S.players.filter(p => p.on).length}).catch(() => {}); }catch(e){}
   S.players.forEach(p => { p.drunk = 0; p.given = 0; });
   S.n = 0; S.r = null; S.res = null; S.bus = null; S.last = null;
   S.hist = []; S.cm = null; resetCur(); S.gid = rid(4); S.score = {}; S.pen = {}; S.boerIdx = Math.floor(Math.random()*Math.max(1, S.players.length)) - 1; S.tstreak = {}; S.dowIdx = Math.floor(Math.random()*Math.max(1, S.players.length)) - 1;
@@ -7820,7 +7834,20 @@ function viewAd(){
     <button class="btn ghost" id="adclose" data-a="adClose" ${left > 0 ? 'disabled' : ''}>${left > 0 ? 'Sluiten over ' + left + ' sec' : 'Sluiten en spelen'}</button>
     <button class="alink adprem" data-a="adPrem">Geen reclame? Met Premium of VIP speel je zonder</button></div></div>`;
 }
+function viewBlock(){
+  const t = PROF.blk.tier==='vip' ? 'vip' : 'premium', o = PREMIUM[t], L = t==='vip' ? 'Slokkie VIP' : 'Slokkie Premium';
+  return `<div class="blkbg"><div class="blkcard" role="alertdialog" aria-label="Account geblokkeerd">
+    <img src="img/npc-portier.webp?v=1" alt="De poortwachter" width="170" height="200">
+    <small>Account geblokkeerd</small>
+    <b class="blkh">De poortwachter zag het wel</b>
+    <p class="blkbig">Gij zult betalen.</p>
+    <p>We hebben je betaling voor ${L} (${o ? o.price : ''}) niet gevonden. Betaal alsnog, dan gaat de poort weer open zodra wij het gezien hebben.</p>
+    ${o && o.link ? `<a class="btn cream" href="${esc(o.link)}" target="_blank" rel="noopener">Nu betalen · ${o.price}</a>` : ''}
+    <a class="btn ghost" href="mailto:${esc(PREMIUM.orderMail)}?subject=${encodeURIComponent('Ik heb betaald: ' + PROF.name)}">Ik heb al betaald, mail ons</a>
+    <button class="alink" data-a="logout">Uitloggen</button></div></div>`;
+}
 function viewMenu(){
+  if(PROF && PROF.blk) return viewBlock();
   if(ui.ad && S && S.phase==='lobby') return viewAd();
   if(ui.buy) return viewBuy();
   if(ui.prem) return viewPremium();
@@ -8220,6 +8247,7 @@ const A = {
     if(!o || !PROF) return;
     const body = ['Nieuwe bestelling: ' + L + ' (' + o.price + ')', '', 'Naam op bankrekening: ' + f('bn'), 'E-mailadres: ' + f('em'), 'Adres: ' + f('st') + ', ' + f('pc'), '', 'Account in Slokkie: ' + PROF.name, 'Vriendencode: ' + myFc(), 'Datum: ' + new Date().toLocaleString('nl-NL'), '', 'Niet betaald? Zet de vriendencode in REVOKED om het stop te zetten.'].join('\n');
     updateProfile(p => { p.email = f('em'); p.order = {t, at:Date.now()}; });
+    if(PROF.ck) accApi('/order', {name:PROF.name, ck:PROF.ck, tier:t, bn:f('bn'), email:f('em'), addr:f('st') + ', ' + f('pc')}).catch(() => {});
     premSet(t);
     try{ location.href = 'mailto:' + PREMIUM.orderMail + '?subject=' + encodeURIComponent(L + ' bestelling: ' + f('bn')) + '&body=' + encodeURIComponent(body); }catch(e){}
     ui.buy = null; ui.buyStep = 0; ui.prem = 'ok'; render();

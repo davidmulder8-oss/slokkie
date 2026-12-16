@@ -6,7 +6,10 @@
                                  ck = de accountsleutel (hex) uit naam + wachtwoord, fc = vriendencode
      m:<e-mail in kleine letters> <naam in kleine letters>
      t:<token>                    <naam in kleine letters>   (1 uur geldig)
-     w:<naam>                     wachttijd tussen twee resetmails */
+     w:<naam>                     wachttijd tussen twee resetmails
+     o:<tijd>-<rnd>               bestelling Premium/VIP {nm, n, tier, bn, email, addr, at, st:'open'|'paid'|'unpaid'}
+     d:<datum>                    potjes die dag {t, m:{spel:aantal}, u:{naam:aantal}}
+   Beheer (/admin) werkt alleen met het geheim ADMIN_KEY. Niet betaald = account geblokkeerd (blk) tot het wel betaald is. */
 const SITE = 'https://slokkiespel.nl';
 const FROM = {name:'Slokkie', email:'noreply@slokkiespel.nl'};
 const ORIGINS = ['https://slokkiespel.nl', 'https://www.slokkiespel.nl', 'https://davidmulder8-oss.github.io', 'http://localhost:8191', 'http://127.0.0.1:8191'];
@@ -28,14 +31,21 @@ function nlDay(){
   const wd = new Intl.DateTimeFormat('en-US', {timeZone:'Europe/Amsterdam', weekday:'short'}).format(d);
   return {date, wd};
 }
-const pub = cur => ({nm:cur.nm, coins:cur.coins || 0, owned:cur.owned || [], rw:cur.rw || {}, ren:cur.ren || 0, email:cur.email || ''});
+const pub = cur => ({nm:cur.nm, coins:cur.coins || 0, owned:cur.owned || [], rw:cur.rw || {}, ren:cur.ren || 0, email:cur.email || '', tier:cur.tier || '', blk:cur.blk || null});
+const rid = () => Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(3)), b => b.toString(16).padStart(2, '0')).join('');
+const TIERS = ['premium', 'vip'];
 async function auth(env, name, ck){
   const n = low(name); ck = String(ck || '');
   if(!okName(n) || !okCk(ck)) return null;
   const cur = await env.ACC.get('u:' + n, 'json');
   return cur && same(cur.ck, ck) ? Object.assign(cur, {_n:n}) : null;
 }
-async function save(env, n, cur){ const c = Object.assign({}, cur); delete c._n; c.upd = Date.now(); await env.ACC.put('u:' + n, JSON.stringify(c)); }
+// metadata staat naast de sleutel, zodat de beheerpagina alle spelers in een keer kan ophalen
+async function save(env, n, cur){
+  const c = Object.assign({}, cur); delete c._n; c.upd = Date.now();
+  const meta = {nm:c.nm || n, tier:c.tier || '', lt:c.lt || '', blk:c.blk ? 1 : 0, plays:c.plays || 0, last:c.last || 0, seen:c.seen || '', coins:c.coins || 0, mail:c.email ? 1 : 0};
+  await env.ACC.put('u:' + n, JSON.stringify(c), {metadata:meta});
+}
 // vrije namen voorstellen als een naam bezet is
 async function suggest(env, name){
   const base = String(name).trim().replace(/\s+/g, ' ').slice(0, 13) || 'Speler';
@@ -79,6 +89,8 @@ export default {
       if(cur && !same(cur.ck, ck)) return json({err:'Deze naam is al in gebruik. Kies een andere naam.', taken:true, free:await suggest(env, b.name)}, 409, cors);
       const rec = Object.assign({coins:0, owned:[], rw:{}, ren:0}, cur || {}, {ck, nm:String(b.name).trim().slice(0, 16)});
       if(okFc(fc)) rec.fc = fc;
+      rec.seen = nlDay().date;
+      if(TIERS.includes(b.lt)) rec.lt = b.lt; else delete rec.lt;
       if(m){
         const other = await env.ACC.get('m:' + m);
         if(other && other !== n) return json({err:'Dit e-mailadres hoort al bij een ander account.'}, 409, cors);
@@ -88,6 +100,68 @@ export default {
       }
       if(!cur || JSON.stringify(Object.assign({}, cur, {upd:0})) !== JSON.stringify(Object.assign({}, rec, {upd:0}))) await save(env, n, rec);
       return json(Object.assign({ok:true}, pub(rec)), 200, cors);
+    }
+
+    // een potje gestart: tellen per dag, per spel en per speler
+    if(path === '/play'){
+      const day = nlDay().date, mode = String(b.mode || '?').slice(0, 30);
+      const cur = b.ck ? await auth(env, b.name, b.ck) : null;
+      const who = cur ? cur.nm : 'Gast';
+      const d = (await env.ACC.get('d:' + day, 'json')) || {t:0, m:{}, u:{}};
+      d.t++; d.m[mode] = (d.m[mode] || 0) + 1; d.u[who] = (d.u[who] || 0) + 1;
+      await env.ACC.put('d:' + day, JSON.stringify(d), {expirationTtl:400 * 864e2});
+      if(cur){ cur.plays = (cur.plays || 0) + 1; cur.last = Date.now(); await save(env, cur._n, cur); }
+      return json({ok:true}, 200, cors);
+    }
+
+    // bestelling Premium of VIP: komt op de beheerpagina om af te vinken
+    if(path === '/order'){
+      const cur = await auth(env, b.name, b.ck); if(!cur) return json({err:'Log opnieuw in.'}, 401, cors);
+      const tier = TIERS.includes(b.tier) ? b.tier : 'premium', id = rid(), t = v => String(v || '').trim().slice(0, 120);
+      await env.ACC.put('o:' + id, JSON.stringify({nm:cur.nm, n:cur._n, tier, bn:t(b.bn), email:t(b.email), addr:t(b.addr), at:Date.now(), st:'open'}));
+      if(cur.tier !== 'vip'){ cur.tier = tier; await save(env, cur._n, cur); }
+      return json({ok:true, id}, 200, cors);
+    }
+
+    // beheer: overzicht, bestelling afvinken, account blokkeren of vrijgeven
+    if(path === '/admin'){
+      if(!env.ADMIN_KEY || !same(String(b.key || ''), env.ADMIN_KEY)) return json({err:'Verkeerde beheercode.'}, 403, cors);
+      if(b.op === 'overview'){
+        const users = [], orders = [], days = [];
+        let cursor;
+        do{ const l = await env.ACC.list({prefix:'u:', cursor}); l.keys.forEach(k => users.push(Object.assign({n:k.name.slice(2)}, k.metadata || {nm:k.name.slice(2)}))); cursor = l.list_complete ? null : l.cursor; }while(cursor && users.length < 5000);
+        const ol = await env.ACC.list({prefix:'o:'});
+        for(const k of ol.keys.slice(-300)){ const o = await env.ACC.get(k.name, 'json'); if(o) orders.push(Object.assign({id:k.name.slice(2)}, o)); }
+        const now = Date.now();
+        for(let i = 0; i < 30; i++){
+          const date = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Amsterdam', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date(now - i * 864e5));
+          days.push(Object.assign({date}, (await env.ACC.get('d:' + date, 'json')) || {t:0, m:{}, u:{}}));
+        }
+        return json({ok:true, users, orders:orders.sort((a, c) => c.at - a.at), days}, 200, cors);
+      }
+      if(b.op === 'mark'){
+        const o = await env.ACC.get('o:' + b.id, 'json'); if(!o) return json({err:'Bestelling niet gevonden.'}, 404, cors);
+        if(!['paid', 'unpaid', 'open'].includes(b.st)) return json({err:'bad'}, 400, cors);
+        o.st = b.st; o.done = Date.now(); await env.ACC.put('o:' + b.id, JSON.stringify(o));
+        const cur = await env.ACC.get('u:' + o.n, 'json');
+        if(cur){
+          if(b.st === 'paid'){ if(cur.tier !== 'vip') cur.tier = o.tier; delete cur.blk; }
+          else if(b.st === 'unpaid'){ delete cur.tier; delete cur.lt; cur.blk = {tier:o.tier, at:Date.now()}; }
+          await save(env, o.n, cur);
+        }
+        return json({ok:true}, 200, cors);
+      }
+      if(b.op === 'user'){
+        const n = low(b.n), cur = await env.ACC.get('u:' + n, 'json'); if(!cur) return json({err:'Speler niet gevonden.'}, 404, cors);
+        if(b.act === 'block'){ delete cur.tier; delete cur.lt; cur.blk = {tier:'premium', at:Date.now()}; }
+        else if(b.act === 'unblock') delete cur.blk;
+        else if(b.act === 'tier') { if(TIERS.includes(b.tier)) cur.tier = b.tier; else { delete cur.tier; delete cur.lt; } }
+        else return json({err:'bad'}, 400, cors);
+        await save(env, n, cur);
+        return json({ok:true}, 200, cors);
+      }
+      if(b.op === 'delorder'){ await env.ACC.delete('o:' + b.id); return json({ok:true}, 200, cors); }
+      return json({err:'bad'}, 400, cors);
     }
 
     // is deze naam vrij? Zo niet: drie vrije namen als voorstel
