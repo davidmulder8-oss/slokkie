@@ -2099,11 +2099,6 @@ html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipu
 .tabbar{grid-template-columns:repeat(5,1fr)!important;padding-left:4px!important;padding-right:4px!important}
 .tabbar button span{font-size:11px!important}
 /* Home: snel naar een soort spel */
-.catnav{position:sticky;top:0;z-index:20;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:4px -16px 0;padding:10px 16px;background:rgba(245,234,210,.96);border-bottom:1px solid rgba(74,50,24,.18);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.catnav::-webkit-scrollbar{display:none}
-.catnav button{flex:none;min-height:40px;padding:0 14px;border-radius:999px;border:1.5px solid rgba(74,50,24,.28);background:transparent;color:#4a3218;font:700 14px "Figtree",system-ui,sans-serif;white-space:nowrap}
-.catnav button small{font-weight:600;opacity:.6;margin-left:4px}
-.catnav button.on{background:var(--wine);border-color:var(--wine);color:#fff4d6}
 .home .hsec[id]{scroll-margin-top:72px}
 .hlink{display:flex;align-items:center;gap:12px;width:100%;margin-top:10px;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(74,50,24,.22);background:rgba(255,248,232,.7);color:#2c1d0e;text-align:left}
 .hlink>svg.ic{width:26px!important;height:26px!important;flex:none;color:var(--wine)}
@@ -2215,6 +2210,26 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .mailbox .fradd{margin-top:10px}
 .mailbox .link{font-size:14px}
 .mailnudge{margin:6px 0 14px}
+.hacts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.hact{display:grid;justify-items:start;align-content:start;gap:4px;min-height:112px;padding:14px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);text-align:left}
+.hact svg.ic{width:26px!important;height:26px!important;color:var(--acc);margin-bottom:4px}
+.hact b{font:800 21px/1.05 "Grenze","Figtree",serif}
+.hact small{font-size:13px;line-height:1.3;color:var(--mute)}
+.hact.main{background:var(--wine);border-color:var(--wine);color:#fff4d6}
+.hact.main svg.ic{color:#fff4d6}
+.hact.main small{color:rgba(255,244,214,.82)}
+.how{margin-top:10px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.how-h{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:0 14px;border:0;background:none;color:var(--txt);text-align:left}
+.how-h svg.ic{width:18px!important;height:18px!important;color:var(--acc)}
+.how-h b{flex:1;font-size:16px}
+.how-h i{display:flex;color:var(--mute)}
+.how ol{margin:0;padding:0 14px 14px;list-style:none;counter-reset:st;display:grid;gap:12px}
+.how li{counter-increment:st;display:grid;grid-template-columns:28px 1fr;column-gap:10px}
+.how li::before{content:counter(st);grid-row:span 2;width:28px;height:28px;border-radius:50%;background:var(--wine);color:#fff4d6;display:grid;place-items:center;font-weight:800;font-size:14px}
+.how li b{font-size:15px}
+.how li span{font-size:14px;line-height:1.4;color:var(--mute)}
+.hsec small{display:block;margin-top:2px;font:600 13px "Figtree",system-ui,sans-serif;color:var(--mute);letter-spacing:0}
+#spellen{scroll-margin-top:12px}
 </style>
 </head>
 <body>
@@ -2532,7 +2547,7 @@ const UPDATES = [
       'Inloggen met Enter op je toetsenbord stuurt je niet meer terug naar het begin',
       'Vriendverzoeken komen ook aan als je vriend offline is. Voeg je iemand toe, dan worden jullie vanzelf elkaars vriend',
       'Online en laatst online bij vrienden klopt nu, ook als je de app hard afsluit',
-      'Makkelijker navigeren: op Home spring je met de knoppen bovenin meteen naar Originals, Klassiekers, Eerlijk en spannend, Party of je account',
+      'Overzichtelijkere homepage: bovenaan twee grote knoppen (Spel starten of Meedoen), een korte uitleg in 3 stappen en daaronder alle spellen in één lijst',
       'Zoeken is weg uit het menu onderin. Uitleg staat nu per soort spel',
       'Slokkie heeft een eigen adres: slokkiespel.nl',
       'Rustiger menu onderin: Spelen, Vrienden, Uitleg en Meer. Je account, de Shop en Updates staan onder Meer',
@@ -2695,6 +2710,8 @@ const MODES = {
 };
 // nieuwe spelvormen: voeg ze toe aan MODES met een cat uit CATS, een art-plaatje en een tint
 const CATS = [['origineel','Slokkie Originals'], ['klassiek','Klassiekers'], ['eerlijk','Eerlijk en spannend'], ['party','Party']];
+// alle spellen op volgorde, zonder kopjes per soort
+const ALLG = () => CATS.flatMap(([c]) => Object.keys(MODES).filter(k => MODES[k].cat===c));
 const MINI = {
   snel:  {l:'Snelste vinger', e:ic('stopwatch'), d:'Wie het langzaamst tikt, verliest'},
   getal: {l:'Raad het getal', e:ic('dice'), d:'Wie er het verst naast zit, verliest'},
@@ -6221,7 +6238,7 @@ function uitlegLines(k){
 function homeUitleg(){
   const k = ui.ul;
   if(!k || !RULES[k]) return `<h2 class="htitle">Uitleg</h2><p class="sub">Kies een spel. De koning legt het je uit.</p>
-    ${CATS.map(([c, l]) => { const ks = Object.keys(MODES).filter(x => RULES[x] && MODES[x].cat===c); return ks.length ? `<h2 class="hsec">${l}</h2><div class="zlist">${ks.map(x => `<button class="zrow" data-a="ulOpen" data-v="${x}">${gArt(x)}<span class="ztxt"><b>${MODES[x].l}</b><small>${esc(MODES[x].d)}</small></span></button>`).join('')}</div>` : ''; }).join('')}`;
+    <div class="zlist">${ALLG().filter(x => RULES[x]).map(x => `<button class="zrow" data-a="ulOpen" data-v="${x}">${gArt(x)}<span class="ztxt"><b>${MODES[x].l}</b><small>${esc(MODES[x].d)}</small></span></button>`).join('')}</div>`;
   const L = uitlegLines(k), i = Math.min(ui.uli||0, L.length-1), last = i===L.length-1;
   return `<div class="atop"><button class="aback" data-a="ulClose" aria-label="Terug">${ic('left')}</button><span class="ulstep">${i+1} / ${L.length}</span></div>
     <h2 class="htitle">${MODES[k].l}</h2>
@@ -6432,10 +6449,7 @@ function gameCard(k, on, act){
   return `<button class="gcard ${on ? 'on' : ''} ${anyLocked(k) ? 'locked' : ''}" ${act} style="--tone:${M.tone}">${vipLocked(k) ? `<span class="gprem vip"><img src="img/vipkoning.webp?v=1" alt=""> VIP</span>` : premLocked(k) ? `<span class="gprem"><img src="img/ridder.webp?v=1" alt=""> Premium</span>` : ''}${gArt(k)}${M.tag ? `<span class="gtag">${M.tag}</span>` : ''}<span class="gtick">${ic('check')}</span><span class="gtxt"><b>${M.l}</b><small>${M.d}</small></span></button>`;
 }
 function catalog(sel){
-  return CATS.map(([c, l]) => {
-    const ks = Object.keys(MODES).filter(k => MODES[k].cat===c);
-    return ks.length ? `<p class="gcat">${l}</p><div class="ggrid">${ks.map(k => gameCard(k, sel===k, `data-a="set" data-k="mode" data-v="${k}"`)).join('')}</div>` : '';
-  }).join('') + `<p class="more">Er komen nog meer spelvormen bij</p>`;
+  return `<div class="ggrid">${ALLG().map(k => gameCard(k, sel===k, `data-a="set" data-k="mode" data-v="${k}"`)).join('')}</div><p class="more">Er komen nog meer spelvormen bij</p>`;
 }
 const floaties = () => [['beer','f1'],['shots','f2'],['cards','f3'],['dice','f4']].map(([n,c]) => `<img class="fl ${c}" src="img/${n}.webp" alt="" aria-hidden="true">`).join('');
 function viewAuth(){
@@ -6663,7 +6677,7 @@ function frLobby(){
   return '<h3>Vrienden uitnodigen</h3><div class="ubwho">' + on.map(c => { const sent = (ui.frSent || {})[c]===S.code; return '<button class="chip frinvb ' + (sent ? 'sent' : '') + '" data-a="frInvite" data-v="' + c + '" ' + (sent ? 'disabled' : '') + '><i class="fav sm">' + ini(FR.info[c].n) + '<em></em></i>' + esc(FR.info[c].n) + (sent ? ' · uitgenodigd' : '') + '</button>'; }).join('') + '</div>';
 }
 
-Object.assign(ICONS, {more:'<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>'});
+Object.assign(ICONS, {more:'<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>', chup:'<path d="m18 15-6-6-6 6"/>', chdn:'<path d="m6 9 6 6 6-6"/>'});
 function tabbar(){
   const T = [['home','home','Spelen'],['vrienden','users','Vrienden'],['uitleg','info','Uitleg'],['meer','more','Meer']];
   const cur = ['shop','updates'].includes(ui.tab) ? 'meer' : (ui.tab || 'home'), on = friends().filter(frOnline).length;
@@ -6681,17 +6695,23 @@ function homeMain(){
   // via een QR-code of link: meteen meedoen, zonder venster. Het venster opent alleen met de knop bovenin
   if(ui.linkCode){ const c = ui.linkCode; ui.linkCode = ''; if(c.length===4) setTimeout(() => { ui.joinCode = c; ui.err = ''; C.wasIn = false; clientJoin(c); }, 0); }
   const F = 'bord', M = MODES[F];
+  const howOpen = ui.howOpen ?? !st.games;
   return `<div class="hhead"><img src="logo.webp?v=4" alt="" width="44" height="40"><b>Slokkie</b>
       <button class="musbtn" data-a="music" aria-label="Muziek ${MUS.on ? 'uit' : 'aan'}zetten">${ic(MUS.on ? 'music' : 'mute')}</button>
-      <button class="joinpill" data-a="joinOpen">${ic('cheers')} Meedoen</button>
       <label class="avpick small">${profAv(PROF,'lg')}<input type="file" accept="image/*" data-file="me" hidden></label></div>
     ${ui.err && !ui.join ? `<p class="err">${esc(ui.err)}</p>` : ''}
     ${frInvites()}
+    <div class="hacts">
+      <button class="hact main" data-a="pickGame">${ic('dice')}<b>Spel starten</b><small>Kies een spel, jij bent de host</small></button>
+      <button class="hact" data-a="joinOpen">${ic('cheers')}<b>Meedoen</b><small>Met de code van een vriend</small></button>
+    </div>
+    <div class="how ${howOpen ? 'open' : ''}"><button class="how-h" data-a="howToggle">${ic('info')}<b>Zo werkt Slokkie</b><i>${ic(howOpen ? 'chup' : 'chdn')}</i></button>
+      ${howOpen ? `<ol><li><b>Eén iemand start een spel</b><span>Kies hieronder een spel. Jij bent dan de host.</span></li><li><b>De rest doet mee</b><span>Vrienden scannen de QR-code of tikken op Meedoen en vullen de code in.</span></li><li><b>Iedereen speelt op zijn eigen telefoon</b><span>Slokkie vertelt wie er moet drinken. Water mag altijd.</span></li></ol>` : ''}</div>
     ${PROF.email ? '' : `<button class="hlink mailnudge" data-a="tab" data-v="meer">${ic('info')}<span><b>Voeg je e-mailadres toe</b><small>Dan kun je je wachtwoord terugzetten als je het vergeet</small></span><i>${ic('right')}</i></button>`}
-    <nav class="catnav" aria-label="Soort spel">${CATS.filter(([c]) => Object.keys(MODES).some(k => MODES[k].cat===c && k!==F)).map(([c, l], i) => `<button class="${i ? '' : 'on'}" data-a="jump" data-v="${c}">${l}<small>${Object.keys(MODES).filter(k => MODES[k].cat===c && k!==F).length}</small></button>`).join('')}</nav>
-    <button class="hero" data-a="createWith" data-v="${F}">${gArt(F, 'big')}<span class="hero-t"><small>Uitgelicht</small><b>${M.l}</b><span>${M.d}</span><i class="hero-cta">Speel nu</i></span></button>
-    ${CATS.map(([c, l]) => { const ks = Object.keys(MODES).filter(k => MODES[k].cat===c && k!==F); return ks.length ? `<h2 class="hsec" id="cat-${c}">${l}</h2><div class="ggrid">${ks.map(k => gameCard(k, false, `data-a="createWith" data-v="${k}"`)).join('')}</div>` : ''; }).join('')}
-    <button class="hlink" data-a="tab" data-v="uitleg">${ic('info')}<span><b>Hoe werkt een spel?</b><small>De koning legt elk spel stap voor stap uit</small></span><i>${ic('right')}</i></button>
+    <h2 class="hsec" id="spellen">Kies een spel <small>${ALLG().length} spellen · tik om te starten</small></h2>
+    <button class="hero" data-a="createWith" data-v="${F}">${gArt(F, 'big')}<span class="hero-t"><small>Meest gespeeld</small><b>${M.l}</b><span>${M.d}</span><i class="hero-cta">Start dit spel</i></span></button>
+    <div class="ggrid">${ALLG().filter(k => k!==F).map(k => gameCard(k, false, `data-a="createWith" data-v="${k}"`)).join('')}</div>
+    <button class="hlink" data-a="tab" data-v="uitleg">${ic('info')}<span><b>Snap je een spel niet?</b><small>De koning legt elk spel stap voor stap uit</small></span><i>${ic('right')}</i></button>
     <p class="foot">Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · 18+ · Drink bewust</p>`;
 }
 function viewJoin(){
@@ -8033,7 +8053,8 @@ const A = {
   frInvite(d){ if(!S || !S.code) return; frSend(d.v, {t:'inv', code:S.code, mode:(MODES[S.mode] || {}).l || ''}); ui.frSent = Object.assign(ui.frSent || {}, {[d.v]:S.code}); toast('Uitnodiging verstuurd'); render(); },
   async frShare(){ const c = myFc(), t = 'Voeg me toe op Slokkie! Mijn vriendencode is ' + c + '. ' + location.origin + location.pathname; try{ if(navigator.share){ await navigator.share({text:t}); return; } }catch(e){ return; } try{ await navigator.clipboard.writeText(c); toast('Code gekopieerd'); }catch(e){ toast('Je code is ' + c); } },
   tab(d){ ui.tab = d.v; ui.prem = null; if(d.v==='uitleg') ui.ul = null; render(); scrollTo(0,0); },
-  jump(d){ const el = document.getElementById('cat-' + d.v); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); },
+  pickGame(){ const el = document.getElementById('spellen'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); },
+  howToggle(){ const st = (PROF && PROF.stats) || {}; ui.howOpen = !(ui.howOpen ?? !st.games); render(); },
   music(){ MUS.on = !MUS.on; store.set('music', MUS.on); musLast = null; musSync(); render(); },
   sound(){ SND.on = !SND.on; store.set('sound', SND.on); if(SND.on){ ac(); setTimeout(() => sfx('join'), 30); } render(); },
   // host
@@ -8181,13 +8202,6 @@ document.addEventListener('change', async e => {
   for(let i=0;i<18;i++) h += `<span style="--l:${(Math.random()*94).toFixed(1)}%;--s:${(22+Math.random()*28).toFixed(0)}px;--t:${(9+Math.random()*9).toFixed(1)}s;--d:-${(Math.random()*18).toFixed(1)}s;--b:${(Math.random()*90).toFixed(0)}%">${i%5===4 ? '😘' : '💋'}</span>`;
   k.innerHTML = h;
 })();
-addEventListener('scroll', () => {
-  const nav = document.querySelector('.catnav'); if(!nav) return;
-  let cur = null; document.querySelectorAll('.home .hsec[id^="cat-"]').forEach(h => { if(h.getBoundingClientRect().top < 120) cur = h.id.slice(4); });
-  if(innerHeight + scrollY >= document.documentElement.scrollHeight - 8){ const hs = document.querySelectorAll('.home .hsec[id^="cat-"]'); if(hs.length) cur = hs[hs.length - 1].id.slice(4); }
-  if(!cur) cur = (nav.querySelector('button') || {}).dataset.v;
-  nav.querySelectorAll('button').forEach(b => { const on = b.dataset.v===cur; if(on!==b.classList.contains('on')){ b.classList.toggle('on', on); if(on) nav.scrollTo({left:b.offsetLeft - 16, behavior:'smooth'}); } });
-}, {passive:true});
 (function boot(){
   const sid = store.get('session'); const sp = sid && profiles()[sid];
   if(sp){ setProfile(sp); setTimeout(accPull, 1500); }
