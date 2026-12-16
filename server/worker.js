@@ -41,10 +41,10 @@ async function auth(env, name, ck){
   return cur && same(cur.ck, ck) ? Object.assign(cur, {_n:n}) : null;
 }
 // metadata staat naast de sleutel, zodat de beheerpagina alle spelers in een keer kan ophalen
+const metaOf = (n, c) => ({nm:c.nm || n, tier:c.tier || '', lt:c.lt || '', blk:c.blk ? 1 : 0, plays:c.plays || 0, last:c.last || 0, seen:c.seen || '', coins:c.coins || 0, mail:c.email ? 1 : 0});
 async function save(env, n, cur){
   const c = Object.assign({}, cur); delete c._n; c.upd = Date.now();
-  const meta = {nm:c.nm || n, tier:c.tier || '', lt:c.lt || '', blk:c.blk ? 1 : 0, plays:c.plays || 0, last:c.last || 0, seen:c.seen || '', coins:c.coins || 0, mail:c.email ? 1 : 0};
-  await env.ACC.put('u:' + n, JSON.stringify(c), {metadata:meta});
+  await env.ACC.put('u:' + n, JSON.stringify(c), {metadata:metaOf(n, c)});
 }
 // vrije namen voorstellen als een naam bezet is
 async function suggest(env, name){
@@ -129,7 +129,13 @@ export default {
       if(b.op === 'overview'){
         const users = [], orders = [], days = [];
         let cursor;
-        do{ const l = await env.ACC.list({prefix:'u:', cursor}); l.keys.forEach(k => users.push(Object.assign({n:k.name.slice(2)}, k.metadata || {nm:k.name.slice(2)}))); cursor = l.list_complete ? null : l.cursor; }while(cursor && users.length < 5000);
+        do{ const l = await env.ACC.list({prefix:'u:', cursor}); for(const k of l.keys){
+            const n = k.name.slice(2);
+            let m = k.metadata;
+            // accounts van voor de beheerpagina: samenvatting alsnog maken en bewaren
+            if(!m){ const c = await env.ACC.get(k.name, 'json'); if(c){ m = metaOf(n, c); await env.ACC.put(k.name, JSON.stringify(c), {metadata:m}); } else m = {nm:n}; }
+            users.push(Object.assign({n}, m));
+          } cursor = l.list_complete ? null : l.cursor; }while(cursor && users.length < 5000);
         const ol = await env.ACC.list({prefix:'o:'});
         for(const k of ol.keys.slice(-300)){ const o = await env.ACC.get(k.name, 'json'); if(o) orders.push(Object.assign({id:k.name.slice(2)}, o)); }
         const now = Date.now();
