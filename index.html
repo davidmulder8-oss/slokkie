@@ -1993,6 +1993,9 @@ body:before{background:linear-gradient(rgba(239,226,196,.8),rgba(239,226,196,.84
 /* geen dubbeltik-zoom op telefoons, menu scrolt niet door naar de pagina */
 html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipulation}
 .sheetbg,.sheet{overscroll-behavior:contain}
+.sheet.prem{position:relative}
+.sheetx{position:sticky;top:0;justify-self:end;margin-bottom:-44px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--txt);display:grid;place-items:center}
+.sheet{max-height:calc(100dvh - 16px);overflow-y:auto;-webkit-overflow-scrolling:touch;align-content:start}
 /* bovenbalk in een spel: perkament */
 #top{background:rgba(239,226,196,.94)!important;border-bottom:1px solid rgba(58,42,24,.22)!important;box-shadow:0 1px 0 rgba(184,134,42,.35)}
 .codechip{background:#faf2df!important;color:var(--txt)!important;border:1px solid rgba(58,42,24,.3)!important}
@@ -2645,6 +2648,7 @@ const UPDATES = [
       'Weekendbeloning: log in op vrijdag voor 20 munten en op zaterdag voor 10 munten',
       'Koop Drinkopoly voor 55 munten in de Shop',
       'Gratis spelen gaat nu met een korte advertentie van 10 seconden voor het spel begint. Met Premium of VIP speel je zonder reclame',
+      'Cadeaucodes voor Premium: vul ze in onder Shop bij Al betaald?',
       'Zoeken is weg uit het menu onderin. Uitleg staat nu per soort spel',
       'Slokkie heeft een eigen adres: slokkiespel.nl',
       'Rustiger menu onderin: Spelen, Vrienden, Uitleg en Meer. Je account, de Shop en Updates staan onder Meer',
@@ -2794,7 +2798,7 @@ function viewBuy(){
 function viewPremium(){
   const what = PREMIUM.modes.map(k => MODES[k] ? MODES[k].l : k).concat(isVip() ? ['Vroege toegang tot nieuwe updates'] : []);
   if(ui.prem==='ok' && isPrem()) return `<div class="sheetbg"><div class="sheet prem" role="dialog" aria-label="Premium"><div class="premok">${ic('check')}</div><h2>${isVip() ? 'VIP' : 'Premium'} staat aan</h2><p class="sub">Bedankt voor je steun. Alles is ontgrendeld op deze telefoon:</p><ul class="premul">${what.map(x => `<li>${esc(x)}</li>`).join('')}</ul><button class="btn green" data-a="premClose">Proost</button></div></div>`;
-  return `<div class="sheetbg"><div class="sheet prem" role="dialog" aria-label="Shop"><small class="premk">Slokkie Shop</small><h2>Ontgrendel meer</h2>${shopHtml()}<button class="btn ghost" data-a="premClose">Sluiten</button></div></div>`;
+  return `<div class="sheetbg"><div class="sheet prem" role="dialog" aria-label="Shop"><button class="sheetx" data-a="premClose" aria-label="Sluiten"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><small class="premk">Slokkie Shop</small><h2>Ontgrendel meer</h2>${shopHtml()}<button class="btn ghost" data-a="premClose">Sluiten</button></div></div>`;
 }
 const MODES = {
   bord:   {l:'Drinkopoly', d:'Gooi de dobbelstenen, koop kroegen en clubs, win duels en verzamel 5 trofeeën', e:ic('dice'), cat:'origineel', art:'trophy', tone:'#1f2a1a', tag:'2 tot 6 spelers'},
@@ -8189,7 +8193,16 @@ const A = {
   },
   adClose(){ if(!ui.ad || Date.now() < ui.ad.end) return; ui.ad = null; ui.adSeen = true; A.start(); },
   adPrem(){ ui.ad = null; ui.prem = true; render(); },
-  async premCode(){ const el = $('#premcode'); const t = await premCheck(el && el.value); if(t){ premSet(t); ui.prem = 'ok'; render(); } else toast('Deze code klopt niet'); },
+  async premCode(){
+    const el = $('#premcode'), v = el ? el.value.trim() : '';
+    if(!v){ toast('Vul je code in'); return; }
+    const t = await premCheck(v);
+    if(t){ premSet(t); ui.prem = 'ok'; render(); return; }
+    // cadeaucodes (bijvoorbeeld 10 keer te gebruiken) controleert de server
+    if(!PROF || !PROF.ck){ toast('Log in om je code te gebruiken'); return; }
+    try{ const j = await accApi('/redeem', {code:v, name:PROF.name, ck:PROF.ck}); premSet(j.tier); ui.prem = 'ok'; render(); }
+    catch(e){ toast(e.message); }
+  },
   weiger(){ const n = canWeiger(); if(!n) return; store.set(ck('credits'), credits() - WEIGER_COST); act({t:'weiger'}); toast('Weigerkaart gespeeld: '+n+' '+sl(n)+' geweigerd'); },
   // de klik-afhandeling houdt links tegen, dus de Tikkie zelf openen
   buyOpen(d){ if(!PROF){ toast('Log eerst in'); return; } ui.buy = d.v==='vip' ? 'vip' : 'premium'; ui.buyStep = 1; ui.buyErr = ''; ui.val = ui.val || {}; if(!ui.val.bem && PROF.email) ui.val.bem = PROF.email; render(); },

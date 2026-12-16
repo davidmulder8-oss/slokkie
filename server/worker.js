@@ -135,6 +135,23 @@ export default {
       return json(Object.assign({got, day:wd}, pub(cur)), 200, cors);
     }
 
+    // cadeaucode inwisselen (Premium of VIP). Codes staan als pc:<sha256> in KV met een maximum aantal keer gebruik
+    if(path === '/redeem'){
+      const cur = await auth(env, b.name, b.ck); if(!cur) return json({err:'Log opnieuw in en probeer het nog eens.'}, 401, cors);
+      const code = String(b.code || '').trim().toUpperCase().replace(/\s+/g, '');
+      if(!code) return json({err:'Vul een code in.'}, 400, cors);
+      const h = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code))), x => x.toString(16).padStart(2, '0')).join('');
+      const rec = await env.ACC.get('pc:' + h, 'json');
+      if(!rec) return json({err:'Deze code klopt niet.'}, 404, cors);
+      const used = rec.used || [];
+      if(!used.includes(cur._n)){
+        if(used.length >= (rec.max || 1)) return json({err:'Deze code is al ' + (rec.max || 1) + ' keer gebruikt.'}, 410, cors);
+        used.push(cur._n); rec.used = used; await env.ACC.put('pc:' + h, JSON.stringify(rec));
+      }
+      if(cur.tier !== 'vip'){ cur.tier = rec.tier; await save(env, cur._n, cur); }
+      return json({ok:true, tier:rec.tier, left:(rec.max || 1) - used.length}, 200, cors);
+    }
+
     // iets kopen met munten
     if(path === '/buy'){
       const cur = await auth(env, b.name, b.ck); if(!cur) return json({err:'Log opnieuw in.'}, 401, cors);
