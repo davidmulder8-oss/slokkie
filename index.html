@@ -2235,6 +2235,62 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .how li span{font-size:14px;line-height:1.4;color:var(--mute)}
 .hsec small{display:block;margin-top:2px;font:600 13px "Figtree",system-ui,sans-serif;color:var(--mute);letter-spacing:0}
 #spellen{scroll-margin-top:12px}
+.coin{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:4px;background:radial-gradient(circle at 35% 30%,#ffe9a3,#e0a72a 55%,#a8721a);box-shadow:inset 0 0 0 1.5px #8a5a0e}
+.coin.big{width:28px;height:28px;margin:0;flex:none}
+.accbox,.wbox{margin-top:8px;padding:14px;border-radius:18px;border:1px solid var(--line);background:var(--card);display:grid;gap:10px}
+.acc-h{display:flex;align-items:center;gap:12px}
+.acc-h>div{flex:1;display:grid;gap:3px;justify-items:start}
+.acc-h b{font:800 22px/1.05 "Grenze","Figtree",serif}
+.acc-h small{font-size:13px;color:var(--mute)}
+.acc-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.acc-stats span{display:grid;justify-items:center;gap:2px;padding:10px 4px;border-radius:12px;background:rgba(74,50,24,.06)}
+.acc-stats b{font:800 22px/1 "Figtree",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.acc-stats small{font-size:12px;color:var(--mute)}
+.acc-stats .c b{color:#8a5a0e}
+.accbtn{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--txt);text-align:left}
+.accbtn>svg.ic{width:20px!important;height:20px!important;color:var(--acc)}
+.accbtn span{flex:1;display:grid;gap:2px}
+.accbtn span b{font-size:15px}
+.accbtn span small{font-size:13px;color:var(--mute)}
+.accbtn>i{display:flex;color:var(--mute)}
+.renbox{display:grid;gap:6px}
+.renbox .warn{margin:0;padding:10px 12px;border-radius:12px;background:#f7e2b8;color:#5a3b0a;font-size:14px;line-height:1.4}
+.renrow{display:flex;gap:8px;margin-top:4px}
+.renrow .btn{flex:1}
+.namefree{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0}
+.namefree small{width:100%;font-size:13px;color:var(--mute)}
+.namefree .chip{min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--wine);background:transparent;color:var(--wine);font-weight:700}
+.wbox-h{display:grid;gap:3px}
+.wbox-h b{font:800 20px/1.1 "Grenze","Figtree",serif}
+.wbox-h small{font-size:13px;line-height:1.4;color:var(--mute)}
+.wtiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wtile{display:grid;gap:4px;padding:12px;border-radius:14px;border:1.5px dashed rgba(74,50,24,.3)}
+.wtile small{font-size:13px;font-weight:700;color:var(--mute)}
+.wtile b{font:800 24px/1 "Figtree",system-ui,sans-serif;display:flex;align-items:center}
+.wtile b .coin{width:20px;height:20px}
+.wtile span{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--mute)}
+.wtile span svg.ic{width:14px!important;height:14px!important}
+.wtile.now{border-style:solid;border-color:#d39a2a;background:#fbefd2}
+.wtile.got{border-style:solid;border-color:#3f7a4a;background:#e5f0e2}
+.wtile.got span{color:#2f6a3b;font-weight:700}
+.prod.coins .coinline{margin:6px 0 10px;font-size:14px;line-height:1.4}
+.frhit{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.frhit b{flex:1}
+#frname{text-transform:none;letter-spacing:normal}
+.frhit small{color:var(--mute)}
+.adbg{z-index:120}
+.adsheet{display:grid;gap:12px;text-align:center}
+.adtop{display:grid;gap:6px;justify-items:start}
+.adtop small{font-size:12px;font-weight:700;color:var(--mute);letter-spacing:.04em}
+.adtrack{display:block;width:100%;height:4px;border-radius:4px;background:rgba(74,50,24,.15);overflow:hidden}
+.adtrack i{display:block;height:100%;background:var(--wine);transition:width .2s linear}
+.adbox{display:grid;justify-items:center;gap:6px;padding:18px 16px;border-radius:18px;border:2px dashed rgba(122,24,38,.45);background:#fbf1dc}
+.adbox img{height:150px;width:auto}
+.adbox small{font-size:12px;font-weight:800;color:var(--acc)}
+.adbox b{font:800 28px/1.05 "Grenze","Figtree",serif}
+.adbox p{margin:0 0 6px;font-size:15px;line-height:1.45;color:var(--mute)}
+.adprem{justify-self:center;font-size:14px}
+.adbox a.btn{text-decoration:none;color:#fff4d6;justify-content:center}
 </style>
 </head>
 <body>
@@ -2338,15 +2394,44 @@ const okMail = m => /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(m);
 async function accApi(path, body){
   let r; try{ r = await fetch(ACC_API + path, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body)}); }catch(e){ throw Object.assign(new Error('Geen verbinding. Probeer het zo nog eens.'), {net:1}); }
   const j = await r.json().catch(() => ({}));
-  if(!r.ok) throw Object.assign(new Error(j.err || 'Er ging iets mis. Probeer het zo nog eens.'), {st:r.status});
+  if(!r.ok) throw Object.assign(new Error(j.err || 'Er ging iets mis. Probeer het zo nog eens.'), {st:r.status, j});
   return j;
 }
-// e-mailadres alsnog doorgeven als dat eerder niet lukte (bijvoorbeeld zonder internet)
-async function accMailSync(){
-  const p = PROF; if(!p || !p.email || p.mailOk || !p.ck) return;
-  try{ await accApi('/register', {name:p.name, email:p.email, ck:p.ck}); updateProfile(q => { q.mailOk = 1; delete q.mailErr; }); }
-  catch(e){ if(!e.net) updateProfile(q => { q.mailErr = e.message; }); }
+// gegevens van de server (munten, gekochte spellen, aantal naamwijzigingen) in het profiel zetten
+function accApply(j){
+  if(!PROF || !j || typeof j.coins!=='number') return;
+  const o = PROF, same = o.coins===j.coins && o.ren===j.ren && JSON.stringify(o.owned || [])===JSON.stringify(j.owned || []) && JSON.stringify(o.rw || {})===JSON.stringify(j.rw || {});
+  if(!same) updateProfile(q => { q.coins = j.coins; q.owned = j.owned || []; q.ren = j.ren || 0; q.rw = j.rw || {}; });
 }
+// Nederlandse datum en dag, voor de weekendbeloning
+function nlNow(){
+  const d = new Date();
+  const date = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Amsterdam', year:'numeric', month:'2-digit', day:'2-digit'}).format(d);
+  const wd = new Intl.DateTimeFormat('en-US', {timeZone:'Europe/Amsterdam', weekday:'short'}).format(d);
+  return {date, wd};
+}
+// bij inloggen en elke nieuwe dag: naam vastleggen (uniek), e-mailadres en vriendencode doorgeven, weekendbeloning ophalen
+const accSyncDay = {};
+async function accMailSync(){
+  const p = PROF; if(!p || !p.ck) return;
+  const day = nlNow().date; if(accSyncDay[p.id]===day) return; accSyncDay[p.id] = day;
+  try{
+    const j = await accApi('/register', {name:p.name, ck:p.ck, email:p.email || '', fc:myFc()});
+    if(!PROF || PROF.id!==p.id) return;
+    accApply(j);
+    if(p.email && !p.mailOk || p.mailErr || p.nameFree) updateProfile(q => { if(q.email) q.mailOk = 1; delete q.mailErr; delete q.nameFree; });
+    const r = await accApi('/reward', {name:p.name, ck:p.ck});
+    if(!PROF || PROF.id!==p.id) return;
+    accApply(r);
+    if(r.got){ toast('+' + r.got + ' munten: je weekendbeloning' + (r.day==='Fri' ? ' van vrijdag' : r.day==='Sat' ? ' van zaterdag' : '')); render(); }
+  }catch(e){
+    if(e.net){ delete accSyncDay[p.id]; return; }
+    if(e.j && e.j.taken) updateProfile(q => { q.nameFree = e.j.free && e.j.free.length ? e.j.free : [q.name + '2']; });
+    else if(p.email) updateProfile(q => { q.mailErr = e.message; });
+    render();
+  }
+}
+document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible') accMailSync(); });
 const unhex = h => new Uint8Array((h.match(/../g) || []).map(x => parseInt(x, 16)));
 async function accCrypt(k, data, dec){
   const key = await crypto.subtle.importKey('raw', unhex(k.slice(64)), 'AES-GCM', false, [dec ? 'decrypt' : 'encrypt']);
@@ -2553,6 +2638,13 @@ const UPDATES = [
       'Vriendverzoeken komen ook aan als je vriend offline is. Voeg je iemand toe, dan worden jullie vanzelf elkaars vriend',
       'Online en laatst online bij vrienden klopt nu, ook als je de app hard afsluit',
       'Overzichtelijkere homepage: bovenaan twee grote knoppen (Spel starten of Meedoen), een korte uitleg in 3 stappen en daaronder alle spellen in één lijst',
+      'Elke naam is uniek. Is jouw naam al bezet, dan krijg je een paar vrije namen als voorstel',
+      'Naam wijzigen onder Meer: de eerste keer gratis, daarna met Premium',
+      'Je account onder Meer: je potjes, slokken, uitgedeelde slokken en munten op een rij',
+      'Vrienden zoeken op naam, naast toevoegen met een vriendencode',
+      'Weekendbeloning: log in op vrijdag voor 20 munten en op zaterdag voor 10 munten',
+      'Koop Drinkopoly voor 55 munten in de Shop',
+      'Gratis spelen gaat nu met een korte advertentie van 10 seconden voor het spel begint. Met Premium of VIP speel je zonder reclame',
       'Zoeken is weg uit het menu onderin. Uitleg staat nu per soort spel',
       'Slokkie heeft een eigen adres: slokkiespel.nl',
       'Rustiger menu onderin: Spelen, Vrienden, Uitleg en Meer. Je account, de Shop en Updates staan onder Meer',
@@ -2579,7 +2671,8 @@ const MAANDEN = ['januari','februari','maart','april','mei','juni','juli','augus
 const datum = d => { const x = typeof d==='string' ? new Date(d+'T12:00:00') : d; return x.getDate()+' '+MAANDEN[x.getMonth()]+(x.getFullYear()!==new Date().getFullYear() ? ' '+x.getFullYear() : ''); };
 // zolang er geen betaallink is, is alles gratis te spelen
 const shopOpen = () => !!PREMIUM.premium.link;
-const premLocked = k => shopOpen() && !isPrem() && PREMIUM.modes.includes(k);
+const owns = k => !!(PROF && (PROF.owned || []).includes(k));
+const premLocked = k => shopOpen() && !isPrem() && PREMIUM.modes.includes(k) && !owns(k);
 const dowxLocked = () => shopOpen() && PREMIUM.dowx && !isPrem();
 // zonder Premium: 70% van de vragen en alleen de Imposter-variant
 const freeLim = () => shopOpen() && !isPrem();
@@ -2664,7 +2757,11 @@ function shopHtml(){
   const pItems = PREMIUM.modes.map(k => MODES[k] ? 'Het bordspel ' + MODES[k].l : k).concat(['Alle vragen: zonder Premium speel je met 70%', 'Ik snap er geen bal van met alle varianten: Mr. Snap er geen bal van, Allebei en Chaos', 'Slokken op Rustig of Extreem zetten']);
   const tk = o => /tikkie/i.test(o.link || '');
   const buy = (o, own, nm2) => own ? `<div class="owned">${ic('check')} In je bezit</div>` : o.link ? `<button class="btn green" data-a="buyOpen" data-v="${nm2==='VIP' ? 'vip' : 'premium'}">Kopen · ${esc(o.price)}</button>${false ? `<ol class="tksteps"><li>Betaal ${esc(o.price)} via Tikkie</li><li>${PREMIUM.contact ? `<a href="${esc(PREMIUM.contact)}" target="_blank" rel="noopener">Stuur ons een berichtje</a>` : 'Stuur ons een berichtje'} met je naam en ${nm2}, dan krijg je je code</li><li>Vul de code hieronder in bij Al betaald?</li></ol>` : ''}` : `<div class="owned soon">Binnenkort te koop</div>`;
-  return `<div class="prod">
+  const cn = (PROF && PROF.coins) || 0, has = owns('bord') || prem;
+  const coinProd = PROF ? `<div class="prod coins"><div class="prod-h"><img class="prod-p" src="img/g-bord.webp?v=1" alt=""><div><b>Drinkopoly met munten</b><small>55 munten, voor altijd</small></div></div>
+      <p class="coinline">Je hebt <b><i class="coin"></i>${cn}</b> munten. Elk weekend krijg je er gratis bij: vrijdag 20, zaterdag 10.</p>
+      ${has ? `<div class="owned">${ic('check')} ${prem && !owns('bord') ? 'Zit al in je ' + (vip ? 'VIP' : 'Premium') : 'In je bezit'}</div>` : `<button class="btn green" data-a="coinBuy" ${cn < 55 || ui.busy ? 'disabled' : ''}>${cn >= 55 ? 'Kopen voor 55 munten' : 'Nog ' + (55 - cn) + ' munten nodig'}</button>`}</div>` : '';
+  return coinProd + `<div class="prod">
       <div class="prod-h"><img class="prod-p" src="img/ridder.webp?v=1" alt="Premium-ridder"><div><b>Slokkie Premium</b><small>Eenmalig ${esc(PREMIUM.premium.price)}, voor altijd</small></div></div>
       <ul class="premul">${pItems.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${buy(PREMIUM.premium, prem, 'Premium')}</div>
     <div class="prod vip">
@@ -6475,7 +6572,7 @@ function viewAuth(){
         <input id="ppass" class="inp" type="password" autocomplete="new-password" placeholder="Minstens 4 tekens" value="${esc(f.pass)}">
         <label class="lbl">Ik ben</label>
         <div class="seg">${['boy','girl'].map(g => `<button class="${f.gender===g ? 'on' : ''}" data-a="formGender" data-v="${g}">${GENL[g]}</button>`).join('')}</div>
-      </div>${err}
+      </div>${err}${freeChips(ui.nameFree)}
       <button class="btn cream" data-a="doCreate" ${ui.busy ? 'disabled' : ''}>${ui.busy || 'Account maken'}</button>
       <p class="hint center">Al een account? <button class="alink" data-a="loginForm">Inloggen</button></p></section>`;
   }
@@ -6620,8 +6717,8 @@ function frGot(code, name){
 // verzoek blijft staan tot de ander de app opent
 function frRequest(code){ const msg = JSON.stringify({f:FR.code, n:PROF.name, at:Date.now()}); (FR.mq || []).forEach(c => { try{ if(c.connected) c.publish(FTOP(code) + '/r/' + FR.code, msg, {retain:true, qos:1}); }catch(e){} }); }
 // opnieuw tekenen, maar niet terwijl iemand een code typt
-function frRender(){ clearTimeout(FR.rt); FR.rt = setTimeout(() => { const a = document.activeElement; if(a && a.id==='frcode' && a.value){ FR.pend = 1; return; } FR.pend = 0; if(!role || (S && S.phase==='lobby')) render(); }, 250); }
-document.addEventListener('focusout', e => { if(e.target && e.target.id==='frcode' && FR.pend) frRender(); });
+function frRender(){ clearTimeout(FR.rt); FR.rt = setTimeout(() => { const a = document.activeElement; if(a && (a.id==='frcode' || a.id==='frname' || a.id==='rnname' || a.id==='rnpass') && a.value){ FR.pend = 1; return; } FR.pend = 0; if(!role || (S && S.phase==='lobby')) render(); }, 250); }
+document.addEventListener('focusout', e => { if(e.target && ['frcode', 'frname', 'rnname', 'rnpass'].includes(e.target.id) && FR.pend) frRender(); });
 function frSend(code, m){ const msg = JSON.stringify(Object.assign({f:FR.code, n:PROF.name, at:Date.now()}, m)); (FR.mq || []).forEach(c => { try{ if(c.connected) c.publish(FTOP(code) + '/i', msg); }catch(e){} }); }
 const frOnline = c => { const i = FR.info[c]; return !!(i && i.on && FR.seen[c] && Date.now() - FR.seen[c] < FR_ON); };
 function ago(t){ const m = Math.round((Date.now() - t) / 60000); if(m < 2) return 'net nog'; if(m < 60) return m + ' min geleden'; const h = Math.round(m / 60); if(h < 24) return h + ' uur geleden'; const d = Math.round(h / 24); return d===1 ? 'gisteren' : d + ' dagen geleden'; }
@@ -6657,15 +6754,17 @@ function frInvites(){
 function homeVrienden(){
   const me = myFc(), fs = friends(), n = ui.frRange || 7;
   const sorted = fs.slice().sort((a, b) => frOnline(b) - frOnline(a) || ((FR.info[a] || {}).n || '').localeCompare((FR.info[b] || {}).n || ''));
-  const row = c => { const i = FR.info[c], on = frOnline(c), op = ui.frOpen===c, nmx = i ? esc(i.n) : 'Code ' + c;
+  const row = c => { const i = FR.info[c], on = frOnline(c), op = ui.frOpen===c, pn = (PROF.frn || {})[c], nmx = i ? esc(i.n) : pn ? esc(pn) : 'Code ' + c;
     const st = !i ? 'Verzoek verstuurd · komt erbij zodra die Slokkie opent' : on ? (i.l ? 'In de lobby van ' + esc(i.l.m) : i.p ? 'Is aan het spelen' : 'Online') : 'Laatst online ' + ago(i.t);
-    return '<div class="frrow ' + (on ? 'on' : '') + '"><button class="frmain" data-a="frOpen" data-v="' + c + '"><i class="fav">' + ini(i ? i.n : '?') + '<em></em></i><span><b class="' + (i && i.v ? 'vipname' : '') + '">' + nmx + (i && i.v ? '<img class="vipk" src="img/vipkoning.webp?v=1" alt="VIP">' : '') + '</b><small>' + st + '</small></span></button>'
+    return '<div class="frrow ' + (on ? 'on' : '') + '"><button class="frmain" data-a="frOpen" data-v="' + c + '"><i class="fav">' + ini(i ? i.n : pn || '?') + '<em></em></i><span><b class="' + (i && i.v ? 'vipname' : '') + '">' + nmx + (i && i.v ? '<img class="vipk" src="img/vipkoning.webp?v=1" alt="VIP">' : '') + '</b><small>' + st + '</small></span></button>'
       + (on && i.l ? '<button class="btn cream frjoin" data-a="frJoin" data-v="' + esc(i.l.c) + '">Meedoen</button>' : '')
       + (op ? (i ? statBlock(i, true) : '<p class="sub">Klopt de code niet? Verwijder hem en vraag de juiste code.</p>') + '<button class="link" data-a="frDel" data-v="' + c + '">Vriend verwijderen</button>' : '') + '</div>'; };
   const list = '<h2 class="hsec">Je vrienden' + (fs.length ? ' (' + fs.filter(frOnline).length + ' online)' : '') + '</h2>'
     + (fs.length ? '<div class="frlist">' + sorted.map(row).join('') + '</div>' : '<p class="sub">Nog geen vrienden. Deel je code of vul de code van een vriend in.</p>');
   const add = '<h2 class="hsec">Vriend toevoegen</h2><div class="frme"><small>Jouw vriendencode</small><div class="frcode"><b>' + me + '</b><button class="btn ghost" data-a="frShare">' + ic('share') + ' Delen</button></div><p>Geef deze code aan je vrienden. Dan zie je elkaar online en kun je elkaar uitnodigen, zonder QR-code.</p></div>'
-    + '<div class="fradd"><input id="frcode" class="inp" data-enter="frAdd" maxlength="6" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ABCDEF" aria-label="Vriendencode"><button class="btn cream" data-a="frAdd">Toevoegen</button></div>'
+    + '<label class="lbl" for="frname">Zoek op naam</label><div class="fradd"><input id="frname" class="inp" data-keep="frname" data-enter="frFind" maxlength="16" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Naam van je vriend" value="' + esc(ui.val.frname || '') + '"><button class="btn cream" data-a="frFind" ' + (ui.busy ? 'disabled' : '') + '>' + ic('search') + ' Zoeken</button></div>'
+    + (ui.frHit ? '<div class="frhit"><i class="fav">' + ini(ui.frHit.nm) + '</i><b>' + esc(ui.frHit.nm) + '</b>' + (friends().includes(ui.frHit.fc) ? '<small>Al je vriend</small>' : ui.frHit.fc===myFc() ? '<small>Dat ben jij</small>' : '<button class="btn cream" data-a="frAddHit">Toevoegen</button>') + '</div>' : '')
+    + '<label class="lbl" for="frcode">Of vul een vriendencode in</label><div class="fradd"><input id="frcode" class="inp" data-enter="frAdd" maxlength="6" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ABCDEF" aria-label="Vriendencode"><button class="btn cream" data-a="frAdd">Toevoegen</button></div>'
     + (ui.frErr ? '<p class="err">' + esc(ui.frErr) + '</p>' : '');
   return '<div class="hhead"><img src="logo.webp?v=4" alt="" width="44" height="40"><b>Vrienden</b></div>'
     + frInvites() + (fs.length ? list + add : add + list)
@@ -6682,7 +6781,7 @@ function frLobby(){
   return '<h3>Vrienden uitnodigen</h3><div class="ubwho">' + on.map(c => { const sent = (ui.frSent || {})[c]===S.code; return '<button class="chip frinvb ' + (sent ? 'sent' : '') + '" data-a="frInvite" data-v="' + c + '" ' + (sent ? 'disabled' : '') + '><i class="fav sm">' + ini(FR.info[c].n) + '<em></em></i>' + esc(FR.info[c].n) + (sent ? ' · uitgenodigd' : '') + '</button>'; }).join('') + '</div>';
 }
 
-Object.assign(ICONS, {more:'<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>', chup:'<path d="m18 15-6-6-6 6"/>', chdn:'<path d="m6 9 6 6 6-6"/>'});
+Object.assign(ICONS, {more:'<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>', chup:'<path d="m18 15-6-6-6 6"/>', chdn:'<path d="m6 9 6 6 6-6"/>', search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>', pen:'<path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'});
 function tabbar(){
   const T = [['home','home','Spelen'],['vrienden','users','Vrienden'],['uitleg','info','Uitleg'],['meer','more','Meer']];
   const cur = ['shop','updates'].includes(ui.tab) ? 'meer' : (ui.tab || 'home'), on = friends().filter(frOnline).length;
@@ -6733,10 +6832,41 @@ function mailBox(){
     <div class="fradd"><input id="memail" class="inp" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" data-keep="memail" data-enter="saveMail" placeholder="jij@voorbeeld.nl" value="${esc(ui.val.memail || p.email || '')}"><button class="btn cream" data-a="saveMail" ${ui.busy ? 'disabled' : ''}>Opslaan</button></div>
     ${e ? `<p class="err">${esc(e)}</p>` : ''}</div>`;
 }
+function freeChips(list, act){
+  return list && list.length ? `<div class="namefree"><small>Deze namen zijn nog vrij:</small>${list.map(n => `<button class="chip" data-a="${act || 'pickName'}" data-v="${esc(n)}">${esc(n)}</button>`).join('')}</div>` : '';
+}
+function accountBox(){
+  const st = PROF.stats || {}, ren = PROF.ren || 0, clash = PROF.nameFree, edit = ui.rename || !!clash;
+  const tier = isVip() ? `<i class="viptag"><img src="img/vipkoning.webp?v=1" alt="">VIP</i>` : isPrem() ? `<i class="viptag prem"><img src="img/ridder.webp?v=1" alt="">Premium</i>` : '<small>Gratis account</small>';
+  const canFree = !ren || clash, need = !canFree && !isPrem();
+  const form = !edit ? `<button class="accbtn" data-a="renameOpen">${ic('pen')}<span><b>Naam wijzigen</b><small>${clash ? 'Gratis, je naam is bezet' : canFree ? '1 keer gratis' : isPrem() ? 'Kan met je ' + (isVip() ? 'VIP' : 'Premium') : 'Nog een keer kan met Premium'}</small></span><i>${ic('right')}</i></button>`
+    : `<div class="renbox">${clash ? `<p class="warn">Iemand anders heet ook al ${esc(PROF.name)}. Kies gratis een nieuwe naam, dan kunnen vrienden je vinden.</p>` : `<p class="sub">${canFree ? 'De eerste keer is gratis. Daarna kan het met Premium.' : 'Je hebt je gratis wijziging al gebruikt. Met Premium kan het altijd.'}</p>`}
+      <label class="lbl" for="rnname">Nieuwe naam</label>
+      <input id="rnname" class="inp" maxlength="16" autocomplete="off" data-keep="rnname" data-enter="doRename" placeholder="${esc(PROF.name)}" value="${esc(ui.val.rnname || '')}">
+      <label class="lbl" for="rnpass">Je wachtwoord</label>
+      <input id="rnpass" class="inp" type="password" autocomplete="current-password" data-keep="rnpass" data-enter="doRename" placeholder="Om te bevestigen dat jij het bent" value="${esc(ui.val.rnpass || '')}">
+      ${ui.rnErr ? `<p class="err">${esc(ui.rnErr)}</p>` : ''}${freeChips(ui.rnFree || clash, 'pickName')}
+      <div class="renrow"><button class="btn cream" data-a="doRename" ${ui.busy ? 'disabled' : ''}>${need ? 'Premium nemen' : 'Opslaan'}</button>${clash ? '' : '<button class="btn ghost" data-a="renameClose">Annuleren</button>'}</div></div>`;
+  return `<div class="accbox">
+    <div class="acc-h">${profAv(PROF, 'lg')}<div><b class="${isVip() ? 'vipname' : ''}">${esc(PROF.name)}</b>${tier}</div><button class="mini" data-a="logout">Uitloggen</button></div>
+    <div class="acc-stats"><span><b>${st.games || 0}</b><small>${st.games===1 ? 'potje' : 'potjes'}</small></span><span><b>${st.drunk || 0}</b><small>slokken</small></span><span><b>${st.given || 0}</b><small>uitgedeeld</small></span><span class="c"><b><i class="coin"></i>${PROF.coins || 0}</b><small>munten</small></span></div>
+    <button class="accbtn" data-a="tab" data-v="vrienden">${ic('users')}<span><b>Statistieken per dag</b><small>Je potjes en slokken in een grafiek</small></span><i>${ic('right')}</i></button>
+    ${form}</div>`;
+}
+function weekendBox(){
+  const rw = PROF.rw || {}, n = nlNow(), wk = n.wd==='Fri' || n.wd==='Sat';
+  const fri = n.wd==='Sat' ? new Date(new Date(n.date + 'T12:00:00Z').getTime() - 864e5).toISOString().slice(0, 10) : n.date;
+  const tile = (k, l, amt) => { const got = wk && rw[k] && (k==='Fri' ? rw[k]===fri : rw[k]===n.date && n.wd==='Sat'); const now = n.wd===k;
+    return `<div class="wtile ${got ? 'got' : now ? 'now' : ''}"><small>${l}</small><b><i class="coin"></i>+${amt}</b><span>${got ? ic('check') + ' Opgehaald' : now ? 'Vandaag' : 'Log in en krijg ze'}</span></div>`; };
+  return `<div class="wbox"><div class="wbox-h"><b>Weekendbeloning</b><small>Log in op vrijdag en zaterdag en krijg gratis munten. Met 55 munten koop je Drinkopoly.</small></div>
+    <div class="wtiles">${tile('Fri', 'Vrijdag', 20)}${tile('Sat', 'Zaterdag', 10)}</div>
+    <button class="accbtn" data-a="tab" data-v="shop"><i class="coin big"></i><span><b>${PROF.coins || 0} munten</b><small>${owns('bord') || isPrem() ? 'Drinkopoly heb je al' : (PROF.coins || 0) >= 55 ? 'Genoeg voor Drinkopoly' : 'Nog ' + (55 - (PROF.coins || 0)) + ' tot Drinkopoly'}</small></span><i>${ic('right')}</i></button></div>`;
+}
 function homeMeer(){
   const st = PROF.stats || {games:0, drunk:0, given:0};
   return `<div class="hhead"><img src="logo.webp?v=4" alt="" width="44" height="40"><b>Meer</b></div>
-    <div class="hcard me"><div class="pc-info"><b class="${isVip() ? 'vipname' : ''}">${esc(PROF.name)}${isVip() ? ` <i class="viptag"><img src="img/vipkoning.webp?v=1" alt="">VIP</i>` : isPrem() ? ` <i class="viptag prem"><img src="img/ridder.webp?v=1" alt="">Premium</i>` : ''}</b><small>${st.games} ${st.games===1?'potje':'potjes'} · ${st.drunk} gedronken · ${st.given} uitgedeeld${isVip() ? ' · '+credits()+' credits' : isPrem() ? ' · Premium' : ''}</small></div><button class="mini" data-a="logout">Uitloggen</button></div>
+    ${accountBox()}
+    ${weekendBox()}
     ${mailBox()}
     <div class="mlist">
       <button class="hlink" data-a="tab" data-v="shop">${ic('bag')}<span><b>Shop</b><small>Premium en VIP, één keer betalen</small></span><i>${ic('right')}</i></button>
@@ -7662,7 +7792,31 @@ function boerLobby(){
     `<h3>Geheime tijd</h3>` + seg('tijd', [['10','10 sec'],['15','15 sec'],['20','20 sec']]) +
     `<p class="hint">Minimaal 4 spelers. Elke ronde is iemand anders de Teller.</p>`;
 }
+const AD_SEC = 10;
+function adShow(){
+  ui.ad = {end:Date.now() + AD_SEC * 1000}; render();
+  clearInterval(adShow.t);
+  adShow.t = setInterval(() => {
+    if(!ui.ad){ clearInterval(adShow.t); return; }
+    const left = Math.max(0, Math.ceil((ui.ad.end - Date.now()) / 1000)), b = $('#adclose'), bar = $('#adbar');
+    if(bar) bar.style.width = (100 - left / AD_SEC * 100) + '%';
+    if(b){ b.disabled = left > 0; b.textContent = left > 0 ? 'Sluiten over ' + left + ' sec' : 'Sluiten en spelen'; }
+    if(!left) clearInterval(adShow.t);
+  }, 200);
+}
+function viewAd(){
+  const left = Math.max(0, Math.ceil((ui.ad.end - Date.now()) / 1000));
+  return `<div class="sheetbg adbg"><div class="sheet adsheet" role="dialog" aria-label="Advertentie">
+    <div class="adtop"><small>Advertentie</small><i class="adtrack"><i id="adbar" style="width:${100 - left / AD_SEC * 100}%"></i></i></div>
+    <div class="adbox"><img src="img/npc-barman.webp?v=1" alt="" width="150" height="176">
+      <small>Plek vrij</small><b>Jouw advertentie hier?</b>
+      <p>Elke avond spelen vriendengroepen samen Slokkie. Laat ze jouw kroeg, feest, drankje of merk zien.</p>
+      <a class="btn cream" href="mailto:${esc(PREMIUM.orderMail)}?subject=${encodeURIComponent('Adverteren op Slokkie')}">Mail ons over adverteren</a></div>
+    <button class="btn ghost" id="adclose" data-a="adClose" ${left > 0 ? 'disabled' : ''}>${left > 0 ? 'Sluiten over ' + left + ' sec' : 'Sluiten en spelen'}</button>
+    <button class="alink adprem" data-a="adPrem">Geen reclame? Met Premium of VIP speel je zonder</button></div></div>`;
+}
 function viewMenu(){
+  if(ui.ad && S && S.phase==='lobby') return viewAd();
   if(ui.buy) return viewBuy();
   if(ui.prem) return viewPremium();
   if(ui.join && !role && PROF) return viewJoin();
@@ -7893,7 +8047,8 @@ const A = {
       ui.busy = '';
       if(ex){ await A.accRestore(ex, ck, pass); if(!PROF.email) updateProfile(q => { q.email = email; }); accMailSync(); return; }
       let chk = null; try{ chk = await accApi('/check', {name, ck}); }catch(e){}
-      if(chk && chk.taken && !chk.mine){ ui.err = 'Deze naam is al in gebruik. Kies een andere naam, of log in als dit jouw account is.'; render(); return; }
+      if(chk && chk.taken && !chk.mine){ ui.err = 'Deze naam is al in gebruik. Kies een andere naam, of log in als dit jouw account is.'; ui.nameFree = chk.free || []; render(); return; }
+      ui.nameFree = null;
       const salt = rid(16), id = 'u'+rid(6);
       const p = {id, name, email, salt, hash:await hashPw(pass, salt), ck, upd:Date.now(), avatar:f.avatar || '', gender:f.gender, token:rid(12), drive:false, stats:{games:0, drunk:0, given:0}, counted:[], used:Date.now()};
       ps[id] = p; saveProfiles(ps);
@@ -7998,6 +8153,42 @@ const A = {
   joinOpen(){ ui.join = true; ui.err = ''; render(); const i = $('#code'); if(i) i.focus(); },
   joinClose(){ ui.join = false; ui.err = ''; render(); },
   premClose(){ ui.prem = null; render(); },
+  pickName(d){ if(ui.form && ui.auth==='new'){ ui.form.name = d.v; ui.err = ''; ui.nameFree = null; render(); const i = $('#ppass'); if(i) i.focus(); return; } ui.val.rnname = d.v; ui.rnErr = ''; ui.rnFree = null; render(); const i = $('#rnpass'); if(i) i.focus(); },
+  renameOpen(){ ui.rename = true; ui.rnErr = ''; ui.rnFree = null; ui.val.rnname = ''; ui.val.rnpass = ''; render(); const i = $('#rnname'); if(i) i.focus(); },
+  renameClose(){ ui.rename = false; ui.rnErr = ''; ui.rnFree = null; ui.val.rnname = ''; ui.val.rnpass = ''; render(); },
+  async doRename(){
+    if(!PROF) return;
+    const clash = !!PROF.nameFree, nn = String(ui.val.rnname || '').trim().replace(/\s+/g, ' ').slice(0, 16), pass = ui.val.rnpass || '';
+    const fail = m => { ui.rnErr = m; render(); };
+    ui.rnErr = ''; ui.rnFree = null;
+    if(!clash && (PROF.ren || 0) >= 1 && !isPrem()){ ui.prem = true; render(); toast('Nog een keer je naam wijzigen kan met Premium'); return; }
+    if(!nn) return fail('Vul een nieuwe naam in.');
+    if(nn===PROF.name) return fail('Zo heet je al.');
+    if(Object.values(profiles()).some(q => q.id!==PROF.id && q.name.toLowerCase()===nn.toLowerCase())) return fail('Er staat al een profiel met die naam op deze telefoon.');
+    if(!pass) return fail('Vul je wachtwoord in.');
+    let ok = false; try{ ok = (await hashPw(pass, PROF.salt))===PROF.hash; }catch(e){}
+    if(!ok) return fail('Wachtwoord klopt niet.');
+    if(!PROF.ck) return fail('Log even opnieuw in en probeer het dan nog eens.');
+    if(ui.busy) return; ui.busy = 'Opslaan...'; render();
+    try{
+      const nck = await accKey(nn, pass);
+      const j = clash ? await accApi('/register', {name:nn, ck:nck, email:PROF.email || '', fc:myFc()})
+                      : await accApi('/rename', {name:PROF.name, ck:PROF.ck, newName:nn, newck:nck, prem:isPrem() ? 1 : 0});
+      updateProfile(q => { q.oldck = q.ck; q.ck = nck; q.name = nn; delete q.nameFree; q.coins = j.coins; q.owned = j.owned || []; q.ren = j.ren || 0; q.rw = j.rw || {}; });
+      ui.rename = false; ui.val.rnname = ''; ui.val.rnpass = '';
+      accPush(true); frPublish(); toast('Je heet nu ' + nn);
+    }catch(e){ ui.rnErr = e.message; if(e.j && e.j.free) ui.rnFree = e.j.free; if(e.j && e.j.prem) ui.prem = true; }
+    ui.busy = ''; render();
+  },
+  async coinBuy(){
+    if(!PROF || !PROF.ck || ui.busy) return;
+    ui.busy = 1; render();
+    try{ const j = await accApi('/buy', {name:PROF.name, ck:PROF.ck, item:'bord'}); accApply(j); toast('Drinkopoly is van jou. Veel plezier!'); }
+    catch(e){ toast(e.message); }
+    ui.busy = ''; render();
+  },
+  adClose(){ if(!ui.ad || Date.now() < ui.ad.end) return; ui.ad = null; ui.adSeen = true; A.start(); },
+  adPrem(){ ui.ad = null; ui.prem = true; render(); },
   async premCode(){ const el = $('#premcode'); const t = await premCheck(el && el.value); if(t){ premSet(t); ui.prem = 'ok'; render(); } else toast('Deze code klopt niet'); },
   weiger(){ const n = canWeiger(); if(!n) return; store.set(ck('credits'), credits() - WEIGER_COST); act({t:'weiger'}); toast('Weigerkaart gespeeld: '+n+' '+sl(n)+' geweigerd'); },
   // de klik-afhandeling houdt links tegen, dus de Tikkie zelf openen
@@ -8037,17 +8228,26 @@ const A = {
     const n = uitlegLines(ui.ul).length; if((ui.uli||0) < n-1){ ui.uli = (ui.uli||0) + 1; render(); }
   },
   ulPrev(){ if(ui.uli>0){ ui.uli--; ui.said = ui.ul+'-'+ui.uli; render(); } },
-  frAdd(){
+  async frFind(){
+    const v = String(ui.val.frname || '').trim();
+    ui.frErr = ''; ui.frHit = null;
+    if(!v){ ui.frErr = 'Vul de naam van je vriend in.'; render(); return; }
+    if(ui.busy) return; ui.busy = 1; render();
+    try{ ui.frHit = await accApi('/find', {name:v}); }catch(e){ ui.frErr = e.message; }
+    ui.busy = ''; render();
+  },
+  frAddHit(){ const h = ui.frHit; if(!h) return; const el = $('#frcode'); if(el) el.value = h.fc; ui.frHit = null; ui.val.frname = ''; A.frAdd(h.nm); },
+  frAdd(nm){
     const el = $('#frcode'), c = (el ? el.value : '').toUpperCase().replace(/[^A-Z]/g, '');
     ui.frErr = '';
     if(c.length!==6) ui.frErr = 'Een vriendencode heeft 6 letters.';
     else if(c===myFc()) ui.frErr = 'Dat is je eigen code.';
     else if(friends().includes(c)) ui.frErr = 'Die vriend heb je al.';
     if(ui.frErr){ render(); return; }
-    updateProfile(p => { p.friends = (p.friends || []).concat(c); });
+    updateProfile(p => { p.friends = (p.friends || []).concat(c); if(typeof nm==='string') p.frn = Object.assign({}, p.frn, {[c]:nm.slice(0, 16)}); });
     (FR.mq || []).forEach(m => { try{ m.subscribe(FTOP(c) + '/p'); }catch(e){} });
     if(el){ el.value = ''; el.blur(); }
-    frRequest(c); ui.frOpen = null; toast('Verzoek verstuurd naar ' + c); render();
+    frRequest(c); ui.frOpen = null; toast('Verzoek verstuurd naar ' + (typeof nm==='string' ? nm : c)); render();
   },
   frAddBack(d){ if(!/^[A-Z]{6}$/.test(d.v) || friends().includes(d.v)) return; updateProfile(p => { p.friends = (p.friends || []).concat(d.v); }); (FR.mq || []).forEach(m => { try{ m.subscribe(FTOP(d.v) + '/p'); }catch(e){} }); frRequest(d.v); FR.inv = FR.inv.filter(x => x.f!==d.v); toast('Vriend toegevoegd'); render(); },
   frDel(d){ if(!confirm('Deze vriend verwijderen?')) return; updateProfile(p => { p.friends = (p.friends || []).filter(x => x!==d.v); }); (FR.mq || []).forEach(m => { try{ m.unsubscribe(FTOP(d.v) + '/p'); }catch(e){} }); delete FR.info[d.v]; ui.frOpen = null; render(); },
@@ -8108,6 +8308,9 @@ const A = {
     if(S.mode==='bord'){ const n = S.players.filter(p => p.on).length; if(n<2){ toast('Drinkopoly speel je met minimaal 2 spelers'); return; } if(n>6){ toast('Drinkopoly speel je met maximaal 6 spelers'); return; } }
     if(S.mode==='bus' && S.players.filter(p => p.on).length > BUS_MAX){ toast('Bussen speel je met één kaartspel, dus met maximaal '+BUS_MAX+' spelers'); return; }
     if(S.mode==='dow'){ const miss = S.players.filter(p => p.on && !p.g); if(miss.length){ toast(miss.map(p => p.name).join(', ')+' moet nog jongen of meisje kiezen'); return; } }
+    // gratis spelen = eerst 10 seconden reclame. Met Premium of VIP niet
+    if(!isPrem() && !ui.adSeen){ adShow(); return; }
+    ui.adSeen = false;
     wake(); hostStart();
   },
   gender(d){ if(d.v!=='boy' && d.v!=='girl') return; updateProfile(q => q.gender = d.v); me.gender = d.v; act({t:'gender', g:d.v}); },

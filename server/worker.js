@@ -1,7 +1,9 @@
-/* Slokkie accounts: e-mailadres bij een account en "wachtwoord vergeten" met een resetlink.
+/* Slokkie accounts: unieke namen, vrienden zoeken op naam, naam wijzigen, munten (weekendbeloning,
+   Drinkopoly kopen), e-mailadres bij een account en "wachtwoord vergeten" met een resetlink.
    Draait als Cloudflare Worker met een KV-namespace ACC en een geheim BREVO_KEY.
    Opslag in KV:
-     u:<naam in kleine letters>  {email, ck, upd}   ck = de accountsleutel (hex) uit naam + wachtwoord
+     u:<naam in kleine letters>  {email, ck, nm, fc, coins, owned, rw, ren, upd}
+                                 ck = de accountsleutel (hex) uit naam + wachtwoord, fc = vriendencode
      m:<e-mail in kleine letters> <naam in kleine letters>
      t:<token>                    <naam in kleine letters>   (1 uur geldig)
      w:<naam>                     wachttijd tussen twee resetmails */
@@ -16,6 +18,33 @@ const okMail = m => /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(m);
 const okCk = k => /^[0-9a-f]{128}$/.test(k);
 const token = () => Array.from(crypto.getRandomValues(new Uint8Array(24)), b => b.toString(16).padStart(2, '0')).join('');
 const same = (a, b) => { if(a.length !== b.length) return false; let r = 0; for(let i = 0; i < a.length; i++) r |= a.charCodeAt(i) ^ b.charCodeAt(i); return r === 0; };
+const okFc = c => /^[A-Z]{6}$/.test(c);
+// munten: vrijdag 20, zaterdag 10 (eerste keer inloggen die dag). Drinkopoly kost 55
+const REWARD = {Fri:20, Sat:10};
+const SHOP = {bord:55};
+function nlDay(){
+  const d = new Date();
+  const date = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Amsterdam', year:'numeric', month:'2-digit', day:'2-digit'}).format(d);
+  const wd = new Intl.DateTimeFormat('en-US', {timeZone:'Europe/Amsterdam', weekday:'short'}).format(d);
+  return {date, wd};
+}
+const pub = cur => ({nm:cur.nm, coins:cur.coins || 0, owned:cur.owned || [], rw:cur.rw || {}, ren:cur.ren || 0, email:cur.email || ''});
+async function auth(env, name, ck){
+  const n = low(name); ck = String(ck || '');
+  if(!okName(n) || !okCk(ck)) return null;
+  const cur = await env.ACC.get('u:' + n, 'json');
+  return cur && same(cur.ck, ck) ? Object.assign(cur, {_n:n}) : null;
+}
+async function save(env, n, cur){ const c = Object.assign({}, cur); delete c._n; c.upd = Date.now(); await env.ACC.put('u:' + n, JSON.stringify(c)); }
+// vrije namen voorstellen als een naam bezet is
+async function suggest(env, name){
+  const base = String(name).trim().replace(/\s+/g, ' ').slice(0, 13) || 'Speler';
+  const r = () => 10 + Math.floor(Math.random() * 89);
+  const cands = [base + '2', base + r(), base.slice(0, 12) + 'tje', 'De ' + base.slice(0, 12), base + '_' + r(), base + r(), base + '3', base + 'NL'].map(x => x.slice(0, 16));
+  const out = [];
+  for(const c of Array.from(new Set(cands))){ if(out.length >= 3) break; if(!(await env.ACC.get('u:' + low(c)))) out.push(c); }
+  return out;
+}
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 
 async function mail(env, to, name, link){
@@ -41,25 +70,82 @@ export default {
     let b; try{ b = await req.json(); }catch(e){ return json({err:'bad'}, 400, cors); }
     const path = new URL(req.url).pathname;
 
-    // e-mailadres opslaan of wijzigen. Alleen wie de accountsleutel heeft, mag het record aanpassen
+    // naam vastleggen (uniek) en eventueel e-mailadres en vriendencode opslaan. Alleen wie de accountsleutel heeft, mag het record aanpassen
     if(path === '/register'){
-      const n = low(b.name), m = low(b.email), ck = String(b.ck || '');
-      if(!okName(n) || !okMail(m) || !okCk(ck)) return json({err:'Vul een geldig e-mailadres in.'}, 400, cors);
+      const n = low(b.name), m = low(b.email), ck = String(b.ck || ''), fc = String(b.fc || '');
+      if(!okName(n) || !okCk(ck)) return json({err:'bad'}, 400, cors);
+      if(m && !okMail(m)) return json({err:'Vul een geldig e-mailadres in.'}, 400, cors);
       const cur = await env.ACC.get('u:' + n, 'json');
-      if(cur && !same(cur.ck, ck)) return json({err:'Deze naam is al in gebruik. Kies een andere naam.', taken:true}, 409, cors);
-      const other = await env.ACC.get('m:' + m);
-      if(other && other !== n) return json({err:'Dit e-mailadres hoort al bij een ander account.'}, 409, cors);
-      if(cur && cur.email && cur.email !== m) await env.ACC.delete('m:' + cur.email);
-      await env.ACC.put('u:' + n, JSON.stringify({email:m, ck, nm:String(b.name).trim().slice(0, 16), upd:Date.now()}));
-      await env.ACC.put('m:' + m, n);
-      return json({ok:true}, 200, cors);
+      if(cur && !same(cur.ck, ck)) return json({err:'Deze naam is al in gebruik. Kies een andere naam.', taken:true, free:await suggest(env, b.name)}, 409, cors);
+      const rec = Object.assign({coins:0, owned:[], rw:{}, ren:0}, cur || {}, {ck, nm:String(b.name).trim().slice(0, 16)});
+      if(okFc(fc)) rec.fc = fc;
+      if(m){
+        const other = await env.ACC.get('m:' + m);
+        if(other && other !== n) return json({err:'Dit e-mailadres hoort al bij een ander account.'}, 409, cors);
+        if(rec.email && rec.email !== m) await env.ACC.delete('m:' + rec.email);
+        rec.email = m;
+        if(other !== n) await env.ACC.put('m:' + m, n);
+      }
+      if(!cur || JSON.stringify(Object.assign({}, cur, {upd:0})) !== JSON.stringify(Object.assign({}, rec, {upd:0}))) await save(env, n, rec);
+      return json(Object.assign({ok:true}, pub(rec)), 200, cors);
     }
 
-    // bestaat deze naam al met een e-mailadres? (bij account maken)
+    // is deze naam vrij? Zo niet: drie vrije namen als voorstel
     if(path === '/check'){
       const n = low(b.name); if(!okName(n)) return json({err:'bad'}, 400, cors);
       const cur = await env.ACC.get('u:' + n, 'json');
-      return json({taken:!!cur, mine:!!(cur && okCk(String(b.ck || '')) && same(cur.ck, String(b.ck)))}, 200, cors);
+      const mine = !!(cur && okCk(String(b.ck || '')) && same(cur.ck, String(b.ck)));
+      return json({taken:!!cur, mine, free:cur && !mine ? await suggest(env, b.name) : []}, 200, cors);
+    }
+
+    // vriend zoeken op naam: geeft de vriendencode
+    if(path === '/find'){
+      const n = low(b.name); if(!okName(n)) return json({err:'Vul een naam in.'}, 400, cors);
+      const cur = await env.ACC.get('u:' + n, 'json');
+      if(!cur || !cur.fc) return json({err:'Niemand gevonden met de naam ' + String(b.name).trim().slice(0, 16) + '. Klopt de naam precies?'}, 404, cors);
+      return json({nm:cur.nm || n, fc:cur.fc}, 200, cors);
+    }
+
+    // eigen gegevens: munten, gekochte spellen
+    if(path === '/me'){
+      const cur = await auth(env, b.name, b.ck); if(!cur) return json({err:'Log opnieuw in.'}, 401, cors);
+      return json(pub(cur), 200, cors);
+    }
+
+    // naam wijzigen: de eerste keer gratis, daarna met Premium
+    if(path === '/rename'){
+      const cur = await auth(env, b.name, b.ck); if(!cur) return json({err:'Log opnieuw in en probeer het nog eens.'}, 401, cors);
+      const nn = String(b.newName || '').trim().replace(/\s+/g, ' ').slice(0, 16), nl = low(nn), nck = String(b.newck || '');
+      if(!nn || !okCk(nck)) return json({err:'Vul een nieuwe naam in.'}, 400, cors);
+      if((cur.ren || 0) >= 1 && !b.prem) return json({err:'Je hebt je naam al een keer gratis gewijzigd. Nog een keer wijzigen kan met Premium.', prem:true}, 403, cors);
+      if(nl !== cur._n && await env.ACC.get('u:' + nl)) return json({err:'Deze naam is al in gebruik.', taken:true, free:await suggest(env, nn)}, 409, cors);
+      const old = cur._n, rec = Object.assign({}, cur, {ck:nck, nm:nn, ren:(cur.ren || 0) + 1});
+      await save(env, nl, rec);
+      if(nl !== old) await env.ACC.delete('u:' + old);
+      if(rec.email) await env.ACC.put('m:' + rec.email, nl);
+      return json(Object.assign({ok:true}, pub(rec)), 200, cors);
+    }
+
+    // weekendbeloning ophalen (vrijdag 20, zaterdag 10, Nederlandse tijd)
+    if(path === '/reward'){
+      const cur = await auth(env, b.name, b.ck); if(!cur) return json({err:'Log opnieuw in.'}, 401, cors);
+      const {date, wd} = nlDay(), amt = REWARD[wd] || 0, rw = cur.rw || {};
+      let got = 0;
+      if(amt && rw[wd] !== date){ rw[wd] = date; cur.rw = rw; cur.coins = (cur.coins || 0) + amt; got = amt; await save(env, cur._n, cur); }
+      return json(Object.assign({got, day:wd}, pub(cur)), 200, cors);
+    }
+
+    // iets kopen met munten
+    if(path === '/buy'){
+      const cur = await auth(env, b.name, b.ck); if(!cur) return json({err:'Log opnieuw in.'}, 401, cors);
+      const it = String(b.item || ''), price = SHOP[it];
+      if(!price) return json({err:'Dit kun je niet kopen.'}, 400, cors);
+      const owned = cur.owned || [];
+      if(!owned.includes(it)){
+        if((cur.coins || 0) < price) return json({err:'Je hebt nog ' + (price - (cur.coins || 0)) + ' munten te weinig.'}, 402, cors);
+        cur.coins -= price; cur.owned = owned.concat(it); await save(env, cur._n, cur);
+      }
+      return json(Object.assign({ok:true}, pub(cur)), 200, cors);
     }
 
     // wachtwoord vergeten: altijd hetzelfde antwoord, zodat niemand kan zien welke accounts bestaan
@@ -91,7 +177,7 @@ export default {
       const cur = await env.ACC.get('u:' + n, 'json');
       if(!cur) return json({err:'Account niet gevonden.'}, 404, cors);
       await env.ACC.delete('t:' + t);
-      await env.ACC.put('u:' + n, JSON.stringify({email:cur.email, ck, nm:cur.nm, upd:Date.now()}));
+      await save(env, n, Object.assign({}, cur, {ck}));
       return json({ok:true, name:cur.nm || n, old:cur.ck}, 200, cors);
     }
     return json({err:'onbekend'}, 404, cors);
