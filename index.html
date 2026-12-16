@@ -2211,6 +2211,10 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .bewust b{display:block;font-size:16px;margin-bottom:4px}
 .bewust p{margin:0;font-size:14px;line-height:1.45}
 .frsec{margin-top:22px}
+.mailnote{margin:6px 0 0;font-size:13px;line-height:1.4;opacity:.75}
+.mailbox .fradd{margin-top:10px}
+.mailbox .link{font-size:14px}
+.mailnudge{margin:6px 0 14px}
 </style>
 </head>
 <body>
@@ -2289,7 +2293,7 @@ function setProfile(p){
   TOKEN = p ? p.token : null;
   me.name = p ? p.name : ''; me.gender = p ? (p.gender || '') : ''; me.drive = p ? !!p.drive : false; me.avatar = p ? (p.avatar || '') : '';
   if(p) store.set('session', p.id); else store.del('session');
-  setTimeout(() => { if(PROF) frConnect(); else frClose(); }, 0);
+  setTimeout(() => { if(PROF){ frConnect(); accMailSync(); } else frClose(); }, 0);
   if(p){ premMigrate(p); premRevoke(); if(typeof vipCredits==="function") vipCredits(); }
 }
 function updateProfile(fn){
@@ -2308,6 +2312,21 @@ async function accKey(name, pass){
   return hex(await crypto.subtle.deriveBits({name:'PBKDF2', salt:enc.encode('slokkie-acc:' + name.trim().toLowerCase()), iterations:120000, hash:'SHA-256'}, key, 512));
 }
 const accTopic = k => 'slokkie/v1/acc/' + k.slice(0, 32);
+/* e-mailadres en wachtwoord vergeten: kleine server (Cloudflare Worker, code in server/worker.js) */
+const ACC_API = (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && params.get('accapi')) || 'https://slokkie-acc.slokkie.workers.dev';
+const okMail = m => /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i.test(m);
+async function accApi(path, body){
+  let r; try{ r = await fetch(ACC_API + path, {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(body)}); }catch(e){ throw Object.assign(new Error('Geen verbinding. Probeer het zo nog eens.'), {net:1}); }
+  const j = await r.json().catch(() => ({}));
+  if(!r.ok) throw Object.assign(new Error(j.err || 'Er ging iets mis. Probeer het zo nog eens.'), {st:r.status});
+  return j;
+}
+// e-mailadres alsnog doorgeven als dat eerder niet lukte (bijvoorbeeld zonder internet)
+async function accMailSync(){
+  const p = PROF; if(!p || !p.email || p.mailOk || !p.ck) return;
+  try{ await accApi('/register', {name:p.name, email:p.email, ck:p.ck}); updateProfile(q => { q.mailOk = 1; delete q.mailErr; }); }
+  catch(e){ if(!e.net) updateProfile(q => { q.mailErr = e.message; }); }
+}
 const unhex = h => new Uint8Array((h.match(/../g) || []).map(x => parseInt(x, 16)));
 async function accCrypt(k, data, dec){
   const key = await crypto.subtle.importKey('raw', unhex(k.slice(64)), 'AES-GCM', false, [dec ? 'decrypt' : 'encrypt']);
@@ -2322,9 +2341,11 @@ function accPush(now){
   accPush.t = setTimeout(async () => {
     const p = PROF; if(!p || !p.ck) return;
     const cs = (FR.mq || []).filter(c => c.connected); if(!cs.length) return;
-    const d = Object.assign({}, p); delete d.salt; delete d.hash; delete d.ck;
+    const d = Object.assign({}, p); delete d.salt; delete d.hash; delete d.ck; delete d.oldck;
     let msg; try{ msg = await accCrypt(p.ck, d); }catch(e){ return; }
     cs.forEach(c => { try{ c.publish(accTopic(p.ck), msg, {retain:true, qos:1}); }catch(e){} });
+    // na een nieuw wachtwoord: de oude versleutelde kopie weghalen
+    if(p.oldck){ const old = p.oldck; cs.forEach(c => { try{ c.publish(accTopic(old), '', {retain:true, qos:1}); }catch(e){} }); const ps = profiles(); if(ps[p.id]){ delete ps[p.id].oldck; saveProfiles(ps); } delete p.oldck; }
   }, now ? 0 : 2500);
 }
 // profiel ophalen; geeft null als er niks is
@@ -2405,6 +2426,8 @@ let S = null;         // spelstand
 let myId = null;
 let offset = 0;       // hosttijd - eigen tijd
 let netOk = false;
+const RESET_TOKEN = (params.get('reset') || '').replace(/[^0-9a-f]/g, '').slice(0, 64);
+if(RESET_TOKEN){ try{ history.replaceState(null, '', location.pathname); }catch(e){} }
 const ui = { err:'', joinCode:(params.get('code')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4), linkCode:(params.get('code')||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,4), code:'', sent:null, val:{}, mem:{}, menu:false, verbPick:null };
 const hnow = () => Date.now() + offset;
 
@@ -2516,10 +2539,19 @@ const UPDATES = [
       'Vrienden: een nieuwe vriend verschijnt meteen, ook als je net zijn code hebt ingetikt. Het groene bolletje in het menu laat zien hoeveel vrienden er online zijn',
       'Vrienden: eerst je vrienden, daaronder vrienden toevoegen. Een verstuurd verzoek zie je duidelijk staan',
       '18+ · Drink bewust: niemand hoeft te drinken en een slok water mag altijd',
+      'Wachtwoord vergeten? Voeg je e-mailadres toe onder Meer. Dan krijg je een mail met een link en kies je een nieuw wachtwoord. Je statistieken, vrienden en aankopen blijven bewaard',
       'Bovenbalk en speluitleg in een spel ook in perkamentstijl','Nieuw menu onderin met Home, Zoeken, Uitleg, Shop en Updates','De Slokkie Shop met Premium en VIP','Nieuwe opdracht: The Room, met verlenging']},
   {d:'2026-12-10', t:'Het Slokkie Bordspel', items:['Het bordspel Drinkopoly met 3D-pionnen en dobbelstenen','De dronken Canta die je terug naar Start ramt','Kroegen met een barman, portier en DJ','Nieuwe spellen: Bier Roulette en U-Boten','Veel meer slokmomenten, zelf in te stellen']},
   {d:'2026-12-09', t:'Nieuwe look en spellen', items:['Helemaal nieuw ontwerp en een nieuw logo','Nieuwe spellen: Boer en Boerinnen en Vier Kanten','Vier nieuwe minigames en honderden extra vragen','Rijmodus voor wie nog moet rijden']}
 ];
+// via de link in de mail: eerst kijken of de link nog werkt
+if(RESET_TOKEN){
+  ui.auth = 'reset'; ui.reset = {token:RESET_TOKEN}; ui.form = {pass:'', pass2:''};
+  setTimeout(async () => {
+    try{ const j = await accApi('/reset-check', {token:RESET_TOKEN}); ui.reset.name = j.name; }catch(e){ ui.reset.err = e.message; }
+    render();
+  }, 0);
+}
 /* VIP-supporters in de credits: namen hier toevoegen als iemand VIP koopt */
 const VIP_CREDITS = ['David Mulder', 'Ruben Mansfelder', 'Muldex Marketing'];
 const NEXT_UPDATE = () => { const n = new Date(); return new Date(n.getFullYear(), n.getMonth() + 1, 1); };
@@ -6417,6 +6449,9 @@ function viewAuth(){
       <div class="acard">
         <label class="lbl" for="pname">Naam</label>
         <input id="pname" class="inp" maxlength="16" autocomplete="username" placeholder="Bijv. Sanne" value="${esc(f.name)}">
+        <label class="lbl" for="pmail">E-mailadres</label>
+        <input id="pmail" class="inp" type="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="jij@voorbeeld.nl" value="${esc(f.email || '')}">
+        <p class="mailnote">Alleen om je wachtwoord terug te zetten als je het vergeet. Geen reclame.</p>
         <label class="lbl" for="ppass">Wachtwoord</label>
         <input id="ppass" class="inp" type="password" autocomplete="new-password" placeholder="Minstens 4 tekens" value="${esc(f.pass)}">
         <label class="lbl">Ik ben</label>
@@ -6435,7 +6470,29 @@ function viewAuth(){
         <input id="lpass" class="inp" type="password" autocomplete="current-password" placeholder="Wachtwoord" value="${esc(f.pass)}">
       </div>${err}
       <button class="btn cream" data-a="doLoginName" ${ui.busy ? 'disabled' : ''}>${ui.busy || 'Inloggen'}</button>
+      <p class="hint center"><button class="alink" data-a="forgotForm">Wachtwoord vergeten?</button></p>
       <p class="hint center">Nog geen account? <button class="alink" data-a="newProfile">Account maken</button></p></section>`;
+  }
+  if(ui.auth==='forgot'){
+    if(ui.fsent) return `<section class="auth aform">${top('Check je mail', 'Bestaat er een account met deze naam of dit e-mailadres, dan staat er binnen een paar minuten een mail voor je klaar.')}
+      <div class="acard"><p class="mailnote">Klik op de knop in de mail en kies een nieuw wachtwoord. De link werkt een uur. Niks gekregen? Kijk ook in je spam of ongewenste mail.</p></div>
+      <button class="btn cream" data-a="loginForm">Terug naar inloggen</button></section>`;
+    return `<section class="auth aform">${top('Wachtwoord vergeten', 'Vul je naam of e-mailadres in. Je krijgt een mail met een link om een nieuw wachtwoord te kiezen.')}
+      <div class="acard"><label class="lbl" for="fwho">Naam of e-mailadres</label>
+        <input id="fwho" class="inp" maxlength="120" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Je naam of jij@voorbeeld.nl" value="${esc(f.who || '')}">
+        <p class="mailnote">Heb je nooit een e-mailadres toegevoegd? Dan kan je wachtwoord niet worden teruggezet.</p></div>${err}
+      <button class="btn cream" data-a="sendForgot" ${ui.busy ? 'disabled' : ''}>${ui.busy || 'Stuur me een link'}</button>
+      <p class="hint center"><button class="alink" data-a="loginForm">Terug naar inloggen</button></p></section>`;
+  }
+  if(ui.auth==='reset'){
+    const r = ui.reset || {};
+    if(!r.name) return `<section class="auth aform">${top('Nieuw wachtwoord', r.err ? '' : 'Even kijken of je link nog werkt...')}${r.err ? `<p class="err">${esc(r.err)}</p><button class="btn cream" data-a="forgotForm">Nieuwe link aanvragen</button>` : ''}</section>`;
+    return `<section class="auth aform">${top('Nieuw wachtwoord', 'Kies een nieuw wachtwoord voor ' + esc(r.name) + '. Je statistieken, vrienden en aankopen blijven bewaard.')}
+      <div class="acard"><label class="lbl" for="rpass">Nieuw wachtwoord</label>
+        <input id="rpass" class="inp" type="password" autocomplete="new-password" placeholder="Minstens 4 tekens" value="${esc(f.pass || '')}">
+        <label class="lbl" for="rpass2">Nog een keer</label>
+        <input id="rpass2" class="inp" type="password" autocomplete="new-password" placeholder="Zelfde wachtwoord" value="${esc(f.pass2 || '')}"></div>${err}
+      <button class="btn cream" data-a="doReset" ${ui.busy ? 'disabled' : ''}>${ui.busy || 'Wachtwoord opslaan'}</button></section>`;
   }
   if(ui.auth && ui.auth.login){
     const p = profiles()[ui.auth.login];
@@ -6443,7 +6500,8 @@ function viewAuth(){
       <div class="center">${profAv(p,'xl')}</div>
       <div class="acard"><label class="lbl" for="lpass">Wachtwoord</label>
         <input id="lpass" class="inp" type="password" autocomplete="current-password" placeholder="Wachtwoord" value="${esc(f.pass)}"></div>${err}
-      <button class="btn cream" data-a="doLogin">Inloggen</button></section>`;
+      <button class="btn cream" data-a="doLogin">Inloggen</button>
+      <p class="hint center"><button class="alink" data-a="forgotForm">Wachtwoord vergeten?</button></p></section>`;
   }
   const ks = Object.keys(MODES), tiles = ks.concat(ks).map(k => gArt(k)).join('');
   return `<section class="auth astart">
@@ -6451,7 +6509,7 @@ function viewAuth(){
     <div class="amarq" aria-hidden="true"><div class="amtrack">${tiles}</div></div>
     <p class="acount">${ks.length} spellen · iedereen speelt op zijn eigen telefoon</p>
     <div class="abtns">${err}<button class="btn cream" data-a="newProfile">Account maken</button><button class="btn ghost" data-a="loginForm">Inloggen</button></div>
-    <p class="foot">Log op elke telefoon in met je naam en wachtwoord. Geen e-mail nodig.<br>Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · 18+ · Drink bewust</p></section>`;
+    <p class="foot">Log op elke telefoon in met je naam en wachtwoord.<br>Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · 18+ · Drink bewust</p></section>`;
 }
 
 /* ---------- Vrienden: vriendencode, online zien, uitnodigen en statistieken ----------
@@ -6612,6 +6670,7 @@ function tabbar(){
   return `<nav class="tabbar" aria-label="Menu">${T.map(([k,i,l]) => `<button class="${cur===k ? 'on' : ''}" data-a="tab" data-v="${k}" aria-label="${l}${k==='vrienden' && on ? ', ' + on + ' online' : ''}">${ic(i)}<span>${l}</span>${k==='vrienden' && on ? `<i class="tbdot">${on}</i>` : ''}</button>`).join('')}</nav>`;
 }
 function viewHome(){
+  if(ui.auth==='reset') return viewAuth();
   if(!PROF) return viewAuth();
   const t = ui.tab || 'home';
   const body = t==='vrienden' ? homeVrienden() : t==='uitleg' ? homeUitleg() : t==='shop' ? homeShop() : t==='updates' ? homeUpdates() : t==='meer' ? homeMeer() : homeMain();
@@ -6628,6 +6687,7 @@ function homeMain(){
       <label class="avpick small">${profAv(PROF,'lg')}<input type="file" accept="image/*" data-file="me" hidden></label></div>
     ${ui.err && !ui.join ? `<p class="err">${esc(ui.err)}</p>` : ''}
     ${frInvites()}
+    ${PROF.email ? '' : `<button class="hlink mailnudge" data-a="tab" data-v="meer">${ic('info')}<span><b>Voeg je e-mailadres toe</b><small>Dan kun je je wachtwoord terugzetten als je het vergeet</small></span><i>${ic('right')}</i></button>`}
     <nav class="catnav" aria-label="Soort spel">${CATS.filter(([c]) => Object.keys(MODES).some(k => MODES[k].cat===c && k!==F)).map(([c, l], i) => `<button class="${i ? '' : 'on'}" data-a="jump" data-v="${c}">${l}<small>${Object.keys(MODES).filter(k => MODES[k].cat===c && k!==F).length}</small></button>`).join('')}</nav>
     <button class="hero" data-a="createWith" data-v="${F}">${gArt(F, 'big')}<span class="hero-t"><small>Uitgelicht</small><b>${M.l}</b><span>${M.d}</span><i class="hero-cta">Speel nu</i></span></button>
     ${CATS.map(([c, l]) => { const ks = Object.keys(MODES).filter(k => MODES[k].cat===c && k!==F); return ks.length ? `<h2 class="hsec" id="cat-${c}">${l}</h2><div class="ggrid">${ks.map(k => gameCard(k, false, `data-a="createWith" data-v="${k}"`)).join('')}</div>` : ''; }).join('')}
@@ -6640,10 +6700,19 @@ function viewJoin(){
     ${ui.err ? `<p class="err">${esc(ui.err)}</p>` : ''}
     <button class="btn cream" data-a="join">${ic('cheers')} Meedoen</button><button class="btn ghost" data-a="joinClose">Annuleren</button></div></div>`;
 }
+function mailBox(){
+  const p = PROF, edit = ui.mailEdit || !p.email || p.mailErr;
+  if(!edit) return `<div class="bewust mailbox"><b>E-mailadres</b><p>${esc(p.email)} · <button class="link" data-a="mailEdit">Wijzigen</button></p></div>`;
+  const e = ui.mailErr || p.mailErr;
+  return `<div class="bewust mailbox"><b>${p.email ? 'E-mailadres wijzigen' : 'Voeg je e-mailadres toe'}</b><p>Dan kun je je wachtwoord terugzetten als je het vergeet. Geen reclame.</p>
+    <div class="fradd"><input id="memail" class="inp" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" data-keep="memail" data-enter="saveMail" placeholder="jij@voorbeeld.nl" value="${esc(ui.val.memail || p.email || '')}"><button class="btn cream" data-a="saveMail" ${ui.busy ? 'disabled' : ''}>Opslaan</button></div>
+    ${e ? `<p class="err">${esc(e)}</p>` : ''}</div>`;
+}
 function homeMeer(){
   const st = PROF.stats || {games:0, drunk:0, given:0};
   return `<div class="hhead"><img src="logo.webp?v=4" alt="" width="44" height="40"><b>Meer</b></div>
     <div class="hcard me"><div class="pc-info"><b class="${isVip() ? 'vipname' : ''}">${esc(PROF.name)}${isVip() ? ` <i class="viptag"><img src="img/vipkoning.webp?v=1" alt="">VIP</i>` : isPrem() ? ` <i class="viptag prem"><img src="img/ridder.webp?v=1" alt="">Premium</i>` : ''}</b><small>${st.games} ${st.games===1?'potje':'potjes'} · ${st.drunk} gedronken · ${st.given} uitgedeeld${isVip() ? ' · '+credits()+' credits' : isPrem() ? ' · Premium' : ''}</small></div><button class="mini" data-a="logout">Uitloggen</button></div>
+    ${mailBox()}
     <div class="mlist">
       <button class="hlink" data-a="tab" data-v="shop">${ic('bag')}<span><b>Shop</b><small>Premium en VIP, één keer betalen</small></span><i>${ic('right')}</i></button>
       <button class="hlink" data-a="tab" data-v="vrienden">${ic('users')}<span><b>Mijn statistieken</b><small>Je potjes en slokken per dag</small></span><i>${ic('right')}</i></button>
@@ -7728,7 +7797,42 @@ const A = {
   // profielen
   newProfile(){ ui.auth = 'new'; ui.form = {name:'', pass:'', avatar:'', gender:''}; ui.err = ''; render(); },
   pickProfile(d){ ui.auth = {login:d.id}; ui.form = {name:'', pass:'', avatar:''}; ui.err = ''; render(); const i = $('#lpass'); if(i) i.focus(); },
-  loginForm(){ ui.auth = 'login'; ui.form = {name:'', pass:'', avatar:''}; ui.err = ''; render(); },
+  loginForm(){ ui.auth = 'login'; ui.form = {name:'', pass:'', avatar:''}; ui.err = ''; ui.fsent = false; render(); },
+  forgotForm(){ ui.auth = 'forgot'; ui.fsent = false; ui.form = {who:(ui.form && ui.form.name) || ''}; ui.err = ''; render(); const i = $('#fwho'); if(i) i.focus(); },
+  async sendForgot(){
+    const who = ((ui.form && ui.form.who) || '').trim();
+    if(!who){ ui.err = 'Vul je naam of e-mailadres in.'; render(); return; }
+    if(ui.busy) return; ui.busy = 'Versturen...'; ui.err = ''; render();
+    try{ await accApi('/forgot', {who}); ui.fsent = true; }catch(e){ ui.err = e.message; }
+    ui.busy = ''; render();
+  },
+  async doReset(){
+    const f = ui.form || {}, r = ui.reset || {}, pass = f.pass || '';
+    if(pass.length < 4){ ui.err = 'Kies een wachtwoord van minstens 4 tekens.'; render(); return; }
+    if(pass!==(f.pass2 || '')){ ui.err = 'De twee wachtwoorden zijn niet hetzelfde.'; render(); return; }
+    if(ui.busy || !r.token) return; ui.busy = 'Opslaan...'; ui.err = ''; render();
+    try{
+      const ck = await accKey(r.name, pass);
+      const j = await accApi('/reset', {token:r.token, ck});
+      ui.busy = 'Je account ophalen...'; render();
+      const d = await accFetch(j.old);
+      ui.busy = ''; ui.reset = null;
+      if(d){ await A.accRestore(d, ck, pass); updateProfile(q => { q.oldck = j.old; q.mailOk = 1; }); accPush(true); toast('Je wachtwoord is veranderd'); return; }
+      const ps = profiles(), loc = Object.values(ps).find(q => q.name.toLowerCase()===String(j.name).toLowerCase());
+      if(loc){ loc.salt = rid(16); loc.hash = await hashPw(pass, loc.salt); loc.oldck = loc.ck; loc.ck = ck; loc.mailOk = 1; loc.used = Date.now(); saveProfiles(ps); ui.auth = null; ui.form = null; setProfile(loc); render(); accPush(true); toast('Je wachtwoord is veranderd'); return; }
+      ui.auth = 'login'; ui.form = {name:j.name, pass:'', avatar:''}; ui.err = 'Je wachtwoord is veranderd. Log nu in met je nieuwe wachtwoord.'; render();
+    }catch(e){ ui.busy = ''; ui.err = e.message; render(); }
+  },
+  mailEdit(){ ui.mailEdit = true; ui.mailErr = ''; render(); const i = $('#memail'); if(i) i.focus(); },
+  async saveMail(){
+    const v = (ui.val.memail || (PROF && PROF.email) || '').trim().toLowerCase();
+    if(!okMail(v)){ ui.mailErr = 'Vul een geldig e-mailadres in.'; render(); return; }
+    if(!PROF || !PROF.ck){ ui.mailErr = 'Log even opnieuw in, dan kun je je e-mailadres toevoegen.'; render(); return; }
+    if(ui.busy) return; ui.busy = 1; ui.mailErr = ''; render();
+    try{ await accApi('/register', {name:PROF.name, email:v, ck:PROF.ck}); updateProfile(q => { q.email = v; q.mailOk = 1; delete q.mailErr; }); ui.mailEdit = false; ui.val.memail = ''; toast('E-mailadres opgeslagen'); }
+    catch(e){ ui.mailErr = e.message; }
+    ui.busy = ''; render();
+  },
   async doLoginName(){
     const f = ui.form || {}, name = (f.name||'').trim().toLowerCase();
     if(!name){ ui.err = 'Vul je naam in.'; render(); return; }
@@ -7749,6 +7853,8 @@ const A = {
   async doCreate(){
     const f = ui.form || {}; const name = (f.name||'').trim().slice(0,16), pass = f.pass || '';
     if(!name){ ui.err = 'Vul je naam in.'; render(); return; }
+    const email = (f.email || '').trim().toLowerCase();
+    if(!okMail(email)){ ui.err = 'Vul je e-mailadres in, dan kun je je wachtwoord terugzetten als je het vergeet.'; render(); return; }
     if(pass.length < 4){ ui.err = 'Kies een wachtwoord van minstens 4 tekens.'; render(); return; }
     if(f.gender!=='boy' && f.gender!=='girl'){ ui.err = 'Kies of je een jongen of een meisje bent.'; render(); return; }
     const ps = profiles();
@@ -7760,12 +7866,14 @@ const A = {
       // bestaat dit account (zelfde naam en wachtwoord) al op een andere telefoon? Dan terugzetten
       const ex = await accFetch(ck);
       ui.busy = '';
-      if(ex) return A.accRestore(ex, ck, pass);
+      if(ex){ await A.accRestore(ex, ck, pass); if(!PROF.email) updateProfile(q => { q.email = email; }); accMailSync(); return; }
+      let chk = null; try{ chk = await accApi('/check', {name, ck}); }catch(e){}
+      if(chk && chk.taken && !chk.mine){ ui.err = 'Deze naam is al in gebruik. Kies een andere naam, of log in als dit jouw account is.'; render(); return; }
       const salt = rid(16), id = 'u'+rid(6);
-      const p = {id, name, salt, hash:await hashPw(pass, salt), ck, upd:Date.now(), avatar:f.avatar || '', gender:f.gender, token:rid(12), drive:false, stats:{games:0, drunk:0, given:0}, counted:[], used:Date.now()};
+      const p = {id, name, email, salt, hash:await hashPw(pass, salt), ck, upd:Date.now(), avatar:f.avatar || '', gender:f.gender, token:rid(12), drive:false, stats:{games:0, drunk:0, given:0}, counted:[], used:Date.now()};
       ps[id] = p; saveProfiles(ps);
       ui.auth = null; ui.form = null; ui.err = ''; setProfile(p); render();
-      toast('Welkom, '+name);
+      toast('Welkom, '+name); accMailSync();
     }catch(e){ ui.busy = ''; ui.err = 'Profiel maken lukte niet in deze browser.'; render(); }
   },
   async doLogin(byName){
@@ -8035,7 +8143,10 @@ document.addEventListener('pointerdown', e => {
 document.addEventListener('input', e => {
   const id = e.target.id;
   if(e.target.dataset && e.target.dataset.keep) ui.val[e.target.dataset.keep] = e.target.value;
-  if(ui.form && (id==='pname' || id==='ppass' || id==='lpass' || id==='lname')){ if(id==='pname' || id==='lname') ui.form.name = e.target.value; else ui.form.pass = e.target.value; }
+  if(ui.form && (id==='pname' || id==='ppass' || id==='lpass' || id==='lname' || id==='rpass')){ if(id==='pname' || id==='lname') ui.form.name = e.target.value; else ui.form.pass = e.target.value; }
+  if(ui.form && id==='pmail') ui.form.email = e.target.value;
+  if(ui.form && id==='fwho') ui.form.who = e.target.value;
+  if(ui.form && id==='rpass2') ui.form.pass2 = e.target.value;
   if(e.target.id==='code'){
     const v = e.target.value.toUpperCase().replace(/[^A-Z]/g,'').slice(0,4);
     if(v!==e.target.value) e.target.value = v;
@@ -8050,7 +8161,9 @@ document.addEventListener('keydown', e => {
   if(id==='code'){ e.preventDefault(); A.join(); }
   else if(id==='lpass'){ e.preventDefault(); A.doLogin(); }
   else if(id==='ppass'){ e.preventDefault(); A.doCreate(); }
-  else if(id==='lname' || id==='pname'){ e.preventDefault(); const nx = $(id==='lname' ? '#lpass' : '#ppass'); if(nx) nx.focus(); }
+  else if(id==='lname' || id==='pname' || id==='pmail' || id==='rpass'){ e.preventDefault(); const nx = $({lname:'#lpass', pname:'#pmail', pmail:'#ppass', rpass:'#rpass2'}[id]); if(nx) nx.focus(); }
+  else if(id==='fwho'){ e.preventDefault(); A.sendForgot(); }
+  else if(id==='rpass2'){ e.preventDefault(); A.doReset(); }
 });
 document.addEventListener('change', async e => {
   const t = e.target.dataset && e.target.dataset.file; if(!t || !e.target.files || !e.target.files[0]) return;

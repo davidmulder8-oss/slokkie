@@ -1,0 +1,9 @@
+name = "slokkie-acc"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+account_id = "9d0532dd5464f616f57603b1636259a3"
+
+[[kv_namespaces]]
+binding = "ACC"
+id = "51e24ee51ba34a8ba023a4458ced1890"
