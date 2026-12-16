@@ -2198,7 +2198,7 @@ body{overflow-x:visible!important}
 @supports (overflow:clip){html,body{overflow-x:clip!important}}
 body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100vw!important;height:100vh!important;height:100lvh!important;background-attachment:scroll!important;transform:translateZ(0);will-change:transform}
 .seo{max-width:560px;margin:0 auto;padding:24px 18px 120px;line-height:1.5}.seo a{color:inherit}
-.tabbar{grid-template-columns:repeat(4,1fr)!important}
+.tabbar{grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important;grid-auto-flow:column}
 .tabbar button{position:relative}
 .tbdot{position:absolute;top:4px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#2f8f3a;color:#fff;font:700 11px/17px Figtree,sans-serif;font-style:normal}
 .backlink{display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:8px 0;font-weight:700;font-size:15px;color:inherit;opacity:.8}
@@ -2649,6 +2649,7 @@ const UPDATES = [
       'Koop Drinkopoly voor 55 munten in de Shop',
       'Gratis spelen gaat nu met een korte advertentie van 10 seconden voor het spel begint. Met Premium of VIP speel je zonder reclame',
       'Cadeaucodes voor Premium: vul ze in onder Shop bij Al betaald?',
+      'Shop staat weer in de balk onderin',
       'Zoeken is weg uit het menu onderin. Uitleg staat nu per soort spel',
       'Slokkie heeft een eigen adres: slokkiespel.nl',
       'Rustiger menu onderin: Spelen, Vrienden, Uitleg en Meer. Je account, de Shop en Updates staan onder Meer',
@@ -6787,8 +6788,8 @@ function frLobby(){
 
 Object.assign(ICONS, {more:'<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>', chup:'<path d="m18 15-6-6-6 6"/>', chdn:'<path d="m6 9 6 6 6-6"/>', search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>', pen:'<path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'});
 function tabbar(){
-  const T = [['home','home','Spelen'],['vrienden','users','Vrienden'],['uitleg','info','Uitleg'],['meer','more','Meer']];
-  const cur = ['shop','updates'].includes(ui.tab) ? 'meer' : (ui.tab || 'home'), on = friends().filter(frOnline).length;
+  const T = [['home','home','Spelen'],['vrienden','users','Vrienden'],['uitleg','info','Uitleg']].concat(shopOpen() ? [['shop','bag','Shop']] : [], [['meer','more','Meer']]);
+  const cur = ui.tab==='updates' ? 'meer' : (ui.tab || 'home'), on = friends().filter(frOnline).length;
   return `<nav class="tabbar" aria-label="Menu">${T.map(([k,i,l]) => `<button class="${cur===k ? 'on' : ''}" data-a="tab" data-v="${k}" aria-label="${l}${k==='vrienden' && on ? ', ' + on + ' online' : ''}">${ic(i)}<span>${l}</span>${k==='vrienden' && on ? `<i class="tbdot">${on}</i>` : ''}</button>`).join('')}</nav>`;
 }
 function viewHome(){
@@ -6882,7 +6883,7 @@ function homeMeer(){
     <p class="foot">Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · 18+ · Drink bewust</p>`;
 }
 function homeShop(){
-  return `<button class="backlink" data-a="tab" data-v="meer">${ic('left')} Meer</button><h1 class="htitle">Shop</h1><p class="hsub">Eén keer betalen, geen abonnement.</p>${shopHtml()}`;
+  return `<h1 class="htitle">Shop</h1><p class="hsub">Eén keer betalen, geen abonnement.</p>${shopHtml()}`;
 }
 function homeUpdates(){
   const nx = NEXT_UPDATE(), days = Math.ceil((nx - new Date()) / 864e5);
