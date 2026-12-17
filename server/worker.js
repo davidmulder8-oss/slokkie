@@ -41,7 +41,7 @@ async function auth(env, name, ck){
   return cur && same(cur.ck, ck) ? Object.assign(cur, {_n:n}) : null;
 }
 // metadata staat naast de sleutel, zodat de beheerpagina alle spelers in een keer kan ophalen
-const metaOf = (n, c) => ({nm:c.nm || n, tier:c.tier || '', lt:c.lt || '', blk:c.blk ? 1 : 0, plays:c.plays || 0, last:c.last || 0, seen:c.seen || '', coins:c.coins || 0, mail:c.email ? 1 : 0});
+const metaOf = (n, c) => ({nm:c.nm || n, tier:c.tier || '', lt:c.lt || '', blk:c.blk ? 1 : 0, plays:c.plays || 0, last:c.last || 0, seen:c.seen || '', coins:c.coins || 0, mail:c.email || ''});
 async function save(env, n, cur){
   const c = Object.assign({}, cur); delete c._n; c.upd = Date.now();
   await env.ACC.put('u:' + n, JSON.stringify(c), {metadata:metaOf(n, c)});
@@ -138,7 +138,8 @@ export default {
             const n = k.name.slice(2);
             let m = k.metadata;
             // accounts van voor de beheerpagina: samenvatting alsnog maken en bewaren
-            if(!m){ const c = await env.ACC.get(k.name, 'json'); if(c){ m = metaOf(n, c); await env.ACC.put(k.name, JSON.stringify(c), {metadata:m}); } else m = {nm:n}; }
+            // ook oude samenvattingen (mail was alleen 1 of 0) bijwerken, zodat het e-mailadres zelf erin staat
+            if(!m || m.mail === 1){ const c = await env.ACC.get(k.name, 'json'); if(c){ m = metaOf(n, c); await env.ACC.put(k.name, JSON.stringify(c), {metadata:m}); } else m = {nm:n}; }
             users.push(Object.assign({n}, m));
           } cursor = l.list_complete ? null : l.cursor; }while(cursor && users.length < 5000);
         const ol = await env.ACC.list({prefix:'o:'});

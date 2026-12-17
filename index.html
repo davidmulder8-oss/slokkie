@@ -2381,6 +2381,23 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .soonlink b{font:800 18px/1.1 "Grenze","Figtree",serif}
 .soonlink span{font-size:13px;color:var(--mute);font-weight:700}
 .soonvip{margin:6px 0 10px;font-size:15px;line-height:1.45}
+
+/* cookiemelding */
+#ckbar[hidden]{display:none}
+#ckbar.ckmini{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:300;display:flex;justify-content:center;pointer-events:none}
+#ckbar.ckmini .ckcard{pointer-events:auto;width:100%;max-width:520px;display:grid;gap:8px;padding:16px;border-radius:18px;background:var(--card);color:var(--txt);border:2px solid var(--outline);box-shadow:0 4px 0 var(--outline),0 12px 30px rgba(0,0,0,.3)}
+#ckbar.ckmini b{font:800 20px/1.1 "Grenze","Figtree",serif}
+#ckbar.ckmini p{margin:0;font-size:14px;line-height:1.45;color:var(--mute)}
+.ckbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ckbtns .btn{min-height:46px;justify-content:center}
+#ckbar.ckfull{position:fixed;inset:0;z-index:300;background:rgba(20,14,8,.55);overflow-y:auto;padding:24px 12px calc(24px + env(safe-area-inset-bottom))}
+#ckbar.ckfull .ckcard{max-width:560px;margin:0 auto;padding:22px 18px;border-radius:22px;background:var(--card);color:var(--txt);border:2px solid var(--outline);box-shadow:0 4px 0 var(--outline)}
+#ckbar.ckfull h2{margin:4px 0 8px}
+#ckbar.ckfull h3{margin:16px 0 4px;font-size:17px}
+#ckbar.ckfull p{margin:0;font-size:15px;line-height:1.5;color:var(--mute)}
+#ckbar.ckfull a{color:var(--wine);font-weight:700}
+#ckbar.ckfull .btn{width:100%;margin-top:16px;justify-content:center}
+.mailnote .alink{font-size:inherit;padding:0}
 </style>
 </head>
 <body>
@@ -2419,7 +2436,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=2"></script>
+<script src="taal.js?v=3"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -2708,6 +2725,7 @@ const vipLocked = k => { const M = MODES[k]; return !!(M && M.vip && today() < M
 const anyLocked = k => premLocked(k) || vipLocked(k);
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-17', t:'Privacy en cookies', items:['Een cookiemelding: Slokkie gebruikt geen volgcookies','Onder Meer lees je precies wat Slokkie bewaart en waarom']},
   {d:'2026-12-17', t:'Shop, reclame en nieuwe spellen', items:['Een duidelijke vergelijking in de Shop: Gratis, Premium en VIP naast elkaar','Nieuw account? Dan krijg je een week lang 15% welkomstkorting op Premium','Doen of Waarheid Spicy zit nu in Premium','Gratis spelen: 15 seconden reclame voor en na een potje','Nieuwe adverteerder: Eetcafé Maas en Vrienden in Andel','Ik snap er geen bal van heet nu Imposteren','Drie nieuwe spellen komen eraan: Kroegentocht, Het Hof en Riddertoernooi. VIP\'s spelen ze eerder']},
   {d:'2026-12-17', t:'Slokkie in drie talen', items:['Kies Nederlands, Engels of Brabants onder Meer of op het startscherm','Elke telefoon speelt in zijn eigen taal, ook in dezelfde groep','Alle vragen, opdrachten en uitleg zijn vertaald, Brabants helemaal op zijn Brabants']},
   {d:'2026-12-17', t:'Nieuwe adverteerder', items:['Op het reclamescherm voor een spel zie je nu soms een advertentie van Muldex','De plaatjes op het startscherm lopen nu rustiger en zonder gat door']},
@@ -2779,10 +2797,10 @@ const shopOpen = () => !!PREMIUM.premium.link;
 const welkomOn = () => !!(PROF && PROF.wk && !isPrem() && Date.now() - PROF.wk < PREMIUM.welkom.dagen * 864e5);
 const welkomDagen = () => PROF && PROF.wk ? Math.max(1, Math.ceil((PROF.wk + PREMIUM.welkom.dagen * 864e5 - Date.now()) / 864e5)) : 0;
 const offer = t => t==='premium' && welkomOn() ? {...PREMIUM.premium, price:PREMIUM.welkom.price, link:PREMIUM.welkom.link, wk:1} : PREMIUM[t];
-const PREM_ITEMS = ['Doen of Waarheid Spicy, 18+', 'Geen reclame, niet voor en niet na een potje', 'Alle vragen: zonder Premium speel je met 70%', 'Het bordspel Drinkopoly', 'Imposteren met alle varianten: Mr. Snap er geen bal van, Allebei en Chaos', 'Slokken op Rustig of Extreem zetten', 'Je naam zo vaak wijzigen als je wilt'];
+const PREM_ITEMS = ['Geen reclame, niet voor en niet na een potje', 'Alle vragen: zonder Premium speel je met 70%', 'Het bordspel Drinkopoly', 'Imposteren met alle varianten: Mr. Snap er geen bal van, Allebei en Chaos', 'Slokken op Rustig of Extreem zetten', 'Je naam zo vaak wijzigen als je wilt', 'Nieuwe gamemodes zoals Spicy bij Doen of Waarheid'];
 function cmpTable(){
   const Y = `<span class="cy">${ic('check')}</span>`, N = '<span class="cn">–</span>';
-  const rows = [['Alle gewone spellen', Y, Y, Y], ['Vragen', '70%', 'Alle', 'Alle'], ['Reclame', '15 sec', 'Geen', 'Geen'], ['Doen of Waarheid Spicy', N, Y, Y], ['Drinkopoly', '55 munten', Y, Y], ['Imposteren', 'Imposter', 'Alle 4', 'Alle 4'], ['Slokken Rustig of Extreem', N, Y, Y], ['Naam wijzigen', '1 keer', 'Altijd', 'Altijd'], ['Nieuwe spellen eerder spelen', N, N, Y], ['Gouden naam en VIP-badge', N, N, Y], ['100 credits per maand en de weigerkaart', N, N, Y], ['4 keer per week slokken uitdelen', N, N, Y], ['Je naam in de credits', N, N, Y]];
+  const rows = [['Alle gewone spellen', Y, Y, Y], ['Vragen', '70%', 'Alle', 'Alle'], ['Reclame', '15 sec', 'Geen', 'Geen'], ['Drinkopoly', '55 munten', Y, Y], ['Imposteren', 'Imposter', 'Alle 4', 'Alle 4'], ['Slokken Rustig of Extreem', N, Y, Y], ['Naam wijzigen', '1 keer', 'Altijd', 'Altijd'], ['Nieuwe gamemodes zoals Spicy', N, Y, Y], ['Nieuwe spellen eerder spelen', N, N, Y], ['Gouden naam en VIP-badge', N, N, Y], ['100 credits per maand en de weigerkaart', N, N, Y], ['4 keer per week slokken uitdelen', N, N, Y], ['Je naam in de credits', N, N, Y]];
   const pp = welkomOn() ? `<s>${esc(PREMIUM.premium.price)}</s> ${esc(PREMIUM.welkom.price)}` : esc(PREMIUM.premium.price);
   return `<table class="cmp"><thead><tr><th></th><th>Gratis</th><th class="cP">Premium</th><th class="cV">VIP</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="cP">${r[2]}</td><td class="cV">${r[3]}</td></tr>`).join('')}<tr class="cprice"><td>Eenmalig</td><td>€0</td><td class="cP">${pp}</td><td class="cV">${esc(PREMIUM.vip.price)}</td></tr></tbody></table>`;
 }
@@ -6750,7 +6768,7 @@ function viewAuth(){
         <input id="pname" class="inp" maxlength="16" autocomplete="username" placeholder="Bijv. Sanne" value="${esc(f.name)}">
         <label class="lbl" for="pmail">E-mailadres</label>
         <input id="pmail" class="inp" type="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="jij@voorbeeld.nl" value="${esc(f.email || '')}">
-        <p class="mailnote">Alleen om je wachtwoord terug te zetten als je het vergeet. Geen reclame.</p>
+        <p class="mailnote">Om je wachtwoord terug te zetten en om je persoonlijk te mailen als dat nodig is. Geen reclame. <button class="alink" data-a="ckOpen">Privacy en cookies</button></p>
         <label class="lbl" for="ppass">Wachtwoord</label>
         <input id="ppass" class="inp" type="password" autocomplete="new-password" placeholder="Minstens 4 tekens" value="${esc(f.pass)}">
         <label class="lbl">Ik ben</label>
@@ -7064,6 +7082,7 @@ function homeMeer(){
     ${weekendBox()}
     ${mailBox()}
     <h3 class="langh">Taal</h3>${langPick()}
+    <button class="hlink" data-a="ckOpen">${ic('lock')}<span><b>Privacy en cookies</b><small>Wat Slokkie bewaart en waarom</small></span><i>${ic('right')}</i></button>
     <div class="mlist">
       <button class="hlink" data-a="tab" data-v="shop">${ic('bag')}<span><b>Shop</b><small>Premium en VIP, één keer betalen</small></span><i>${ic('right')}</i></button>
       <button class="hlink" data-a="tab" data-v="vrienden">${ic('users')}<span><b>Mijn statistieken</b><small>Je potjes en slokken per dag</small></span><i>${ic('right')}</i></button>
@@ -8675,6 +8694,34 @@ document.addEventListener('change', async e => {
   }
   render();
 })();
+
+/* ---------- Cookies en privacy: één keer een melding, daarna onder Meer terug te lezen ---------- */
+const CK_KEY = 'slokkie-ck';
+const CK_PARTS = [
+  ['Geen volgcookies', 'Slokkie zet geen cookies van Google Analytics, Facebook of andere volgdiensten. We bouwen geen profiel van je op en verkopen niks door. De advertenties in Slokkie volgen je niet: het zijn gewone plaatjes met een link.'],
+  ['Op je telefoon', 'In de opslag van je browser bewaren we wat nodig is om te spelen: je profiel (naam, foto, jongen of meisje en je statistieken), een versleutelde controle van je wachtwoord, dat je ingelogd blijft, je taal, geluid en muziek, je laatste spel zodat je terug kunt komen, en of je Premium of VIP hebt. Dit blijft op je telefoon. Wissen kan door uit te loggen of je browsergegevens te wissen.'],
+  ['Op onze server', 'Op onze server (bij Cloudflare) staan je naam, je e-mailadres, een sleutel van je account (niet je wachtwoord), je vriendencode, munten, aankopen en naamwijzigingen. Per potje bewaren we wanneer het was, welk spel, de namen van de spelers en de taal. Dat gebruiken we voor statistieken, zoals welke spellen populair zijn.'],
+  ['Je e-mailadres', 'We gebruiken je e-mailadres om je wachtwoord terug te zetten als je het vergeet (die mail gaat via Brevo) en om je persoonlijk te mailen als dat nodig is, bijvoorbeeld over je account, een bestelling of een belangrijke wijziging. Geen nieuwsbrief of reclame zonder dat je daar zelf om vraagt.'],
+  ['Bestellingen', 'Koop je Premium of VIP, dan bewaren we de naam op je bankrekening, je e-mailadres en je adres, om je betaling te controleren. Betalen gaat via een betaalverzoek van de Rabobank. Wij zien je bankgegevens alleen zoals ze bij de betaling staan.'],
+  ['Samen spelen', 'Om telefoons met elkaar te verbinden gebruikt Slokkie PeerJS en openbare servers van EMQX en HiveMQ. Die diensten en je medespelers kunnen daarbij je IP-adres zien. Een reservekopie van je account gaat daar versleuteld overheen, zodat je op een andere telefoon kunt inloggen.'],
+  ['Andere diensten', 'Lettertypes komen van Google Fonts, een paar scripts van jsDelivr en de website zelf staat bij GitHub Pages. Zoals bij elke website zien die je IP-adres als je de pagina laadt.'],
+  ['Vragen of verwijderen', 'Wil je weten wat we van je hebben, of wil je dat we je account en gegevens verwijderen? Mail ons, dan regelen we het.']
+];
+function ckShow(full){
+  let el = document.getElementById('ckbar');
+  if(!el){ el = document.createElement('div'); el.id = 'ckbar'; document.body.appendChild(el); }
+  el.hidden = false; el.className = full ? 'ckfull' : 'ckmini';
+  el.innerHTML = full
+    ? `<div class="ckcard" role="dialog" aria-label="Privacy en cookies"><small class="premk">Privacy en cookies</small><h2>Wat Slokkie bewaart</h2>${CK_PARTS.map(([h, t]) => `<h3>${h}</h3><p>${t}</p>`).join('')}<p><a href="mailto:${esc(PREMIUM.orderMail)}?subject=${encodeURIComponent('Mijn gegevens bij Slokkie')}">Mail ons over je gegevens</a></p><button class="btn cream" data-a="ckOk">Oké, begrepen</button></div>`
+    : `<div class="ckcard" role="dialog" aria-label="Cookies"><b>Cookies? Alleen wat nodig is</b><p>Slokkie gebruikt geen volgcookies. We bewaren alleen wat nodig is om te spelen, zoals je account, taal en instellingen, en je e-mailadres om je te kunnen mailen.</p><div class="ckbtns"><button class="btn ghost" data-a="ckMore">Alles lezen</button><button class="btn cream" data-a="ckOk">Oké</button></div></div>`;
+}
+function ckHide(){ const el = document.getElementById('ckbar'); if(el) el.hidden = true; }
+try{ if(!localStorage.getItem(CK_KEY)) setTimeout(() => ckShow(false), 1200); }catch(e){}
+Object.assign(A, {
+  ckOk(){ try{ localStorage.setItem(CK_KEY, '1'); }catch(e){} ckHide(); },
+  ckMore(){ ckShow(true); },
+  ckOpen(){ ckShow(true); }
+});
 })();
 </script>
 </body>
