@@ -2313,6 +2313,8 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .adprem{justify-self:center;font-size:14px}
 .adbox.mdx{background:#090b12;border:1px solid rgba(122,162,255,.25);color:#eef0f5;padding:22px 18px}
 .adbox.mdx img{height:auto;width:190px;margin:4px 0 6px}
+.adbox.mdx .mdxvid{display:block;width:calc(100% + 36px);margin:-22px -18px 8px;aspect-ratio:16/9;height:auto;object-fit:cover;background:#090b12;border-radius:0}
+.adbox.mdx{overflow:hidden}
 .adbox.mdx small{color:#7aa2ff}
 .adbox.mdx b{font:700 28px/1.1 "Figtree",system-ui,sans-serif;color:#eef0f5}
 .adbox.mdx p{color:#a3aabb}
@@ -2338,8 +2340,8 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 
 /* advertentie Maas en Vrienden */
 .adbox.maas{background:#f6f1e6;border:1px solid rgba(29,74,82,.28);padding:0 0 18px;overflow:hidden;gap:8px}
-.adbox.maas img.maasfoto{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.adbox.maas img.maaslogo{width:88px;height:88px;margin-top:-52px;border-radius:50%;background:#fff;padding:4px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
+.adbox.maas .maasfoto{display:block;width:100%;height:auto;aspect-ratio:1/1;max-height:42vh;object-fit:cover;background:#1c1a17}
+.adbox.maas img.maaslogo{width:64px;height:64px;margin-top:2px;border-radius:50%;background:#fff;padding:4px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
 .adbox.maas small{color:#2f6b5a}
 .adbox.maas b{color:#1d3f47}
 .adbox.maas p{padding:0 18px;color:#4c5a5c}
@@ -8010,12 +8012,12 @@ function boerLobby(){
 const AD_SEC = 15;
 /* Adverteerders. Een nieuwe erbij? Zet hier een regel neer met een id, w (hoe vaak hij langskomt, 1 is normaal) en html */
 const ADS = [
-  {id:'maas', w:1, html:() => `<div class="adbox maas"><img class="maasfoto" src="img/ad-maas.webp?v=1" alt="Het gezellige interieur van Eetcafé Maas en Vrienden" width="720" height="405"><img class="maaslogo" src="img/ad-maas-logo.webp?v=1" alt="Maas en Vrienden" width="110" height="110">
+  {id:'maas', w:1, html:() => `<div class="adbox maas"><video class="maasfoto" src="img/ad-maas.mp4?v=1" poster="img/ad-maas-poster.jpg?v=1" autoplay muted loop playsinline preload="auto" aria-label="Filmpje van Eetcafé Maas en Vrienden: binnen warm en gezellig, aan de Maas"></video><img class="maaslogo" src="img/ad-maas-logo.webp?v=1" alt="Maas en Vrienden" width="110" height="110">
       <small>Eetcafé in Andel, aan de Maas</small><b>Eerst eten, dan Slokkie?</b>
       <p>Pizza, huisgemaakte saté, spareribs en borrelplanken. Met je vrienden aan tafel, met uitzicht op de Maas.</p>
       <a class="btn maasbtn" href="https://maasenvrienden.nl/reserveren.html" target="_blank" rel="noopener">Reserveer een tafel</a>
       <i class="maasurl">Hoge Maasdijk 61, Andel · maasenvrienden.nl</i></div>`},
-  {id:'muldex', w:1, html:() => `<div class="adbox mdx"><img src="img/muldex-logo.png?v=1" alt="Muldex" width="210" height="61">
+  {id:'muldex', w:1, html:() => `<div class="adbox mdx"><video class="mdxvid" src="img/ad-muldex.mp4?v=1" poster="img/ad-muldex-poster.jpg?v=1" autoplay muted loop playsinline preload="auto" aria-label="Filmpje van Muldex: websites, marketing en meer"></video>
       <small>Voor ondernemers</small><b>Jouw zaak ook online?</b>
       <p>Muldex maakt snelle websites voor lokale ondernemers, vanaf € 189. Eerst een gratis preview, dan pas beslissen.</p>
       <a class="btn mdxbtn" href="https://muldex.nl/gratis-website-preview.html" target="_blank" rel="noopener">Vraag een gratis preview</a>
