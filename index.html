@@ -2299,6 +2299,13 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .adbox b{font:800 28px/1.05 "Grenze","Figtree",serif}
 .adbox p{margin:0 0 6px;font-size:15px;line-height:1.45;color:var(--mute)}
 .adprem{justify-self:center;font-size:14px}
+.adbox.mdx{background:#090b12;border:1px solid rgba(122,162,255,.25);color:#eef0f5;padding:22px 18px}
+.adbox.mdx img{height:auto;width:190px;margin:4px 0 6px}
+.adbox.mdx small{color:#7aa2ff}
+.adbox.mdx b{font:700 28px/1.1 "Figtree",system-ui,sans-serif;color:#eef0f5}
+.adbox.mdx p{color:#a3aabb}
+.sheet .adbox.mdx .btn.mdxbtn{justify-content:center;background:#2563eb!important;color:#fff!important;border:0!important;box-shadow:none!important}
+.mdxurl{font-style:normal;font-size:13px;color:#7a8296}
 .blkbg{position:fixed;inset:0;z-index:200;background:var(--bg);overflow-y:auto;display:grid;place-items:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom))}
 .blkcard{width:100%;max-width:420px;display:grid;justify-items:center;gap:8px;text-align:center}
 .blkcard img{height:200px;width:auto}
@@ -2640,6 +2647,7 @@ const vipLocked = k => { const M = MODES[k]; return !!(M && M.vip && today() < M
 const anyLocked = k => premLocked(k) || vipLocked(k);
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-17', t:'Nieuwe adverteerder', items:['Op het reclamescherm voor een spel zie je nu soms een advertentie van Muldex']},
   {d:'2026-12-15', t:'Nieuw spel: Ik snap er geen bal van', items:['Iedereen krijgt hetzelfde woord, op één na. Wie snapt er geen bal van?','Vier varianten: Imposter, Mr. Snap er geen bal van, Allebei en Chaos','441 woorden in 17 categorieën','Grotere letters op de geheime kaarten']},
   {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw logo: de Slokkie-joker','Openingsscherm met de drinkende koning','Nieuwe stijl: een verlucht handschrift op perkament','Nieuwe lettertypes in middeleeuwse stijl','Nieuwe getekende plaatjes voor elk spel','Nieuw welkomstscherm, inloggen en account maken','Uitleg in het menu: de koning legt elk spel uit','De ridder voor Premium en de koning voor VIP','Het bordspel heet nu Drinkopoly, met een bord in perkamentstijl',
       'Drinkopoly in 3D: gekanteld bord met kastelen, paleizen, ridderpionnen en nieuwe figuren',
@@ -7859,7 +7867,7 @@ function boerLobby(){
 }
 const AD_SEC = 10;
 function adShow(){
-  ui.ad = {end:Date.now() + AD_SEC * 1000}; render();
+  ui.ad = {end:Date.now() + AD_SEC * 1000, kind:Math.random() < .5 ? 'muldex' : 'vrij'}; render();
   clearInterval(adShow.t);
   adShow.t = setInterval(() => {
     if(!ui.ad){ clearInterval(adShow.t); return; }
@@ -7873,10 +7881,14 @@ function viewAd(){
   const left = Math.max(0, Math.ceil((ui.ad.end - Date.now()) / 1000));
   return `<div class="sheetbg adbg"><div class="sheet adsheet" role="dialog" aria-label="Advertentie">
     <div class="adtop"><small>Advertentie</small><i class="adtrack"><i id="adbar" style="width:${100 - left / AD_SEC * 100}%"></i></i></div>
-    <div class="adbox"><img src="img/npc-barman.webp?v=1" alt="" width="150" height="176">
+    ${ui.ad.kind==='muldex' ? `<div class="adbox mdx"><img src="img/muldex-logo.png?v=1" alt="Muldex" width="210" height="61">
+      <small>Voor ondernemers</small><b>Jouw zaak ook online?</b>
+      <p>Muldex maakt snelle websites voor lokale ondernemers, vanaf € 189. Eerst een gratis preview, dan pas beslissen.</p>
+      <a class="btn mdxbtn" href="https://muldex.nl/gratis-website-preview.html" target="_blank" rel="noopener">Vraag een gratis preview</a>
+      <i class="mdxurl">muldex.nl</i></div>` : `<div class="adbox"><img src="img/npc-barman.webp?v=1" alt="" width="150" height="176">
       <small>Plek vrij</small><b>Jouw advertentie hier?</b>
       <p>Elke avond spelen vriendengroepen samen Slokkie. Laat ze jouw kroeg, feest, drankje of merk zien.</p>
-      <a class="btn cream" href="mailto:${esc(PREMIUM.orderMail)}?subject=${encodeURIComponent('Adverteren op Slokkie')}">Mail ons over adverteren</a></div>
+      <a class="btn cream" href="mailto:${esc(PREMIUM.orderMail)}?subject=${encodeURIComponent('Adverteren op Slokkie')}">Mail ons over adverteren</a></div>`}
     <button class="btn ghost" id="adclose" data-a="adClose" ${left > 0 ? 'disabled' : ''}>${left > 0 ? 'Sluiten over ' + left + ' sec' : 'Sluiten en spelen'}</button>
     <button class="alink adprem" data-a="adPrem">Geen reclame? Met Premium of VIP speel je zonder</button></div></div>`;
 }
