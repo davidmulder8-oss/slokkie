@@ -2771,6 +2771,7 @@ const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
   {d:'2026-12-17', t:'Nieuw voor VIP\'s: Riddertoernooi', items:['Een toernooi met duels van 40 seconden: omschrijf 5 woorden, de tafel raadt','Wie de minste woorden haalt, drinkt en ligt eruit. De laatste ridder is de kampioen','Nu alleen voor VIP\'s. Officieel uit op 22 december, dan kan iedereen het spelen']},
+  {d:'2026-12-17', t:'Rustigere reclame', items:['Reclame duurt nu 10 seconden in plaats van 15','Filmpjes in de reclame spelen zonder geluid']},
   {d:'2026-12-17', t:'Privacy en cookies', items:['Onder Meer lees je precies wat Slokkie bewaart en waarom. Slokkie gebruikt geen volgcookies']},
   {d:'2026-12-17', t:'Shop, reclame en nieuwe spellen', items:['Een duidelijke vergelijking in de Shop: Gratis, Premium en VIP naast elkaar','Nieuw account? Dan krijg je een week lang 15% welkomstkorting op Premium','Doen of Waarheid Spicy zit nu in Premium','Gratis spelen: 15 seconden reclame voor en na een potje','Nieuwe adverteerder: Eetcafé Maas en Vrienden in Andel','Ik snap er geen bal van heet nu Imposteren','Drie nieuwe spellen komen eraan: Kroegentocht, Het Hof en Riddertoernooi. VIP\'s spelen ze eerder']},
   {d:'2026-12-17', t:'Slokkie in drie talen', items:['Kies Nederlands, Engels of Brabants onder Meer of op het startscherm','Elke telefoon speelt in zijn eigen taal, ook in dezelfde groep','Alle vragen, opdrachten en uitleg zijn vertaald, Brabants helemaal op zijn Brabants']},
@@ -2846,7 +2847,7 @@ const offer = t => t==='premium' && welkomOn() ? {...PREMIUM.premium, price:PREM
 const PREM_ITEMS = ['Geen reclame, niet voor en niet na een potje', 'Alle vragen: zonder Premium speel je met 70%', 'Het bordspel Drinkopoly', 'Imposteren met alle varianten: Mr. Snap er geen bal van, Allebei en Chaos', 'Slokken op Rustig of Extreem zetten', 'Je naam zo vaak wijzigen als je wilt', 'Nieuwe gamemodes zoals Spicy bij Doen of Waarheid'];
 function cmpTable(){
   const Y = `<span class="cy">${ic('check')}</span>`, N = '<span class="cn">–</span>';
-  const rows = [['Alle gewone spellen', Y, Y, Y], ['Vragen', '70%', 'Alle', 'Alle'], ['Reclame', '15 sec', 'Geen', 'Geen'], ['Drinkopoly', '55 munten', Y, Y], ['Imposteren', 'Imposter', 'Alle 4', 'Alle 4'], ['Slokken Rustig of Extreem', N, Y, Y], ['Naam wijzigen', '1 keer', 'Altijd', 'Altijd'], ['Nieuwe gamemodes zoals Spicy', N, Y, Y], ['Nieuwe spellen eerder spelen', N, N, Y], ['Gouden naam en VIP-badge', N, N, Y], ['100 credits per maand en de weigerkaart', N, N, Y], ['4 keer per week slokken uitdelen', N, N, Y], ['Je naam in de credits', N, N, Y]];
+  const rows = [['Alle gewone spellen', Y, Y, Y], ['Vragen', '70%', 'Alle', 'Alle'], ['Reclame', '10 sec', 'Geen', 'Geen'], ['Drinkopoly', '55 munten', Y, Y], ['Imposteren', 'Imposter', 'Alle 4', 'Alle 4'], ['Slokken Rustig of Extreem', N, Y, Y], ['Naam wijzigen', '1 keer', 'Altijd', 'Altijd'], ['Nieuwe gamemodes zoals Spicy', N, Y, Y], ['Nieuwe spellen eerder spelen', N, N, Y], ['Gouden naam en VIP-badge', N, N, Y], ['100 credits per maand en de weigerkaart', N, N, Y], ['4 keer per week slokken uitdelen', N, N, Y], ['Je naam in de credits', N, N, Y]];
   const pp = welkomOn() ? `<s>${esc(PREMIUM.premium.price)}</s> ${esc(PREMIUM.welkom.price)}` : esc(PREMIUM.premium.price);
   return `<table class="cmp"><thead><tr><th></th><th>Gratis</th><th class="cP">Premium</th><th class="cV">VIP</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="cP">${r[2]}</td><td class="cV">${r[3]}</td></tr>`).join('')}<tr class="cprice"><td>Eenmalig</td><td>€0</td><td class="cP">${pp}</td><td class="cV">${esc(PREMIUM.vip.price)}</td></tr></tbody></table>`;
 }
@@ -2988,7 +2989,7 @@ function shopHtml(){
     <div class="prod plain"><b>Al betaald?</b><small>Vul je code in om je aankoop op je account te zetten. Nieuwe telefoon? Log in en vul dezelfde code opnieuw in.</small>
       <div class="premrow"><input id="premcode" placeholder="Je code" autocomplete="off" autocapitalize="characters"><button class="btn" data-a="premCode">Ontgrendel</button></div></div>
     ${coinProd}
-    <p class="hint">Gratis speel je alle andere spellen, met 70% van de vragen, de Imposter-variant, het normale aantal slokken en 15 seconden reclame voor en na een potje. Geen abonnement. Alleen de host heeft Premium nodig, de rest speelt gewoon mee.</p>`;
+    <p class="hint">Gratis speel je alle andere spellen, met 70% van de vragen, de Imposter-variant, het normale aantal slokken en 10 seconden reclame voor en na een potje. Geen abonnement. Alleen de host heeft Premium nodig, de rest speelt gewoon mee.</p>`;
 }
 // bestellen: eerst gegevens, dan betalen bij de bank, dan 'Ik heb betaald' (mailt de bestelling en zet het aan)
 const BUYF = [['bn', 'Naam op je bankrekening', 'Zoals die bij je betaling staat', 'name'], ['em', 'E-mailadres', 'naam@voorbeeld.nl', 'email'], ['st', 'Straat en huisnummer', 'Kerkstraat 12', 'street-address'], ['pc', 'Postcode en plaats', '1234 AB Utrecht', 'address-level2']];
@@ -8193,7 +8194,7 @@ function boerLobby(){
     `<h3>Geheime tijd</h3>` + seg('tijd', [['10','10 sec'],['15','15 sec'],['20','20 sec']]) +
     `<p class="hint">Minimaal 4 spelers. Elke ronde is iemand anders de Teller.</p>`;
 }
-const AD_SEC = 15;
+const AD_SEC = 10;
 /* Adverteerders. Een nieuwe erbij? Zet hier een regel neer.
    Met video: vids = namen van filmpjes in img/ads (naam.mp4 en naam.jpg als voorplaatje), elke keer een andere.
    Zonder video: html. w = hoe vaak hij langskomt (1 is normaal) */
@@ -8230,7 +8231,7 @@ function adShow(na){
 }
 function viewAd(){
   const ad = ADS.find(a => a.id===ui.ad.kind) || ADS[0];
-  const body = ad.vids ? `<div class="advwrap"><video id="advideo" src="img/ads/${ui.ad.v}.mp4?v=1" poster="img/ads/${ui.ad.v}.jpg?v=1" autoplay muted loop playsinline preload="auto" aria-label="Video-advertentie van ${esc(ad.name)}"></video><button class="adsnd" id="adsnd" data-a="adSound">${SND_OFF}<span>Tik voor geluid</span></button></div>
+  const body = ad.vids ? `<div class="advwrap"><video id="advideo" src="img/ads/${ui.ad.v}.mp4?v=2" poster="img/ads/${ui.ad.v}.jpg?v=1" autoplay muted loop playsinline preload="auto" aria-label="Video-advertentie van ${esc(ad.name)}"></video></div>
     <div class="adcta ${ad.cls}"><span><b>${esc(ad.name)}</b><small>${esc(ad.sub)}</small></span><a class="btn" href="${esc(ad.url)}" target="_blank" rel="noopener">${esc(ad.cta)}</a></div>` : ad.html();
   return `<div class="sheetbg adbg"><div class="sheet adsheet" role="dialog" aria-label="Advertentie">
     <div class="adtop"><small>Advertentie</small><i class="adtrack"><i id="adbar" style="width:0%"></i></i></div>
@@ -8770,7 +8771,7 @@ const A = {
     if(S.mode==='bord'){ const n = S.players.filter(p => p.on).length; if(n<2){ toast('Drinkopoly speel je met minimaal 2 spelers'); return; } if(n>6){ toast('Drinkopoly speel je met maximaal 6 spelers'); return; } }
     if(S.mode==='bus' && S.players.filter(p => p.on).length > BUS_MAX){ toast('Bussen speel je met één kaartspel, dus met maximaal '+BUS_MAX+' spelers'); return; }
     if(S.mode==='dow'){ const miss = S.players.filter(p => p.on && !p.g); if(miss.length){ toast(miss.map(p => p.name).join(', ')+' moet nog jongen of meisje kiezen'); return; } }
-    // gratis spelen = 15 seconden reclame voor het potje (niet als je net na het vorige potje reclame zag). Met Premium of VIP niet
+    // gratis spelen = 10 seconden reclame voor het potje (niet als je net na het vorige potje reclame zag). Met Premium of VIP niet
     if(!isPrem() && !ui.adSeen && Date.now() - (ui.adAt || 0) > 120000){ adShow(); return; }
     ui.adSeen = false; S.hp = isPrem();
     wake(); hostStart();
