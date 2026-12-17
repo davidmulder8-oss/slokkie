@@ -539,7 +539,8 @@ body.spice .tbar i{background:linear-gradient(90deg,#ff8a24,#ff4d5e)}
 .atag{margin:8px 0 0;color:#f3d9b6;font-size:16px;font-weight:500;max-width:260px;line-height:1.35}
 @keyframes alogo{from{opacity:0;transform:translateY(14px) scale(.92) rotate(-4deg)}to{opacity:1;transform:none}}
 .amarq{overflow:hidden;margin:0 calc(var(--sr) * -1) 0 calc(var(--sl) * -1);-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.amtrack{display:flex;gap:10px;width:max-content;animation:amarq 40s linear infinite}
+.amtrack{display:flex;width:max-content;animation:amarq 60s linear infinite;will-change:transform}
+.amtrack>*{margin-right:10px}
 .amtrack .gart{width:96px;flex:0 0 96px;border-radius:16px}
 @keyframes amarq{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.amtrack,.alogo{animation:none}}
@@ -2647,7 +2648,7 @@ const vipLocked = k => { const M = MODES[k]; return !!(M && M.vip && today() < M
 const anyLocked = k => premLocked(k) || vipLocked(k);
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
-  {d:'2026-12-17', t:'Nieuwe adverteerder', items:['Op het reclamescherm voor een spel zie je nu soms een advertentie van Muldex']},
+  {d:'2026-12-17', t:'Nieuwe adverteerder', items:['Op het reclamescherm voor een spel zie je nu soms een advertentie van Muldex','De plaatjes op het startscherm lopen nu rustiger en zonder gat door']},
   {d:'2026-12-15', t:'Nieuw spel: Ik snap er geen bal van', items:['Iedereen krijgt hetzelfde woord, op één na. Wie snapt er geen bal van?','Vier varianten: Imposter, Mr. Snap er geen bal van, Allebei en Chaos','441 woorden in 17 categorieën','Grotere letters op de geheime kaarten']},
   {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw logo: de Slokkie-joker','Openingsscherm met de drinkende koning','Nieuwe stijl: een verlucht handschrift op perkament','Nieuwe lettertypes in middeleeuwse stijl','Nieuwe getekende plaatjes voor elk spel','Nieuw welkomstscherm, inloggen en account maken','Uitleg in het menu: de koning legt elk spel uit','De ridder voor Premium en de koning voor VIP','Het bordspel heet nu Drinkopoly, met een bord in perkamentstijl',
       'Drinkopoly in 3D: gekanteld bord met kastelen, paleizen, ridderpionnen en nieuwe figuren',
@@ -6692,7 +6693,7 @@ function viewAuth(){
       <button class="btn cream" data-a="doLogin">Inloggen</button>
       <p class="hint center"><button class="alink" data-a="forgotForm">Wachtwoord vergeten?</button></p></section>`;
   }
-  const ks = Object.keys(MODES), tiles = ks.concat(ks).map(k => gArt(k)).join('');
+  const ks = Object.keys(MODES), tiles = ks.concat(ks).map(k => gArt(k).replace(' loading="lazy"', ' loading="eager" decoding="async"')).join('');
   return `<section class="auth astart">
     <div class="ahero"><img class="alogo" src="logo.webp?v=4" alt="" width="700" height="630"><h1 class="awm">Slokkie</h1><p class="atag">Drankspellen voor de niet nuchtere avonden</p></div>
     <div class="amarq" aria-hidden="true"><div class="amtrack">${tiles}</div></div>
