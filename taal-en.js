@@ -1,5 +1,10 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
-window.SLOKKIE_EN = {"Onder Meer lees je precies wat Slokkie bewaart en waarom. Slokkie gebruikt geen volgcookies":"Under More you can read exactly what Slokkie stores and why. Slokkie uses no tracking cookies",
+window.SLOKKIE_EN = {"Tik voor geluid":"Tap for sound",
+"Geluid uit":"Sound off",
+"Websites voor lokale ondernemers":"Websites for local businesses",
+"Gratis preview":"Free preview",
+"Advertentie":"Ad",
+"Onder Meer lees je precies wat Slokkie bewaart en waarom. Slokkie gebruikt geen volgcookies":"Under More you can read exactly what Slokkie stores and why. Slokkie uses no tracking cookies",
 "Nieuwe gamemodes zoals Spicy bij Doen of Waarheid":"New game modes like Spicy in Truth or Dare",
 "Nieuwe gamemodes zoals Spicy":"New game modes like Spicy",
 "Privacy en cookies":"Privacy and cookies",

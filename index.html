@@ -2313,7 +2313,6 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .adprem{justify-self:center;font-size:14px}
 .adbox.mdx{background:#090b12;border:1px solid rgba(122,162,255,.25);color:#eef0f5;padding:22px 18px}
 .adbox.mdx img{height:auto;width:190px;margin:4px 0 6px}
-.adbox.mdx .mdxvid{display:block;width:calc(100% + 36px);margin:-22px -18px 8px;aspect-ratio:16/9;height:auto;object-fit:cover;background:#090b12;border-radius:0}
 .adbox.mdx{overflow:hidden}
 .adbox.mdx small{color:#7aa2ff}
 .adbox.mdx b{font:700 28px/1.1 "Figtree",system-ui,sans-serif;color:#eef0f5}
@@ -2339,14 +2338,6 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .adbox a.btn{text-decoration:none;color:#fff4d6;justify-content:center}
 
 /* advertentie Maas en Vrienden */
-.adbox.maas{background:#f6f1e6;border:1px solid rgba(29,74,82,.28);padding:0 0 18px;overflow:hidden;gap:8px}
-.adbox.maas .maasfoto{display:block;width:100%;height:auto;aspect-ratio:1/1;max-height:42vh;object-fit:cover;background:#1c1a17}
-.adbox.maas img.maaslogo{width:64px;height:64px;margin-top:2px;border-radius:50%;background:#fff;padding:4px;box-shadow:0 3px 10px rgba(0,0,0,.25)}
-.adbox.maas small{color:#2f6b5a}
-.adbox.maas b{color:#1d3f47}
-.adbox.maas p{padding:0 18px;color:#4c5a5c}
-.sheet .adbox.maas .btn.maasbtn{width:calc(100% - 36px);justify-content:center;background:#1d4a52!important;color:#fff!important;border:0!important;box-shadow:0 3px 0 #12333a!important}
-.adbox .maasurl{font-size:12px;font-style:normal;color:#5d6b6e}
 /* Spicy op slot */
 .dowmode .gprem.dowp{left:10px;right:auto;top:10px}
 /* vergelijking in de shop */
@@ -2400,6 +2391,21 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 #ckbar.ckfull a{color:var(--wine);font-weight:700}
 #ckbar.ckfull .btn{width:100%;margin-top:16px;justify-content:center}
 .mailnote .alink{font-size:inherit;padding:0}
+
+/* video-advertenties */
+.advwrap{position:relative;height:min(56vh,540px);aspect-ratio:9/16;max-width:100%;margin:0 auto;border-radius:18px;overflow:hidden;background:#000;box-shadow:0 0 0 2px var(--outline),0 4px 0 var(--outline)}
+.advwrap video{display:block;width:100%;height:100%;object-fit:cover}
+.adsnd{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;padding:8px 12px;border-radius:999px;border:0;background:rgba(0,0,0,.62);color:#fff;font:700 13px/1 Figtree,sans-serif;cursor:pointer;backdrop-filter:blur(4px)}
+.adsnd svg{width:18px;height:18px}
+.adcta{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:16px;text-align:left}
+.adcta>span{flex:1;display:grid;gap:2px;min-width:0}
+.adcta b{font:800 16px/1.15 Figtree,sans-serif}
+.adcta small{font-size:12px;opacity:.8}
+.sheet .adcta a.btn{flex:none;width:auto!important;margin:0!important;min-height:44px;padding:0 14px;font-size:14px;text-decoration:none;justify-content:center;border:0!important;box-shadow:none!important}
+.adcta.maas{background:#1d4a52;color:#fff}
+.sheet .adcta.maas a.btn{background:#f6f1e6!important;color:#1d4a52!important}
+.adcta.mdx{background:#090b12;color:#eef0f5;border:1px solid rgba(122,162,255,.25)}
+.sheet .adcta.mdx a.btn{background:#2563eb!important;color:#fff!important}
 </style>
 </head>
 <body>
@@ -2438,7 +2444,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=4"></script>
+<script src="taal.js?v=5"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -8010,18 +8016,12 @@ function boerLobby(){
     `<p class="hint">Minimaal 4 spelers. Elke ronde is iemand anders de Teller.</p>`;
 }
 const AD_SEC = 15;
-/* Adverteerders. Een nieuwe erbij? Zet hier een regel neer met een id, w (hoe vaak hij langskomt, 1 is normaal) en html */
+/* Adverteerders. Een nieuwe erbij? Zet hier een regel neer.
+   Met video: vids = namen van filmpjes in img/ads (naam.mp4 en naam.jpg als voorplaatje), elke keer een andere.
+   Zonder video: html. w = hoe vaak hij langskomt (1 is normaal) */
 const ADS = [
-  {id:'maas', w:1, html:() => `<div class="adbox maas"><video class="maasfoto" src="img/ad-maas.mp4?v=1" poster="img/ad-maas-poster.jpg?v=1" autoplay muted loop playsinline preload="auto" aria-label="Filmpje van Eetcafé Maas en Vrienden: binnen warm en gezellig, aan de Maas"></video><img class="maaslogo" src="img/ad-maas-logo.webp?v=1" alt="Maas en Vrienden" width="110" height="110">
-      <small>Eetcafé in Andel, aan de Maas</small><b>Eerst eten, dan Slokkie?</b>
-      <p>Pizza, huisgemaakte saté, spareribs en borrelplanken. Met je vrienden aan tafel, met uitzicht op de Maas.</p>
-      <a class="btn maasbtn" href="https://maasenvrienden.nl/reserveren.html" target="_blank" rel="noopener">Reserveer een tafel</a>
-      <i class="maasurl">Hoge Maasdijk 61, Andel · maasenvrienden.nl</i></div>`},
-  {id:'muldex', w:1, html:() => `<div class="adbox mdx"><video class="mdxvid" src="img/ad-muldex.mp4?v=1" poster="img/ad-muldex-poster.jpg?v=1" autoplay muted loop playsinline preload="auto" aria-label="Filmpje van Muldex: websites, marketing en meer"></video>
-      <small>Voor ondernemers</small><b>Jouw zaak ook online?</b>
-      <p>Muldex maakt snelle websites voor lokale ondernemers, vanaf € 189. Eerst een gratis preview, dan pas beslissen.</p>
-      <a class="btn mdxbtn" href="https://muldex.nl/gratis-website-preview.html" target="_blank" rel="noopener">Vraag een gratis preview</a>
-      <i class="mdxurl">muldex.nl</i></div>`},
+  {id:'maas', w:1, cls:'maas', vids:['maas-1', 'maas-2'], name:'Eetcafé Maas en Vrienden', sub:'Hoge Maasdijk 61, Andel', cta:'Reserveer een tafel', url:'https://maasenvrienden.nl/reserveren.html'},
+  {id:'muldex', w:1, cls:'mdx', vids:['muldex-1', 'muldex-2', 'muldex-3'], name:'Muldex', sub:'Websites voor lokale ondernemers', cta:'Gratis preview', url:'https://muldex.nl/gratis-website-preview.html'},
   {id:'vrij', w:1, html:() => `<div class="adbox"><img src="img/npc-barman.webp?v=1" alt="" width="150" height="176">
       <small>Plek vrij</small><b>Jouw advertentie hier?</b>
       <p>Elke avond spelen vriendengroepen samen Slokkie. Laat ze jouw kroeg, feest, drankje of merk zien.</p>
@@ -8035,24 +8035,29 @@ function adPick(){
   return adPick.last = k;
 }
 const adBtn = left => left > 0 ? 'Sluiten over ' + left + ' sec' : ui.ad && ui.ad.na ? 'Sluiten' : 'Sluiten en spelen';
+const SND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const SND_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
 // na: de reclame na een potje (sluiten start dan geen nieuw spel)
 function adShow(na){
-  ui.ad = {end:Date.now() + AD_SEC * 1000, kind:adPick(), na:!!na}; render();
+  const kind = adPick(), ad = ADS.find(a => a.id===kind);
+  ui.ad = {end:Date.now() + AD_SEC * 1000, kind, na:!!na, v:ad && ad.vids ? ad.vids[Math.floor(Math.random() * ad.vids.length)] : ''}; render();
   clearInterval(adShow.t);
+  // de html van de advertentie blijft gelijk (anders begint het filmpje opnieuw); aftellen en balk gaan hier
   adShow.t = setInterval(() => {
     if(!ui.ad){ clearInterval(adShow.t); return; }
     const left = Math.max(0, Math.ceil((ui.ad.end - Date.now()) / 1000)), b = $('#adclose'), bar = $('#adbar');
     if(bar) bar.style.width = (100 - left / AD_SEC * 100) + '%';
     if(b){ b.disabled = left > 0; b.textContent = adBtn(left); }
-    if(!left) clearInterval(adShow.t);
   }, 200);
 }
 function viewAd(){
-  const left = Math.max(0, Math.ceil((ui.ad.end - Date.now()) / 1000)), ad = ADS.find(a => a.id===ui.ad.kind) || ADS[0];
+  const ad = ADS.find(a => a.id===ui.ad.kind) || ADS[0];
+  const body = ad.vids ? `<div class="advwrap"><video id="advideo" src="img/ads/${ui.ad.v}.mp4?v=1" poster="img/ads/${ui.ad.v}.jpg?v=1" autoplay muted loop playsinline preload="auto" aria-label="Video-advertentie van ${esc(ad.name)}"></video><button class="adsnd" id="adsnd" data-a="adSound">${SND_OFF}<span>Tik voor geluid</span></button></div>
+    <div class="adcta ${ad.cls}"><span><b>${esc(ad.name)}</b><small>${esc(ad.sub)}</small></span><a class="btn" href="${esc(ad.url)}" target="_blank" rel="noopener">${esc(ad.cta)}</a></div>` : ad.html();
   return `<div class="sheetbg adbg"><div class="sheet adsheet" role="dialog" aria-label="Advertentie">
-    <div class="adtop"><small>Advertentie</small><i class="adtrack"><i id="adbar" style="width:${100 - left / AD_SEC * 100}%"></i></i></div>
-    ${ad.html()}
-    <button class="btn ghost" id="adclose" data-a="adClose" ${left > 0 ? 'disabled' : ''}>${adBtn(left)}</button>
+    <div class="adtop"><small>Advertentie</small><i class="adtrack"><i id="adbar" style="width:0%"></i></i></div>
+    ${body}
+    <button class="btn ghost" id="adclose" data-a="adClose" disabled>${adBtn(AD_SEC)}</button>
     <button class="alink adprem" data-a="adPrem">Geen reclame? Met Premium of VIP speel je zonder</button></div></div>`;
 }
 function viewBlock(){
@@ -8446,8 +8451,9 @@ const A = {
     catch(e){ toast(e.message); }
     ui.busy = ''; render();
   },
-  adClose(){ if(!ui.ad || Date.now() < ui.ad.end) return; const na = ui.ad.na; ui.ad = null; ui.adAt = Date.now(); if(na){ render(); return; } ui.adSeen = true; A.start(); },
-  adPrem(){ ui.ad = null; ui.prem = true; render(); },
+  adClose(){ if(!ui.ad || Date.now() < ui.ad.end) return; const v = $('#advideo'); if(v) v.pause(); const na = ui.ad.na; ui.ad = null; ui.adAt = Date.now(); if(na){ render(); return; } ui.adSeen = true; A.start(); },
+  adPrem(){ const v = $('#advideo'); if(v) v.pause(); ui.ad = null; ui.prem = true; render(); },
+  adSound(){ const v = $('#advideo'), b = $('#adsnd'); if(!v) return; v.muted = !v.muted; if(!v.muted){ v.currentTime = v.currentTime; v.play().catch(() => {}); } if(b) b.innerHTML = v.muted ? SND_OFF + '<span>Tik voor geluid</span>' : SND_ON + '<span>Geluid uit</span>'; },
   async premCode(){
     const el = $('#premcode'), v = el ? el.value.trim() : '';
     if(!v){ toast('Vul je code in'); return; }
