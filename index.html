@@ -2440,6 +2440,79 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .rtchamp b{font:800 40px/1 "Grenze","Figtree",serif}
 .rtleft{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .rtleft span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700}
+
+/* Hofspellen */
+.hofbar{display:flex;align-items:center;gap:10px;margin:12px 0 8px;padding:8px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.hofbar span{display:grid;flex:1}
+.hofbar small{font-size:11px;font-weight:800;color:var(--acc)}
+.hofbar b{font:800 18px/1.1 "Grenze","Figtree",serif}
+.hofg{display:inline-flex;gap:4px;font-style:normal}
+.hofg em{width:11px;height:11px;border-radius:50%;border:2px solid var(--gold)}
+.hofg em.on{background:var(--gold)}
+.hofkr svg{width:22px;height:22px;color:var(--gold)}
+.hgifts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.hgift{display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:14px;border:2px solid var(--outline);background:var(--card);color:var(--txt);font:800 13px/1.1 Figtree,sans-serif;cursor:pointer}
+.hgift img{width:44px;height:44px;object-fit:contain}
+.hgift.sel{border-color:var(--gold);background:rgba(184,134,42,.18);transform:translateY(-3px)}
+.hgift.gif{border-color:#6b8f3a}
+.hgift.lie{border-color:#a33}
+.hgift[disabled]{cursor:default;opacity:1}
+.hgifts.small .hgift{padding:6px 2px;font-size:11px}
+.hgifts.small .hgift img{width:30px;height:30px}
+.hclaims{display:grid;gap:8px}
+.hclaims .btn{margin:0}
+.hclaim{display:flex;align-items:center;gap:12px;margin:12px 0;padding:12px;border-radius:16px;background:rgba(184,134,42,.12);border:2px solid var(--gold)}
+.hclaim span{display:grid;gap:2px}
+.hclaim small{font-weight:800;color:var(--acc)}
+.hclaim b{font:800 21px/1.15 "Grenze","Figtree",serif}
+.hbox{display:grid;justify-items:center;gap:6px;margin:6px 0 12px}
+.hbox img{width:90px;height:90px;object-fit:contain}
+.hjudge{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hjudge .btn{margin:0}
+.hreveal{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:12px 0}
+.hreveal>div{display:grid;justify-items:center;gap:4px}
+.hreveal small{font-weight:800;color:var(--mute)}
+.hreveal>i{font:800 30px "Grenze",serif;font-style:normal;color:var(--mute)}
+.hreveal .hgift{width:100%}
+.hofpick{display:grid;justify-items:center;gap:6px;margin:12px 0;padding:14px;border-radius:16px;background:rgba(184,134,42,.12);border:2px solid var(--gold)}
+.hofpick small{font-weight:800;color:var(--acc)}
+.hofpick b{font:800 30px/1 "Grenze","Figtree",serif}
+.hofridder{display:flex;align-items:center;gap:12px;margin:8px 0;padding:12px 14px;border-radius:14px;background:var(--card);border:2px solid var(--gold)}
+.hofridder svg{width:28px;height:28px;color:var(--gold)}
+.hofridder span{display:grid}
+.hofridder small{color:var(--mute)}
+.kwho{display:flex;align-items:center;gap:12px;margin:12px 0 4px}
+.kwho>span{display:grid}
+.kwho small{font-size:11px;font-weight:800;color:var(--acc)}
+.kwho b{font:800 22px/1.1 "Grenze","Figtree",serif}
+.kbank{margin-left:auto;text-align:right}
+.kloot{display:grid;justify-items:center;margin:6px 0}
+.kloot small{font-weight:800;color:var(--mute)}
+.kloot b{font-size:72px;line-height:1;color:var(--gold)}
+.kloot span{font-weight:800}
+.kguards{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 10px;font-size:13px;font-weight:800;color:var(--mute)}
+.kguards i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid var(--line);font-style:normal;opacity:.4}
+.kguards i.on{opacity:1;border-color:#a33;color:#a33}
+.kguards svg{width:18px;height:18px}
+.ktiles{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:6px 0 12px;min-height:54px}
+.ktile{display:grid;justify-items:center;gap:2px;width:58px;padding:6px 2px;border-radius:12px;background:var(--card);border:2px solid var(--gold);font-size:12px}
+.ktile img{width:28px;height:28px;object-fit:contain}
+.ktile.w{border-color:#a33}
+.ktile.j{background:rgba(184,134,42,.2)}
+.kbtns{display:grid;gap:10px}
+.kbtns .btn{margin:0}
+.vtop{margin:10px 0 4px}
+.vcard{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--card);border:2px solid var(--gold);position:relative}
+.vcard img{width:56px;height:56px;object-fit:contain;flex:none}
+.vcard span{display:grid;gap:2px}
+.vcard b{font:800 22px/1.1 "Grenze","Figtree",serif}
+.vcard small{font-size:13px;color:var(--mute);line-height:1.35}
+.vcard i{position:absolute;top:-10px;right:10px;padding:2px 8px;border-radius:999px;background:var(--gold);color:#fff;font:800 11px Figtree,sans-serif;font-style:normal}
+.vcard.big{margin:4px 0 12px}
+.vbids{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.vbids .btn{margin:0;font-size:22px}
+.vhand{display:flex;flex-wrap:wrap;gap:6px}
+.vhand span{padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--gold);font-size:13px;font-weight:800}
 </style>
 </head>
 <body>
@@ -2478,7 +2551,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=6"></script>
+<script src="taal.js?v=9"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -2762,14 +2835,20 @@ const isVip = () => tierOf()==='vip';
 const isPrem = () => isVip() || tierOf()==='premium';
 const ck = k => k + ':' + (PROF ? PROF.id : '-');
 /* VIP vroege toegang: geef een spelvorm vip:'2027-01-01'. Tot die datum speelt alleen VIP hem. */
-const today = () => new Date().toISOString().slice(0,10);
-const vipLocked = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip && !isVip()); };
+const today = () => new Date().toLocaleDateString('sv-SE', {timeZone:'Europe/Amsterdam'});
+const premOpen = k => { const M = MODES[k]; return !!(M && M.prem && today() >= M.prem); };
+const vipLocked = k => { const M = MODES[k]; if(!M || !M.vip || today() >= M.vip || isVip()) return false; return !(premOpen(k) && isPrem()); };
+// tekst onder de spelkaart en in de lobby: wie mag nu spelen en wanneer de rest
+const vipStage = k => { const M = MODES[k], al = M.prem && !premOpen(k);
+  const wie = premOpen(k) ? 'Nu voor VIP en Premium' : 'Nu alleen voor VIP\'s';
+  return wie + (al ? ' · Premium vanaf ' + vipDate(M.prem) : '') + ' · iedereen vanaf ' + vipDate(M.vip); };
 const anyLocked = k => premLocked(k) || vipLocked(k);
 // vroege toegang: datum leesbaar, bijvoorbeeld 22 december
 const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + ' ' + MAANDEN[m - 1]; };
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-17', t:'Nieuw voor VIP\'s: drie spellen aan het hof', items:['Het Hof: breng de koning een geschenk en lieg erover als je durft','De Schatkist: roof goud, maar pas op voor de wachter','De Veiling: koop gunsten van de koning met slokken','Nu alleen voor VIP\'s. Vanaf 19 december ook voor Premium, vanaf 22 december voor iedereen']},
   {d:'2026-12-17', t:'Nieuw voor VIP\'s: Riddertoernooi', items:['Een toernooi met duels van 40 seconden: omschrijf 5 woorden, de tafel raadt','Wie de minste woorden haalt, drinkt en ligt eruit. De laatste ridder is de kampioen','Nu alleen voor VIP\'s. Officieel uit op 22 december, dan kan iedereen het spelen']},
   {d:'2026-12-17', t:'Rustigere reclame', items:['Reclame duurt nu 10 seconden in plaats van 15','Filmpjes in de reclame spelen zonder geluid']},
   {d:'2026-12-17', t:'Privacy en cookies', items:['Onder Meer lees je precies wat Slokkie bewaart en waarom. Slokkie gebruikt geen volgcookies']},
@@ -2867,8 +2946,7 @@ function viewWelkom(){
 }
 // spellen die eraan komen. VIP's spelen ze eerder
 const SOON = [
-  {l:'Kroegentocht', d:'Trek langs de kroegen van het dorp. Elke kroeg heeft zijn eigen regel', art:'beer'},
-  {l:'Het Hof', d:'Koning, nar of lijfwacht: iedereen krijgt een geheime rol aan het hof', art:'crown'}
+  {l:'Kroegentocht', d:'Trek langs de kroegen van het dorp. Elke kroeg heeft zijn eigen regel', art:'beer'}
 ];
 const soonCards = () => SOON.map((g, i) => `<button class="gcard soon" data-a="soon" data-v="${i}" style="--tone:#2a1f14"><span class="gprem vip"><img src="img/vipkoning.webp?v=1" alt=""> VIP</span><span class="gart pic"><img src="img/${g.art}.webp" alt="" loading="lazy"></span><span class="gtag soontag">Coming soon</span><span class="gtxt"><b>${g.l}</b><small>${g.d}</small></span></button>`).join('');
 const soonLine = () => `<button class="soonlink" data-a="soonShop"><b>Eerdere toegang voor onze VIP's</b><span>Koop jouw VIP nu in de shop</span></button>`;
@@ -2876,9 +2954,9 @@ function viewVipOnly(){
   const k = ui.vipOnly, M = MODES[k] || {};
   return `<div class="sheetbg"><div class="sheet prem soonsheet" role="dialog" aria-label="Alleen voor VIP"><button class="sheetx" data-a="vipOnlyClose" aria-label="Sluiten"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <img class="vipimg" src="img/${k==='rt' ? 'rt-arena' : 'g-' + k}.webp" alt="" width="440" height="443">
-    <small class="premk">Nu alleen voor VIP's</small><h2>${esc(M.l || '')}</h2><p class="sub">${esc(M.d || '')}.</p>
-    <p class="vipdate"><b>Officieel uit op ${M.vip ? vipDate(M.vip) : ''}</b>Tot die tijd spelen alleen VIP's dit spel. Met VIP speel je hem nu al, en elk nieuw spel voordat het uitkomt.</p>
-    <button class="btn cream" data-a="soonShop">VIP kopen in de shop</button><button class="btn ghost" data-a="vipOnlyClose">Sluiten</button></div></div>`;
+    <small class="premk">${premOpen(k) ? 'Nu voor VIP en Premium' : 'Nu alleen voor VIP\'s'}</small><h2>${esc(M.l || '')}</h2><p class="sub">${esc(M.d || '')}.</p>
+    <p class="vipdate"><b>Voor iedereen vanaf ${M.vip ? vipDate(M.vip) : ''}</b>${M.prem && !premOpen(k) ? `Nu spelen alleen VIP's dit spel. Vanaf ${vipDate(M.prem)} ook Premium, en vanaf ${vipDate(M.vip)} iedereen.` : M.prem ? `VIP en Premium spelen dit spel nu al. Vanaf ${vipDate(M.vip)} kan iedereen het spelen.` : 'Tot die tijd spelen alleen VIP\'s dit spel.'} Met VIP speel je elk nieuw spel als eerste.</p>
+    <button class="btn cream" data-a="soonShop">${premOpen(k) ? 'Premium of VIP kopen' : 'VIP kopen in de shop'}</button><button class="btn ghost" data-a="vipOnlyClose">Sluiten</button></div></div>`;
 }
 function viewSoon(){
   const g = SOON[ui.soon] || SOON[0], vip = isVip();
@@ -3030,6 +3108,9 @@ const MODES = {
   wof:    {l:'Wel of Niet', d:'Durf jij eerlijk antwoord te geven?', e:ic('fire'), cat:'eerlijk', art:'fire', tone:'#36190f', cover:1},
   dow:    {l:'Doen of Waarheid', d:'Hoe goed durf jij je vrienden écht te leren kennen?', e:ic('question'), cat:'eerlijk', art:'target', tone:'#2a1a30', tag:'Ook spicy', cover:1},
   mini:   {l:'Minigames', d:'14 partyspellen: reactie, raden, rekenen, vlaggen en meer', e:ic('dice'), cat:'party', art:'dice', tone:'#132a2c', cover:1},
+  hof:    {l:'Het Hof', d:'Breng de koning een geschenk en lieg erover als je durft. Gelooft hij je, dan win je zijn gunst', e:ic('crown'), cat:'party', art:'crown', tone:'#3a2414', tag:'Nieuw', prem:'2026-12-19', vip:'2026-12-22'},
+  kist:   {l:'De Schatkist', d:'Roof goud uit de schatkist. Pak je te veel, dan pakt de wachter jou', e:ic('star'), cat:'party', art:'star', tone:'#2e2410', tag:'Nieuw', prem:'2026-12-19', vip:'2026-12-22'},
+  veil:   {l:'De Veiling', d:'De koning veilt gunsten. Je betaalt met slokken, en wie de meeste gunsten heeft, wint', e:ic('trophy'), cat:'party', art:'bell', tone:'#2a1a22', tag:'Nieuw', prem:'2026-12-19', vip:'2026-12-22'},
   rt:     {l:'Riddertoernooi', d:'Duels van 40 seconden: omschrijf 5 woorden, de tafel raadt. Wie verliest, drinkt en ligt eruit', e:ic('trophy'), cat:'party', art:'cheers', tone:'#3a2a18', tag:'Toernooi', vip:'2026-12-22'},
   snap:   {l:'Imposteren', d:'Iedereen krijgt hetzelfde woord, op één na. Wie snapt er geen bal van?', e:ic('question'), cat:'party', art:'cheers', tone:'#5f8f1f', tag:'Nieuw'},
   classic:{l:'Slokkie', d:'Kahoot-rondes: quiz, stemmen, tik-race en meer', e:ic('cheers'), cat:'party', art:'cheers', tone:'#33250f', cover:1}
@@ -3500,7 +3581,7 @@ function hostLoopStart(){
       const r = S.r;
       if(r.type==='rad' && r.stage==='spin' && now>=r.dl){ r.stage='dare'; r.ts=now; r.dl=now+60000; push(); return; }
       if(r.type==='bd' && bdTick(r, now)) return;
-      const mt = MINI[r.type] ? miniTick(r, now) : r.type==='dow' ? dowTick(r, now) : r.type==='boer' ? boerTick(r, now) : r.type==='snap' ? snapTick(r, now) : r.type==='rt' ? rtTick(r, now) : 0;
+      const mt = MINI[r.type] ? miniTick(r, now) : r.type==='dow' ? dowTick(r, now) : r.type==='boer' ? boerTick(r, now) : r.type==='snap' ? snapTick(r, now) : r.type==='rt' ? rtTick(r, now) : NEWG[r.type] ? NEWG[r.type].tick(r, now) : 0;
       if(mt===1) return;
       if(mt===2){ if(ch || now - H.lastPush > 4000) push(); return; }
       if(r.dl && now>=r.dl && !['pyr','ride'].includes(r.type)){ endRound(); return; }
@@ -3596,6 +3677,7 @@ function hostStart(){
   else if(S.mode==='ub') ubStart();
   else if(S.mode==='bord') bdStart();
   else if(S.mode==='rt') rtStart();
+  else if(NEWG[S.mode]) NEWG[S.mode].start();
   else { S.total = S.mode==='wof' ? Math.min(S.set.rounds, MV.welOfNiet.length || 20) : S.set.rounds; nextRound(); }
 }
 
@@ -3611,6 +3693,7 @@ function pickType(){
   if(S.mode==='boer') return 'boer';
   if(S.mode==='snap') return 'snap';
   if(S.mode==='rt') return 'rt';
+  if(NEWG[S.mode]) return S.mode;
   const mini = S.mode==='mini', src = mini ? (S.set.mini || allMini()) : S.set.types;
   let types = Object.keys(mini ? MINI : TYPES).filter(k => src[k]);
   if(!types.length) types = [mini ? 'getal' : 'quiz'];
@@ -3626,6 +3709,11 @@ function startRound(type){
     S.r = {type:'rad', ids, ans:{}, who:pick(ids), dare:d.t, cat:d.c, nr:d.nr, n:2, stage:'spin', t0, dl:t0+4300};
     bucket('Het Rad', d.t);
     S.phase = 'play'; push(); return;
+  }
+  if(NEWG[type]){
+    const r = NEWG[type].make(ids, t0);
+    bucket(NEWG[type].l, r.log || '');
+    S.r = r; S.phase = 'play'; push(); return;
   }
   if(type==='rt'){
     const r = makeRt(ids, t0);
@@ -3680,6 +3768,7 @@ function onAnswer(id, m){
   if(r.type==='boer'){ boerAnswer(id, m, r); return; }
   if(r.type==='snap'){ snapAnswer(id, m, r); return; }
   if(r.type==='rt'){ rtAnswer(id, m, r); return; }
+  if(NEWG[r.type]){ NEWG[r.type].ans(id, m, r); return; }
   if(MINI[r.type] || r.type==='wof'){ miniAnswer(id, m, r); return; }
   if(r.type==='ride'){ if((id===S.bus.driver || (id===myId && proxy()))) rideAct(m.v); return; }
   if(r.type==='vk'){ vkAct(id, m.v); return; }
@@ -3805,7 +3894,7 @@ function endRound(){
       });
       break;
     }
-    default: if(r.type==='boer') boerResult(r, res, D, G, on); else if(r.type==='snap') snapResult(r, res, D, G); else if(r.type==='rt') rtResult(r, res, D, G); else miniResult(r, res, D, G, on);
+    default: if(r.type==='boer') boerResult(r, res, D, G, on); else if(r.type==='snap') snapResult(r, res, D, G); else if(r.type==='rt') rtResult(r, res, D, G); else if(NEWG[r.type]) NEWG[r.type].res(r, res, D, G); else miniResult(r, res, D, G, on);
   }
   if(S.players.length<2) res.gives.forEach(g => g.left = 0);
   if(S.cm){ S.cm.note = res.note || ''; if(r.type==='rad') S.cm.who = r.who; }
@@ -4316,6 +4405,187 @@ function snapResult(r, res, D, G){
   res.revealAt = Date.now() + 3000;
 }
 
+
+/* ---------- De hofspellen: Het Hof, De Schatkist en De Veiling ---------- */
+const NEWG = {};
+
+/* Het Hof: geschenken voor de koning. Iedereen heeft geheime geschenken (goud, wijn, kip, gif).
+   Om de beurt geef je de koning een gesloten geschenk en zeg je wat het is. Liegen mag.
+   De koning neemt het aan of gooit je in de kerker. Wie 5 gunsten heeft, wordt de nieuwe koning. */
+const HOF_G = {goud:{l:'Goud', w:2, art:'star'}, wijn:{l:'Wijn', w:1, art:'cheers'}, kip:{l:'Gebraden kip', w:1, art:'fire'}, gif:{l:'Gif', w:0, art:'skull'}};
+const HOF_KROON = 5, HOF_HAND = 4;
+const hofCardNew = () => Math.random() < .22 ? 'gif' : pick(['goud','wijn','wijn','kip','kip']);
+function hofStart(){
+  const ids = shuffle(active().map(p => p.id)), hand = {};
+  ids.forEach(id => hand[id] = Array.from({length:HOF_HAND}, hofCardNew));
+  S.hof = {king:ids[0], order:ids.slice(1).concat(ids[0]), i:0, g:{}, hand, kroon:{[ids[0]]:1}};
+  S.total = Math.min(15, ids.length * 3);
+  nextRound();
+}
+function makeHof(ids, t0){
+  const T = S.hof;
+  if(!S.players.some(p => p.id===T.king)) T.king = ids[0];  // even offline blijft koning; alleen weg uit het spel geeft een nieuwe koning
+  ids.forEach(id => { if(!T.hand[id]) T.hand[id] = Array.from({length:HOF_HAND}, hofCardNew); if(!T.order.includes(id)) T.order.push(id); });
+  const givers = T.order.filter(id => ids.includes(id) && id!==T.king);
+  const giver = givers[T.i++ % givers.length];
+  return {type:'hof', ids, ans:{}, t0, king:T.king, giver, stage:'give', card:null, claim:null, verdict:null, dl:t0 + 60000, log:nm(giver) + ' brengt koning ' + nm(T.king) + ' een geschenk'};
+}
+function hofTick(r, now){
+  if(now >= r.dl){ if(r.stage==='judge') r.verdict = 'in'; endRound(); return 1; }
+  return 2;
+}
+function hofAnswer(id, m, r){
+  if(m.v==='give' && r.stage==='give' && (id===r.giver || (id===myId && proxy()))){
+    const hand = S.hof.hand[r.giver], i = m.i | 0;
+    if(!hand || i < 0 || i >= hand.length || !['goud','wijn','kip'].includes(m.c)) return;
+    r.card = hand.splice(i, 1)[0]; hand.push(hofCardNew());
+    r.claim = m.c; r.stage = 'judge'; r.dl = Date.now() + 45000; push(); return;
+  }
+  if(m.v==='judge' && r.stage==='judge' && (id===r.king || (id===myId && proxy()))){ r.verdict = m.ok ? 'in' : 'kerker'; endRound(); }
+}
+function hofResult(r, res, D, G){
+  const T = S.hof, gv = r.giver, k = r.king;
+  const eerlijk = !!r.card && r.card===r.claim;
+  let note = '', gain = 0;
+  if(!r.card){ D(gv, 1, 'Te laat met je geschenk'); note = nm(gv) + ' bracht niets mee en drinkt 1 slok.'; }
+  else if(r.verdict==='in'){
+    gain = HOF_G[r.claim].w; T.g[gv] = (T.g[gv] || 0) + gain;
+    if(r.card==='gif'){ D(k, 3, 'Gif aangenomen'); note = 'Het was gif. ' + nm(k) + ' drinkt 3 slokken en ' + nm(gv) + ' krijgt toch ' + gain + (gain > 1 ? ' gunsten.' : ' gunst.'); }
+    else note = nm(gv) + ' krijgt ' + gain + (gain > 1 ? ' gunsten' : ' gunst') + (eerlijk ? '.' : '. En het was niet eens ' + HOF_G[r.claim].l.toLowerCase() + '.');
+  } else {
+    if(!eerlijk){ const n = r.card==='gif' ? 3 : 2; D(gv, n, 'Betrapt op liegen'); note = 'Betrapt. ' + nm(gv) + ' loog en drinkt ' + n + ' slokken.'; }
+    else { D(k, 2, 'Een eerlijke onderdaan in de kerker'); gain = 1; T.g[gv] = (T.g[gv] || 0) + 1; note = nm(gv) + ' was eerlijk. ' + nm(k) + ' drinkt 2 slokken en ' + nm(gv) + ' krijgt 1 gunst.'; }
+  }
+  if((T.g[gv] || 0) >= HOF_KROON){
+    T.king = gv; T.g[gv] = 0; T.kroon[gv] = (T.kroon[gv] || 0) + 1; res.newKing = gv;
+    G(gv, 3, 'Nieuwe koning'); D(k, 2, 'Van de troon gestoten');
+    note += ' ' + nm(gv) + ' heeft ' + HOF_KROON + ' gunsten en is de nieuwe koning.';
+  }
+  Object.assign(res, {mini:true, giver:gv, king:k, card:r.card, claim:r.claim, verdict:r.verdict, eerlijk, gain, note,
+    board:r.ids.map(id => ({id, g:T.g[id] || 0, k:T.kroon[id] || 0, nu:id===T.king})).sort((a, b) => b.nu - a.nu || b.g - a.g)});
+  res.revealAt = Date.now() + 2200;
+}
+
+/* De Schatkist: om de beurt roof je goud. Elke greep is goud of een wachter.
+   Na één wachter mag je door, bij de tweede ben je betrapt: buit weg en drinken. Stop op tijd en berg je goud op. */
+function kistStart(){
+  const ids = shuffle(active().map(p => p.id));
+  S.kist = {order:ids, i:0, gold:{}};
+  S.total = Math.min(15, ids.length * 3);
+  nextRound();
+}
+function makeKist(ids, t0){
+  const T = S.kist; ids.forEach(id => { if(!T.order.includes(id)) T.order.push(id); });
+  const ord = T.order.filter(id => ids.includes(id)), who = ord[T.i++ % ord.length];
+  return {type:'kist', ids, ans:{}, t0, who, tiles:[], loot:0, guards:0, stage:'raid', dl:t0 + 90000, log:nm(who) + ' sluipt de schatkist in'};
+}
+function kistDraw(){
+  const x = Math.random();
+  if(x < .2) return {k:'w'};
+  if(x < .62) return {k:'g', n:1};
+  if(x < .86) return {k:'g', n:2};
+  if(x < .97) return {k:'g', n:3};
+  return {k:'j', n:5};
+}
+function kistTick(r, now){ if(now >= r.dl){ endRound(); return 1; } return 2; }
+function kistAnswer(id, m, r){
+  if(r.stage!=='raid' || !(id===r.who || (id===myId && proxy()))) return;
+  if(m.v==='grab'){
+    const t = kistDraw(); r.tiles.push(t); r.dl = Date.now() + 60000;
+    if(t.k==='w'){ r.guards++; if(r.guards >= 2){ r.stage = 'caught'; endRound(); return; } }
+    else r.loot += t.n;
+    push(); return;
+  }
+  if(m.v==='stop'){ r.stage = 'bank'; endRound(); }
+}
+function kistResult(r, res, D, G){
+  const T = S.kist, caught = r.stage==='caught';
+  let note;
+  if(caught){ D(r.who, 3, 'Betrapt door de wachter'); note = 'De wachter heeft ' + nm(r.who) + ' te pakken. ' + r.loot + ' goud kwijt en 3 slokken.'; }
+  else {
+    T.gold[r.who] = (T.gold[r.who] || 0) + r.loot;
+    note = r.loot ? nm(r.who) + ' bergt ' + r.loot + ' goud op.' : r.tiles.length ? nm(r.who) + ' stopt met lege handen.' : nm(r.who) + ' durfde niks te pakken.';
+    if(r.loot >= 8){ G(r.who, 2, 'Gouden buit'); note += ' Een flinke buit: 2 slokken uitdelen.'; }
+    if(!r.tiles.length){ D(r.who, 1, 'Te bang voor de schatkist'); note += ' Lafaard: 1 slok.'; }
+  }
+  const board = r.ids.map(id => ({id, n:T.gold[id] || 0})).sort((a, b) => b.n - a.n);
+  if(S.n >= S.total && board.length > 1){
+    const top = board[0].n, bot = board[board.length - 1].n;
+    res.rijk = board.filter(x => x.n===top).map(x => x.id); res.arm = top===bot ? [] : board.filter(x => x.n===bot).map(x => x.id);
+    res.rijk.forEach(id => G(id, 5, 'Rijkste dief van het rijk'));
+    res.arm.forEach(id => D(id, 3, 'Armste dief van het rijk'));
+  }
+  Object.assign(res, {mini:true, who:r.who, tiles:r.tiles, loot:r.loot, caught, note, board});
+}
+
+/* De Veiling: de koning veilt elke ronde een gunst. Iedereen biedt in het geheim 0 tot 5 slokken.
+   Het hoogste bod wint en drinkt het bod. Gelijk hoogste bod: allebei drinken, niemand wint.
+   Aan het eind wint wie de meeste punten aan gunsten heeft. */
+const VEIL_C = [
+  {k:'vrij', l:'Vrijbrief', d:'Bewaar hem. Je volgende bod hoef je niet te drinken', p:1, art:'unlock'},
+  {k:'beker', l:'Gouden beker', d:'Deel meteen 4 slokken uit', p:1, art:'cup'},
+  {k:'wet', l:'Koninklijke wet', d:'Maak meteen een regel. Wie hem breekt, drinkt 1 slok', p:1, art:'flag'},
+  {k:'nar', l:'De nar', d:'Kies iemand die meteen een opdracht van jou doet', p:1, art:'question'},
+  {k:'juweel', l:'Kroonjuweel', d:'Doet niks, maar telt aan het eind voor 2 punten', p:2, art:'crown'},
+  {k:'schild', l:'Schildknaap', d:'Iedereen behalve jij drinkt meteen 1 slok', p:1, art:'ridder'}
+];
+const veilCard = k => VEIL_C.find(c => c.k===k) || VEIL_C[0];
+function veilStart(){
+  S.veil = {hand:{}, vrij:{}};
+  S.total = Math.min(10, Math.max(6, active().length * 2));
+  nextRound();
+}
+function makeVeil(ids, t0){
+  const c = draw('veil', VEIL_C);
+  return {type:'veil', ids, ans:{}, t0, card:c.k, bids:{}, dl:t0 + 25000, log:'De koning veilt: ' + c.l};
+}
+const veilPts = id => ((S.veil && S.veil.hand[id]) || []).reduce((t, k) => t + veilCard(k).p, 0);
+function veilTick(r, now){
+  const el = r.ids.filter(id => (P(id) || {}).on);
+  if(now >= r.dl || el.every(id => r.bids[id]!=null)){ endRound(); return 1; }
+  return 2;
+}
+function veilAnswer(id, m, r){
+  if(m.v!=='bid' || r.bids[id]!=null || !r.ids.includes(id)) return;
+  const n = Math.max(0, Math.min(5, m.n | 0)); r.bids[id] = n; r.ans[id] = 1; push();
+}
+function veilResult(r, res, D, G){
+  const T = S.veil, c = veilCard(r.card);
+  const bids = r.ids.map(id => ({id, n:r.bids[id]==null ? 0 : r.bids[id], none:r.bids[id]==null})).sort((a, b) => b.n - a.n);
+  const max = bids.length ? bids[0].n : 0, top = bids.filter(x => x.n===max).map(x => x.id);
+  const pay = (id, n, why) => { if(!n) return; if(T.vrij[id]){ T.vrij[id]--; res.vrij = (res.vrij || []).concat(id); return; } D(id, n, why); };
+  let win = null, note;
+  if(!max) note = 'Niemand bood iets. De koning houdt ' + c.l.toLowerCase() + ' zelf.';
+  else if(top.length > 1){ top.forEach(id => pay(id, max, 'Gelijk hoogste bod')); note = 'Gelijk hoogste bod van ' + max + '. ' + top.map(nm).join(' en ') + ' drinken allebei en niemand krijgt de gunst.'; }
+  else {
+    win = top[0]; pay(win, max, 'Bod op ' + c.l); (T.hand[win] = T.hand[win] || []).push(c.k);
+    note = nm(win) + ' koopt ' + c.l.toLowerCase() + ' voor ' + max + (max > 1 ? ' slokken.' : ' slok.');
+    if(c.k==='vrij') T.vrij[win] = (T.vrij[win] || 0) + 1;
+    if(c.k==='beker') G(win, 4, 'Gouden beker');
+    if(c.k==='schild') r.ids.filter(id => id!==win).forEach(id => D(id, 1, 'Schildknaap van ' + nm(win)));
+    if(c.k==='wet') note += ' ' + nm(win) + ' maakt nu een regel. Wie hem breekt, drinkt 1 slok.';
+    if(c.k==='nar') note += ' ' + nm(win) + ' kiest nu iemand die een opdracht moet doen.';
+  }
+  const board = r.ids.map(id => ({id, p:veilPts(id), h:(T.hand[id] || []).slice(), v:T.vrij[id] || 0})).sort((a, b) => b.p - a.p);
+  if(S.n >= S.total && board.length && board[0].p){
+    res.champ = board.filter(x => x.p===board[0].p).map(x => x.id);
+    res.champ.forEach(id => G(id, 5, 'Gunsteling van de koning'));
+  }
+  Object.assign(res, {mini:true, card:c.k, bids, max, win, note, board});
+  res.revealAt = Date.now() + 2200;
+}
+
+Object.assign(NEWG, {
+  hof:{l:'Het Hof', e:ic('crown'), min:3, start:hofStart, make:makeHof, tick:hofTick, ans:hofAnswer, res:hofResult, view:r => viewHof(r), rv:res => hofResView(res),
+    prim:r => r.stage==='give' ? ['stopTime', 'Beurt overslaan'] : null,
+    hint:'Eén speler is koning. De rest brengt om de beurt een gesloten geschenk en zegt wat erin zit. Liegen mag. De koning neemt het aan of gooit je in de kerker. Wie 5 gunsten heeft, wordt koning. Minimaal 3 spelers.'},
+  kist:{l:'De Schatkist', e:ic('star'), min:2, start:kistStart, make:makeKist, tick:kistTick, ans:kistAnswer, res:kistResult, view:r => viewKist(r), rv:res => kistResView(res),
+    prim:() => ['stopTime', 'Beurt stoppen'],
+    hint:'Om de beurt sluip je de schatkist in. Elke greep is goud of een wachter. Bij de tweede wachter ben je betrapt. Stop op tijd en berg je goud op. Rijkste dief wint. Minimaal 2 spelers.'},
+  veil:{l:'De Veiling', e:ic('trophy'), min:2, start:veilStart, make:makeVeil, tick:veilTick, ans:veilAnswer, res:veilResult, view:r => viewVeil(r), rv:res => veilResView(res),
+    prim:() => ['stopTime', 'Veiling sluiten'],
+    hint:'De koning veilt elke ronde een gunst met een eigen kracht. Iedereen biedt in het geheim 0 tot 5 slokken. Het hoogste bod wint en drinkt. Meeste gunsten aan het eind wint. Minimaal 2 spelers.'}
+});
 
 /* ---------- Riddertoernooi: duels in een toernooischema ----------
    Elk duel: twee ridders omschrijven om de beurt 5 woorden in 40 seconden (zonder het woord zelf te zeggen).
@@ -6877,7 +7147,7 @@ const ART = {
   snap: ['#5b6e2a', `<circle cx="66" cy="66" r="40" fill="${ART_C}" stroke="none"/><path d="M66 50 l15 11 -6 18 h-18 l-6 -18z" fill="${ART_D}" stroke="none"/><path d="M66 50 v-16 M81 61 l15 -5 M75 79 l9 13 M57 79 l-9 13 M51 61 l-15 -5" stroke="${ART_D}" stroke-width="3"/><path d="M108 26 a14 14 0 1 1 20 12 c-5 3 -6 6 -6 11" stroke-width="7"/><circle cx="122" cy="64" r="4.5" fill="${ART_C}" stroke="none"/>`],
   classic:['#9c3446', `<rect x="30" y="70" width="32" height="36" rx="4" fill="${ART_C}" stroke="none" opacity=".75"/><rect x="64" y="50" width="32" height="56" rx="4" fill="${ART_C}" stroke="none"/><rect x="98" y="80" width="32" height="26" rx="4" fill="${ART_C}" stroke="none" opacity=".55"/><path d="M80 14 l5 10 11 1.5 -8 7.5 2 11 -10 -5.5 -10 5.5 2 -11 -8 -7.5 11 -1.5z" fill="${ART_C}" stroke="none"/><text x="80" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="${ART_D}" stroke="none" font-family="Grenze, serif">1</text>`]
 };
-const PICS = ['rt','bord','vier','snap','rad','bus','ub','br','boer','wof','dow','mini','classic'];
+const PICS = ['hof','kist','veil','rt','bord','vier','snap','rad','bus','ub','br','boer','wof','dow','mini','classic'];
 function gArt(k, cls=''){
   if(PICS.includes(k)) return `<span class="gart pic ${cls}"><img src="img/g-${k}.webp?v=1" alt="" loading="lazy" width="440" height="443"></span>`;
   const a = ART[k] || ['#444', ''];
@@ -6885,7 +7155,7 @@ function gArt(k, cls=''){
 }
 function gameCard(k, on, act){
   const M = MODES[k];
-  return `<button class="gcard ${on ? 'on' : ''} ${anyLocked(k) ? 'locked' : ''}" ${act} style="--tone:${M.tone}">${vipLocked(k) ? `<span class="gprem vip"><img src="img/vipkoning.webp?v=1" alt=""> VIP</span>` : premLocked(k) ? `<span class="gprem"><img src="img/ridder.webp?v=1" alt=""> Premium</span>` : ''}${gArt(k)}${M.tag ? `<span class="gtag">${M.tag}</span>` : ''}<span class="gtick">${ic('check')}</span><span class="gtxt"><b>${M.l}</b><small>${M.d}</small>${vipEarly(k) ? `<span class="gvip">${isVip() ? 'Vroege toegang voor jou als VIP' : 'Nu alleen voor VIP\'s'} · voor iedereen op ${vipDate(M.vip)}</span>` : ''}</span></button>`;
+  return `<button class="gcard ${on ? 'on' : ''} ${anyLocked(k) ? 'locked' : ''}" ${act} style="--tone:${M.tone}">${vipLocked(k) ? (premOpen(k) ? `<span class="gprem"><img src="img/ridder.webp?v=1" alt=""> Premium</span>` : `<span class="gprem vip"><img src="img/vipkoning.webp?v=1" alt=""> VIP</span>`) : premLocked(k) ? `<span class="gprem"><img src="img/ridder.webp?v=1" alt=""> Premium</span>` : ''}${gArt(k)}${M.tag ? `<span class="gtag">${M.tag}</span>` : ''}<span class="gtick">${ic('check')}</span><span class="gtxt"><b>${M.l}</b><small>${M.d}</small>${vipEarly(k) ? `<span class="gvip">${vipLocked(k) ? vipStage(k) : 'Vroege toegang voor jou · iedereen vanaf ' + vipDate(M.vip)}</span>` : ''}</span></button>`;
 }
 function catalog(sel){
   return `<div class="ggrid">${ALLG().map(k => gameCard(k, sel===k, `data-a="set" data-k="mode" data-v="${k}"`)).join('')}${soonCards()}</div>${soonLine()}`;
@@ -7265,6 +7535,7 @@ function viewLobby(){
     h += `<h3>Spelvorm</h3>` + catalog(S.mode) + `<h3>${MODES[S.mode].l}: instellingen</h3>` + (RULES[S.mode] ? `<button class="rulesbtn" data-a="rules" data-v="${S.mode}">${ic('info')} Hoe werkt ${MODES[S.mode].l}?</button>` : '');
     if(S.mode==='boer') h += boerLobby();
     if(S.mode==='snap') h += snapLobby();
+    if(NEWG[S.mode]) h += `<p class="hint">${NEWG[S.mode].hint}</p>${vipEarly(S.mode) ? `<p class="vipnote">Vroege toegang: ${vipStage(S.mode).replace(/^Nu/, 'nu')}</p>` : ''}`;
     if(S.mode==='rt') h += `<p class="hint">Iedereen speelt mee in een toernooischema. Per duel omschrijven twee ridders om de beurt 5 woorden in 40 seconden, de rest van de tafel raadt. Wie de meeste woorden haalt, gaat door. Minimaal 3 spelers.</p>${vipEarly('rt') ? `<p class="vipnote">Vroege toegang: nu alleen voor VIP's, officieel uit op ${vipDate(MODES.rt.vip)}</p>` : ''}`;
     if(S.mode==='dow') h += dowLobby(true) + `<p class="hint">Wie twee keer achter elkaar waarheid kiest, moet daarna doen. Overslaan kost 1 tot 12 slokken, afhankelijk van hoe pittig de vraag is, plus een strafpunt.</p>`;
     if(S.mode==='bord'){ const c = bdCfg();
@@ -7350,6 +7621,7 @@ function viewPlay(){
   if(r.type==='boer') return viewBoer(r);
   if(r.type==='snap') return viewSnap(r);
   if(r.type==='rt') return viewRt(r);
+  if(NEWG[r.type]) return NEWG[r.type].view(r);
   if(MINI[r.type] || r.type==='wof') return viewMini(r);
   const T = TYPES[r.type];
   const inR = r.ids.includes(myId);
@@ -7616,7 +7888,7 @@ function usedList(list, rev){
   return `<div class="used">${l.map(u => `<span class="${u.ok ? 'okg' : ''}">${u.w!=null ? esc(u.w) : (u.g ? esc(u.g) : '(geen gok)')} <small>· ${esc(nm(u.id))}</small></span>`).join('')}</div>`;
 }
 const RT = {l:'Riddertoernooi', e:ic('trophy')};
-function modeInfo(t){ return t==='wof' ? WOF : t==='boer' ? BOER : t==='snap' ? SNAP : t==='rt' ? RT : MINI[t]; }
+function modeInfo(t){ return t==='wof' ? WOF : t==='boer' ? BOER : t==='snap' ? SNAP : t==='rt' ? RT : NEWG[t] ? NEWG[t] : MINI[t]; }
 
 function viewMini(r){
   const M = modeInfo(r.type), label = `${M.e} ${M.l}`;
@@ -7755,6 +8027,7 @@ function miniResView(res){
     case 'boer': return boerResView(res);
     case 'snap': return snapResView(res);
     case 'rt': return rtResView(res);
+    case 'hof': case 'kist': case 'veil': return NEWG[res.type].rv(res);
     case 'reken': case 'stroop': case 'vlag': return (res.flag ? `<div class="flag">${res.flag}</div>` : res.q ? `<div class="qbig">${esc(res.q)}</div>` : `<div class="stroop" style="color:${KLEUREN[res.ink][1]}">${KLEUREN[res.word][0].toUpperCase()}</div>`) + `<div class="verdict t">${esc(res.answer)}</div>` +
       (res.rows.length ? `<h3>Antwoorden</h3>` + rows(res.rows, x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>${esc(x.v)} · ${secs(x.t)}</small></div><span class="${x.ok ? 'ok' : 'ko'}">${x.ok ? '✓' : '✗'}</span></div>`) : '');
     case 'schat': return `<div class="q center" style="margin-top:12px">${esc(res.q)}</div><div class="bigreveal"><small>Het antwoord</small><div class="n disp">${fmtNum(res.a)}</div><small>${esc(res.u)}</small></div>` +
@@ -7821,6 +8094,90 @@ function snapResView(res){
   return h;
 }
 
+
+/* ---------- De hofspellen: schermen ---------- */
+const gcardH = (k, cls='', act='') => { const g = HOF_G[k]; return `<button class="hgift ${k} ${cls}" ${act}><img src="img/${g.art}.webp" alt=""><b>${g.l}</b></button>`; };
+const hofPips = n => `<i class="hofg">${[...Array(HOF_KROON)].map((_, i) => `<em class="${i < n ? 'on' : ''}"></em>`).join('')}</i>`;
+function hofBar(r){
+  const me = S.hof.g[myId] || 0;
+  return `<div class="hofbar">${av(r.king)}<span><small>Koning</small><b>${esc(nm(r.king))}</b></span>${r.king===myId ? '' : hofPips(me)}</div>`;
+}
+function viewHof(r){
+  const hand = S.hof.hand[myId] || [];
+  let h = head(`${ic('crown')} Het Hof · ronde ${S.n}/${S.total}`, r) + hofBar(r);
+  const myHand = hand.length ? `<h3>Jouw geschenken</h3><div class="hgifts small">${hand.map(k => gcardH(k, '', 'disabled')).join('')}</div>` : '';
+  if(r.stage==='give'){
+    if(r.giver===myId){
+      const sel = ui.hofCard;
+      h += `<p class="sub center">Jij brengt de koning een geschenk. Kies wat je geeft. Niemand ziet het.</p><div class="hgifts">${hand.map((k, i) => gcardH(k, sel===i ? 'sel' : '', `data-a="hofCard" data-i="${i}"`)).join('')}</div>`;
+      if(sel!=null && hand[sel]) h += `<p class="sub center">Wat zeg je tegen de koning? Liegen mag.</p><div class="hclaims">${['goud','wijn','kip'].map(c => `<button class="btn ${c===hand[sel] ? 'cream' : 'ghost'}" data-a="hofClaim" data-c="${c}">Ik breng u ${HOF_G[c].l.toLowerCase()}</button>`).join('')}</div><p class="hint center">Goud levert 2 gunsten op, wijn en kip 1.${hand[sel]==='gif' ? ' Je hebt gif gekozen: wat je ook zegt, het is gelogen.' : ''}</p>`;
+      return h;
+    }
+    return h + waitBox(esc(nm(r.giver)) + ' kiest een geschenk', r.king===myId ? 'Jij bent de koning. Zo beslis jij of je het aanneemt.' : 'Let goed op hoe ' + esc(nm(r.giver)) + ' kijkt.') + (r.king===myId ? '' : myHand);
+  }
+  const claim = HOF_G[r.claim];
+  h += `<div class="hclaim">${av(r.giver, 'lg')}<span><small>${esc(nm(r.giver))} zegt</small><b>"Majesteit, ik breng u ${claim.l.toLowerCase()}."</b></span></div>`;
+  if(r.king===myId) return h + `<div class="hbox"><img src="img/question.webp" alt=""><b>Een gesloten geschenk</b></div>
+    <div class="hjudge"><button class="btn cream" data-a="hofJudge" data-v="in">Aannemen</button><button class="btn ghost" data-a="hofJudge" data-v="kerker">Naar de kerker</button></div>
+    <p class="hint center">Aannemen: ${esc(nm(r.giver))} krijgt ${claim.w} ${claim.w > 1 ? 'gunsten' : 'gunst'}, en is het gif, dan drink jij 3. Kerker: heeft ${esc(nm(r.giver))} gelogen, dan drinkt die. Was het eerlijk, dan drink jij 2.</p>`;
+  if(r.giver===myId) return h + waitBox('De koning beslist', 'Jij gaf: ' + HOF_G[r.card].l.toLowerCase() + '. Hou je gezicht in de plooi.') + myHand;
+  return h + waitBox('De koning beslist', 'Gelooft ' + esc(nm(r.king)) + ' het? Je mag de koning best wat influisteren.') + myHand;
+}
+function hofResView(res){
+  if(res.revealAt && hnow() < res.revealAt) return `<div class="bstage"><p>De koning opent het geschenk</p><div class="bbig">${res.verdict==='kerker' ? 'Naar de kerker' : res.card ? 'Aangenomen' : 'Geen geschenk'}</div><div class="btimer disp" data-dl="${res.revealAt}"></div></div>`;
+  let h = '';
+  if(res.card){
+    h += `<div class="hreveal"><div><small>${esc(nm(res.giver))} zei</small>${gcardH(res.claim, '', 'disabled')}</div><i>${res.eerlijk ? '=' : '≠'}</i><div><small>Het was echt</small>${gcardH(res.card, res.eerlijk ? '' : 'lie', 'disabled')}</div></div>`;
+    h += `<div class="verdict ${res.eerlijk ? 't' : 'f'}">${res.eerlijk ? 'Eerlijk' : 'Gelogen'}</div>`;
+  }
+  h += `<p class="sub center">${esc(res.note)}</p>`;
+  if(res.newKing) h += `<div class="hofridder">${ic('crown')}<span><b>${esc(nm(res.newKing))} is de nieuwe koning</b><small>Deel 3 slokken uit. ${esc(nm(res.king))} drinkt 2.</small></span></div>`;
+  h += `<h3>Gunsten aan het hof</h3><div class="dl">${res.board.map(x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>${x.nu ? 'Koning' : 'Nog ' + (HOF_KROON - x.g) + ' tot de troon'}${x.k ? ' · ' + x.k + ' keer gekroond' : ''}</small></div>${x.nu ? `<span class="hofkr">${ic('crown')}</span>` : hofPips(x.g)}</div>`).join('')}</div>`;
+  return h;
+}
+
+const kistTile = t => t.k==='w' ? `<span class="ktile w"><img src="img/ridder.webp" alt=""><b>Wachter</b></span>` : `<span class="ktile ${t.k}"><img src="img/${t.k==='j' ? 'crown' : 'star'}.webp" alt=""><b>${t.k==='j' ? 'Juweel ' : ''}+${t.n}</b></span>`;
+function viewKist(r){
+  const me = r.who===myId, T = S.kist;
+  let h = head(`${ic('star')} De Schatkist · ronde ${S.n}/${S.total}`, r);
+  h += `<div class="kwho">${av(r.who, 'lg')}<span><small>In de schatkist</small><b>${esc(nm(r.who))}</b></span><span class="kbank"><small>Al opgeborgen</small><b>${T.gold[r.who] || 0}</b></span></div>`;
+  h += `<div class="kloot"><small>Buit deze beurt</small><b class="disp">${r.loot}</b><span>goud</span></div>`;
+  h += `<div class="kguards">${[0,1].map(i => `<i class="${i < r.guards ? 'on' : ''}">${ic('skull')}</i>`).join('')}<span>${r.guards ? 'Eén wachter gezien. Nog één en je bent erbij' : 'Nog geen wachter gezien'}</span></div>`;
+  h += `<div class="ktiles">${r.tiles.length ? r.tiles.map(kistTile).join('') : '<p class="hint center">Nog niks gepakt</p>'}</div>`;
+  if(me) return h + `<div class="kbtns"><button class="btn cream" data-a="kistGrab">Pak meer</button><button class="btn ghost" data-a="kistStop">${r.loot ? 'Stoppen en ' + r.loot + ' goud opbergen' : 'Stoppen'}</button></div>`;
+  return h + `<p class="hint center">Roep maar wat ${esc(nm(r.who))} moet doen: doorgaan of stoppen</p>`;
+}
+function kistResView(res){
+  let h = `<div class="verdict ${res.caught ? 'f' : 't'}">${res.caught ? 'Betrapt' : 'Ontsnapt'}</div><p class="sub center">${esc(res.note)}</p>`;
+  if(res.tiles.length) h += `<div class="ktiles">${res.tiles.map(kistTile).join('')}</div>`;
+  if(res.rijk) h += `<div class="hofridder">${ic('star')}<span><b>${res.rijk.map(id => esc(nm(id))).join(' en ')} ${res.rijk.length > 1 ? 'zijn' : 'is'} de rijkste dief</b><small>Deel 5 slokken uit.${res.arm.length ? ' ' + res.arm.map(id => esc(nm(id))).join(' en ') + ' drinkt 3.' : ''}</small></span></div>`;
+  h += `<h3>Goud in de zak</h3><div class="dl">${res.board.map(x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}</div><div class="n disp" style="color:var(--gold)">${x.n}</div></div>`).join('')}</div>`;
+  return h;
+}
+
+const veilCardH = (k, cls='') => { const c = veilCard(k); return `<div class="vcard ${cls}"><img src="img/${c.art}.webp" alt=""><span><b>${c.l}</b><small>${c.d}</small></span>${c.p > 1 ? `<i>${c.p} punten</i>` : ''}</div>`; };
+function viewVeil(r){
+  const T = S.veil, el = r.ids.filter(id => (P(id) || {}).on), n = el.filter(id => r.bids[id]!=null).length;
+  let h = head(`${ic('trophy')} De Veiling · ronde ${S.n}/${S.total}`, r);
+  h += `<p class="sub center vtop">De koning veilt</p>` + veilCardH(r.card, 'big');
+  const mine = T.hand[myId] || [], pts = veilPts(myId);
+  const hand = `<h3>Jouw gunsten · ${pts} ${pts===1 ? 'punt' : 'punten'}</h3>${mine.length ? `<div class="vhand">${mine.map(k => `<span>${veilCard(k).l}</span>`).join('')}</div>` : '<p class="hint">Nog geen gunsten</p>'}${T.vrij[myId] ? `<p class="hint">Je hebt een vrijbrief: je volgende bod drink je niet.</p>` : ''}`;
+  if(!r.ids.includes(myId)) return h + waitBox('Je kijkt mee', 'Volgende ronde doe je mee.');
+  if(r.bids[myId]!=null) return h + waitBox('Bod binnen', `Jij bood ${r.bids[myId] ? r.bids[myId] + (r.bids[myId]===1 ? ' slok' : ' slokken') : 'niks'}. Wachten op de rest (${n}/${el.length})`) + hand;
+  return h + `<p class="sub center">Hoeveel slokken bied jij? Het hoogste bod wint en drinkt. Gelijk hoogste bod: allebei drinken, niemand wint.</p>
+    <div class="vbids">${[0,1,2,3,4,5].map(x => `<button class="btn ${x ? 'cream' : 'ghost'}" data-a="veilBid" data-v="${x}">${x || 'Pas'}</button>`).join('')}</div><p class="count">${n}/${el.length} geboden</p>` + hand;
+}
+function veilResView(res){
+  if(res.revealAt && hnow() < res.revealAt) return `<div class="bstage"><p>Eenmaal, andermaal</p><div class="bbig">Verkocht?</div><div class="btimer disp" data-dl="${res.revealAt}"></div></div>`;
+  let h = veilCardH(res.card, 'big');
+  h += res.win ? `<div class="hofpick"><small>Verkocht aan</small>${av(res.win, 'lg')}<b>${esc(nm(res.win))}</b></div>` : `<div class="verdict f">Niet verkocht</div>`;
+  h += `<p class="sub center">${esc(res.note)}</p>`;
+  if(res.vrij) h += `<p class="hint center">${res.vrij.map(id => esc(nm(id))).join(' en ')} ${res.vrij.length > 1 ? 'gebruikten een vrijbrief en drinken' : 'gebruikte een vrijbrief en drinkt'} niet.</p>`;
+  if(res.champ) h += `<div class="hofridder">${ic('crown')}<span><b>${res.champ.map(id => esc(nm(id))).join(' en ')}: gunsteling van de koning</b><small>De meeste punten aan gunsten. Deel 5 slokken uit</small></span></div>`;
+  h += `<h3>Biedingen</h3><div class="dl">${res.bids.map(x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}</div><div class="n">${x.none ? '-' : x.n || 'Pas'}</div></div>`).join('')}</div>`;
+  h += `<h3>Gunsten</h3><div class="dl">${res.board.map(x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>${x.h.length ? x.h.map(k => veilCard(k).l).join(', ') : 'Nog niks'}</small></div><div class="n disp" style="color:var(--gold)">${x.p}</div></div>`).join('')}</div>`;
+  return h;
+}
 
 /* ---------- Riddertoernooi: schermen ---------- */
 function rtVs(r, live){
@@ -7907,6 +8264,27 @@ function boerResView(res){
 
 /* ---------- speluitleg per spelvorm: doel, nodig, hoe, verliezen, kort ---------- */
 const RULES = {
+  hof: {
+    doel: 'Win de gunst van de koning met geschenken. Je mag liegen over wat je geeft. Wie 5 gunsten heeft, wordt zelf koning.',
+    nodig: ['Minimaal 3 spelers, ieder met een eigen telefoon', 'Nu alleen voor VIP\'s. Vanaf 19 december ook Premium, vanaf 22 december iedereen'],
+    hoe: ['Eén speler is koning. Iedereen anders heeft 4 geheime geschenken: goud, wijn, gebraden kip of gif.', 'Om de beurt kies je een geschenk en zeg je wat het is: goud, wijn of kip. Dat mag gelogen zijn.', 'De koning ziet alleen wat je zegt en kiest: aannemen of naar de kerker.', 'Daarna gaat het geschenk open.', 'Wie 5 gunsten heeft, wordt de nieuwe koning.'],
+    verlies: ['Aangenomen: je krijgt de gunsten van wat je zei. Goud is 2 gunsten, wijn en kip 1, ook als je loog.', 'Aangenomen en het was gif: de koning drinkt 3 slokken.', 'Kerker en je loog: jij drinkt 2 slokken, met gif 3.', 'Kerker terwijl je eerlijk was: de koning drinkt 2 slokken en jij krijgt 1 gunst.', 'Nieuwe koning: deel 3 slokken uit, de oude koning drinkt 2.'],
+    kort: ['Geef een geschenk en zeg wat het is', 'Liegen mag', 'Koning: aannemen of kerker', '5 gunsten: jij bent koning']
+  },
+  kist: {
+    doel: 'Roof zoveel mogelijk goud uit de schatkist zonder dat de wachter je pakt. De rijkste dief wint.',
+    nodig: ['Minimaal 2 spelers, ieder met een eigen telefoon', 'Nu alleen voor VIP\'s. Vanaf 19 december ook Premium, vanaf 22 december iedereen'],
+    hoe: ['Om de beurt sluip je de schatkist in. De rest kijkt mee.', 'Tik op Pak meer. Je vindt goud, soms een kroonjuweel van 5, of een wachter.', 'Na één wachter mag je nog door. Bij de tweede wachter ben je betrapt.', 'Stop op tijd: dan berg je je buit veilig op.', 'Iedereen is drie keer aan de beurt.'],
+    verlies: ['Betrapt: je buit van die beurt is weg en je drinkt 3 slokken.', 'Niks durven pakken: 1 slok.', '8 goud of meer in één beurt: deel 2 slokken uit.', 'Aan het eind deelt de rijkste dief 5 slokken uit en drinkt de armste 3.'],
+    kort: ['Pak goud of stop op tijd', 'Twee wachters: betrapt', 'Betrapt: buit weg en 3 slokken', 'Rijkste dief wint']
+  },
+  veil: {
+    doel: 'De koning veilt gunsten met een eigen kracht. Je betaalt met slokken. Wie aan het eind de meeste punten aan gunsten heeft, is de gunsteling van de koning.',
+    nodig: ['Minimaal 2 spelers, ieder met een eigen telefoon', 'Nu alleen voor VIP\'s. Vanaf 19 december ook Premium, vanaf 22 december iedereen'],
+    hoe: ['Elke ronde komt er een gunst op tafel, zoals de Vrijbrief, de Gouden beker of het Kroonjuweel.', 'Iedereen biedt in het geheim 0 tot 5 slokken.', 'Het hoogste bod wint de gunst. Sommige gunsten werken meteen, andere bewaar je.', 'Elke gunst is 1 punt waard, het Kroonjuweel 2.'],
+    verlies: ['Het hoogste bod drinkt wat het bood.', 'Gelijk hoogste bod: allebei drinken en niemand krijgt de gunst.', 'Met een Vrijbrief hoef je je volgende bod niet te drinken.', 'Aan het eind deelt de gunsteling van de koning 5 slokken uit.'],
+    kort: ['Bied in het geheim 0 tot 5 slokken', 'Hoogste bod wint en drinkt', 'Gelijk: allebei drinken', 'Meeste punten wint']
+  },
   rt: {
     doel: 'Een toernooi met duels van 40 seconden. Omschrijf zoveel mogelijk van je 5 woorden terwijl de tafel raadt. Wie de meeste woorden haalt, gaat door. Wie als laatste overblijft, is de kampioen.',
     nodig: ['Minimaal 3 spelers, ieder met een eigen telefoon', 'Nu alleen voor VIP\'s. Officieel uit op 22 december, daarna voor iedereen'],
@@ -8011,6 +8389,23 @@ const tPh = (i, inner, d) => `<div class="tph pi" style="--d:${d}s">${tA(i)}${in
 const tWheel = (end, letters) => `<div class="twrap"><i class="tptr"></i><div class="twh" style="--end:${end}deg">${letters.map((l,k) => `<span style="--r:${k*45+22.5}deg"><b style="--c:${TPL['ABCD'.indexOf(l)][1]}">${l}</b></span>`).join('')}</div></div>`;
 
 const TUTS = {
+  hof: [
+    ['Geschenken voor de koning', 'Kies een geheim geschenk en zeg wat het is. Liegen mag.',
+      `<div class="tg4"><b class="pi" style="--d:.2s">Goud</b><b class="pi" style="--d:.4s">Wijn</b><b class="pi" style="--d:.6s">Kip</b><b class="pi tok" style="--d:.8s;--k:2s">Gif${tTap(1.6)}</b></div>${tChip('Ik breng u goud','',2.2)}`],
+    ['Aannemen of kerker', 'De koning gelooft je of gooit je in de kerker. Betrapt op liegen: jij drinkt.',
+      `<div class="trow wide">${tA(0,'pi',.2)}${tA(1,'pi tlose',.4)}</div>${tChip(ic('beer')+' Gelogen: 2 slokken','red',1.2)}`],
+    ['5 gunsten: koning', 'Verzamel gunsten. Met 5 neem je de troon over.', `<div class="trow wide">${tA(2,'pi',.2)}</div>${tChip(ic('crown')+' Nieuwe koning','',1)}`]
+  ],
+  kist: [
+    ['Roof de schatkist', 'Tik op Pak meer voor goud. Pas op voor de wachter.', `<div class="tg4"><b class="pi" style="--d:.2s">+1</b><b class="pi" style="--d:.5s">+2</b><b class="pi tlose" style="--d:.8s">Wachter</b><b class="pi" style="--d:1.1s">+3</b></div>`],
+    ['Twee wachters: betrapt', 'Je buit is weg en je drinkt 3. Stop dus op tijd.', `${tChip(ic('beer')+' Betrapt: 3 slokken','red',.6)}`],
+    ['Rijkste dief wint', 'Na drie rondes deelt de rijkste 5 slokken uit.', `${tChip(ic('star')+' Rijkste dief','',.6)}`]
+  ],
+  veil: [
+    ['De koning veilt', 'Elke ronde een gunst met een eigen kracht.', `${tChip('Gouden beker: deel 4 uit','',.4)}`],
+    ['Bied met slokken', 'Bied in het geheim 0 tot 5. Hoogste wint en drinkt het bod.', `<div class="tg4"><b class="pi" style="--d:.2s">1</b><b class="pi" style="--d:.4s">2</b><b class="pi tok" style="--d:.6s;--k:2s">4${tTap(1.4)}</b><b class="pi" style="--d:.8s">Pas</b></div>`],
+    ['Meeste gunsten wint', 'Het Kroonjuweel telt dubbel.', `${tChip(ic('crown')+' Gunsteling van de koning','',.6)}`]
+  ],
   rt: [
     ['Een toernooi met duels', 'De app zet iedereen in een toernooischema. Twee ridders tegelijk, de rest kijkt en raadt mee.',
       `<div class="trow wide">${tA(0,'pi',.2)}<b class="pi" style="--d:.6s">tegen</b>${tA(1,'pi',.4)}</div>${tChip('Halve finale','',1.2)}`],
@@ -8372,6 +8767,7 @@ function viewBar(){
     else if(r.type==='vk') prim = r.st==='shown' ? ['vkNext', vkFull() && S.vk.sq>=vkSquares() ? ic('flag')+' Naar eindstand' : vkFull() ? 'Nieuw vierkant' : r.streak>=2 ? 'Pot doorgeven' : 'Volgende kaart'] : null;
     else if(r.type==='rad' && r.stage==='dare') prim = null;
     else if(r.type==='dow') prim = null;
+    else if(NEWG[r.type]) prim = NEWG[r.type].prim(r);
     else if(r.type==='rt') prim = r.stage==='ready' ? ['rtGo', 'Start de 40 seconden'] : ['rtStop', 'Beurt afronden'];
     else if(r.type==='snap') prim = r.stage==='deal' ? ['snapNext','Iedereen heeft gekeken'] : r.stage==='talk' ? ['snapNext','Naar het stemmen'] : ['snapNext','Stemmen afsluiten'];
     else if(r.type==='boer') prim = r.stage==='deal' ? ['boerNext','Start de geheime fase'] : null;
@@ -8581,6 +8977,12 @@ const A = {
   },
   boerFlip(){ ui.boerOpen = ui.boerOpen===rkey() ? null : rkey(); render(); },
   boerPick(d){ if(confirm('Weet je het zeker? Je wijst '+nm(d.id)+' aan.')) act({t:'answer', v:'pick', who:d.id}); },
+  hofCard(d){ ui.hofCard = +d.i; render(); },
+  hofClaim(d){ if(ui.hofCard==null) return; act({t:'answer', v:'give', i:ui.hofCard, c:d.c}); ui.hofCard = null; render(); },
+  hofJudge(d){ act({t:'answer', v:'judge', ok:d.v==='in'}); },
+  kistGrab(){ act({t:'answer', v:'grab'}); },
+  kistStop(){ act({t:'answer', v:'stop'}); },
+  veilBid(d){ act({t:'answer', v:'bid', n:+d.v}); },
   rtGo(){ act({t:'answer', v:'go'}); },
   rtGot(d){ act({t:'answer', v:'got', i:+d.i}); },
   rtStop(){ if(isHost() && S.r && S.r.type==='rt' && S.r.stage==='go') rtTurnEnd(S.r); },
@@ -8765,6 +9167,7 @@ const A = {
   start(){
     if(!isHost() || S.phase!=='lobby') return;
     if(anyLocked(S.mode) || (S.mode==='dow' && (S.set.dow==='extreem' || S.set.dow==='spicy') && dowxLocked())){ ui.prem = true; render(); return; }
+    if(NEWG[S.mode] && S.players.filter(p => p.on).length < NEWG[S.mode].min){ toast(NEWG[S.mode].l + ' speel je met minimaal ' + NEWG[S.mode].min + ' spelers'); return; }
     if(S.mode==='rt' && S.players.filter(p => p.on).length < 3){ toast('Riddertoernooi speel je met minimaal 3 spelers'); return; }
     if(S.mode==='snap'){ const n = S.players.filter(p => p.on).length; if(n<3){ toast('Imposteren speel je met minimaal 3 spelers'); return; } if(snapVar()==='beide' && n<4){ toast('Allebei speel je met minimaal 4 spelers'); return; } }
     if(S.mode==='boer' && S.players.filter(p => p.on).length < 4){ toast('Boer en Boerinnen speel je met minimaal 4 spelers'); return; }
