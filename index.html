@@ -2436,7 +2436,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=3"></script>
+<script src="taal.js?v=4"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -2725,7 +2725,7 @@ const vipLocked = k => { const M = MODES[k]; return !!(M && M.vip && today() < M
 const anyLocked = k => premLocked(k) || vipLocked(k);
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
-  {d:'2026-12-17', t:'Privacy en cookies', items:['Een cookiemelding: Slokkie gebruikt geen volgcookies','Onder Meer lees je precies wat Slokkie bewaart en waarom']},
+  {d:'2026-12-17', t:'Privacy en cookies', items:['Onder Meer lees je precies wat Slokkie bewaart en waarom. Slokkie gebruikt geen volgcookies']},
   {d:'2026-12-17', t:'Shop, reclame en nieuwe spellen', items:['Een duidelijke vergelijking in de Shop: Gratis, Premium en VIP naast elkaar','Nieuw account? Dan krijg je een week lang 15% welkomstkorting op Premium','Doen of Waarheid Spicy zit nu in Premium','Gratis spelen: 15 seconden reclame voor en na een potje','Nieuwe adverteerder: Eetcafé Maas en Vrienden in Andel','Ik snap er geen bal van heet nu Imposteren','Drie nieuwe spellen komen eraan: Kroegentocht, Het Hof en Riddertoernooi. VIP\'s spelen ze eerder']},
   {d:'2026-12-17', t:'Slokkie in drie talen', items:['Kies Nederlands, Engels of Brabants onder Meer of op het startscherm','Elke telefoon speelt in zijn eigen taal, ook in dezelfde groep','Alle vragen, opdrachten en uitleg zijn vertaald, Brabants helemaal op zijn Brabants']},
   {d:'2026-12-17', t:'Nieuwe adverteerder', items:['Op het reclamescherm voor een spel zie je nu soms een advertentie van Muldex','De plaatjes op het startscherm lopen nu rustiger en zonder gat door']},
@@ -8695,7 +8695,7 @@ document.addEventListener('change', async e => {
   render();
 })();
 
-/* ---------- Cookies en privacy: één keer een melding, daarna onder Meer terug te lezen ---------- */
+/* ---------- Privacy en cookies: uitleg onder Meer (geen melding, Slokkie gebruikt geen volgcookies) ---------- */
 const CK_KEY = 'slokkie-ck';
 const CK_PARTS = [
   ['Geen volgcookies', 'Slokkie zet geen cookies van Google Analytics, Facebook of andere volgdiensten. We bouwen geen profiel van je op en verkopen niks door. De advertenties in Slokkie volgen je niet: het zijn gewone plaatjes met een link.'],
@@ -8716,7 +8716,6 @@ function ckShow(full){
     : `<div class="ckcard" role="dialog" aria-label="Cookies"><b>Cookies? Alleen wat nodig is</b><p>Slokkie gebruikt geen volgcookies. We bewaren alleen wat nodig is om te spelen, zoals je account, taal en instellingen, en je e-mailadres om je te kunnen mailen.</p><div class="ckbtns"><button class="btn ghost" data-a="ckMore">Alles lezen</button><button class="btn cream" data-a="ckOk">Oké</button></div></div>`;
 }
 function ckHide(){ const el = document.getElementById('ckbar'); if(el) el.hidden = true; }
-try{ if(!localStorage.getItem(CK_KEY)) setTimeout(() => ckShow(false), 1200); }catch(e){}
 Object.assign(A, {
   ckOk(){ try{ localStorage.setItem(CK_KEY, '1'); }catch(e){} ckHide(); },
   ckMore(){ ckShow(true); },
