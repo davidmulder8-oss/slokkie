@@ -2406,6 +2406,40 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .sheet .adcta.maas a.btn{background:#f6f1e6!important;color:#1d4a52!important}
 .adcta.mdx{background:#090b12;color:#eef0f5;border:1px solid rgba(122,162,255,.25)}
 .sheet .adcta.mdx a.btn{background:#2563eb!important;color:#fff!important}
+
+/* Riddertoernooi */
+.rtvs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:14px 0 8px}
+.rtvs>i{font:700 18px "Grenze","Figtree",serif;color:var(--mute);font-style:normal}
+.rtside{display:grid;justify-items:center;gap:4px;padding:10px 6px;border-radius:16px;border:2px solid transparent;opacity:.75}
+.rtside.on{opacity:1;border-color:var(--gold);background:rgba(184,134,42,.1)}
+.rtside span{font-weight:800}
+.rtside b{font:800 20px "Grenze","Figtree",serif;color:var(--wine)}
+.rttime{font-size:64px;text-align:center;margin:6px 0 4px}
+.rtwords{display:grid;gap:10px;margin:8px 0}
+.rtw{display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:0 18px;border-radius:16px;border:2px solid var(--outline);background:var(--card);color:var(--txt);font:800 26px/1.1 "Grenze","Figtree",serif;box-shadow:0 3px 0 var(--outline);cursor:pointer;text-transform:capitalize}
+.rtw.ok{background:var(--green);color:#fff;text-decoration:line-through;text-decoration-thickness:2px}
+.rtw svg{width:24px;height:24px}
+.rtres{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.rtcol{display:grid;justify-items:center;gap:4px;padding:12px 8px;border-radius:16px;background:var(--card);border:2px solid var(--line);text-align:center}
+.rtcol.win{border-color:var(--gold);background:rgba(184,134,42,.12)}
+.rtsc{font-size:34px;line-height:1}
+.rtcol small{font-size:12px;color:var(--mute)}
+.rtcol ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:3px;width:100%}
+.rtcol li{display:flex;align-items:center;justify-content:center;gap:4px;font-size:14px;color:var(--mute2);text-transform:capitalize}
+.rtcol li.ok{color:var(--green);font-weight:800}
+.rtcol li svg{width:14px;height:14px}
+.rtchamp{display:grid;justify-items:center;gap:4px;margin:10px 0;text-align:center}
+.rtchamp img{width:170px;height:auto;border-radius:14px}
+.rtban{display:block;width:100%;max-width:300px;height:150px;object-fit:cover;margin:4px auto 6px;border-radius:16px;border:2px solid var(--outline)}
+.gvip{display:block;margin-top:6px;font-size:11px;font-weight:800;color:#8a5a00;line-height:1.3}
+.vipimg{display:block;width:100%;max-width:260px;height:auto;margin:0 auto 6px;border-radius:16px;border:2px solid var(--outline)}
+.vipdate{display:grid;gap:4px;margin:6px 0 12px;padding:12px 14px;border-radius:14px;background:rgba(184,134,42,.14);border:1px solid rgba(184,134,42,.5);font-size:14px;line-height:1.45}
+.vipdate b{font:800 20px/1.1 "Grenze","Figtree",serif;color:var(--wine)}
+.vipnote{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:rgba(184,134,42,.14);font-size:13px;font-weight:800;color:#8a5a00}
+.rtchamp small{font-weight:800;color:var(--acc)}
+.rtchamp b{font:800 40px/1 "Grenze","Figtree",serif}
+.rtleft{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.rtleft span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:700}
 </style>
 </head>
 <body>
@@ -2444,7 +2478,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=5"></script>
+<script src="taal.js?v=6"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -2731,8 +2765,12 @@ const ck = k => k + ':' + (PROF ? PROF.id : '-');
 const today = () => new Date().toISOString().slice(0,10);
 const vipLocked = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip && !isVip()); };
 const anyLocked = k => premLocked(k) || vipLocked(k);
+// vroege toegang: datum leesbaar, bijvoorbeeld 22 december
+const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + ' ' + MAANDEN[m - 1]; };
+const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-17', t:'Nieuw voor VIP\'s: Riddertoernooi', items:['Een toernooi met duels van 40 seconden: omschrijf 5 woorden, de tafel raadt','Wie de minste woorden haalt, drinkt en ligt eruit. De laatste ridder is de kampioen','Nu alleen voor VIP\'s. Officieel uit op 22 december, dan kan iedereen het spelen']},
   {d:'2026-12-17', t:'Privacy en cookies', items:['Onder Meer lees je precies wat Slokkie bewaart en waarom. Slokkie gebruikt geen volgcookies']},
   {d:'2026-12-17', t:'Shop, reclame en nieuwe spellen', items:['Een duidelijke vergelijking in de Shop: Gratis, Premium en VIP naast elkaar','Nieuw account? Dan krijg je een week lang 15% welkomstkorting op Premium','Doen of Waarheid Spicy zit nu in Premium','Gratis spelen: 15 seconden reclame voor en na een potje','Nieuwe adverteerder: Eetcafé Maas en Vrienden in Andel','Ik snap er geen bal van heet nu Imposteren','Drie nieuwe spellen komen eraan: Kroegentocht, Het Hof en Riddertoernooi. VIP\'s spelen ze eerder']},
   {d:'2026-12-17', t:'Slokkie in drie talen', items:['Kies Nederlands, Engels of Brabants onder Meer of op het startscherm','Elke telefoon speelt in zijn eigen taal, ook in dezelfde groep','Alle vragen, opdrachten en uitleg zijn vertaald, Brabants helemaal op zijn Brabants']},
@@ -2829,11 +2867,18 @@ function viewWelkom(){
 // spellen die eraan komen. VIP's spelen ze eerder
 const SOON = [
   {l:'Kroegentocht', d:'Trek langs de kroegen van het dorp. Elke kroeg heeft zijn eigen regel', art:'beer'},
-  {l:'Het Hof', d:'Koning, nar of lijfwacht: iedereen krijgt een geheime rol aan het hof', art:'crown'},
-  {l:'Riddertoernooi', d:'Duels in snelle rondes. De verliezer drinkt, de winnaar wordt ridder', art:'cup'}
+  {l:'Het Hof', d:'Koning, nar of lijfwacht: iedereen krijgt een geheime rol aan het hof', art:'crown'}
 ];
 const soonCards = () => SOON.map((g, i) => `<button class="gcard soon" data-a="soon" data-v="${i}" style="--tone:#2a1f14"><span class="gprem vip"><img src="img/vipkoning.webp?v=1" alt=""> VIP</span><span class="gart pic"><img src="img/${g.art}.webp" alt="" loading="lazy"></span><span class="gtag soontag">Coming soon</span><span class="gtxt"><b>${g.l}</b><small>${g.d}</small></span></button>`).join('');
 const soonLine = () => `<button class="soonlink" data-a="soonShop"><b>Eerdere toegang voor onze VIP's</b><span>Koop jouw VIP nu in de shop</span></button>`;
+function viewVipOnly(){
+  const k = ui.vipOnly, M = MODES[k] || {};
+  return `<div class="sheetbg"><div class="sheet prem soonsheet" role="dialog" aria-label="Alleen voor VIP"><button class="sheetx" data-a="vipOnlyClose" aria-label="Sluiten"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <img class="vipimg" src="img/${k==='rt' ? 'rt-arena' : 'g-' + k}.webp" alt="" width="440" height="443">
+    <small class="premk">Nu alleen voor VIP's</small><h2>${esc(M.l || '')}</h2><p class="sub">${esc(M.d || '')}.</p>
+    <p class="vipdate"><b>Officieel uit op ${M.vip ? vipDate(M.vip) : ''}</b>Tot die tijd spelen alleen VIP's dit spel. Met VIP speel je hem nu al, en elk nieuw spel voordat het uitkomt.</p>
+    <button class="btn cream" data-a="soonShop">VIP kopen in de shop</button><button class="btn ghost" data-a="vipOnlyClose">Sluiten</button></div></div>`;
+}
 function viewSoon(){
   const g = SOON[ui.soon] || SOON[0], vip = isVip();
   return `<div class="sheetbg"><div class="sheet prem soonsheet" role="dialog" aria-label="Coming soon"><button class="sheetx" data-a="soonClose" aria-label="Sluiten"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -2984,6 +3029,7 @@ const MODES = {
   wof:    {l:'Wel of Niet', d:'Durf jij eerlijk antwoord te geven?', e:ic('fire'), cat:'eerlijk', art:'fire', tone:'#36190f', cover:1},
   dow:    {l:'Doen of Waarheid', d:'Hoe goed durf jij je vrienden écht te leren kennen?', e:ic('question'), cat:'eerlijk', art:'target', tone:'#2a1a30', tag:'Ook spicy', cover:1},
   mini:   {l:'Minigames', d:'14 partyspellen: reactie, raden, rekenen, vlaggen en meer', e:ic('dice'), cat:'party', art:'dice', tone:'#132a2c', cover:1},
+  rt:     {l:'Riddertoernooi', d:'Duels van 40 seconden: omschrijf 5 woorden, de tafel raadt. Wie verliest, drinkt en ligt eruit', e:ic('trophy'), cat:'party', art:'cheers', tone:'#3a2a18', tag:'Toernooi', vip:'2026-12-22'},
   snap:   {l:'Imposteren', d:'Iedereen krijgt hetzelfde woord, op één na. Wie snapt er geen bal van?', e:ic('question'), cat:'party', art:'cheers', tone:'#5f8f1f', tag:'Nieuw'},
   classic:{l:'Slokkie', d:'Kahoot-rondes: quiz, stemmen, tik-race en meer', e:ic('cheers'), cat:'party', art:'cheers', tone:'#33250f', cover:1}
 };
@@ -3269,6 +3315,7 @@ function roundTitle(){
   }
   if(S.mode==='bord') return S.bd && S.bd.ti===0 && !r.extra && r.st==='roll' ? ['Ronde '+S.bd.round, 'Drinkopoly'] : null;
   if(S.mode==='br') return S.n===1 ? ['Bier Roulette', 'Zet zes glazen klaar'] : null;
+  if(S.mode==='rt') return r.type==='rt' && r.turn==='a' && r.stage==='ready' ? [r.label, nm(r.a) + ' tegen ' + nm(r.b)] : null;
   if(S.mode==='ub') return r.fresh ? ['U-boot '+S.n, 'Zet een nieuwe U-boot klaar'] : null;
   if(S.mode==='vier') return r.first && S.vk ? ['Vierkant '+S.vk.sq, 'Vier Kanten'] : null;
   const lab = (TYPES[r.type] || MINI[r.type] || {}).l || (MODES[S.mode] || {}).l || '';
@@ -3452,7 +3499,7 @@ function hostLoopStart(){
       const r = S.r;
       if(r.type==='rad' && r.stage==='spin' && now>=r.dl){ r.stage='dare'; r.ts=now; r.dl=now+60000; push(); return; }
       if(r.type==='bd' && bdTick(r, now)) return;
-      const mt = MINI[r.type] ? miniTick(r, now) : r.type==='dow' ? dowTick(r, now) : r.type==='boer' ? boerTick(r, now) : r.type==='snap' ? snapTick(r, now) : 0;
+      const mt = MINI[r.type] ? miniTick(r, now) : r.type==='dow' ? dowTick(r, now) : r.type==='boer' ? boerTick(r, now) : r.type==='snap' ? snapTick(r, now) : r.type==='rt' ? rtTick(r, now) : 0;
       if(mt===1) return;
       if(mt===2){ if(ch || now - H.lastPush > 4000) push(); return; }
       if(r.dl && now>=r.dl && !['pyr','ride'].includes(r.type)){ endRound(); return; }
@@ -3547,6 +3594,7 @@ function hostStart(){
   else if(S.mode==='br') brStart();
   else if(S.mode==='ub') ubStart();
   else if(S.mode==='bord') bdStart();
+  else if(S.mode==='rt') rtStart();
   else { S.total = S.mode==='wof' ? Math.min(S.set.rounds, MV.welOfNiet.length || 20) : S.set.rounds; nextRound(); }
 }
 
@@ -3561,6 +3609,7 @@ function pickType(){
   if(S.mode==='dow') return 'dow';
   if(S.mode==='boer') return 'boer';
   if(S.mode==='snap') return 'snap';
+  if(S.mode==='rt') return 'rt';
   const mini = S.mode==='mini', src = mini ? (S.set.mini || allMini()) : S.set.types;
   let types = Object.keys(mini ? MINI : TYPES).filter(k => src[k]);
   if(!types.length) types = [mini ? 'getal' : 'quiz'];
@@ -3576,6 +3625,12 @@ function startRound(type){
     S.r = {type:'rad', ids, ans:{}, who:pick(ids), dare:d.t, cat:d.c, nr:d.nr, n:2, stage:'spin', t0, dl:t0+4300};
     bucket('Het Rad', d.t);
     S.phase = 'play'; push(); return;
+  }
+  if(type==='rt'){
+    const r = makeRt(ids, t0);
+    if(!r){ goEnd(); return; }
+    bucket('Riddertoernooi', r.label + ': ' + nm(r.a) + ' tegen ' + nm(r.b));
+    S.r = r; S.phase = 'play'; push(); return;
   }
   if(type==='snap'){
     const r = makeSnap(ids, t0);
@@ -3623,6 +3678,7 @@ function onAnswer(id, m){
   if(r.type==='dow'){ dowAnswer(id, m, r); return; }
   if(r.type==='boer'){ boerAnswer(id, m, r); return; }
   if(r.type==='snap'){ snapAnswer(id, m, r); return; }
+  if(r.type==='rt'){ rtAnswer(id, m, r); return; }
   if(MINI[r.type] || r.type==='wof'){ miniAnswer(id, m, r); return; }
   if(r.type==='ride'){ if((id===S.bus.driver || (id===myId && proxy()))) rideAct(m.v); return; }
   if(r.type==='vk'){ vkAct(id, m.v); return; }
@@ -3748,7 +3804,7 @@ function endRound(){
       });
       break;
     }
-    default: if(r.type==='boer') boerResult(r, res, D, G, on); else if(r.type==='snap') snapResult(r, res, D, G); else miniResult(r, res, D, G, on);
+    default: if(r.type==='boer') boerResult(r, res, D, G, on); else if(r.type==='snap') snapResult(r, res, D, G); else if(r.type==='rt') rtResult(r, res, D, G); else miniResult(r, res, D, G, on);
   }
   if(S.players.length<2) res.gives.forEach(g => g.left = 0);
   if(S.cm){ S.cm.note = res.note || ''; if(r.type==='rad') S.cm.who = r.who; }
@@ -4257,6 +4313,77 @@ function snapResult(r, res, D, G){
     res.note = (res.top ? nm(res.top)+' kreeg de meeste stemmen, maar snapte het gewoon. ' : 'Geen duidelijke winnaar bij het stemmen. ') + fakes.map(id => nm(id)).join(' en ')+(fakes.length>1 ? ' komen' : ' komt')+' ermee weg.';
   }
   res.revealAt = Date.now() + 3000;
+}
+
+
+/* ---------- Riddertoernooi: duels in een toernooischema ----------
+   Elk duel: twee ridders omschrijven om de beurt 5 woorden in 40 seconden (zonder het woord zelf te zeggen).
+   De rest van de tafel raadt, de tegenstander niet. Meeste woorden gaat door, bij gelijkspel wie ze het snelst had.
+   De verliezer drinkt 1 plus het verschil (2 tot 5) en ligt eruit. Oneven aantal: één speler is vrijgeloot. */
+const RT_SEC = 40, RT_N = 5;
+function rtStart(){
+  const ids = active().map(p => p.id);
+  S.rt = {pool:[], win:shuffle(ids.slice()), rnd:0, byes:{}, out:[]};
+  S.total = Math.max(1, ids.length - 1);
+  nextRound();
+}
+function rtWords(){
+  const W = window.SLOKKIE_SNAP || [{w:'bier'}, {w:'wijn'}, {w:'pizza'}, {w:'fiets'}, {w:'kasteel'}];
+  const out = [];
+  for(let i = 0; i < 40 && out.length < RT_N; i++){ const d = draw('rt', W), w = d.w || d; if(w && !out.includes(w)) out.push(w); }
+  return out;
+}
+function makeRt(ids, t0){
+  const T = S.rt; if(!T) return null;
+  let bye = null;
+  T.pool = T.pool.filter(id => ids.includes(id)); T.win = T.win.filter(id => ids.includes(id));
+  if(T.pool.length < 2){
+    let list = shuffle(T.win.concat(T.pool)); T.win = []; T.rnd++;
+    if(list.length % 2 && list.length > 1){ const i = Math.max(0, list.findIndex(id => !T.byes[id])); bye = list.splice(i, 1)[0]; T.byes[bye] = 1; T.win.push(bye); }
+    T.pool = list;
+  }
+  if(T.pool.length < 2){ S.rt.champ = T.win[0] || T.pool[0] || null; return null; }
+  const a = T.pool.shift(), b = T.pool.shift(), left = T.pool.length + T.win.length + 2;
+  const label = !T.pool.length && !T.win.length ? 'Finale' : left <= 4 ? 'Halve finale' : left <= 8 ? 'Kwartfinale' : 'Ronde ' + T.rnd;
+  return {type:'rt', ids, ans:{}, t0, a, b, turn:'a', stage:'ready', label, bye, words:{a:rtWords(), b:rtWords()}, got:{a:Array(RT_N).fill(0), b:Array(RT_N).fill(0)}, tm:{a:0, b:0}, start:0, until:0};
+}
+const rtScore = (r, k) => r.got[k].filter(Boolean).length;
+function rtTurnEnd(r){
+  if(r.turn==='a'){ r.turn = 'b'; r.stage = 'ready'; r.start = 0; r.until = 0; r.ts = Date.now(); push(); return; }
+  endRound();
+}
+function rtTick(r, now){
+  if(r.stage==='go' && r.until && now >= r.until){ rtTurnEnd(r); return 1; }
+  return 2;
+}
+function rtAnswer(id, m, r){
+  const who = r[r.turn];
+  if(m.v==='go' && r.stage==='ready' && (id===who || id===myId)){ r.stage = 'go'; r.start = Date.now(); r.until = r.start + RT_SEC * 1000; push(); return; }
+  if(m.v==='got' && r.stage==='go' && (id===who || (id===myId && proxy()))){
+    const i = m.i | 0; if(i < 0 || i >= RT_N) return;
+    const g = r.got[r.turn]; g[i] = g[i] ? 0 : 1;
+    if(g[i]) r.tm[r.turn] = Date.now() - r.start;
+    if(rtScore(r, r.turn) >= RT_N){ rtTurnEnd(r); return; }
+    push();
+  }
+}
+function rtResult(r, res, D, G){
+  const sa = rtScore(r, 'a'), sb = rtScore(r, 'b');
+  let win, tie = sa===sb;
+  if(sa!==sb) win = sa > sb ? r.a : r.b;
+  else if(!sa) win = Math.random() < .5 ? r.a : r.b;
+  else win = r.tm.a <= r.tm.b ? r.a : r.b;
+  const lose = win===r.a ? r.b : r.a, n = Math.max(2, Math.min(5, 1 + Math.abs(sa - sb)));
+  const T = S.rt; T.win.push(win); T.out.push(lose);
+  D(lose, n, 'Duel verloren in de ' + r.label.toLowerCase());
+  Object.assign(res, {mini:true, a:r.a, b:r.b, wa:r.words.a, wb:r.words.b, ga:r.got.a.slice(), gb:r.got.b.slice(), sa, sb, ta:r.tm.a, tb:r.tm.b, win, lose, n, tie, label:r.label, bye:r.bye});
+  if(!T.pool.length && T.win.length===1){
+    res.champ = win; T.champ = win; S.total = S.n;
+    G(win, 3, 'Kampioen van het Riddertoernooi');
+    res.note = nm(win) + ' wint het Riddertoernooi en mag 3 slokken uitdelen. ' + nm(lose) + ' drinkt ' + n + '.';
+  } else res.note = nm(win) + ' gaat door. ' + nm(lose) + ' ligt eruit en drinkt ' + n + '.';
+  res.left = T.pool.concat(T.win);
+  res.revealAt = Date.now() + 2500;
 }
 
 /* ---------- nieuwe minigames: rekenrace, kleurtest, vlaggenquiz, schatten ---------- */
@@ -6749,7 +6876,7 @@ const ART = {
   snap: ['#5b6e2a', `<circle cx="66" cy="66" r="40" fill="${ART_C}" stroke="none"/><path d="M66 50 l15 11 -6 18 h-18 l-6 -18z" fill="${ART_D}" stroke="none"/><path d="M66 50 v-16 M81 61 l15 -5 M75 79 l9 13 M57 79 l-9 13 M51 61 l-15 -5" stroke="${ART_D}" stroke-width="3"/><path d="M108 26 a14 14 0 1 1 20 12 c-5 3 -6 6 -6 11" stroke-width="7"/><circle cx="122" cy="64" r="4.5" fill="${ART_C}" stroke="none"/>`],
   classic:['#9c3446', `<rect x="30" y="70" width="32" height="36" rx="4" fill="${ART_C}" stroke="none" opacity=".75"/><rect x="64" y="50" width="32" height="56" rx="4" fill="${ART_C}" stroke="none"/><rect x="98" y="80" width="32" height="26" rx="4" fill="${ART_C}" stroke="none" opacity=".55"/><path d="M80 14 l5 10 11 1.5 -8 7.5 2 11 -10 -5.5 -10 5.5 2 -11 -8 -7.5 11 -1.5z" fill="${ART_C}" stroke="none"/><text x="80" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="${ART_D}" stroke="none" font-family="Grenze, serif">1</text>`]
 };
-const PICS = ['bord','vier','snap','rad','bus','ub','br','boer','wof','dow','mini','classic'];
+const PICS = ['rt','bord','vier','snap','rad','bus','ub','br','boer','wof','dow','mini','classic'];
 function gArt(k, cls=''){
   if(PICS.includes(k)) return `<span class="gart pic ${cls}"><img src="img/g-${k}.webp?v=1" alt="" loading="lazy" width="440" height="443"></span>`;
   const a = ART[k] || ['#444', ''];
@@ -6757,7 +6884,7 @@ function gArt(k, cls=''){
 }
 function gameCard(k, on, act){
   const M = MODES[k];
-  return `<button class="gcard ${on ? 'on' : ''} ${anyLocked(k) ? 'locked' : ''}" ${act} style="--tone:${M.tone}">${vipLocked(k) ? `<span class="gprem vip"><img src="img/vipkoning.webp?v=1" alt=""> VIP</span>` : premLocked(k) ? `<span class="gprem"><img src="img/ridder.webp?v=1" alt=""> Premium</span>` : ''}${gArt(k)}${M.tag ? `<span class="gtag">${M.tag}</span>` : ''}<span class="gtick">${ic('check')}</span><span class="gtxt"><b>${M.l}</b><small>${M.d}</small></span></button>`;
+  return `<button class="gcard ${on ? 'on' : ''} ${anyLocked(k) ? 'locked' : ''}" ${act} style="--tone:${M.tone}">${vipLocked(k) ? `<span class="gprem vip"><img src="img/vipkoning.webp?v=1" alt=""> VIP</span>` : premLocked(k) ? `<span class="gprem"><img src="img/ridder.webp?v=1" alt=""> Premium</span>` : ''}${gArt(k)}${M.tag ? `<span class="gtag">${M.tag}</span>` : ''}<span class="gtick">${ic('check')}</span><span class="gtxt"><b>${M.l}</b><small>${M.d}</small>${vipEarly(k) ? `<span class="gvip">${isVip() ? 'Vroege toegang voor jou als VIP' : 'Nu alleen voor VIP\'s'} · voor iedereen op ${vipDate(M.vip)}</span>` : ''}</span></button>`;
 }
 function catalog(sel){
   return `<div class="ggrid">${ALLG().map(k => gameCard(k, sel===k, `data-a="set" data-k="mode" data-v="${k}"`)).join('')}${soonCards()}</div>${soonLine()}`;
@@ -7137,6 +7264,7 @@ function viewLobby(){
     h += `<h3>Spelvorm</h3>` + catalog(S.mode) + `<h3>${MODES[S.mode].l}: instellingen</h3>` + (RULES[S.mode] ? `<button class="rulesbtn" data-a="rules" data-v="${S.mode}">${ic('info')} Hoe werkt ${MODES[S.mode].l}?</button>` : '');
     if(S.mode==='boer') h += boerLobby();
     if(S.mode==='snap') h += snapLobby();
+    if(S.mode==='rt') h += `<p class="hint">Iedereen speelt mee in een toernooischema. Per duel omschrijven twee ridders om de beurt 5 woorden in 40 seconden, de rest van de tafel raadt. Wie de meeste woorden haalt, gaat door. Minimaal 3 spelers.</p>${vipEarly('rt') ? `<p class="vipnote">Vroege toegang: nu alleen voor VIP's, officieel uit op ${vipDate(MODES.rt.vip)}</p>` : ''}`;
     if(S.mode==='dow') h += dowLobby(true) + `<p class="hint">Wie twee keer achter elkaar waarheid kiest, moet daarna doen. Overslaan kost 1 tot 12 slokken, afhankelijk van hoe pittig de vraag is, plus een strafpunt.</p>`;
     if(S.mode==='bord'){ const c = bdCfg();
       h += `<h3>Maximaal aantal rondes</h3><div class="seg">${[15,25,40].map(n => `<button class="${c.rounds===n?'on':''}" data-a="set" data-k="bdr" data-v="${n}">${n}</button>`).join('')}</div><p class="hint">Wie als eerste ${BD_TR_WIN} trofeeën heeft en daarna Start haalt, speelt de finale. Lukt het niemand binnen deze rondes, dan wint wie de meeste trofeeën heeft.</p>`;
@@ -7220,6 +7348,7 @@ function viewPlay(){
   if(r.type==='dow') return viewDow(r);
   if(r.type==='boer') return viewBoer(r);
   if(r.type==='snap') return viewSnap(r);
+  if(r.type==='rt') return viewRt(r);
   if(MINI[r.type] || r.type==='wof') return viewMini(r);
   const T = TYPES[r.type];
   const inR = r.ids.includes(myId);
@@ -7485,7 +7614,8 @@ function usedList(list, rev){
   const l = rev ? list.slice().reverse() : list;
   return `<div class="used">${l.map(u => `<span class="${u.ok ? 'okg' : ''}">${u.w!=null ? esc(u.w) : (u.g ? esc(u.g) : '(geen gok)')} <small>· ${esc(nm(u.id))}</small></span>`).join('')}</div>`;
 }
-function modeInfo(t){ return t==='wof' ? WOF : t==='boer' ? BOER : t==='snap' ? SNAP : MINI[t]; }
+const RT = {l:'Riddertoernooi', e:ic('trophy')};
+function modeInfo(t){ return t==='wof' ? WOF : t==='boer' ? BOER : t==='snap' ? SNAP : t==='rt' ? RT : MINI[t]; }
 
 function viewMini(r){
   const M = modeInfo(r.type), label = `${M.e} ${M.l}`;
@@ -7623,6 +7753,7 @@ function miniResView(res){
       rows(res.board, x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}</div><div class="n" style="color:var(--green)">${x.s}</div></div>`);
     case 'boer': return boerResView(res);
     case 'snap': return snapResView(res);
+    case 'rt': return rtResView(res);
     case 'reken': case 'stroop': case 'vlag': return (res.flag ? `<div class="flag">${res.flag}</div>` : res.q ? `<div class="qbig">${esc(res.q)}</div>` : `<div class="stroop" style="color:${KLEUREN[res.ink][1]}">${KLEUREN[res.word][0].toUpperCase()}</div>`) + `<div class="verdict t">${esc(res.answer)}</div>` +
       (res.rows.length ? `<h3>Antwoorden</h3>` + rows(res.rows, x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>${esc(x.v)} · ${secs(x.t)}</small></div><span class="${x.ok ? 'ok' : 'ko'}">${x.ok ? '✓' : '✗'}</span></div>`) : '');
     case 'schat': return `<div class="q center" style="margin-top:12px">${esc(res.q)}</div><div class="bigreveal"><small>Het antwoord</small><div class="n disp">${fmtNum(res.a)}</div><small>${esc(res.u)}</small></div>` +
@@ -7689,6 +7820,38 @@ function snapResView(res){
   return h;
 }
 
+
+/* ---------- Riddertoernooi: schermen ---------- */
+function rtVs(r, live){
+
+  const side = k => `<div class="rtside ${r.turn===k ? 'on' : ''}">${av(r[k], 'lg')}<span>${vn(r[k])}</span>${k==='a' && r.turn==='b' ? `<b>${rtScore(r, 'a')}/${RT_N}</b>` : k===r.turn && r.stage==='go' ? `<b>${rtScore(r, k)}/${RT_N}</b>` : ''}</div>`;
+  return `<div class="rtvs">${side('a')}<i>tegen</i>${side('b')}</div>`;
+}
+function viewRt(r){
+  const who = r[r.turn], opp = r.turn==='a' ? r.b : r.a;
+  let h = `<div class="rhead"><span class="pill">${ic('trophy')} ${esc(r.label)}</span><span class="pill">Duel ${S.n}/${S.total}</span></div>` + rtVs(r);
+  if(r.bye && r.turn==='a' && r.stage==='ready') h += `<p class="hint center">${esc(nm(r.bye))} is deze ronde vrijgeloot en gaat zo door.</p>`;
+  if(r.stage==='ready'){
+    if(r.turn==='a') h += `<img class="rtban" src="img/rt-arena.webp" alt="" width="440" height="443">`;
+    if(who===myId) return h + `<div class="bstage"><p>Jij bent aan de beurt</p><div class="bbig">Omschrijf 5 woorden</div><p>Zeg het woord zelf niet, ook geen stukje ervan. De tafel raadt, ${esc(nm(opp))} niet. Tik een woord aan als het geraden is.</p></div>
+      <button class="btn cream" data-a="rtGo">Start, 40 seconden</button>`;
+    return h + waitBox(esc(nm(who)) + ' omschrijft zo', myId===opp ? 'Jij bent de tegenstander: niet meeraden' : 'Raad de woorden zo snel mogelijk');
+  }
+  // bezig
+  const timer = `<div class="btimer disp rttime" data-dl="${r.until}"></div>`;
+  if(who===myId) return h + timer + `<div class="rtwords">${r.words[r.turn].map((w, i) => `<button class="rtw ${r.got[r.turn][i] ? 'ok' : ''}" data-a="rtGot" data-i="${i}"><span>${esc(w)}</span>${r.got[r.turn][i] ? ic('check') : ''}</button>`).join('')}</div><p class="hint center">Tik een woord aan als het geraden is. Per ongeluk? Tik nog een keer.</p>`;
+  return h + timer + `<div class="bstage"><p>${myId===opp ? 'Jouw tegenstander is bezig. Niet meeraden' : 'Raad de woorden van ' + esc(nm(who))}</p><div class="bbig">${rtScore(r, r.turn)} van de ${RT_N} geraden</div></div>`;
+}
+function rtResView(res){
+  if(res.revealAt && hnow() < res.revealAt) return `<div class="bstage"><p>De woorden zijn geteld</p><div class="bbig">Wie gaat er door?</div><div class="btimer disp" data-dl="${res.revealAt}"></div></div>`;
+  const col = (id, ws, g, sc, t) => `<div class="rtcol ${id===res.win ? 'win' : ''}">${av(id, 'lg')}<b>${esc(nm(id))}</b><span class="rtsc disp">${sc}/${RT_N}</span>${sc && res.tie ? `<small>laatste woord na ${secs(t)}</small>` : ''}<ul>${ws.map((w, i) => `<li class="${g[i] ? 'ok' : ''}">${g[i] ? ic('check') : ''}${esc(w)}</li>`).join('')}</ul></div>`;
+  let h = res.champ ? `<div class="rtchamp"><img src="img/rt-wapen.webp" alt="" width="440" height="443"><small>Kampioen van het toernooi</small><b>${esc(nm(res.champ))}</b></div>` : `<div class="verdict t">${esc(nm(res.win))} gaat door</div>`;
+  h += `<div class="rtres">${col(res.a, res.wa, res.ga, res.sa, res.ta)}${col(res.b, res.wb, res.gb, res.sb, res.tb)}</div>`;
+  if(res.tie) h += `<p class="hint center">${res.sa ? 'Gelijkspel: wie zijn woorden het snelst had, wint' : 'Allebei niks geraden: de koning gooide een munt'}</p>`;
+  if(!res.champ && res.left && res.left.length) h += `<h3>Nog in het toernooi</h3><div class="rtleft">${res.left.map(id => `<span>${av(id)}${vn(id)}</span>`).join('')}</div>`;
+  return h;
+}
+
 /* ---------- Boer en Boerinnen: schermen ---------- */
 function boerRoleCard(r, id){
   const role = boerRole(r, id), isBoer = role==='Boer' || role==='Boerin';
@@ -7743,6 +7906,13 @@ function boerResView(res){
 
 /* ---------- speluitleg per spelvorm: doel, nodig, hoe, verliezen, kort ---------- */
 const RULES = {
+  rt: {
+    doel: 'Een toernooi met duels van 40 seconden. Omschrijf zoveel mogelijk van je 5 woorden terwijl de tafel raadt. Wie de meeste woorden haalt, gaat door. Wie als laatste overblijft, is de kampioen.',
+    nodig: ['Minimaal 3 spelers, ieder met een eigen telefoon', 'Nu alleen voor VIP\'s. Officieel uit op 22 december, daarna voor iedereen'],
+    hoe: ['De app maakt een toernooischema. Bij een oneven aantal is iemand vrijgeloot voor die ronde.', 'In elk duel is eerst de ene ridder aan de beurt, daarna de andere. Je krijgt 5 woorden op je eigen telefoon.', 'Tik op Start. Je hebt 40 seconden om de woorden te omschrijven zonder het woord zelf te zeggen.', 'De rest van de tafel raadt hardop, je tegenstander niet. Tik een woord aan zodra het geraden is.', 'Na allebei de beurten wint wie de meeste woorden had. Bij gelijkspel wint wie zijn woorden het snelst had.'],
+    verlies: ['De verliezer drinkt 1 slok plus het verschil in woorden, minimaal 2 en maximaal 5, en ligt eruit.', 'De kampioen mag aan het eind 3 slokken uitdelen.'],
+    kort: ['5 woorden, 40 seconden', 'De tafel raadt, de tegenstander niet', 'Minste woorden ligt eruit en drinkt', 'Laatste ridder is de kampioen']
+  },
   snap: {
     doel: 'Iedereen krijgt hetzelfde geheime woord, behalve één of twee spelers. Zeg om de beurt één woord dat erbij past en ontmasker samen wie er geen bal van snapt.',
     nodig: ['Minimaal 3 spelers, ieder met een eigen telefoon', 'Allebei speel je vanaf 4 spelers'],
@@ -7840,6 +8010,14 @@ const tPh = (i, inner, d) => `<div class="tph pi" style="--d:${d}s">${tA(i)}${in
 const tWheel = (end, letters) => `<div class="twrap"><i class="tptr"></i><div class="twh" style="--end:${end}deg">${letters.map((l,k) => `<span style="--r:${k*45+22.5}deg"><b style="--c:${TPL['ABCD'.indexOf(l)][1]}">${l}</b></span>`).join('')}</div></div>`;
 
 const TUTS = {
+  rt: [
+    ['Een toernooi met duels', 'De app zet iedereen in een toernooischema. Twee ridders tegelijk, de rest kijkt en raadt mee.',
+      `<div class="trow wide">${tA(0,'pi',.2)}<b class="pi" style="--d:.6s">tegen</b>${tA(1,'pi',.4)}</div>${tChip('Halve finale','',1.2)}`],
+    ['5 woorden in 40 seconden', 'Omschrijf je woorden zonder ze te zeggen. Geraden? Tik het woord aan.',
+      `<div class="tg4"><b class="pi tok" style="--d:.3s">kasteel</b><b class="pi tok" style="--d:.6s">pizza</b><b class="pi" style="--d:.9s">fiets</b><b class="pi tok" style="--d:1.2s;--k:2s">bier${tTap(1.8)}</b></div>${tChip('3 van de 5','',2.4)}`],
+    ['Minste woorden ligt eruit', 'De verliezer drinkt 2 tot 5 slokken. Wie als laatste overblijft, wint en deelt 3 slokken uit.',
+      `<div class="trow wide">${tA(0,'pi',.2)}${tA(1,'pi tlose',.4)}</div>${tChip(ic('beer')+' B drinkt 3','red',1.2)}${tChip(ic('trophy')+' A is kampioen','',2)}`]
+  ],
   classic: [
     ['Iedereen speelt op zijn eigen telefoon', 'Eén iemand maakt het spel. De rest doet mee met de code van 4 letters.',
       `<span class="tcode pi" style="--d:.2s">ABCD</span><div class="trow">${[0,1,2,3].map(i => tPh(i, '', .6+i*.25)).join('')}</div>`],
@@ -8077,6 +8255,7 @@ function viewMenu(){
   if(ui.ad && S && (S.phase==='lobby' || S.phase==='end')) return viewAd();
   if(ui.welkom && welkomOn()) return viewWelkom();
   if(ui.soon!=null) return viewSoon();
+  if(ui.vipOnly) return viewVipOnly();
   if(ui.buy) return viewBuy();
   if(ui.prem) return viewPremium();
   if(ui.join && !role && PROF) return viewJoin();
@@ -8192,6 +8371,7 @@ function viewBar(){
     else if(r.type==='vk') prim = r.st==='shown' ? ['vkNext', vkFull() && S.vk.sq>=vkSquares() ? ic('flag')+' Naar eindstand' : vkFull() ? 'Nieuw vierkant' : r.streak>=2 ? 'Pot doorgeven' : 'Volgende kaart'] : null;
     else if(r.type==='rad' && r.stage==='dare') prim = null;
     else if(r.type==='dow') prim = null;
+    else if(r.type==='rt') prim = r.stage==='ready' ? ['rtGo', 'Start de 40 seconden'] : ['rtStop', 'Beurt afronden'];
     else if(r.type==='snap') prim = r.stage==='deal' ? ['snapNext','Iedereen heeft gekeken'] : r.stage==='talk' ? ['snapNext','Naar het stemmen'] : ['snapNext','Stemmen afsluiten'];
     else if(r.type==='boer') prim = r.stage==='deal' ? ['boerNext','Start de geheime fase'] : null;
     else if(r.type==='cat') prim = r.used.length ? ['catReject','Laatste antwoord afkeuren'] : ['stopTime','Stop de ronde'];
@@ -8231,7 +8411,7 @@ const A = {
     if(ui.joinCode.length!==4){ ui.err = 'Vul een code van 4 letters in.'; render(); return; }
     ui.err = ''; C.wasIn = false; clientJoin(ui.joinCode);
   },
-  createWith(d){ if(!PROF || !MODES[d.v]) return; if(anyLocked(d.v)){ ui.prem = true; render(); return; } ui.err = ''; hostCreate(); if(S){ S.mode = d.v; if(d.v==='wof' && S.set.rounds>20) S.set.rounds = 20; push(); } },
+  createWith(d){ if(!PROF || !MODES[d.v]) return; if(vipLocked(d.v)){ ui.vipOnly = d.v; render(); return; } if(anyLocked(d.v)){ ui.prem = true; render(); return; } ui.err = ''; hostCreate(); if(S){ S.mode = d.v; if(d.v==='wof' && S.set.rounds>20) S.set.rounds = 20; push(); } },
   create(){ if(!PROF) return; ui.err = ''; hostCreate(); },
   // profielen
   newProfile(){ ui.auth = 'new'; ui.form = {name:'', pass:'', avatar:'', gender:''}; ui.err = ''; render(); },
@@ -8400,6 +8580,9 @@ const A = {
   },
   boerFlip(){ ui.boerOpen = ui.boerOpen===rkey() ? null : rkey(); render(); },
   boerPick(d){ if(confirm('Weet je het zeker? Je wijst '+nm(d.id)+' aan.')) act({t:'answer', v:'pick', who:d.id}); },
+  rtGo(){ act({t:'answer', v:'go'}); },
+  rtGot(d){ act({t:'answer', v:'got', i:+d.i}); },
+  rtStop(){ if(isHost() && S.r && S.r.type==='rt' && S.r.stage==='go') rtTurnEnd(S.r); },
   snapNext(){ if(isHost() && S.r && S.r.type==='snap' && S.phase==='play') snapGo(S.r); },
   snapFlip(){ const k = 'snap'+S.r.t0+S.r.stage; ui.snapOpen = ui.snapOpen===k ? null : k; render(); },
   snapVote(d){ act({t:'answer', v:'vote', who:d.id}); },
@@ -8416,7 +8599,8 @@ const A = {
   welkomClose(){ ui.welkom = false; render(); },
   soon(d){ ui.soon = +d.v || 0; render(); },
   soonClose(){ ui.soon = null; render(); },
-  soonShop(){ ui.soon = null; ui.prem = true; render(); },
+  soonShop(){ ui.soon = null; ui.vipOnly = null; ui.prem = true; render(); },
+  vipOnlyClose(){ ui.vipOnly = null; render(); },
   pickName(d){ if(ui.form && ui.auth==='new'){ ui.form.name = d.v; ui.err = ''; ui.nameFree = null; render(); const i = $('#ppass'); if(i) i.focus(); return; } ui.val.rnname = d.v; ui.rnErr = ''; ui.rnFree = null; render(); const i = $('#rnpass'); if(i) i.focus(); },
   renameOpen(){ ui.rename = true; ui.rnErr = ''; ui.rnFree = null; ui.val.rnname = ''; ui.val.rnpass = ''; render(); const i = $('#rnname'); if(i) i.focus(); },
   renameClose(){ ui.rename = false; ui.rnErr = ''; ui.rnFree = null; ui.val.rnname = ''; ui.val.rnpass = ''; render(); },
@@ -8542,6 +8726,7 @@ const A = {
   set(d){
     if(!isHost() || S.phase!=='lobby') return;
     const s = S.set;
+    if(d.k==='mode' && vipLocked(d.v)){ ui.vipOnly = d.v; render(); return; }
     if(d.k==='mode' && anyLocked(d.v)){ ui.prem = true; render(); return; }
     if(d.k==='dow' && (d.v==='extreem' || d.v==='spicy') && dowxLocked()){ ui.prem = true; render(); return; }
     if(d.k==='snap' && snapLocked(d.v)){ ui.prem = true; render(); return; }
@@ -8579,6 +8764,7 @@ const A = {
   start(){
     if(!isHost() || S.phase!=='lobby') return;
     if(anyLocked(S.mode) || (S.mode==='dow' && (S.set.dow==='extreem' || S.set.dow==='spicy') && dowxLocked())){ ui.prem = true; render(); return; }
+    if(S.mode==='rt' && S.players.filter(p => p.on).length < 3){ toast('Riddertoernooi speel je met minimaal 3 spelers'); return; }
     if(S.mode==='snap'){ const n = S.players.filter(p => p.on).length; if(n<3){ toast('Imposteren speel je met minimaal 3 spelers'); return; } if(snapVar()==='beide' && n<4){ toast('Allebei speel je met minimaal 4 spelers'); return; } }
     if(S.mode==='boer' && S.players.filter(p => p.on).length < 4){ toast('Boer en Boerinnen speel je met minimaal 4 spelers'); return; }
     if(S.mode==='bord'){ const n = S.players.filter(p => p.on).length; if(n<2){ toast('Drinkopoly speel je met minimaal 2 spelers'); return; } if(n>6){ toast('Drinkopoly speel je met maximaal 6 spelers'); return; } }
