@@ -8,7 +8,7 @@
      t:<token>                    <naam in kleine letters>   (1 uur geldig)
      w:<naam>                     wachttijd tussen twee resetmails
      o:<tijd>-<rnd>               bestelling Premium/VIP {nm, n, tier, bn, email, addr, at, st:'open'|'paid'|'unpaid'}
-     d:<datum>                    potjes die dag {t, m:{spel:aantal}, u:{naam:aantal}}
+     d:<datum>                    potjes die dag {t, m:{spel:aantal}, u:{naam:aantal}, l:{taal:aantal}, g:[{at, m, h, n, ps:[namen], l}]}
    Beheer (/admin) werkt alleen met het geheim ADMIN_KEY. Niet betaald = account geblokkeerd (blk) tot het wel betaald is. */
 const SITE = 'https://slokkiespel.nl';
 const FROM = {name:'Slokkie', email:'noreply@slokkiespel.nl'};
@@ -109,6 +109,11 @@ export default {
       const who = cur ? cur.nm : 'Gast';
       const d = (await env.ACC.get('d:' + day, 'json')) || {t:0, m:{}, u:{}};
       d.t++; d.m[mode] = (d.m[mode] || 0) + 1; d.u[who] = (d.u[who] || 0) + 1;
+      // de party: wie er meespeelden, hoe groot en in welke taal
+      const ps = Array.isArray(b.ps) ? b.ps.slice(0, 24).map(x => String(x || '').trim().slice(0, 16)).filter(Boolean) : [];
+      const lang = ['nl', 'en', 'bra'].includes(b.lang) ? b.lang : 'nl';
+      d.g = d.g || []; d.g.push({at:Date.now(), m:mode, h:who, n:Math.max(ps.length, Math.min(99, +b.n || 0)), ps, l:lang}); if(d.g.length > 300) d.g = d.g.slice(-300);
+      d.l = d.l || {}; d.l[lang] = (d.l[lang] || 0) + 1;
       await env.ACC.put('d:' + day, JSON.stringify(d), {expirationTtl:400 * 864e2});
       if(cur){ cur.plays = (cur.plays || 0) + 1; cur.last = Date.now(); await save(env, cur._n, cur); }
       return json({ok:true}, 200, cors);

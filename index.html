@@ -2212,6 +2212,11 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .backlink svg.ic{width:18px;height:18px}
 .mlist{display:grid;gap:10px;margin:14px 0}
 .mlist .hlink{margin:0}
+.langpick{display:flex;gap:6px;margin:8px 0 14px}
+.langpick button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid rgba(74,50,24,.25);background:rgba(255,250,236,.7);color:inherit;font:700 15px Figtree,sans-serif;cursor:pointer}
+.langpick button.on{background:var(--cream);color:var(--ink);border-color:transparent}
+.langh{margin:18px 0 0;font-size:16px}
+.astart .langpick{max-width:360px;margin:14px auto 0}
 .bewust{margin:18px 0;padding:14px 16px;border-radius:16px;border:1.5px solid rgba(74,50,24,.25);background:rgba(255,250,236,.7)}
 .bewust b{display:block;font-size:16px;margin-bottom:4px}
 .bewust p{margin:0;font-size:14px;line-height:1.45}
@@ -2362,6 +2367,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
+<script src="taal.js?v=1"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -2648,6 +2654,7 @@ const vipLocked = k => { const M = MODES[k]; return !!(M && M.vip && today() < M
 const anyLocked = k => premLocked(k) || vipLocked(k);
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-17', t:'Slokkie in drie talen', items:['Kies Nederlands, Engels of Brabants onder Meer of op het startscherm','Elke telefoon speelt in zijn eigen taal, ook in dezelfde groep','Alle vragen, opdrachten en uitleg zijn vertaald, Brabants helemaal op zijn Brabants']},
   {d:'2026-12-17', t:'Nieuwe adverteerder', items:['Op het reclamescherm voor een spel zie je nu soms een advertentie van Muldex','De plaatjes op het startscherm lopen nu rustiger en zonder gat door']},
   {d:'2026-12-15', t:'Nieuw spel: Ik snap er geen bal van', items:['Iedereen krijgt hetzelfde woord, op één na. Wie snapt er geen bal van?','Vier varianten: Imposter, Mr. Snap er geen bal van, Allebei en Chaos','441 woorden in 17 categorieën','Grotere letters op de geheime kaarten']},
   {d:'2026-12-15', t:'Slokkie wordt een app', items:['Nieuw logo: de Slokkie-joker','Openingsscherm met de drinkende koning','Nieuwe stijl: een verlucht handschrift op perkament','Nieuwe lettertypes in middeleeuwse stijl','Nieuwe getekende plaatjes voor elk spel','Nieuw welkomstscherm, inloggen en account maken','Uitleg in het menu: de koning legt elk spel uit','De ridder voor Premium en de koning voor VIP','Het bordspel heet nu Drinkopoly, met een bord in perkamentstijl',
@@ -3403,7 +3410,7 @@ function allIn(r){
 }
 
 function hostStart(){
-  try{ accApi('/play', {mode:(MODES[S.mode] || {}).l || S.mode, name:PROF ? PROF.name : '', ck:PROF ? PROF.ck || '' : '', n:S.players.filter(p => p.on).length}).catch(() => {}); }catch(e){}
+  try{ accApi('/play', {mode:(MODES[S.mode] || {}).l || S.mode, name:PROF ? PROF.name : '', ck:PROF ? PROF.ck || '' : '', n:S.players.filter(p => p.on).length, ps:S.players.filter(p => p.on).map(p => p.name), lang:window.SLK_I18N ? SLK_I18N.lang : 'nl'}).catch(() => {}); }catch(e){}
   S.players.forEach(p => { p.drunk = 0; p.given = 0; });
   S.n = 0; S.r = null; S.res = null; S.bus = null; S.last = null;
   S.hist = []; S.cm = null; resetCur(); S.gid = rid(4); S.score = {}; S.pen = {}; S.boerIdx = Math.floor(Math.random()*Math.max(1, S.players.length)) - 1; S.tstreak = {}; S.dowIdx = Math.floor(Math.random()*Math.max(1, S.players.length)) - 1;
@@ -6699,6 +6706,7 @@ function viewAuth(){
     <div class="amarq" aria-hidden="true"><div class="amtrack">${tiles}</div></div>
     <p class="acount">${ks.length} spellen · iedereen speelt op zijn eigen telefoon</p>
     <div class="abtns">${err}<button class="btn cream" data-a="newProfile">Account maken</button><button class="btn ghost" data-a="loginForm">Inloggen</button></div>
+    ${langPick()}
     <p class="foot">Log op elke telefoon in met je naam en wachtwoord.<br>Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · 18+ · Drink bewust</p></section>`;
 }
 
@@ -6936,12 +6944,18 @@ function weekendBox(){
     <div class="wtiles">${tile('Fri', 'Vrijdag', 20)}${tile('Sat', 'Zaterdag', 10)}</div>
     <button class="accbtn" data-a="tab" data-v="shop"><i class="coin big"></i><span><b>${PROF.coins || 0} munten</b><small>${owns('bord') || isPrem() ? 'Drinkopoly heb je al' : (PROF.coins || 0) >= 55 ? 'Genoeg voor Drinkopoly' : 'Nog ' + (55 - (PROF.coins || 0)) + ' tot Drinkopoly'}</small></span><i>${ic('right')}</i></button></div>`;
 }
+// taalkeuze: Nederlands, Engels of Brabants. De namen zelf worden nooit vertaald
+function langPick(){
+  const I = window.SLK_I18N; if(!I) return '';
+  return `<div class="langpick notr" role="group" aria-label="Taal / Language">${I.LANGS.map(l => `<button class="${I.lang===l ? 'on' : ''}" data-a="lang" data-v="${l}" aria-pressed="${I.lang===l}">${I.names[l]}</button>`).join('')}</div>`;
+}
 function homeMeer(){
   const st = PROF.stats || {games:0, drunk:0, given:0};
   return `<div class="hhead"><img src="logo.webp?v=4" alt="" width="44" height="40"><b>Meer</b></div>
     ${accountBox()}
     ${weekendBox()}
     ${mailBox()}
+    <h3 class="langh">Taal</h3>${langPick()}
     <div class="mlist">
       <button class="hlink" data-a="tab" data-v="shop">${ic('bag')}<span><b>Shop</b><small>Premium en VIP, één keer betalen</small></span><i>${ic('right')}</i></button>
       <button class="hlink" data-a="tab" data-v="vrienden">${ic('users')}<span><b>Mijn statistieken</b><small>Je potjes en slokken per dag</small></span><i>${ic('right')}</i></button>
@@ -8362,6 +8376,7 @@ const A = {
   pickGame(){ const el = document.getElementById('spellen'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); },
   howToggle(){ const st = (PROF && PROF.stats) || {}; ui.howOpen = !(ui.howOpen ?? !st.games); render(); },
   music(){ MUS.on = !MUS.on; store.set('music', MUS.on); musLast = null; musSync(); render(); },
+  lang(d){ if(window.SLK_I18N){ SLK_I18N.set(d.v); last.app = null; last.menu = null; last.tabs = null; last.top = null; render(); } },
   sound(){ SND.on = !SND.on; store.set('sound', SND.on); if(SND.on){ ac(); setTimeout(() => sfx('join'), 30); } render(); },
   // host
   set(d){

@@ -52,6 +52,12 @@ td.n{font-variant-numeric:tabular-nums;text-align:right}
 .filter{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
 .muted{color:var(--mute)}
 .err{color:var(--red);font-weight:700}
+.sizes{display:flex;align-items:flex-end;gap:8px;height:120px}
+.sizes div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--mute)}
+.sizes i{display:block;width:100%;background:var(--wine);border-radius:4px 4px 0 0;min-height:2px}
+.ppl{display:flex;flex-wrap:wrap;gap:4px}
+.ppl span{background:rgba(74,50,24,.08);border-radius:999px;padding:1px 8px;font-size:13px}
+.ppl span.h{background:#f3dc9b;color:#6b4a07;font-weight:700}
 </style>
 </head>
 <body>
@@ -77,6 +83,19 @@ async function load(){
 const fmtD = t => t ? new Date(t).toLocaleString('nl-NL', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : '';
 const sum = (arr, f) => arr.reduce((a, x) => a + f(x), 0);
 const TL = {premium:'Premium', vip:'VIP'}, SL = {open:'Open', paid:'Betaald', unpaid:'Niet betaald'};
+const LL = {nl:'Nederlands', en:'Engels', bra:'Brabants'};
+// party's: grootte, wie met wie, talen
+function partijen(days){
+  const g = [], sizes = {}, pairs = {}, met = {}, langs = {};
+  days.forEach(d => { (d.g || []).forEach(x => g.push(Object.assign({date:d.date}, x))); Object.entries(d.l || {}).forEach(([k, v]) => langs[k] = (langs[k] || 0) + v); });
+  g.sort((a, b) => b.at - a.at);
+  g.forEach(x => { const n = x.n || x.ps.length; if(n) sizes[Math.min(n, 10)] = (sizes[Math.min(n, 10)] || 0) + 1;
+    const ps = Array.from(new Set((x.ps || []).map(v => v.trim()).filter(Boolean)));
+    for(let i = 0; i < ps.length; i++) for(let j = i + 1; j < ps.length; j++){ const [a, b] = [ps[i], ps[j]].sort((p, q) => p.localeCompare(q)); const k = a + ' + ' + b; pairs[k] = (pairs[k] || 0) + 1;
+      [[a, b], [b, a]].forEach(([u, v]) => { const m = met[u.toLowerCase()] = met[u.toLowerCase()] || {}; m[v] = (m[v] || 0) + 1; }); } });
+  const nn = g.filter(x => x.n), avg = nn.length ? sum(nn, x => x.n) / nn.length : 0, big = nn.reduce((a, x) => x.n > a.n ? x : a, {n:0});
+  return {g, sizes, pairs, met, langs, avg, big};
+}
 function render(){
   if(!KEY){
     app.innerHTML = `<form class="login" id="lf"><h1>Slokkie beheer</h1><p class="muted">Vul je beheercode in.</p>
@@ -91,9 +110,11 @@ function render(){
   const paying = users.filter(u => u.tier || u.lt).length, open = D.orders.filter(o => o.st === 'open').length;
   const modes = {}, players = {};
   days.forEach(d => { Object.entries(d.m || {}).forEach(([k, v]) => modes[k] = (modes[k] || 0) + v); Object.entries(d.u || {}).forEach(([k, v]) => players[k] = (players[k] || 0) + v); });
-  const rank = o => { const e = Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 10), mx = e.length ? e[0][1] : 1;
+  const rank = (o, n = 10) => { const e = Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, n), mx = e.length ? e[0][1] : 1;
     return e.length ? `<div class="rank">${e.map(([k, v]) => `<div><span>${esc(k)}</span><b>${v}</b><i><b style="width:${v / mx * 100}%"></b></i></div>`).join('')}</div>` : '<p class="muted">Nog geen potjes.</p>'; };
   const rev = days.slice().reverse(), mx = Math.max(1, ...rev.map(d => d.t));
+  const PT = partijen(days), today0 = PT.g.filter(x => x.date === today.date).length, smx = Math.max(1, ...Object.values(PT.sizes));
+  const metTop = n => { const m = PT.met[String(n).toLowerCase()]; if(!m) return ''; return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${esc(k)} <span class="muted">${v}x</span>`).join(', '); };
   const ql = q.toLowerCase();
   const us = users.filter(u => !ql || String(u.nm).toLowerCase().includes(ql)).sort((a, b) => (b.blk - a.blk) || ((b.tier || b.lt ? 1 : 0) - (a.tier || a.lt ? 1 : 0)) || (b.last || 0) - (a.last || 0));
   app.innerHTML = `<div class="top"><div><h1>Slokkie beheer</h1><small>Bijgewerkt ${fmtD(now)}</small></div><div class="acts"><button id="rl" ${busy ? 'disabled' : ''}>${busy ? 'Laden...' : 'Vernieuwen'}</button><button id="lo">Uitloggen</button></div></div>
@@ -111,6 +132,19 @@ function render(){
   <div class="card"><div class="chart">${rev.map(d => `<div class="${d.t ? '' : 'z'}" style="height:${d.t / mx * 100}%" data-t="${d.date.slice(8)}-${d.date.slice(5, 7)}: ${d.t}"></div>`).join('')}</div>
     <div class="axis"><span>${rev[0].date.slice(8)}-${rev[0].date.slice(5, 7)}</span><span>vandaag</span></div></div>
   <div class="two"><div><h2>Meest gespeeld (30 dagen)</h2><div class="card">${rank(modes)}</div></div><div><h2>Wie start de meeste potjes</h2><div class="card">${rank(players)}</div></div></div>
+  <h2>Party's</h2>
+  <div class="stats" style="margin-top:0">
+    <div class="stat"><small>Party's vandaag</small><b>${today0}</b></div>
+    <div class="stat"><small>Gemiddelde grootte</small><b>${PT.avg ? PT.avg.toFixed(1).replace('.', ',') : '-'}</b></div>
+    <div class="stat"><small>Grootste party</small><b>${PT.big.n || '-'}</b>${PT.big.n ? `<small>${esc(PT.big.h)} · ${fmtD(PT.big.at)}</small>` : ''}</div>
+    <div class="stat"><small>Met spelerslijst</small><b>${PT.g.length}</b></div>
+  </div>
+  <div class="two"><div><h2>Hoe groot zijn de party's</h2><div class="card">${Object.keys(PT.sizes).length ? `<div class="sizes">${Array.from({length:10}, (_, i) => i + 1).map(n => `<div><span>${PT.sizes[n] || ''}</span><i style="height:${(PT.sizes[n] || 0) / smx * 100}%"></i><span>${n === 10 ? '10+' : n}</span></div>`).join('')}</div><p class="muted" style="margin:8px 0 0">Aantal spelers per potje</p>` : '<p class="muted">Nog geen party\'s met spelerslijst. Die komen binnen vanaf de nieuwe versie.</p>'}</div></div>
+    <div><h2>Wie speelt met wie</h2><div class="card">${rank(PT.pairs)}</div></div></div>
+  <div class="two"><div><h2>Talen</h2><div class="card">${rank(Object.fromEntries(Object.entries(PT.langs).map(([k, v]) => [LL[k] || k, v])))}</div></div><div></div></div>
+  <h2>Laatste party's</h2>
+  <div class="card wrap">${PT.g.length ? `<table><tr><th>Tijd</th><th>Spel</th><th class="n">Spelers</th><th>Wie</th><th>Taal</th></tr>
+    ${PT.g.slice(0, 60).map(x => `<tr><td>${fmtD(x.at)}</td><td>${esc(x.m)}</td><td class="n">${x.n || x.ps.length}</td><td><div class="ppl">${(x.ps || []).map(v => `<span class="${v === x.h ? 'h' : ''}">${esc(v)}</span>`).join('') || '<span class="muted">onbekend</span>'}</div></td><td>${LL[x.l] || ''}</td></tr>`).join('')}</table><p class="muted">Geel is wie het potje startte.</p>` : '<p class="muted">Nog geen party\'s.</p>'}</div>
   <h2>Bestellingen Premium en VIP</h2>
   <div class="card wrap">${D.orders.length ? `<table><tr><th>Datum</th><th>Account</th><th>Wat</th><th>Naam bank</th><th>E-mail</th><th>Status</th><th></th></tr>
     ${D.orders.map(o => `<tr><td>${fmtD(o.at)}</td><td><b>${esc(o.nm)}</b></td><td><span class="tag ${o.tier}">${TL[o.tier] || o.tier}</span></td><td>${esc(o.bn)}</td><td>${esc(o.email)}</td><td><span class="tag ${o.st}">${SL[o.st] || o.st}</span></td>
@@ -118,8 +152,8 @@ function render(){
     <p class="muted">Niet betaald blokkeert het account. De speler ziet dan de poortwachter tot je op Betaald klikt.</p></div>
   <h2>Spelers</h2>
   <div class="card wrap"><div class="filter"><input id="q" placeholder="Zoek op naam" value="${esc(q)}" aria-label="Zoek speler"><span class="muted">${us.length} van ${users.length}</span></div>
-    <table><tr><th>Naam</th><th class="n">Potjes</th><th>Laatst gespeeld</th><th>Laatst open</th><th class="n">Munten</th><th>Status</th><th></th></tr>
-    ${us.slice(0, 400).map(u => `<tr><td><b>${esc(u.nm)}</b>${u.mail ? '' : ' <span class="muted">(geen mail)</span>'}</td><td class="n">${u.plays || 0}</td><td>${fmtD(u.last)}</td><td>${esc(u.seen || '')}</td><td class="n">${u.coins || 0}</td>
+    <table><tr><th>Naam</th><th class="n">Potjes</th><th>Laatst gespeeld</th><th>Speelt vaak met</th><th>Laatst open</th><th class="n">Munten</th><th>Status</th><th></th></tr>
+    ${us.slice(0, 400).map(u => `<tr><td><b>${esc(u.nm)}</b>${u.mail ? '' : ' <span class="muted">(geen mail)</span>'}</td><td class="n">${u.plays || 0}</td><td>${fmtD(u.last)}</td><td>${metTop(u.nm) || '<span class="muted">-</span>'}</td><td>${esc(u.seen || '')}</td><td class="n">${u.coins || 0}</td>
       <td>${u.blk ? '<span class="tag blk">Geblokkeerd</span> ' : ''}${u.tier ? `<span class="tag ${u.tier}">${TL[u.tier]}</span>` : u.lt ? `<span class="tag ${u.lt}">${TL[u.lt]}</span> <span class="muted">alleen op telefoon</span>` : '<span class="muted">Gratis</span>'}</td>
       <td><div class="acts">${u.blk ? `<button class="ok" data-u="${esc(u.n)}" data-act="unblock">Vrijgeven</button>` : `<button class="no" data-u="${esc(u.n)}" data-act="block">Blokkeren</button>`}
         <select data-tier="${esc(u.n)}" aria-label="Status van ${esc(u.nm)}"><option value="" ${!u.tier ? 'selected' : ''}>Gratis</option><option value="premium" ${u.tier === 'premium' ? 'selected' : ''}>Premium</option><option value="vip" ${u.tier === 'vip' ? 'selected' : ''}>VIP</option></select></div></td></tr>`).join('')}</table></div>`;
