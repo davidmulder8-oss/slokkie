@@ -2214,6 +2214,8 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .mlist .hlink{margin:0}
 .langpick{display:flex;gap:6px;margin:8px 0 14px}
 .langpick button{flex:1;min-height:44px;border-radius:12px;border:1.5px solid rgba(74,50,24,.25);background:rgba(255,250,236,.7);color:inherit;font:700 15px Figtree,sans-serif;cursor:pointer}
+.langpick button{display:flex;align-items:center;justify-content:center;gap:8px;letter-spacing:.04em}
+.langpick .flag{width:26px;height:17px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.18);flex:none}
 .langpick button.on{background:var(--cream);color:var(--ink);border-color:transparent}
 .langh{margin:18px 0 0;font-size:16px}
 .astart .langpick{max-width:360px;margin:14px auto 0}
@@ -6945,9 +6947,15 @@ function weekendBox(){
     <button class="accbtn" data-a="tab" data-v="shop"><i class="coin big"></i><span><b>${PROF.coins || 0} munten</b><small>${owns('bord') || isPrem() ? 'Drinkopoly heb je al' : (PROF.coins || 0) >= 55 ? 'Genoeg voor Drinkopoly' : 'Nog ' + (55 - (PROF.coins || 0)) + ' tot Drinkopoly'}</small></span><i>${ic('right')}</i></button></div>`;
 }
 // taalkeuze: Nederlands, Engels of Brabants. De namen zelf worden nooit vertaald
+const LANGAB = {nl:'NL', en:'EN', bra:'NB'};
+const FLAG = {
+  nl:'<svg class="flag" viewBox="0 0 9 6" aria-hidden="true"><rect width="9" height="2" fill="#ae1c28"/><rect y="2" width="9" height="2" fill="#fff"/><rect y="4" width="9" height="2" fill="#21468b"/></svg>',
+  en:'<svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fuk"><path d="M30,15h30v15zv15h-30zh-30v-15zv-15h30z"/></clipPath><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" clip-path="url(#fuk)" stroke="#c8102e" stroke-width="4"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></svg>',
+  bra:'<svg class="flag" viewBox="0 0 6 4" aria-hidden="true"><rect width="6" height="4" fill="#fff"/><path fill="#d40f14" d="M0 0h1v1H0zM2 0h1v1H2zM4 0h1v1H4zM1 1h1v1H1zM3 1h1v1H3zM5 1h1v1H5zM0 2h1v1H0zM2 2h1v1H2zM4 2h1v1H4zM1 3h1v1H1zM3 3h1v1H3zM5 3h1v1H5z"/></svg>'
+};
 function langPick(){
   const I = window.SLK_I18N; if(!I) return '';
-  return `<div class="langpick notr" role="group" aria-label="Taal / Language">${I.LANGS.map(l => `<button class="${I.lang===l ? 'on' : ''}" data-a="lang" data-v="${l}" aria-pressed="${I.lang===l}">${I.names[l]}</button>`).join('')}</div>`;
+  return `<div class="langpick notr" role="group" aria-label="Taal / Language">${I.LANGS.map(l => `<button class="${I.lang===l ? 'on' : ''}" data-a="lang" data-v="${l}" aria-pressed="${I.lang===l}" aria-label="${I.names[l]}">${FLAG[l]}<span>${LANGAB[l]}</span></button>`).join('')}</div>`;
 }
 function homeMeer(){
   const st = PROF.stats || {games:0, drunk:0, given:0};
