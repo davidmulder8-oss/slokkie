@@ -1,6 +1,8 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
-window.SLOKKIE_EN = {"Overzichtelijker spellenmenu":"Clearer game menu",
-"Alle spellen als kleine tegels, vier naast elkaar":"All games as small tiles, four in a row",
+window.SLOKKIE_EN = {"De koninklijke zaal":"The royal hall",
+"Nog geen VIP? Bekijk het in de shop":"Not VIP yet? Have a look in the shop",
+"Overzichtelijker spellenmenu":"Clearer game menu",
+"Alle spellen als overzichtelijke tegels, drie naast elkaar":"All games as clear tiles, three in a row",
 "De nieuwe spellen voor VIP's staan in een eigen blok bovenaan":"The new VIP games have their own block at the top",
 "Duidelijk te zien wat VIP en wat Premium is":"Easy to see what is VIP and what is Premium",
 "Nieuwe plaatjes voor Het Hof, De Schatkist, De Veiling en Kroegentocht":"New pictures for The Court, The Treasure Chest, The Auction and Pub Crawl",
