@@ -119,6 +119,21 @@ export default {
       return json({ok:true}, 200, cors);
     }
 
+    // meest gespeelde spellen van de laatste 30 dagen, zelfde telling als de beheerpagina. Alleen spelnamen en aantallen, een uur bewaard
+    if(path === '/top'){
+      let top = await env.ACC.get('top30', 'json');
+      if(!top){
+        const m = {}, now = Date.now();
+        for(let i = 0; i < 30; i++){
+          const date = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Amsterdam', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date(now - i * 864e5));
+          const d = await env.ACC.get('d:' + date, 'json'); if(d && d.m) for(const [k, v] of Object.entries(d.m)) m[k] = (m[k] || 0) + v;
+        }
+        top = Object.entries(m).sort((x, y) => y[1] - x[1]).slice(0, 20);
+        await env.ACC.put('top30', JSON.stringify(top), {expirationTtl:3600});
+      }
+      return json({ok:true, top}, 200, cors);
+    }
+
     // bestelling Premium of VIP: komt op de beheerpagina om af te vinken
     if(path === '/order'){
       const cur = await auth(env, b.name, b.ck); if(!cur) return json({err:'Log opnieuw in.'}, 401, cors);

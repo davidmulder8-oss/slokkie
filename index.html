@@ -7251,6 +7251,14 @@ function gArt(k, cls=''){
   const a = ART[k] || ['#444', ''];
   return `<span class="gart art ${cls}" style="--tone:${a[0]}"><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="${ART_C}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${a[1]}</g></svg></span>`;
 }
+// meest gespeeld: komt van de server (zelfde telling als de beheerpagina), het eerste spel dat jij kunt spelen staat bovenaan
+const TOP_NIET = ['mini']; // deze komen nooit bovenaan
+let TOPG = (() => { try{ return JSON.parse(localStorage.getItem('slokkie-top') || '[]'); }catch(e){ return []; } })();
+const topMode = () => { const byL = {}; Object.keys(MODES).forEach(k => byL[MODES[k].l] = k);
+  for(const [l] of TOPG){ const k = MODES[l] ? l : byL[l]; if(k && !TOP_NIET.includes(k) && !vipEarly(k) && !anyLocked(k)) return k; } return 'vier'; };
+function loadTop(){ fetch(ACC_API + '/top', {method:'POST', headers:{'content-type':'application/json'}, body:'{}'}).then(r => r.json()).then(d => {
+  if(!d || !Array.isArray(d.top)) return; const was = topMode(); TOPG = d.top; try{ localStorage.setItem('slokkie-top', JSON.stringify(TOPG)); }catch(e){} if(topMode()!==was) render(); }).catch(() => {}); }
+setTimeout(loadTop, 1500);
 function gameCard(k, on, act){
   const M = MODES[k], vl = vipLocked(k), pl = premLocked(k), early = vipEarly(k);
   const badge = vl && !premOpen(k) ? `<span class="gbadge vip"><img src="img/vipkoning.webp?v=1" alt="">VIP</span>`
@@ -7519,7 +7527,7 @@ function homeMain(){
   const st = PROF.stats || {games:0, drunk:0, given:0};
   // via een QR-code of link: meteen meedoen, zonder venster. Het venster opent alleen met de knop bovenin
   if(ui.linkCode){ const c = ui.linkCode; ui.linkCode = ''; if(c.length===4) setTimeout(() => { ui.joinCode = c; ui.err = ''; C.wasIn = false; clientJoin(c); }, 0); }
-  const F = 'vier', M = MODES[F];
+  const F = topMode(), M = MODES[F];
   const howOpen = ui.howOpen ?? !st.games;
   return `<div class="hhead"><img src="logo.webp?v=4" alt="" width="44" height="40"><b>Slokkie</b>
       <button class="musbtn" data-a="music" aria-label="Muziek ${MUS.on ? 'uit' : 'aan'}zetten">${ic(MUS.on ? 'music' : 'mute')}</button>
