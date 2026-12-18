@@ -1,5 +1,11 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
-window.SLOKKIE_EN = {"De koninklijke zaal":"The royal hall",
+window.SLOKKIE_EN = {"Nieuwe update":"New update",
+"22 december":"22 December",
+"Het Hof, De Schatkist en De Veiling voor iedereen":"The Court, The Treasure Chest and The Auction for everyone",
+"uur":"hrs",
+"min":"min",
+"sec":"sec",
+"De koninklijke zaal":"The royal hall",
 "Nog geen VIP? Bekijk het in de shop":"Not VIP yet? Have a look in the shop",
 "Overzichtelijker spellenmenu":"Clearer game menu",
 "Alle spellen als overzichtelijke tegels, drie naast elkaar":"All games as clear tiles, three in a row",

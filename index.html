@@ -2601,6 +2601,17 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .vz-shop{display:flex;align-items:center;justify-content:center;gap:4px;width:100%;margin:12px 0 0;padding:8px;border:0;background:none;color:#f3e3b5;font:700 14px Figtree,sans-serif;text-decoration:underline;text-decoration-color:rgba(201,151,62,.7);text-underline-offset:3px}
 .vz-shop svg{width:14px;height:14px}
 
+
+/* aftellen naar de update */
+.updcd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px;padding:12px 14px;border-radius:14px;background:#1f2e4a;border:2px solid #c9973e;box-shadow:inset 0 0 0 3px #1f2e4a,inset 0 0 0 4px rgba(201,151,62,.5);color:#f3e3b5}
+.updcd-t{min-width:0}
+.updcd-t small{display:block;font:700 10.5px/1 Figtree,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#c9973e}
+.updcd-t b{display:block;font:700 22px/1.05 "Grenze Gotisch",Grenze,serif!important;color:#f3e3b5!important;margin:3px 0 2px}
+.updcd-t span{display:block;font:600 11.5px/1.3 Figtree,sans-serif;color:#c9d3e6}
+.updcd-n{display:flex;gap:4px;flex:none}
+.updcd-n span{display:grid;justify-items:center;min-width:38px;padding:5px 2px 4px;border-radius:8px;background:#faf2df;color:#2a1f14}
+.updcd-n b{font:700 20px/1 Grenze,Georgia,serif;font-variant-numeric:tabular-nums}
+.updcd-n i{font:700 9px/1 Figtree,sans-serif;font-style:normal;color:#6a5741;margin-top:2px}
 </style>
 </head>
 <body>
@@ -7259,6 +7270,12 @@ const topMode = () => { const byL = {}; Object.keys(MODES).forEach(k => byL[MODE
 function loadTop(){ fetch(ACC_API + '/top', {method:'POST', headers:{'content-type':'application/json'}, body:'{}'}).then(r => r.json()).then(d => {
   if(!d || !Array.isArray(d.top)) return; const was = topMode(); TOPG = d.top; try{ localStorage.setItem('slokkie-top', JSON.stringify(TOPG)); }catch(e){} if(topMode()!==was) render(); }).catch(() => {}); }
 setTimeout(loadTop, 1500);
+// aftellen naar de volgende grote update, alleen op het homescherm
+const UPD_AT = Date.parse('2026-12-22T00:00:00+01:00');
+const updLeft = () => { const t = Math.max(0, UPD_AT - Date.now()), d = Math.floor(t / 864e5), h = Math.floor(t / 36e5) % 24, m = Math.floor(t / 6e4) % 60, sec = Math.floor(t / 1e3) % 60, z = n => String(n).padStart(2, '0');
+  return [[d, 'dagen'], [z(h), 'uur'], [z(m), 'min'], [z(sec), 'sec']]; };
+const updCountdown = () => Date.now() >= UPD_AT ? '' : `<div class="updcd"><div class="updcd-t"><small>Nieuwe update</small><b>22 december</b><span>Het Hof, De Schatkist en De Veiling voor iedereen</span></div><div class="updcd-n">${updLeft().map(([v, l]) => `<span><b>${v}</b><i>${l}</i></span>`).join('')}</div></div>`;
+setInterval(() => { const el = document.querySelector('.updcd-n'); if(!el) return; if(Date.now() >= UPD_AT){ render(); return; } updLeft().forEach(([v], i) => { const b = el.children[i] && el.children[i].firstChild; if(b && b.textContent!==String(v)) b.textContent = v; }); }, 1000);
 function gameCard(k, on, act){
   const M = MODES[k], vl = vipLocked(k), pl = premLocked(k), early = vipEarly(k);
   const badge = vl && !premOpen(k) ? `<span class="gbadge vip"><img src="img/vipkoning.webp?v=1" alt="">VIP</span>`
@@ -7534,6 +7551,7 @@ function homeMain(){
       <label class="avpick small">${profAv(PROF,'lg')}<input type="file" accept="image/*" data-file="me" hidden></label></div>
     ${ui.err && !ui.join ? `<p class="err">${esc(ui.err)}</p>` : ''}
     ${frInvites()}
+    ${updCountdown()}
     <div class="hacts">
       <button class="hact main" data-a="pickGame"><span class="hact-t"><small>Jij bent de host</small><b>Spel starten</b><i>Kies een spel ${ic('right')}</i></span><img class="hact-art" src="img/koning.webp?v=1" alt="" width="140" height="126"></button>
       <button class="hact" data-a="joinOpen"><span class="hact-t"><small>Start een vriend al?</small><b>Meedoen</b><i>Code invullen ${ic('right')}</i></span><img class="hact-art r" src="img/ridder.webp?v=1" alt="" width="96" height="128"></button>
