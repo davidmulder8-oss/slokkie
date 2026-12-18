@@ -1,5 +1,11 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
-window.SLOKKIE_EN = {"Nu voor VIP en Premium":"Now for VIP and Premium",
+window.SLOKKIE_EN = {"Het Hof krijgt filmpjes en nieuwe plaatjes":"The Court gets videos and new pictures",
+"Neemt de koning een geschenk aan, dan zie je hem het opdrinken: met gif wordt hij groen":"When the king accepts a gift you see him drink it: with poison he turns green",
+"Nieuwe tekeningen voor goud, bier, kip en gif":"New drawings for gold, beer, chicken and poison",
+"Wijn is bier geworden":"Wine has become beer",
+"Bij het opstarten drinkt de koning een biertje":"On start-up the king drinks a beer",
+"Ik breng u bier":"I bring you beer",
+"Nu voor VIP en Premium":"Now for VIP and Premium",
 "Premium of VIP kopen":"Buy Premium or VIP",
 "Vroege toegang voor jou · iedereen vanaf 22 december":"Early access for you · everyone from 22 December",
 "Nu alleen voor VIP's · Premium vanaf 19 december · iedereen vanaf 22 december":"Now only for VIPs · Premium from 19 December · everyone from 22 December",

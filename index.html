@@ -1895,8 +1895,9 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 #splash>*{position:relative}
 #splash img{width:min(70vw,280px);height:auto;animation:spIn .8s cubic-bezier(.2,1.4,.4,1) both,slok 1.1s .8s ease-in-out}
 #splash b{font:700 54px/1 "Grenze Gotisch","Grenze",serif;color:#fcf2e1;animation:spIn .7s .25s both}
-#splash i{width:46px;height:3px;border-radius:3px;background:var(--gold,#d4a03a);animation:spBar 1.4s .3s ease-in-out both}
+#splash i{width:46px;height:3px;border-radius:3px;background:var(--gold,#d4a03a);animation:spBar 2.3s .3s ease-in-out both}
 #splash.out{opacity:0;pointer-events:none}
+#splash .spking{width:min(66vw,260px);aspect-ratio:1;border-radius:50%;object-fit:cover;background:#f6efdf;border:3px solid var(--outline,#3a2a18);box-shadow:0 0 0 6px rgba(201,151,62,.35),0 10px 24px rgba(42,31,20,.18);animation:spIn .7s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes spIn{from{opacity:0;transform:translateY(16px) scale(.94)}to{opacity:1;transform:none}}
 @keyframes slok{0%,100%{transform:rotate(0)}40%{transform:rotate(-5deg) translateY(-3px)}70%{transform:rotate(-3deg)}}
 @keyframes spBar{from{width:0}to{width:120px}}
@@ -1910,7 +1911,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .koning{width:min(74vw,300px);height:auto;transform-origin:50% 90%}
 .koning.talk{animation:praat .26s ease-in-out infinite alternate}
 @keyframes praat{0%{transform:rotate(-1.2deg) translateY(0)}50%{transform:rotate(.6deg) translateY(-2px)}100%{transform:rotate(1.2deg) translateY(-1px) scale(1.01)}}
-@media (prefers-reduced-motion:reduce){.koning.talk,#splash img{animation:none}}
+@media (prefers-reduced-motion:reduce){.koning.talk,#splash img,#splash .spking{animation:none}}
 .ulnav{display:flex;gap:10px;margin-top:8px}
 .ulnav .btn{flex:1;margin:0!important}
 .prod-p{width:64px;height:64px;object-fit:contain;flex:0 0 64px}
@@ -2452,7 +2453,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .hofkr svg{width:22px;height:22px;color:var(--gold)}
 .hgifts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
 .hgift{display:grid;justify-items:center;gap:4px;padding:10px 4px;border-radius:14px;border:2px solid var(--outline);background:var(--card);color:var(--txt);font:800 13px/1.1 Figtree,sans-serif;cursor:pointer}
-.hgift img{width:44px;height:44px;object-fit:contain}
+.hgift img{width:56px;height:56px;object-fit:contain}
 .hgift.sel{border-color:var(--gold);background:rgba(184,134,42,.18);transform:translateY(-3px)}
 .hgift.gif{border-color:#6b8f3a}
 .hgift.lie{border-color:#a33}
@@ -2520,7 +2521,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 </style>
 </head>
 <body>
-<div id="splash" aria-hidden="true"><img src="img/koning.webp?v=1" alt=""><b>Slokkie</b><i></i></div>
+<div id="splash" aria-hidden="true"><video class="spking" src="img/hof/koning-drinkt.mp4?v=1" poster="img/hof/koning-drinkt.jpg?v=1" autoplay muted loop playsinline preload="auto"></video><b>Slokkie</b><i></i></div>
 <div id="kiss" aria-hidden="true"></div>
 <div id="top"></div>
 <main id="app"><article class="seo">
@@ -2555,7 +2556,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=9"></script>
+<script src="taal.js?v=10"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -2852,6 +2853,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-18', t:'Het Hof krijgt filmpjes en nieuwe plaatjes', items:['Neemt de koning een geschenk aan, dan zie je hem het opdrinken: met gif wordt hij groen','Nieuwe tekeningen voor goud, bier, kip en gif','Wijn is bier geworden','Bij het opstarten drinkt de koning een biertje']},
   {d:'2026-12-17', t:'Nieuw voor VIP\'s: drie spellen aan het hof', items:['Het Hof: breng de koning een geschenk en lieg erover als je durft','De Schatkist: roof goud, maar pas op voor de wachter','De Veiling: koop gunsten van de koning met slokken','Nu alleen voor VIP\'s. Vanaf 19 december ook voor Premium, vanaf 22 december voor iedereen']},
   {d:'2026-12-17', t:'Nieuw voor VIP\'s: Riddertoernooi', items:['Een toernooi met duels van 40 seconden: omschrijf 5 woorden, de tafel raadt','Wie de minste woorden haalt, drinkt en ligt eruit. De laatste ridder is de kampioen','Nu alleen voor VIP\'s. Officieel uit op 22 december, dan kan iedereen het spelen']},
   {d:'2026-12-17', t:'Rustigere reclame', items:['Reclame duurt nu 10 seconden in plaats van 15','Filmpjes in de reclame spelen zonder geluid']},
@@ -4413,10 +4415,10 @@ function snapResult(r, res, D, G){
 /* ---------- De hofspellen: Het Hof, De Schatkist en De Veiling ---------- */
 const NEWG = {};
 
-/* Het Hof: geschenken voor de koning. Iedereen heeft geheime geschenken (goud, wijn, kip, gif).
+/* Het Hof: geschenken voor de koning. Iedereen heeft geheime geschenken (goud, bier, kip, gif).
    Om de beurt geef je de koning een gesloten geschenk en zeg je wat het is. Liegen mag.
    De koning neemt het aan of gooit je in de kerker. Wie 5 gunsten heeft, wordt de nieuwe koning. */
-const HOF_G = {goud:{l:'Goud', w:2, art:'star'}, wijn:{l:'Wijn', w:1, art:'cheers'}, kip:{l:'Gebraden kip', w:1, art:'fire'}, gif:{l:'Gif', w:0, art:'skull'}};
+const HOF_G = {goud:{l:'Goud', w:2, art:'hof/g-goud'}, wijn:{l:'Bier', w:1, art:'hof/g-bier'}, kip:{l:'Gebraden kip', w:1, art:'hof/g-kip'}, gif:{l:'Gif', w:0, art:'hof/g-gif'}};
 const HOF_KROON = 5, HOF_HAND = 4, HOF_VID = 10300;
 const hofCardNew = () => Math.random() < .22 ? 'gif' : pick(['goud','wijn','wijn','kip','kip']);
 function hofStart(){
@@ -6938,7 +6940,7 @@ function screenKey(){
   if(!S) return 'conn';
   return S.phase+'|'+S.n+'|'+rkey()+'|'+(S.bus ? S.bus.stage+(S.bus.sumRow||0) : '');
 }
-setTimeout(() => { const sp = document.getElementById('splash'); if(sp){ sp.classList.add('out'); setTimeout(() => sp.remove(), 600); } }, 1700);
+setTimeout(() => { const sp = document.getElementById('splash'); if(sp){ sp.classList.add('out'); setTimeout(() => sp.remove(), 600); } }, 2600);
 /* uitleg: de koning met het bierglas vertelt */
 function uitlegLines(k){
   const M = MODES[k], R = RULES[k]; if(!R) return [];
@@ -8116,7 +8118,7 @@ function viewHof(r){
     if(r.giver===myId){
       const sel = ui.hofCard;
       h += `<p class="sub center">Jij brengt de koning een geschenk. Kies wat je geeft. Niemand ziet het.</p><div class="hgifts">${hand.map((k, i) => gcardH(k, sel===i ? 'sel' : '', `data-a="hofCard" data-i="${i}"`)).join('')}</div>`;
-      if(sel!=null && hand[sel]) h += `<p class="sub center">Wat zeg je tegen de koning? Liegen mag.</p><div class="hclaims">${['goud','wijn','kip'].map(c => `<button class="btn ${c===hand[sel] ? 'cream' : 'ghost'}" data-a="hofClaim" data-c="${c}">Ik breng u ${HOF_G[c].l.toLowerCase()}</button>`).join('')}</div><p class="hint center">Goud levert 2 gunsten op, wijn en kip 1.${hand[sel]==='gif' ? ' Je hebt gif gekozen: wat je ook zegt, het is gelogen.' : ''}</p>`;
+      if(sel!=null && hand[sel]) h += `<p class="sub center">Wat zeg je tegen de koning? Liegen mag.</p><div class="hclaims">${['goud','wijn','kip'].map(c => `<button class="btn ${c===hand[sel] ? 'cream' : 'ghost'}" data-a="hofClaim" data-c="${c}">Ik breng u ${HOF_G[c].l.toLowerCase()}</button>`).join('')}</div><p class="hint center">Goud levert 2 gunsten op, bier en kip 1.${hand[sel]==='gif' ? ' Je hebt gif gekozen: wat je ook zegt, het is gelogen.' : ''}</p>`;
       return h;
     }
     return h + waitBox(esc(nm(r.giver)) + ' kiest een geschenk', r.king===myId ? 'Jij bent de koning. Zo beslis jij of je het aanneemt.' : 'Let goed op hoe ' + esc(nm(r.giver)) + ' kijkt.') + (r.king===myId ? '' : myHand);
@@ -8274,8 +8276,8 @@ const RULES = {
   hof: {
     doel: 'Win de gunst van de koning met geschenken. Je mag liegen over wat je geeft. Wie 5 gunsten heeft, wordt zelf koning.',
     nodig: ['Minimaal 3 spelers, ieder met een eigen telefoon', 'Nu alleen voor VIP\'s. Vanaf 19 december ook Premium, vanaf 22 december iedereen'],
-    hoe: ['Eén speler is koning. Iedereen anders heeft 4 geheime geschenken: goud, wijn, gebraden kip of gif.', 'Om de beurt kies je een geschenk en zeg je wat het is: goud, wijn of kip. Dat mag gelogen zijn.', 'De koning ziet alleen wat je zegt en kiest: aannemen of naar de kerker.', 'Daarna gaat het geschenk open.', 'Wie 5 gunsten heeft, wordt de nieuwe koning.'],
-    verlies: ['Aangenomen: je krijgt de gunsten van wat je zei. Goud is 2 gunsten, wijn en kip 1, ook als je loog.', 'Aangenomen en het was gif: de koning drinkt 3 slokken.', 'Kerker en je loog: jij drinkt 2 slokken, met gif 3.', 'Kerker terwijl je eerlijk was: de koning drinkt 2 slokken en jij krijgt 1 gunst.', 'Nieuwe koning: deel 3 slokken uit, de oude koning drinkt 2.'],
+    hoe: ['Eén speler is koning. Iedereen anders heeft 4 geheime geschenken: goud, bier, gebraden kip of gif.', 'Om de beurt kies je een geschenk en zeg je wat het is: goud, bier of kip. Dat mag gelogen zijn.', 'De koning ziet alleen wat je zegt en kiest: aannemen of naar de kerker.', 'Daarna gaat het geschenk open.', 'Wie 5 gunsten heeft, wordt de nieuwe koning.'],
+    verlies: ['Aangenomen: je krijgt de gunsten van wat je zei. Goud is 2 gunsten, bier en kip 1, ook als je loog.', 'Aangenomen en het was gif: de koning drinkt 3 slokken.', 'Kerker en je loog: jij drinkt 2 slokken, met gif 3.', 'Kerker terwijl je eerlijk was: de koning drinkt 2 slokken en jij krijgt 1 gunst.', 'Nieuwe koning: deel 3 slokken uit, de oude koning drinkt 2.'],
     kort: ['Geef een geschenk en zeg wat het is', 'Liegen mag', 'Koning: aannemen of kerker', '5 gunsten: jij bent koning']
   },
   kist: {
@@ -8398,7 +8400,7 @@ const tWheel = (end, letters) => `<div class="twrap"><i class="tptr"></i><div cl
 const TUTS = {
   hof: [
     ['Geschenken voor de koning', 'Kies een geheim geschenk en zeg wat het is. Liegen mag.',
-      `<div class="tg4"><b class="pi" style="--d:.2s">Goud</b><b class="pi" style="--d:.4s">Wijn</b><b class="pi" style="--d:.6s">Kip</b><b class="pi tok" style="--d:.8s;--k:2s">Gif${tTap(1.6)}</b></div>${tChip('Ik breng u goud','',2.2)}`],
+      `<div class="tg4"><b class="pi" style="--d:.2s">Goud</b><b class="pi" style="--d:.4s">Bier</b><b class="pi" style="--d:.6s">Kip</b><b class="pi tok" style="--d:.8s;--k:2s">Gif${tTap(1.6)}</b></div>${tChip('Ik breng u goud','',2.2)}`],
     ['Aannemen of kerker', 'De koning gelooft je of gooit je in de kerker. Betrapt op liegen: jij drinkt.',
       `<div class="trow wide">${tA(0,'pi',.2)}${tA(1,'pi tlose',.4)}</div>${tChip(ic('beer')+' Gelogen: 2 slokken','red',1.2)}`],
     ['5 gunsten: koning', 'Verzamel gunsten. Met 5 neem je de troon over.', `<div class="trow wide">${tA(2,'pi',.2)}</div>${tChip(ic('crown')+' Nieuwe koning','',1)}`]
