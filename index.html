@@ -2960,14 +2960,14 @@ function viewWelkom(){
 }
 // spellen die eraan komen. VIP's spelen ze eerder
 const SOON = [
-  {l:'Kroegentocht', d:'Trek langs de kroegen van het dorp. Elke kroeg heeft zijn eigen regel', art:'beer'}
+  {l:'Kroegentocht', d:'Trek langs de kroegen van het dorp. Elke kroeg heeft zijn eigen regel', art:'g-kroeg'}
 ];
 const soonCards = () => SOON.map((g, i) => `<button class="gcard soon" data-a="soon" data-v="${i}" style="--tone:#2a1f14"><span class="gprem vip"><img src="img/vipkoning.webp?v=1" alt=""> VIP</span><span class="gart pic"><img src="img/${g.art}.webp" alt="" loading="lazy"></span><span class="gtag soontag">Coming soon</span><span class="gtxt"><b>${g.l}</b><small>${g.d}</small></span></button>`).join('');
 const soonLine = () => `<button class="soonlink" data-a="soonShop"><b>Eerdere toegang voor onze VIP's</b><span>Koop jouw VIP nu in de shop</span></button>`;
 function viewVipOnly(){
   const k = ui.vipOnly, M = MODES[k] || {};
   return `<div class="sheetbg"><div class="sheet prem soonsheet" role="dialog" aria-label="Alleen voor VIP"><button class="sheetx" data-a="vipOnlyClose" aria-label="Sluiten"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    <img class="vipimg" src="img/${k==='rt' ? 'rt-arena' : 'g-' + k}.webp" alt="" width="440" height="443">
+    <img class="vipimg" src="img/${k==='rt' ? 'rt-arena' : 'g-' + k}.webp?v=2" alt="" width="440" height="443">
     <small class="premk">${premOpen(k) ? 'Nu voor VIP en Premium' : 'Nu alleen voor VIP\'s'}</small><h2>${esc(M.l || '')}</h2><p class="sub">${esc(M.d || '')}.</p>
     <p class="vipdate"><b>Voor iedereen vanaf ${M.vip ? vipDate(M.vip) : ''}</b>${M.prem && !premOpen(k) ? `Nu spelen alleen VIP's dit spel. Vanaf ${vipDate(M.prem)} ook Premium, en vanaf ${vipDate(M.vip)} iedereen.` : M.prem ? `VIP en Premium spelen dit spel nu al. Vanaf ${vipDate(M.vip)} kan iedereen het spelen.` : 'Tot die tijd spelen alleen VIP\'s dit spel.'} Met VIP speel je elk nieuw spel als eerste.</p>
     <button class="btn cream" data-a="soonShop">${premOpen(k) ? 'Premium of VIP kopen' : 'VIP kopen in de shop'}</button><button class="btn ghost" data-a="vipOnlyClose">Sluiten</button></div></div>`;
@@ -7165,7 +7165,7 @@ const ART = {
 };
 const PICS = ['hof','kist','veil','rt','bord','vier','snap','rad','bus','ub','br','boer','wof','dow','mini','classic'];
 function gArt(k, cls=''){
-  if(PICS.includes(k)) return `<span class="gart pic ${cls}"><img src="img/g-${k}.webp?v=1" alt="" loading="lazy" width="440" height="443"></span>`;
+  if(PICS.includes(k)) return `<span class="gart pic ${cls}"><img src="img/g-${k}.webp?v=2" alt="" loading="lazy" width="440" height="443"></span>`;
   const a = ART[k] || ['#444', ''];
   return `<span class="gart art ${cls}" style="--tone:${a[0]}"><svg viewBox="0 0 160 120" aria-hidden="true"><g fill="none" stroke="${ART_C}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${a[1]}</g></svg></span>`;
 }
