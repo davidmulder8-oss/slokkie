@@ -7519,7 +7519,7 @@ function homeMain(){
   const st = PROF.stats || {games:0, drunk:0, given:0};
   // via een QR-code of link: meteen meedoen, zonder venster. Het venster opent alleen met de knop bovenin
   if(ui.linkCode){ const c = ui.linkCode; ui.linkCode = ''; if(c.length===4) setTimeout(() => { ui.joinCode = c; ui.err = ''; C.wasIn = false; clientJoin(c); }, 0); }
-  const F = 'bord', M = MODES[F];
+  const F = 'vier', M = MODES[F];
   const howOpen = ui.howOpen ?? !st.games;
   return `<div class="hhead"><img src="logo.webp?v=4" alt="" width="44" height="40"><b>Slokkie</b>
       <button class="musbtn" data-a="music" aria-label="Muziek ${MUS.on ? 'uit' : 'aan'}zetten">${ic(MUS.on ? 'music' : 'mute')}</button>
