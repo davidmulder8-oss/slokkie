@@ -62,15 +62,42 @@ async function suggest(env, name){
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 
 // nieuwe bestelling: korte mail naar de eigenaar. Het adres staat in de geheime instelling ORDER_MAIL, niet in de code
-async function orderNote(env, o){
+// meldingen naar de eigenaar in Slokkie-stijl: perkament, rode banier, gegevens als nette rijen en een grote knop
+function ownerHtml({kicker, title, intro, rows, btn, foot}){
+  const F = "font-family:Arial,Helvetica,sans-serif";
+  const row = ([k, v]) => v ? `<tr><td style="padding:12px 0;border-top:1px solid #eadcbc;${F};font-size:13px;line-height:18px;color:#8a7558;width:120px;vertical-align:top">${esc(k)}</td><td style="padding:12px 0;border-top:1px solid #eadcbc;${F};font-size:16px;line-height:23px;color:#2a1f14;font-weight:bold">${esc(v).replace(/\n/g, '<br>')}</td></tr>` : '';
+  return `<!DOCTYPE html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><link href="https://fonts.googleapis.com/css2?family=Grenze:wght@800&display=swap" rel="stylesheet"></head>
+<body style="margin:0;padding:0;background:#efe4cc"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#efe4cc"><tr><td align="center" style="padding:24px 12px 36px">
+<table role="presentation" width="560" cellpadding="0" cellspacing="0" style="width:560px;max-width:100%">
+<tr><td align="center" style="padding:0 0 16px"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="padding-right:8px"><img src="${SITE}/img/mail/logo.png" width="40" height="36" alt="" style="display:block;width:40px;height:36px"></td><td style="font-family:'Grenze',Georgia,serif;font-size:26px;font-weight:800;color:#2a1f14">Slokkie</td></tr></table></td></tr>
+<tr><td style="background:#fbf4e3;border:1px solid #d9c49a;border-radius:18px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:separate">
+<tr><td style="background:#8e2a24;border-radius:17px 17px 0 0;border-bottom:4px solid #c99a3b;padding:26px 30px">
+<table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="background:#f3dc9f;border-radius:999px;padding:5px 12px;${F};font-size:12px;font-weight:bold;color:#6b1d18">${esc(kicker)}</td></tr></table>
+<div style="font-family:'Grenze',Georgia,serif;font-size:34px;line-height:36px;font-weight:800;color:#fcf2e1;padding-top:12px">${esc(title)}</div></td></tr>
+${intro ? `<tr><td style="padding:22px 30px 4px;${F};font-size:16px;line-height:24px;color:#3b2c1c">${esc(intro)}</td></tr>` : ''}
+<tr><td style="padding:10px 30px 6px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">${rows.map(row).join('')}</table></td></tr>
+${btn ? `<tr><td align="center" style="padding:18px 30px 6px"><a href="${esc(btn.href)}" style="display:inline-block;background:#8e2a24;color:#ffffff;${F};font-size:17px;line-height:52px;font-weight:bold;text-decoration:none;border-radius:999px;padding:0 34px;border-bottom:3px solid #5e1a16;white-space:nowrap">${esc(btn.label)}</a></td></tr>` : ''}
+<tr><td align="center" style="padding:10px 30px 26px;${F};font-size:13px;line-height:19px;color:#8a7558">${esc(foot || '')}</td></tr>
+</table></td></tr>
+<tr><td align="center" style="padding:18px 20px 0;${F};font-size:12px;line-height:18px;color:#7d6a50">Melding van slokkiespel.nl · alleen voor de eigenaar</td></tr>
+</table></td></tr></table></body></html>`;
+}
+async function ownerMail(env, {subject, replyTo, ...m}){
   if(!env.ORDER_MAIL || !env.BREVO_KEY) return;
-  const L = (o.tier === 'vip' ? 'VIP' : 'Premium') + (o.gift ? ' als cadeau' : '') + (o.wk ? ' met welkomstkorting' : '');
-  const e = v => String(v || '').replace(/[<>&]/g, c => ({'<':'&lt;', '>':'&gt;', '&':'&amp;'})[c]);
-  const rows = [['Account', o.nm], ['Wat', L], ['Naam bank', o.bn], ['E-mail', o.email], ['Adres', o.addr]].concat(o.code ? [['Cadeaucode', o.code]] : []);
   try{ await fetch('https://api.brevo.com/v3/smtp/email', {method:'POST', headers:{'api-key':env.BREVO_KEY, 'content-type':'application/json', accept:'application/json'},
-    body:JSON.stringify({sender:FROM, to:[{email:env.ORDER_MAIL}], subject:'Slokkie bestelling: ' + L + ' van ' + o.nm,
-      htmlContent:'<div style="font-family:Arial,sans-serif"><h2>Nieuwe bestelling</h2><table>' + rows.map(([k, v]) => '<tr><td style="padding:4px 12px 4px 0;color:#6b5a48">' + k + '</td><td><b>' + e(v) + '</b></td></tr>').join('') + '</table><p>Controleer de betaling in je bankapp en vink hem af in beheer.</p></div>',
-      textContent:rows.map(([k, v]) => k + ': ' + v).join('\n')})}); }catch(err){}
+    body:JSON.stringify(Object.assign({sender:FROM, to:[{email:env.ORDER_MAIL}], subject, htmlContent:ownerHtml(m),
+      textContent:[m.title, m.intro || ''].concat(m.rows.filter(r => r[1]).map(([k, v]) => k + ': ' + v)).join('\n')}, replyTo ? {replyTo} : {}))}); }catch(err){}
+}
+// nieuwe bestelling: mooie mail naar de eigenaar. Het adres staat in de geheime instelling ORDER_MAIL, niet in de code
+function orderNote(env, o){
+  const L = (o.tier === 'vip' ? 'VIP' : 'Premium') + (o.gift ? ' als cadeau' : '') + (o.wk ? ' met korting' : '');
+  return ownerMail(env, {subject:'Nieuwe bestelling: ' + L + ' van ' + o.nm, kicker:'Nieuwe bestelling', title:'Slokkie ' + L, intro:o.nm + ' heeft net besteld. Kijk in je bankapp of de betaling binnen is en vink hem daarna af in beheer.',
+    rows:[['Account', o.nm], ['Naam bank', o.bn], ['E-mail', o.email], ['Adres', o.addr], ['Cadeaucode', o.code]], btn:{label:'Open beheer', href:SITE + '/beheer.html'}, foot:'Niet betaald? Zet hem in beheer op Niet betaald, dan wordt het account geblokkeerd.'});
+}
+function advNote(env, a){
+  return ownerMail(env, {subject:'Nieuwe adverteerder: ' + (a.bedrijf || a.naam), replyTo:{email:a.email, name:a.naam}, kicker:'Adverteren op Slokkie', title:a.bedrijf || a.naam, intro:a.naam + ' wil adverteren op Slokkie' + (a.pakket ? ', pakket ' + a.pakket : '') + '.',
+    rows:[['Naam', a.naam], ['Bedrijf', a.bedrijf], ['E-mail', a.email], ['Telefoon', a.tel], ['Pakket', a.pakket], ['Bericht', a.bericht]], btn:{label:'Mail ' + a.naam.split(' ')[0] + ' terug', href:'mailto:' + a.email + '?subject=' + encodeURIComponent('Adverteren op Slokkie')}, foot:'Of druk gewoon op Beantwoorden: je antwoord gaat dan direct naar de adverteerder.'});
 }
 async function mail(env, to, name, link){
   const html = `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px;color:#2a1d12">
@@ -162,6 +189,23 @@ export default {
       return json({ok:true, top}, 200, cors);
     }
 
+    // testmail: gaat altijd en alleen naar de eigenaar (ORDER_MAIL), dus niemand kan er anderen mee mailen
+    if(path === '/mailtest'){
+      const rk = 'mt:' + new Date().toISOString().slice(0, 13), n = +(await env.ACC.get(rk) || 0);
+      if(n >= 10) return json({err:'Te veel testmails dit uur.'}, 429, cors);
+      await env.ACC.put(rk, String(n + 1), {expirationTtl:7200});
+      if(b.kind === 'adv'){ await advNote(env, {naam:'Sanne de Vries', bedrijf:'Café De Gouden Leeuw', email:'sanne@voorbeeld.nl', tel:'06 12345678', pakket:'Week', bericht:'Hoi! Wij willen graag ons kerstfeest promoten.\nKan dat vanaf 27 december?'}); return json({ok:true}, 200, cors); }
+      if(b.kind === 'order'){ await orderNote(env, {nm:'Sanne', tier:'premium', bn:'S. de Vries', email:'sanne@voorbeeld.nl', addr:'Kerkstraat 12, 1234 AB Utrecht'}); return json({ok:true}, 200, cors); }
+      if(b.kind === 'actie'){
+        const [h, t] = await Promise.all(['html', 'txt'].map(x => fetch(SITE + '/tools/mail/premium-actie.' + x + '?v=' + Date.now()).then(r => r.ok ? r.text() : '')));
+        if(!h) return json({err:'Template niet gevonden.'}, 404, cors);
+        const vul = s => s.replaceAll('{{IMG}}', SITE + '/img/mail').replaceAll('{{NAAM}}', 'David').replaceAll('{{UUR}}', '48').replaceAll('{{EIND}}', 'dinsdag 22 december, 23:59').replaceAll('{{LINK}}', SITE + '/').replaceAll('{{AFMELD}}', SITE + '/');
+        const r = await fetch('https://api.brevo.com/v3/smtp/email', {method:'POST', headers:{'api-key':env.BREVO_KEY, 'content-type':'application/json', accept:'application/json'},
+          body:JSON.stringify({sender:FROM, to:[{email:env.ORDER_MAIL}], subject:'Slokkie Premium nu 15% goedkoper, nog 48 uur', htmlContent:vul(h), textContent:vul(t), headers:{'List-Unsubscribe':'<' + SITE + '/>'}})});
+        return json({ok:r.ok, st:r.status}, 200, cors);
+      }
+      return json({err:'bad'}, 400, cors);
+    }
     // aanvraag van een adverteerder via adverteren.html: bewaren en een mail naar de eigenaar
     if(path === '/adv'){
       if(b.web) return json({ok:true}, 200, cors); // honingpot: alleen bots vullen dit veld
@@ -172,15 +216,7 @@ export default {
       if(n >= 5) return json({err:'Je hebt al een paar aanvragen gestuurd. We nemen contact met je op.'}, 429, cors);
       await env.ACC.put(rk, String(n + 1), {expirationTtl:3600});
       await env.ACC.put('adv:' + rid(), JSON.stringify(a), {metadata:{naam:a.naam, bedrijf:a.bedrijf, pakket:a.pakket, at:a.at}});
-      if(env.ORDER_MAIL && env.BREVO_KEY){
-        const e = v => String(v || '').replace(/[<>&]/g, c => ({'<':'&lt;', '>':'&gt;', '&':'&amp;'})[c]);
-        const rows = [['Naam', a.naam], ['Bedrijf', a.bedrijf], ['E-mail', a.email], ['Telefoon', a.tel], ['Pakket', a.pakket], ['Bericht', a.bericht]];
-        const p = fetch('https://api.brevo.com/v3/smtp/email', {method:'POST', headers:{'api-key':env.BREVO_KEY, 'content-type':'application/json', accept:'application/json'},
-          body:JSON.stringify({sender:FROM, to:[{email:env.ORDER_MAIL}], replyTo:{email:a.email, name:a.naam}, subject:'Adverteren op Slokkie: ' + (a.bedrijf || a.naam),
-            htmlContent:'<div style="font-family:Arial,sans-serif"><h2>Nieuwe aanvraag om te adverteren</h2><table>' + rows.map(([k, v]) => '<tr><td style="padding:4px 12px 4px 0;color:#6b5a48;vertical-align:top">' + k + '</td><td><b>' + e(v).replace(/\n/g, '<br>') + '</b></td></tr>').join('') + '</table><p>Beantwoord deze mail om de adverteerder direct te mailen.</p></div>',
-            textContent:rows.map(([k, v]) => k + ': ' + v).join('\n')})}).catch(() => {});
-        if(ctx) ctx.waitUntil(p);
-      }
+      if(ctx) ctx.waitUntil(advNote(env, a)); else await advNote(env, a);
       return json({ok:true}, 200, cors);
     }
 

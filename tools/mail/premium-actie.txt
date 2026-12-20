@@ -1,0 +1,29 @@
+Hoi {{NAAM}},
+
+De komende {{UUR}} uur krijg je Slokkie Premium voor €3,14 in plaats van €3,69. Daarmee speel je ook Drinkopoly, Riddertoernooi en Boer en Boerinnen, en zie je nooit meer reclame voor of na een potje.
+
+Kortingsactie tot {{EIND}}
+Eén keer betalen, geen abonnement. Minder dan één biertje.
+
+Pak Premium voor €3,14:
+{{LINK}}
+Log in, open de Shop en je ziet de actieprijs meteen staan.
+
+Drie spellen, alleen met Premium
+- Drinkopoly: koop kroegen, win duels en pak 5 trofeeën
+- Riddertoernooi: duels van 40 seconden. Wie verliest, drinkt
+- Boer en Boerinnen: wie dronk er stiekem? Ontmasker de drinker
+
+En verder
+- Geen reclame, niet voor en niet na een potje
+- Alle vragen, in plaats van 70%
+- Imposteren met alle varianten
+- Slokken op Rustig of Extreem zetten
+- Spicy bij Doen of Waarheid
+
+Na {{EIND}} is Premium weer €3,69.
+
+--
+Je krijgt deze mail omdat je in Slokkie hebt aangevinkt dat je nieuws en acties wilt ontvangen.
+Afmelden met één klik: {{AFMELD}}
+Slokkie is een app van Muldex · slokkiespel.nl · 18+ · Drink met mate
