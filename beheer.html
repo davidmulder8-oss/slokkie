@@ -53,6 +53,12 @@ td.n{font-variant-numeric:tabular-nums;text-align:right}
 .muted{color:var(--mute)}
 a.mail{color:var(--wine);font-weight:700;word-break:break-all}
 #mails{margin-left:auto;font-size:13px;padding:6px 10px}
+.ml{display:grid;gap:12px}
+.mlnum b{font-size:32px;line-height:1;font-variant-numeric:tabular-nums}
+.mlnum small{display:block;margin-top:4px;color:var(--mute,#6a5741)}
+.mlseg{display:flex;flex-wrap:wrap;gap:6px}
+.mlseg button{font-size:14px;padding:6px 12px}
+.mlseg button.on{outline:2px solid var(--wine,#8e2a24)}
 .err{color:var(--red);font-weight:700}
 .sizes{display:flex;align-items:flex-end;gap:8px;height:120px}
 .sizes div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;font-size:12px;color:var(--mute)}
@@ -69,7 +75,7 @@ a.mail{color:var(--wine);font-weight:700;word-break:break-all}
 const API = new URLSearchParams(location.search).get('accapi') || 'https://slokkie-acc.slokkie.workers.dev';
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let KEY = localStorage.getItem('slokkie-beheer') || '', D = null, err = '', q = '', busy = false;
+let KEY = localStorage.getItem('slokkie-beheer') || '', D = null, err = '', q = '', busy = false, mlk = 'all';
 async function api(body){
   const r = await fetch(API + '/admin', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(Object.assign({key:KEY}, body))});
   const j = await r.json().catch(() => ({}));
@@ -118,6 +124,12 @@ function render(){
   const PT = partijen(days), today0 = PT.g.filter(x => x.date === today.date).length, smx = Math.max(1, ...Object.values(PT.sizes));
   const metTop = n => { const m = PT.met[String(n).toLowerCase()]; if(!m) return ''; return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${esc(k)} <span class="muted">${v}x</span>`).join(', '); };
   const ql = q.toLowerCase();
+  // e-maillijst: alle accounts met een e-mailadres, plus adressen uit bestellingen
+  const okm = m => typeof m==='string' && m.includes('@');
+  const uniq = a => [...new Map(a.map(x => [x.mail.toLowerCase(), x])).values()];
+  const withMail = uniq(users.filter(u => okm(u.mail)).map(u => ({mail:u.mail, nm:u.nm, st:u.tier || u.lt || 'gratis', plays:u.plays || 0, last:u.last || 0})));
+  const ML = {all:withMail, free:withMail.filter(x => x.st === 'gratis'), paid:withMail.filter(x => x.st !== 'gratis'),
+    orders:uniq(D.orders.filter(o => okm(o.email)).map(o => ({mail:o.email, nm:o.nm, st:o.tier, plays:0, last:o.at}))), wait:users.filter(u => u.mail === 1).length};
   const us = users.filter(u => !ql || String(u.nm).toLowerCase().includes(ql) || (typeof u.mail==='string' && u.mail.includes(ql))).sort((a, b) => (b.blk - a.blk) || ((b.tier || b.lt ? 1 : 0) - (a.tier || a.lt ? 1 : 0)) || (b.last || 0) - (a.last || 0));
   app.innerHTML = `<div class="top"><div><h1>Slokkie beheer</h1><small>Bijgewerkt ${fmtD(now)}</small></div><div class="acts"><button id="rl" ${busy ? 'disabled' : ''}>${busy ? 'Laden...' : 'Vernieuwen'}</button><button id="lo">Uitloggen</button></div></div>
   ${err ? `<p class="err">${esc(err)}</p>` : ''}
@@ -152,6 +164,11 @@ function render(){
     ${D.orders.map(o => `<tr><td>${fmtD(o.at)}</td><td><b>${esc(o.nm)}</b></td><td><span class="tag ${o.tier}">${TL[o.tier] || o.tier}</span></td><td>${esc(o.bn)}</td><td>${esc(o.email)}</td><td><span class="tag ${o.st}">${SL[o.st] || o.st}</span></td>
       <td><div class="acts"><button class="ok" data-mark="${o.id}" data-st="paid" ${o.st === 'paid' ? 'disabled' : ''}>Betaald</button><button class="no" data-mark="${o.id}" data-st="unpaid" ${o.st === 'unpaid' ? 'disabled' : ''}>Niet betaald</button></div></td></tr>`).join('')}</table>` : '<p class="muted">Nog geen bestellingen.</p>'}
     <p class="muted">Niet betaald blokkeert het account. De speler ziet dan de poortwachter tot je op Betaald klikt.</p></div>
+  <h2>E-maillijst</h2>
+  <div class="card ml"><div class="mlnum"><b>${ML.all.length}</b><small>unieke e-mailadressen${ML.wait ? ` · nog ${ML.wait} aan het laden, klik op Vernieuwen` : ''}</small></div>
+    <div class="mlseg">${[['all', 'Alle', ML.all.length], ['free', 'Gratis', ML.free.length], ['paid', 'Premium en VIP', ML.paid.length], ['orders', 'Uit bestellingen', ML.orders.length]].map(([k, l, n]) => `<button class="${mlk === k ? 'on' : ''}" data-ml="${k}">${l} <span class="muted">${n}</span></button>`).join('')}</div>
+    <div class="acts"><button id="mlcopy">Kopieer ${ML[mlk].length} adressen</button><button id="mlcsv">Download als CSV</button></div>
+    <p class="muted">Deze adressen zijn gegeven om een wachtwoord terug te zetten, met de belofte "Geen reclame". Wil je ze mailen over Premium of acties, vraag dan eerst toestemming.</p></div>
   <h2>Spelers</h2>
   <div class="card wrap"><div class="filter"><input id="q" placeholder="Zoek op naam of e-mail" value="${esc(q)}" aria-label="Zoek speler"><span class="muted">${us.length} van ${users.length}</span><button id="mails" title="Alle e-mailadressen van de spelers hieronder kopiëren">Kopieer e-mailadressen (${us.filter(u => typeof u.mail==='string' && u.mail).length})</button></div>
     <table><tr><th>Naam</th><th>E-mail</th><th class="n">Potjes</th><th>Laatst gespeeld</th><th>Speelt vaak met</th><th>Laatst open</th><th class="n">Munten</th><th>Status</th><th></th></tr>
@@ -161,6 +178,12 @@ function render(){
         <select data-tier="${esc(u.n)}" aria-label="Status van ${esc(u.nm)}"><option value="" ${!u.tier ? 'selected' : ''}>Gratis</option><option value="premium" ${u.tier === 'premium' ? 'selected' : ''}>Premium</option><option value="vip" ${u.tier === 'vip' ? 'selected' : ''}>VIP</option></select></div></td></tr>`).join('')}</table></div>`;
   $('#rl').onclick = load;
   $('#lo').onclick = () => { KEY = ''; D = null; localStorage.removeItem('slokkie-beheer'); render(); };
+  app.querySelectorAll('[data-ml]').forEach(b => b.onclick = () => { mlk = b.dataset.ml; render(); });
+  const mc = $('#mlcopy'); if(mc) mc.onclick = async () => { const l = ML[mlk].map(x => x.mail).join(', '); try{ await navigator.clipboard.writeText(l); mc.textContent = 'Gekopieerd'; }catch(e){ prompt('Kopieer de e-mailadressen:', l); } };
+  const mv = $('#mlcsv'); if(mv) mv.onclick = () => { const c = v => '"' + String(v).replace(/"/g, '""') + '"';
+    const rows = [['email', 'naam', 'status', 'potjes', 'laatst'], ...ML[mlk].map(x => [x.mail, x.nm, x.st, x.plays, x.last ? new Date(x.last).toISOString().slice(0, 10) : ''])];
+    const blob = new Blob(['\ufeff' + rows.map(r => r.map(c).join(';')).join('\r\n')], {type:'text/csv;charset=utf-8'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'slokkie-emails-' + mlk + '-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
   const mb = $('#mails'); if(mb) mb.onclick = async () => { const l = [...new Set(us.map(u => u.mail).filter(m => typeof m==='string' && m))].join(', '); try{ await navigator.clipboard.writeText(l); mb.textContent = 'Gekopieerd'; }catch(e){ prompt('Kopieer de e-mailadressen:', l); } };
   const qi = $('#q'); qi.oninput = () => { clearTimeout(qi.t); qi.t = setTimeout(() => { q = qi.value; const p = qi.selectionStart; render(); const n = $('#q'); n.focus(); n.setSelectionRange(p, p); }, 250); };
   app.querySelectorAll('[data-mark]').forEach(b => b.onclick = async () => {
