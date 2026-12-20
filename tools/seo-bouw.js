@@ -63,7 +63,7 @@ function page({file, title, desc, h1, crumbs, body, ld}){
 <link rel="canonical" href="${url}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#efe2c4">
-<link rel="icon" type="image/png" href="/icon-512.png?v=4">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Slokkie"><meta property="og:locale" content="nl_NL">
 <meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">

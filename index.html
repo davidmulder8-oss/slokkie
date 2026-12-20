@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#efe2c4">
-<link rel="icon" type="image/png" href="icon-512.png?v=4">
+<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=4">
 <title>Slokkie: gratis drankspellen op je telefoon | 18+ drink bewust</title>
 <meta name="description" content="Slokkie is een gratis Nederlandse drankspellen-app voor 18+. Speel Drinkopoly, Bussen, Doen of Waarheid, Ik heb nog nooit en meer, iedereen op de eigen telefoon. Geen download nodig. Drink bewust.">
@@ -252,6 +252,8 @@ body.hasbar #app{padding-bottom:calc(116px + env(safe-area-inset-bottom))}
 .prow .x{position:absolute;left:0;font:400 14px "Bowlby One";color:var(--mute)}
 .pyr .pc{width:min(14.5vw,58px);height:calc(min(14.5vw,58px)*1.4);font-size:min(4.6vw,20px)}
 .pyr .pc span{font-size:min(4.4vw,18px)}
+.pyr.r6 .pc{width:min(12.6vw,50px);height:calc(min(12.6vw,50px)*1.4);font-size:min(4vw,17px)}
+.pyr.r6 .pc span{font-size:min(3.8vw,15px)}
 .busrow{display:flex;justify-content:center;gap:6px;margin:18px 0 6px}
 .busrow .slot{display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;color:var(--mute);font-size:13px}
 .busrow .pc{width:min(13.2vw,58px);height:calc(min(13.2vw,58px)*1.4);font-size:min(4.4vw,20px)}
@@ -2294,14 +2296,17 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .wbox-h b{font:800 20px/1.1 "Grenze","Figtree",serif}
 .wbox-h small{font-size:13px;line-height:1.4;color:var(--mute)}
 .wtiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.wtile{display:grid;gap:4px;padding:12px;border-radius:14px;border:1.5px dashed rgba(74,50,24,.3)}
+.wtile{display:grid;gap:6px;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(74,50,24,.04)}
 .wtile small{font-size:13px;font-weight:700;color:var(--mute)}
 .wtile b{font:800 24px/1 "Figtree",system-ui,sans-serif;display:flex;align-items:center}
 .wtile b .coin{width:20px;height:20px}
-.wtile span{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--mute)}
+.wtile span{display:flex;align-items:center;gap:4px;min-height:18px;font-size:13px;font-weight:600;color:var(--mute)}
 .wtile span svg.ic{width:14px!important;height:14px!important}
-.wtile.now{border-style:solid;border-color:#d39a2a;background:#fbefd2}
-.wtile.got{border-style:solid;border-color:#3f7a4a;background:#e5f0e2}
+.wtile.now{border-color:#d39a2a;background:#fbefd2}
+.wtile.now span{color:#8a5a0e}
+.wtile.got{border-color:rgba(63,122,74,.45);background:#e9f2e5}
+.wtile.mis{opacity:.6}
+.wtile.mis b{text-decoration:line-through;text-decoration-thickness:2px}
 .wtile.got span{color:#2f6a3b;font-weight:700}
 .prod.coins .coinline{margin:6px 0 10px;font-size:14px;line-height:1.4}
 .frhit{display:flex;align-items:center;gap:10px;margin:8px 0;padding:10px 12px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
@@ -2680,7 +2685,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=16"></script>
+<script src="taal.js?v=17"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -2952,7 +2957,7 @@ const TYPES = {
    link: de Stripe-betaallink. Na betaling stuurt Stripe de koper terug naar ?premium=CODE.
    In de code staat alleen de hash van CODE; de code zelf staat in Slokkie-premium-code.txt (buiten de repo). */
 const PREMIUM = {
-  modes: ['bord'],                // spelvormen die alleen met premium te spelen zijn
+  modes: ['bord', 'rt', 'boer'],  // spelvormen die alleen met premium te spelen zijn
   dowx: true,                     // de geheime modus bij Doen of Waarheid alleen met premium
   // link: de Tikkie-link (https://tikkie.me/pay/...). Een Tikkie verloopt: zet hier dan een nieuwe neer.
   // contact: waar de koper na het betalen zijn code haalt, bijvoorbeeld https://wa.me/316xxxxxxxx of een Instagram-link
@@ -2984,6 +2989,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-20', t:'Bussen groter en undercover', items:['Bussen met meer dan 9 spelers: er komt een tweede kaartspel bij en de piramide wordt 6 rijen hoog, tot 6 slokken per kaart','Nieuw bij Bussen: Undercover. Zet het aan als host, dan ziet niemand wie wie slokken geeft','De weekendbeloning laat nu zien wat je hebt opgehaald, wat je hebt gemist en hoe lang het nog duurt','Riddertoernooi en Boer en Boerinnen horen nu bij Premium']},
   {d:'2026-12-20', t:'Eigenaar-label verbeterd', items:['Het Eigenaar-label verschijnt nu meteen, ook als je al in een potje zit','Ook in je vriendenlijst en op je accountpagina']},
   {d:'2026-12-20', t:'Eigenaar herkenbaar', items:['De eigenaar van Slokkie heeft nu een gouden, dikgedrukte naam met een Eigenaar-label']},
   {d:'2026-12-20', t:'Slokkie flink uitgebreid', items:['Vier nieuwe rondes in Slokkie: Hete bom, Hoe goed ken je, Hoger of lager en Duel','Hete bom: gooi de bom snel door voor hij bij jou ontploft','Hoe goed ken je: raad wat je vriend kiest','Duel: twee spelers strijden om de snelste goede quizvraag, de rest gokt op de winnaar','Drie quizvragen op rij goed? Dan mag je 2 extra slokken uitdelen']},
@@ -3066,10 +3072,10 @@ const shopOpen = () => !!PREMIUM.premium.link;
 const welkomOn = () => !!(PROF && PROF.wk && !isPrem() && Date.now() - PROF.wk < PREMIUM.welkom.dagen * 864e5);
 const welkomDagen = () => PROF && PROF.wk ? Math.max(1, Math.ceil((PROF.wk + PREMIUM.welkom.dagen * 864e5 - Date.now()) / 864e5)) : 0;
 const offer = t => t==='premium' && welkomOn() ? {...PREMIUM.premium, price:PREMIUM.welkom.price, link:PREMIUM.welkom.link, wk:1} : PREMIUM[t];
-const PREM_ITEMS = ['Geen reclame, niet voor en niet na een potje', 'Alle vragen: zonder Premium speel je met 70%', 'Het bordspel Drinkopoly', 'Imposteren met alle varianten: Mr. Snap er geen bal van, Allebei en Chaos', 'Slokken op Rustig of Extreem zetten', 'Je naam zo vaak wijzigen als je wilt', 'Nieuwe gamemodes zoals Spicy bij Doen of Waarheid'];
+const PREM_ITEMS = ['Geen reclame, niet voor en niet na een potje', 'Alle vragen: zonder Premium speel je met 70%', 'Het bordspel Drinkopoly', 'Riddertoernooi en Boer en Boerinnen', 'Imposteren met alle varianten: Mr. Snap er geen bal van, Allebei en Chaos', 'Slokken op Rustig of Extreem zetten', 'Je naam zo vaak wijzigen als je wilt', 'Nieuwe gamemodes zoals Spicy bij Doen of Waarheid'];
 function cmpTable(){
   const Y = `<span class="cy">${ic('check')}</span>`, N = '<span class="cn">–</span>';
-  const rows = [['Alle gewone spellen', Y, Y, Y], ['Vragen', '70%', 'Alle', 'Alle'], ['Reclame', '10 sec', 'Geen', 'Geen'], ['Drinkopoly', '55 munten', Y, Y], ['Imposteren', 'Imposter', 'Alle 4', 'Alle 4'], ['Slokken Rustig of Extreem', N, Y, Y], ['Naam wijzigen', '1 keer', 'Altijd', 'Altijd'], ['Nieuwe gamemodes zoals Spicy', N, Y, Y], ['Nieuwe spellen eerder spelen', N, N, Y], ['Gouden naam en VIP-badge', N, N, Y], ['100 credits per maand en de weigerkaart', N, N, Y], ['4 keer per week slokken uitdelen', N, N, Y], ['Je naam in de credits', N, N, Y]];
+  const rows = [['Alle gewone spellen', Y, Y, Y], ['Vragen', '70%', 'Alle', 'Alle'], ['Reclame', '10 sec', 'Geen', 'Geen'], ['Drinkopoly', '55 munten', Y, Y], ['Riddertoernooi en Boer en Boerinnen', N, Y, Y], ['Imposteren', 'Imposter', 'Alle 4', 'Alle 4'], ['Slokken Rustig of Extreem', N, Y, Y], ['Naam wijzigen', '1 keer', 'Altijd', 'Altijd'], ['Nieuwe gamemodes zoals Spicy', N, Y, Y], ['Nieuwe spellen eerder spelen', N, N, Y], ['Gouden naam en VIP-badge', N, N, Y], ['100 credits per maand en de weigerkaart', N, N, Y], ['4 keer per week slokken uitdelen', N, N, Y], ['Je naam in de credits', N, N, Y]];
   const pp = welkomOn() ? `<s>${esc(PREMIUM.premium.price)}</s> ${esc(PREMIUM.welkom.price)}` : esc(PREMIUM.premium.price);
   return `<table class="cmp"><thead><tr><th></th><th>Gratis</th><th class="cP">Premium</th><th class="cV">VIP</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="cP">${r[2]}</td><td class="cV">${r[3]}</td></tr>`).join('')}<tr class="cprice"><td>Eenmalig</td><td>€0</td><td class="cP">${pp}</td><td class="cV">${esc(PREMIUM.vip.price)}</td></tr></tbody></table>`;
 }
@@ -3987,7 +3993,7 @@ function onGive(id, to){
   if(capLeft(to) <= 0) return; // rijdt nog en zit aan het maximum
   const from = P(id);
   if(g.mode==='buddy'){ drink(res, to, g.n, 'Drinkmaatje van '+from.name); g.left = 0; g.to = to; }
-  else { g.left--; drink(res, to, 1, 'Van '+from.name); from.given++; S.curG = S.curG || {}; S.curG[id] = (S.curG[id]||0) + 1; }
+  else { g.left--; drink(res, to, 1, busUc() ? 'Undercover uitgedeeld' : 'Van '+from.name); from.given++; S.curG = S.curG || {}; S.curG[id] = (S.curG[id]||0) + 1; }
   push();
 }
 
@@ -6840,24 +6846,31 @@ function viewVk(r){
 }
 
 /* ---------- Bussen ---------- */
-const ROWSTART = [0,5,9,12,14];
-const rowOf = i => i<5 ? 1 : i<9 ? 2 : i<12 ? 3 : i<14 ? 4 : 5;
+// tot 9 spelers: 5 rijen (15 kaarten), daarboven 6 rijen (21 kaarten) en een tweede kaartspel
+const pyrRows = B => (B && B.rows) || 5;
+const pyrN = B => { const n = pyrRows(B); return n*(n+1)/2; };
+const rowEnds = B => { const e = []; let t = 0; for(let k=pyrRows(B); k>=1; k--){ t += k; e.push(t); } return e; };
+const rowOf = (i, B) => rowEnds(B || S.bus).findIndex(x => i < x) + 1;
+// undercover: niemand ziet wie wie slokken geeft
+const busUc = () => !!(S && S.mode==='bus' && S.set && S.set.uc);
 // Bussen speel je met één kaartspel van 52: elke kaart bestaat maar één keer.
 // Een nieuwe kaart komt altijd van de pot. Ligt die kaart toch al op tafel, dan gaat hij weg en pak je de volgende van de pot.
 const BUS_MAX = 9;   // 9 spelers x 4 kaarten + 15 voor de piramide = 51
-function busInPlay(B){ const u = new Set((B.pyr || []).filter(Boolean)); Object.values(B.hands || {}).forEach(h => h.forEach(x => u.add(x.c))); return u; }
+const BUS_MAX2 = 20; // met twee kaartspellen: 20 x 4 + 21 = 101 van de 104
+// hoe vaak elke kaart op tafel of in een hand ligt. Met twee kaartspellen mag elke kaart er twee keer zijn
+function busInPlay(B){ const u = {}; const add = c => { u[c] = (u[c]||0) + 1; }; (B.pyr || []).filter(Boolean).forEach(add); Object.values(B.hands || {}).forEach(h => h.forEach(x => add(x.c))); return u; }
 function busDraw(B){
-  const used = busInPlay(B);
-  for(let k=0;k<200;k++){
-    if(!B.deck.length){ B.deck = shuffle(newDeck(1).filter(c => !used.has(c))); if(!B.deck.length) return null; }
+  const used = busInPlay(B), nd = B.decks || 1;
+  for(let k=0;k<300;k++){
+    if(!B.deck.length){ const left = Object.assign({}, used); B.deck = shuffle(newDeck(nd).filter(c => { if(left[c]){ left[c]--; return false; } return true; })); if(!B.deck.length) return null; }
     const c = B.deck.pop();
-    if(!used.has(c)) return c;
+    if((used[c]||0) < nd) return c;
   }
   return null;
 }
 function busStart(){
-  const ids = active().map(p => p.id).slice(0, BUS_MAX);
-  S.bus = {stage:'guess', deck:newDeck(1), hands:{}, ids, pyr:[], flip:0, driver:null, ride:null};
+  const ids = active().map(p => p.id).slice(0, BUS_MAX2), big = ids.length > BUS_MAX;
+  S.bus = {stage:'guess', decks:big ? 2 : 1, rows:big ? 6 : 5, deck:newDeck(big ? 2 : 1), hands:{}, ids, pyr:[], flip:0, driver:null, ride:null};
   ids.forEach(id => S.bus.hands[id] = []);
   S.total = 4; busQuestion(1);
 }
@@ -6877,14 +6890,14 @@ function busCheck(q, prev, c, v){
 }
 function busPyramid(){
   const B = S.bus; B.stage = 'pyr';
-  B.pyr = []; for(let k=0;k<15;k++){ const c = busDraw(B); if(c) B.pyr.push(c); }
+  B.pyr = []; for(let k=0;k<pyrN(B);k++){ const c = busDraw(B); if(c) B.pyr.push(c); }
   B.flip = 0; B.sumRow = 0; B.pyrDrunk = {};
   S.n = 5; bucket('Piramide · rij 1', 'Kaarten in rij 1 tellen 1 slok');
   S.r = {type:'pyr', t0:Date.now()}; S.res = null; S.phase = 'play'; push();
 }
 function busFlip(){
-  const B = S.bus; if(!B || B.flip>=Math.min(15, B.pyr.length)) return;
-  const i = B.flip++; const c = B.pyr[i]; const row = rowOf(i); const x = cv(c);
+  const B = S.bus; if(!B || B.flip>=Math.min(pyrN(B), B.pyr.length)) return;
+  const i = B.flip++; const c = B.pyr[i]; const row = rowOf(i, B); const x = cv(c);
   const prev = S.res;
   const res = {type:'pyr', c, row, drinks:[], gives:(prev && prev.gives ? prev.gives.filter(g => g.left>0) : []), laid:[]};
   B.ids.forEach(id => {
@@ -6907,13 +6920,13 @@ function busDriver(){
   S.n = 10; bucket('De bus', nm(B.driver)+' moest de bus in');
   S.r = {type:'ride', t0:Date.now()}; S.res = null; S.phase = 'play'; push();
 }
-const rowDone = B => B.flip>0 && [5,9,12,14,15].includes(B.flip) && (B.sumRow||0) < rowOf(B.flip-1);
+const rowDone = B => B.flip>0 && rowEnds(B).includes(B.flip) && (B.sumRow||0) < rowOf(B.flip-1, B);
 function busSum(){ if(S.bus.stage==='pyr') S.bus.sumRow = rowOf(S.bus.flip-1); S.phase = 'sum'; push(); }
 function busAfterSum(){
   const B = S.bus;
   if(B.stage==='guess'){ if(S.r.q<4) busQuestion(S.r.q+1); else busPyramid(); }
   else if(B.stage==='pyr'){
-    if(B.sumRow>=5){ busDriver(); return; }
+    if(B.sumRow>=pyrRows(B)){ busDriver(); return; }
     const row = B.sumRow+1;
     S.n = 4+row; bucket('Piramide · rij '+row, 'Kaarten in rij '+row+' tellen '+row+' '+sl(row));
     if(!(S.res && S.res.gives.some(g => g.left>0))) S.res = null;
@@ -7734,12 +7747,18 @@ function accountBox(){
     ${form}</div>`;
 }
 function weekendBox(){
-  const rw = PROF.rw || {}, n = nlNow(), wk = n.wd==='Fri' || n.wd==='Sat';
-  const fri = n.wd==='Sat' ? new Date(new Date(n.date + 'T12:00:00Z').getTime() - 864e5).toISOString().slice(0, 10) : n.date;
-  const tile = (k, l, amt) => { const got = wk && rw[k] && (k==='Fri' ? rw[k]===fri : rw[k]===n.date && n.wd==='Sat'); const now = n.wd===k;
-    return `<div class="wtile ${got ? 'got' : now ? 'now' : ''}"><small>${l}</small><b><i class="coin"></i>+${amt}</b><span>${got ? ic('check') + ' Opgehaald' : now ? 'Vandaag' : 'Log in en krijg ze'}</span></div>`; };
-  return `<div class="wbox"><div class="wbox-h"><b>Weekendbeloning</b><small>Log in op vrijdag en zaterdag en krijg gratis munten. Met 55 munten koop je Drinkopoly.</small></div>
-    <div class="wtiles">${tile('Fri', 'Vrijdag', 20)}${tile('Sat', 'Zaterdag', 10)}</div>
+  // ma t/m do: het komende weekend. vr, za en zo: dit weekend, met wat je hebt opgehaald of gemist
+  const rw = PROF.rw || {}, n = nlNow(), DAY = 864e5, base = new Date(n.date + 'T12:00:00Z').getTime();
+  const back = {Fri:0, Sat:1, Sun:2}[n.wd], ahead = {Mon:4, Tue:3, Wed:2, Thu:1}[n.wd];
+  const friT = back!=null ? base - back*DAY : base + (ahead || 0)*DAY;
+  const tile = (k, l, amt, off) => {
+    const t = friT + off*DAY, d = new Date(t).toISOString().slice(0, 10), dd = Math.round((t - base) / DAY);
+    const st = rw[k]===d ? 'got' : dd===0 ? 'now' : dd<0 ? 'mis' : '';
+    const txt = st==='got' ? ic('check') + ' Opgehaald' : st==='now' ? 'Vandaag' : st==='mis' ? 'Gemist' : dd===1 ? 'Morgen' : 'Over ' + dd + ' dagen';
+    return `<div class="wtile ${st}"><small>${l}</small><b><i class="coin"></i>+${amt}</b><span>${txt}</span></div>`; };
+  const sub = n.wd==='Sun' ? 'Volgende vrijdag en zaterdag liggen er weer munten klaar.' : 'Open Slokkie op vrijdag en zaterdag, dan staan de munten erbij.';
+  return `<div class="wbox"><div class="wbox-h"><b>Weekendbeloning</b><small>${sub}</small></div>
+    <div class="wtiles">${tile('Fri', 'Vrijdag', 20, 0)}${tile('Sat', 'Zaterdag', 10, 1)}</div>
     <button class="accbtn" data-a="tab" data-v="shop"><i class="coin big"></i><span><b>${PROF.coins || 0} munten</b><small>${owns('bord') || isPrem() ? 'Drinkopoly heb je al' : (PROF.coins || 0) >= 55 ? 'Genoeg voor Drinkopoly' : 'Nog ' + (55 - (PROF.coins || 0)) + ' tot Drinkopoly'}</small></span><i>${ic('right')}</i></button></div>`;
 }
 // taalkeuze: Nederlands, Engels of Brabants. De namen zelf worden nooit vertaald
@@ -7830,7 +7849,7 @@ function viewLobby(){
       <button class="tog ${s.rad.flirt?'on':''}" data-a="set" data-k="rad" data-v="flirt"><span>${ic('heart')} Flirt<small>Opdracht 1 t/m 50</small></span><i class="sw"></i></button>
       <button class="tog ${s.rad.drama?'on':''}" data-a="set" data-k="rad" data-v="drama"><span>${ic('fire')} Drama & chaos<small>Opdracht 51 t/m 100</small></span><i class="sw"></i></button>
       <p class="hint">Het rad kiest een speler. Doe de opdracht, of drink ${sip(2)} ${sl(sip(2))}. Wie de opdracht doet, deelt ${sip(1)} uit.</p>`;
-    if(S.mode==='bus') h += `<p class="hint">Ronde 1 t/m 4: goed geraden is het rondenummer uitdelen, fout is het zelf drinken. Daarna de piramide, en wie de meeste kaarten overhoudt moet de bus in.</p>`;
+    if(S.mode==='bus') h += `<h3>Variant</h3><button class="tog ${s.uc ? 'on' : ''}" data-a="set" data-k="uc"><span>${ic('lock')} Undercover<small>Niemand ziet wie wie slokken geeft. Je ziet alleen wat je zelf moet drinken</small></span><i class="sw"></i></button><p class="hint">Ronde 1 t/m 4: goed geraden is het rondenummer uitdelen, fout is het zelf drinken. Daarna de piramide, en wie de meeste kaarten overhoudt moet de bus in. Met meer dan ${BUS_MAX} spelers komt er een tweede kaartspel bij en wordt de piramide 6 rijen hoog, tot 6 slokken per kaart.</p>`;
     h += `<button class="link" data-a="close">Spel annuleren</button>`;
   } else {
     const M = MODES[S.mode];
@@ -7983,16 +8002,18 @@ function viewBusQ(r){
 
 function viewPyr(){
   const B = S.bus, res = S.res;
-  let h = `<div class="rhead"><span class="pill">${ic('ace')} De piramide</span><span class="pill">${B.flip}/15</span></div>`;
-  h += `<div class="pyr">${potHtml(B.deck.length)}${[4,3,2,1,0].map(row => {
-    const start = ROWSTART[row], size = 5-row;
+  const NR = pyrRows(B), ends = rowEnds(B);
+  let h = `<div class="rhead"><span class="pill">${ic('ace')} De piramide</span><span class="pill">${B.flip}/${pyrN(B)}</span></div>`;
+  h += `<div class="pyr r${NR}">${potHtml(B.deck.length)}${Array.from({length:NR}, (_, k) => NR-1-k).map(row => {
+    const size = NR-row, start = ends[row]-size;
     let cards = '';
     for(let i=start;i<start+size;i++) cards += !B.pyr[i] ? '' : i < B.flip ? cardHtml(B.pyr[i], i===B.flip-1 ? 'hl' : '', '', 'self:pf'+S.gid+i) : cardHtml(null, '', '', 'pot:pd'+S.gid+i);
     return `<div class="prow"><span class="x">×${row+1}</span>${cards}</div>`;
   }).join('')}</div>`;
-  if(!res) h += `<p class="sub center">De host draait de kaarten één voor één om, van onder naar boven. Heb je dezelfde waarde in je hand? Dan deel je slokken uit: rij 1 is 1 slok, de top is 5.</p>`;
+  if(!res) h += `<p class="sub center">De host draait de kaarten één voor één om, van onder naar boven. Heb je dezelfde waarde in je hand? Dan deel je slokken uit: rij 1 is 1 slok, de top is ${NR}.${B.decks>1 ? ' Er liggen twee kaartspellen, dus elke kaart kan twee keer voorkomen.' : ''}</p>`;
   else {
-    h += `<p class="note center">Rij ${res.row}: ${cardName(res.c)} · ${res.laid.length ? res.laid.map(l => `${esc(nm(l.id))} legt ${l.k}×`).join(', ') : 'niemand heeft deze kaart'}</p>`;
+    const nl = res.laid.reduce((t, l) => t + l.k, 0);
+    h += `<p class="note center">Rij ${res.row}: ${cardName(res.c)} · ${!res.laid.length ? 'niemand heeft deze kaart' : busUc() ? `${nl} ${nl===1 ? 'kaart' : 'kaarten'} gelegd, door wie blijft geheim` : res.laid.map(l => `${esc(nm(l.id))} legt ${l.k}×`).join(', ')}</p>`;
     h += personal(res, true);
     h += pendingOthers(res);
     if(res.drinks.length) h += `<h3>Wie drinkt er</h3>` + drinkList(res);
@@ -8002,7 +8023,7 @@ function viewPyr(){
     const lay = res && res.laid.some(l => l.id===myId) ? cv(res.c) : 0;
     h += `<h3>Jouw kaarten</h3><div class="hand">${hand.map(x => { const k = x.u && cv(x.c)===lay ? ` data-lay="ly${S.gid}${B.flip}${x.c}"` : ''; return cardHtml(x.c, x.u ? 'used' : '').replace('<div class="pc', '<div'+k+' class="pc'); }).join('')}</div>`;
   }
-  h += `<h3>Kaarten over</h3><div class="chips">${B.ids.filter(id => P(id)).map(id => `<span class="chip">${av(id)}${vn(id)} · ${(B.hands[id]||[]).filter(x => !x.u).length}</span>`).join('')}</div>`;
+  h += busUc() ? `<p class="sub center">${ic('lock')} Undercover: wie hoeveel kaarten over heeft, zie je pas bij de bus.</p>` : `<h3>Kaarten over</h3><div class="chips">${B.ids.filter(id => P(id)).map(id => `<span class="chip">${av(id)}${vn(id)} · ${(B.hands[id]||[]).filter(x => !x.u).length}</span>`).join('')}</div>`;
   return h;
 }
 
@@ -8058,6 +8079,7 @@ function personal(res, onlyGive){
 }
 function pendingOthers(res){
   const pend = res.gives.filter(g => g.left>0 && g.id!==myId);
+  if(busUc()){ const n = pend.reduce((t, g) => t + g.left, 0); return n ? `<p class="pending">${ic('stopwatch')} Er ${n===1 ? 'wordt' : 'worden'} nog ${n} ${sl(n)} uitgedeeld, door wie blijft geheim…</p>` : ''; }
   return pend.map(g => `<p class="pending">${ic('stopwatch')} ${esc(nm(g.id))} ${g.mode==='buddy' ? 'kiest een drinkmaatje' : 'deelt nog '+g.left+' '+sl(g.left)+' uit'}…</p>`).join('');
 }
 function drinkList(res){
@@ -8119,7 +8141,7 @@ function viewResult(){
   else if(res.type==='likely') h += `<h3>Stemmen</h3>` + (res.bars.length ? barsHtml(res.bars) : `<div class="empty">Geen stemmen</div>`);
   else if(['never', 'tot', 'kent', 'hl'].includes(res.type)) h += `<h3>${res.type==='kent' ? 'Gokken' : 'Antwoorden'}</h3>` + barsHtml(res.bars);
   else if(res.type==='tap') h += `<h3>Reactietijden</h3>` + (res.bars.length ? barsHtml(res.bars) : `<div class="empty">Niemand op tijd</div>`);
-  else if(res.type==='bq'){
+  else if(res.type==='bq' && !busUc()){
     h += `<h3>Getrokken kaarten</h3><div class="dl cardlist">${Object.keys(res.cards).map(id => { const c = res.cards[id];
       return `<div class="row">${av(id)}<div class="nm">${esc(nm(id))}<small>${c.v==null ? 'Geen antwoord' : esc(BUSQ[res.q-1].o[c.v])}</small></div>${cardHtml(c.c)}<span class="${c.ok?'ok':'ko'}">${c.ok?'✓':'✗'}</span></div>`; }).join('')}</div>`;
   }
@@ -8614,8 +8636,8 @@ const RULES = {
   },
   bus: {
     doel: 'Raad je kaarten goed en kom zonder kleerscheuren door de piramide. Wie aan het eind de meeste kaarten overhoudt, moet de bus in.',
-    nodig: ['2 tot 9 spelers, ieder met een eigen telefoon', 'Eén kaartspel van 52: de app deelt, elke kaart zit er maar één keer in'],
-    hoe: ['Ronde 1: rood of zwart?', 'Ronde 2: hoger of lager dan je eerste kaart? Gelijk is fout.', 'Ronde 3: binnen of buiten je eerste twee kaarten? Gelijk is fout.', 'Ronde 4: heb je de soort al, ja of nee?', 'Goed geraden: deel zoveel slokken uit als het rondenummer. Fout: drink ze zelf.', 'Daarna de piramide: de host draait 15 kaarten om, van onder naar boven. Heb je dezelfde waarde in je hand, dan leg je hem en deel je slokken uit: rij 1 is 1 slok, de top is 5.', 'Wie daarna de meeste kaarten over heeft, moet de bus in: zes kaarten op een rij, telkens hoger of lager raden.'],
+    nodig: ['2 tot 20 spelers, ieder met een eigen telefoon', 'Eén kaartspel van 52: de app deelt, elke kaart zit er maar één keer in. Met meer dan 9 spelers komt er een tweede kaartspel bij'],
+    hoe: ['Ronde 1: rood of zwart?', 'Ronde 2: hoger of lager dan je eerste kaart? Gelijk is fout.', 'Ronde 3: binnen of buiten je eerste twee kaarten? Gelijk is fout.', 'Ronde 4: heb je de soort al, ja of nee?', 'Goed geraden: deel zoveel slokken uit als het rondenummer. Fout: drink ze zelf.', 'Daarna de piramide: de host draait 15 kaarten om, van onder naar boven. Heb je dezelfde waarde in je hand, dan leg je hem en deel je slokken uit: rij 1 is 1 slok, de top is 5. Met meer dan 9 spelers is de piramide 6 rijen hoog en is de top 6.', 'Undercover: de host kan dit aanzetten. Dan ziet niemand wie wie slokken geeft.', 'Wie daarna de meeste kaarten over heeft, moet de bus in: zes kaarten op een rij, telkens hoger of lager raden.'],
     verlies: ['Fout geraden in ronde 1 tot 4: je drinkt het rondenummer.', 'In de bus: fout bij kaart 1 tot 5 kost zoveel slokken als die kaart, en je begint opnieuw.', 'Uitgedeelde slokken drink je natuurlijk ook.'],
     kort: ['Vier vragen over je eigen kaarten', 'Goed: uitdelen, fout: drinken', 'Piramide: leg je kaarten en deel uit', 'Meeste kaarten over: de bus in']
   },
@@ -9065,7 +9087,7 @@ function viewBar(){
   const r = S.r;
   if(S.phase==='lobby'){ prim = ['start',ic('party')+' Start','pulse']; stop = false; }
   else if(S.phase==='play'){
-    if(r.type==='pyr') prim = rowDone(S.bus) ? ['sum',`Overzicht rij ${rowOf(S.bus.flip-1)}`] : ['flip',`Draai kaart ${S.bus.flip+1}/15`];
+    if(r.type==='pyr') prim = rowDone(S.bus) ? ['sum',`Overzicht rij ${rowOf(S.bus.flip-1)}`] : ['flip',`Draai kaart ${S.bus.flip+1}/${pyrN(S.bus)}`];
     else if(r.type==='ride') prim = S.bus.ride.st==='win' ? ['sum','Overzicht'] : null;
     else if(r.type==='bd') prim = null;
     else if(r.type==='br') prim = r.st==='shown' ? ['brNext', S.n>=S.total ? ic('flag')+' Naar eindstand' : 'Volgende worp'] : null;
@@ -9455,6 +9477,7 @@ const A = {
       if(!Object.values(st).some(a => a.length)){ toast('Kies minstens één drank'); return; }
       s.bd = Object.assign(c, {stock:st});
     }
+    else if(d.k==='uc') s.uc = s.uc ? 0 : 1;
     else if(d.k==='ub') s.ub = [3,5,8].includes(+d.v) ? +d.v : 5;
     else if(d.k==='vk') s.vk = Math.max(1, Math.min(3, +d.v || 1));
     else if(d.k==='intensity') s.intensity = d.v;
@@ -9480,7 +9503,7 @@ const A = {
     if(S.mode==='snap'){ const n = S.players.filter(p => p.on).length; if(n<3){ toast('Imposteren speel je met minimaal 3 spelers'); return; } if(snapVar()==='beide' && n<4){ toast('Allebei speel je met minimaal 4 spelers'); return; } }
     if(S.mode==='boer' && S.players.filter(p => p.on).length < 4){ toast('Boer en Boerinnen speel je met minimaal 4 spelers'); return; }
     if(S.mode==='bord'){ const n = S.players.filter(p => p.on).length; if(n<2){ toast('Drinkopoly speel je met minimaal 2 spelers'); return; } if(n>6){ toast('Drinkopoly speel je met maximaal 6 spelers'); return; } }
-    if(S.mode==='bus' && S.players.filter(p => p.on).length > BUS_MAX){ toast('Bussen speel je met één kaartspel, dus met maximaal '+BUS_MAX+' spelers'); return; }
+    if(S.mode==='bus' && S.players.filter(p => p.on).length > BUS_MAX2){ toast('Bussen speel je met maximaal '+BUS_MAX2+' spelers'); return; }
     if(S.mode==='dow'){ const miss = S.players.filter(p => p.on && !p.g); if(miss.length){ toast(miss.map(p => p.name).join(', ')+' moet nog jongen of meisje kiezen'); return; } }
     // gratis spelen = 10 seconden reclame voor het potje (niet als je net na het vorige potje reclame zag). Met Premium of VIP niet
     if(!isPrem() && !ui.adSeen && Date.now() - (ui.adAt || 0) > 120000){ adShow(); return; }
