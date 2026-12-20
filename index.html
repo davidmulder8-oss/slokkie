@@ -5039,7 +5039,7 @@ const KR_ALL = ['Iedereen neemt tegelijk een slok', 'Om de beurt noemt iedereen 
   'Iedereen vertelt om de beurt wat hij vandaag gegeten heeft', 'Zing samen het begin van een kroeglied. Wie niet meezingt, drinkt', 'Iedereen stelt de persoon links van zich een vraag. Die moet antwoorden',
   'Om de beurt noemt iedereen zijn favoriete drankje', 'Iedereen neemt een slok en zet zijn glas tegelijk neer', 'Om de beurt zegt iedereen iets aardigs over de persoon rechts van zich',
   'Om de beurt antwoordt iedereen met ja of nee: heb jij vandaag al iets stoms gedaan?'];
-const KR_N = KROEGEN.length, KR_STEP = 3;
+const KR_N = KROEGEN.length, KR_STEP = 3, KR_SPIEK = 5;
 const krAt = r => KROEGEN[r.kr] || KROEGEN[0];
 function kroegStart(){
   // het Hof is altijd de laatste kroeg, de rest in willekeurige volgorde
@@ -5084,7 +5084,7 @@ function kroegResult(r, res, D, G){
     res.bet = Object.entries(tel).map(([id, n]) => ({id, n:Math.min(3, n), by:r.bet.filter(b => b.who===id).map(b => b.by)})).sort((a, b) => b.n - a.n);
     res.bet.forEach(x => { D(x.id, x.n, 'Betrapt in ' + K.n); T.bad[x.id] = 1; });
     res.spiek = Object.keys(r.spiek);
-    res.spiek.forEach(id => { D(id, 1, 'Gespiekt bij de regels'); T.bad[id] = 1; });
+    res.spiek.forEach(id => { D(id, KR_SPIEK, 'Gespiekt bij de regels'); T.bad[id] = 1; });
     res.who = r.who; res.op = r.op;
     res.note = res.bet.length || res.spiek.length ? '' : 'Niemand betrapt. Iedereen hield zich netjes aan de regels. Of jullie letten niet op.';
   }
@@ -5113,7 +5113,7 @@ function kroegResult(r, res, D, G){
 Object.assign(NEWG, {
   kroeg:{l:'Kroegentocht', e:ic('beer'), min:3, start:kroegStart, make:makeKroeg, tick:kroegTick, ans:kroegAnswer, res:kroegResult, view:r => viewKroeg(r), rv:res => kroegResView(res),
     prim:r => r.stage==='in' ? ['stopTime', 'Iedereen heeft het gelezen'] : r.stage==='op' ? ['stopTime', 'Opdracht klaar'] : ['stopTime', 'Terugblik sluiten'],
-    hint:'Je trekt langs 8 kroegen. Elke kroeg heeft 3 eigen huisregels: die zie je even, daarna zijn ze geheim. Doe de opdrachten en houd je aan de regels. Zie je iemand een regel breken, tik dan op Betrapt. Spieken kost 1 slok. Minimaal 3 spelers.'}
+    hint:'Je trekt langs 8 kroegen. Elke kroeg heeft 3 eigen huisregels: die zie je even, daarna zijn ze geheim. Doe de opdrachten en houd je aan de regels. Zie je iemand een regel breken, tik dan op Betrapt. Spieken kost 5 slokken. Minimaal 3 spelers.'}
 });
 
 /* ---------- Riddertoernooi: duels in een toernooischema ----------
@@ -8764,7 +8764,7 @@ function viewKroeg(r){
   }
   const spiek = !!r.spiek[myId];
   h += `<div class="kr-op">${r.who ? `<div class="kr-who">${av(r.who, 'lg')}<span><small>${r.who===myId ? 'Jij bent aan de beurt' : 'Aan de beurt'}</small><b>${esc(nm(r.who))}</b></span></div>` : `<small class="kr-tafel">De hele tafel</small>`}<b class="kr-optxt">${esc(r.op)}</b></div>`;
-  h += `<div class="kr-geheim"><div class="kr-gh"><span><small>${esc(K.n)}</small><b>${spiek ? 'De huisregels' : 'Weet je de huisregels nog?'}</b></span>${spiek ? '' : `<button class="btn ghost sm" data-a="kroegSpiek">Spiek · 1 slok</button>`}</div>${krRegels(K, spiek)}</div>`;
+  h += `<div class="kr-geheim"><div class="kr-gh"><span><small>${esc(K.n)}</small><b>${spiek ? 'De huisregels' : 'Weet je de huisregels nog?'}</b></span>${spiek ? '' : `<button class="btn ghost sm" data-a="kroegSpiek">Spiek · ${KR_SPIEK} slokken</button>`}</div>${krRegels(K, spiek)}</div>`;
   if(r.ids.includes(myId)){
     const others = r.ids.filter(id => id!==myId);
     h += `<button class="btn cream kr-betbtn" data-a="kroegBetOpen">${ic('target')} Betrapt!</button>`;
@@ -8780,9 +8780,8 @@ function kroegResView(res){
   if(res.stage==='op'){
     h += `<p class="sub center kr-optxt sm">${res.who ? esc(nm(res.who)) + ': ' : ''}${esc(res.op)}</p>`;
     if(res.bet.length) h += `<h3>Betrapt</h3><div class="dl">${res.bet.map(x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>door ${x.by.map(id => esc(nm(id))).join(', ')}</small></div><div class="n disp" style="color:var(--red)">${x.n}</div></div>`).join('')}</div>`;
-    if(res.spiek.length) h += `<h3>Gespiekt</h3><p class="sub">${res.spiek.map(id => esc(nm(id))).join(', ')} ${res.spiek.length > 1 ? 'keken' : 'keek'} stiekem naar de regels: 1 slok.</p>`;
+    if(res.spiek.length) h += `<h3>Gespiekt</h3><p class="sub">${res.spiek.map(id => esc(nm(id))).join(', ')} ${res.spiek.length > 1 ? 'keken' : 'keek'} stiekem naar de regels: ${KR_SPIEK} slokken.</p>`;
     if(res.note) h += `<p class="sub center">${esc(res.note)}</p>`;
-    h += `<h3>De regels van ${esc(K.n)}</h3>${krRegels(K, true)}`;
   }
   if(res.stage==='blik'){
     const V = KROEGEN[res.vk];
@@ -8961,8 +8960,8 @@ const RULES = {
     doel: 'Trek langs 8 kroegen en houd je aan de huisregels van elke kroeg. Haal ze niet door elkaar.',
     nodig: ['Minimaal 3 spelers, ieder met een eigen telefoon', 'Een drankje per speler, alcoholvrij mag ook', 'Nu alleen voor VIP\'s. Vanaf 27 december ook Premium, vanaf 3 januari iedereen'],
     hoe: ['Je loopt een kroeg binnen en ziet 25 seconden de 3 huisregels. Onthoud ze.', 'Daarna zijn de regels geheim. Je krijgt opdrachten, voor één speler of voor de hele tafel.', 'Houd je tijdens de opdrachten aan de regels van deze kroeg.', 'Zie je iemand een regel breken? Tik op Betrapt en kies wie.', 'Na een paar opdrachten ga je naar de volgende kroeg, met nieuwe regels. Vanaf de derde kroeg komt er een terugblik: welke regel hoorde waar?', 'De laatste kroeg is altijd Het Hof.'],
-    verlies: ['Betrapt: 1 slok per speler die jou betrapt, hooguit 3.', 'Spieken bij de regels: 1 slok.', 'Terugblik fout: 1 slok, in de laatste kroegen 2.', 'Kom je een kroeg door zonder betrapt te worden en zonder spieken, dan krijg je een stempel.', 'Meeste stempels: Kroegkoning en 5 slokken uitdelen. Minste stempels: 3 slokken.'],
-    kort: ['Lees de 3 huisregels', 'Doe de opdrachten', 'Betrap wie een regel breekt', 'Spieken kost 1 slok']
+    verlies: ['Betrapt: 1 slok per speler die jou betrapt, hooguit 3.', 'Spieken bij de regels: 5 slokken.', 'Terugblik fout: 1 slok, in de laatste kroegen 2.', 'Kom je een kroeg door zonder betrapt te worden en zonder spieken, dan krijg je een stempel.', 'Meeste stempels: Kroegkoning en 5 slokken uitdelen. Minste stempels: 3 slokken.'],
+    kort: ['Lees de 3 huisregels', 'Doe de opdrachten', 'Betrap wie een regel breekt', 'Spieken kost 5 slokken']
   },
   hof: {
     doel: 'Win de gunst van de koning met geschenken. Je mag liegen over wat je geeft. Wie 5 gunsten heeft, wordt zelf koning.',
