@@ -1,5 +1,8 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
 window.SLOKKIE_EN = {
+"Eigenaar":"Owner",
+"Eigenaar herkenbaar":"Owner badge",
+"De eigenaar van Slokkie heeft nu een gouden, dikgedrukte naam met een Eigenaar-label":"The owner of Slokkie now has a bold gold name with an Owner label",
 "Slokkie flink uitgebreid":"Slokkie got a big expansion",
 "Vier nieuwe rondes in Slokkie: Hete bom, Hoe goed ken je, Hoger of lager en Duel":"Four new rounds in Slokkie: Hot Bomb, How Well Do You Know, Higher or Lower and Duel",
 "Hete bom: gooi de bom snel door voor hij bij jou ontploft":"Hot Bomb: pass the bomb on fast before it explodes on you",

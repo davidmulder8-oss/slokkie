@@ -605,6 +605,10 @@ body.spice .tbar i{background:linear-gradient(90deg,#ff8a24,#ff4d5e)}
 .joinsheet h2{margin:0;font-size:26px}
 .av.vip{box-shadow:0 0 0 2px #f2c14e,0 0 12px rgba(242,193,78,.55)!important}
 .vipname{color:#f5cd5b;font-weight:800}
+.ownname{color:#e8b730;font-weight:900!important}
+.owntag{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 7px 1px 5px;border-radius:999px;background:linear-gradient(180deg,#f6d870,#c9952c);color:#2a1a05!important;font:800 10.5px/1.6 Figtree,sans-serif;font-style:normal;vertical-align:middle;white-space:nowrap}
+.owntag svg{width:12px;height:12px}
+.av.own{box-shadow:0 0 0 2.5px #d4a017,0 0 14px rgba(232,183,48,.6)!important}
 .viptag{display:inline-flex;align-items:center;gap:3px;margin-left:6px;padding:1px 7px 1px 5px;border-radius:999px;background:linear-gradient(135deg,#f5cd5b,#c98f1f);color:#241703;font:800 10.5px "Figtree",sans-serif;font-style:normal;vertical-align:2px}
 .viptag svg.ic{width:11px!important;height:11px!important}
 .weiger{display:flex;align-items:center;gap:12px;width:100%;margin:6px 0 12px;padding:12px 14px;border-radius:16px;border:1px solid rgba(245,205,91,.5);background:linear-gradient(135deg,#3a2d10,#221a0c);color:#f5cd5b;text-align:left;animation:wgin .4s var(--ease) both}
@@ -1973,6 +1977,7 @@ body:before{background:linear-gradient(rgba(239,226,196,.8),rgba(239,226,196,.84
 .dowbtn.waar{background:var(--royal)!important;color:#fbf3e0!important;border:2.5px solid var(--outline)!important}
 .av{color:#2a1f14!important}
 .vipname{color:#8a5a0e!important}
+.ownname{color:#b8860b!important;text-shadow:0 1px 0 rgba(255,236,170,.7)}
 .bfront.gold{color:#fbf3e0!important}
 .wofq .tagl{background:rgba(163,49,43,.12)!important;color:#8e2a24!important}
 .yn .nee,.split .nee{background:var(--royal)!important;color:#fbf3e0!important}
@@ -2675,7 +2680,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=14"></script>
+<script src="taal.js?v=15"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -2753,6 +2758,8 @@ function accApply(j){
   if(j.blk && !PROF.blk) updateProfile(q => { q.blk = j.blk; delete q.tier; });
   else if(!j.blk && PROF.blk) updateProfile(q => { delete q.blk; });
   if(!j.blk && (j.tier==='vip' || j.tier==='premium') && PROF.tier!=='vip' && PROF.tier!==j.tier) updateProfile(q => { q.tier = j.tier; });
+  // Eigenaar van Slokkie: dat bepaalt de server
+  if(!!j.own !== !!PROF.own) updateProfile(q => { if(j.own) q.own = 1; else delete q.own; });
 }
 // Nederlandse datum en dag, voor de weekendbeloning
 function nlNow(){
@@ -2892,11 +2899,11 @@ const nm = id => { const p = P(id); return p ? p.name : '?'; };
 const ini = n => esc(((n||'?').trim().charAt(0) || '?').toUpperCase());
 const av = (id, cls='') => {
   const p = P(id), src = AVS[id];
-  if(p && p.vip) cls += ' vip';
+  if(p && p.own) cls += ' own'; else if(p && p.vip) cls += ' vip';
   if(src && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src)) return `<img class="av ${cls}" alt="" src="${src}" style="border-color:${p?p.color:'#777'}">`;
   return `<i class="av ${cls}" style="background:${p?p.color:'#777'}">${ini(p?p.name:'?')}</i>`;
 };
-const vn = id => { const p = P(id), n = esc(p ? p.name : '?'); return p && p.vip ? `<span class="vipname">${n}<img class="vipk" src="img/vipkoning.webp?v=1" alt="VIP"></span>` : n; };
+const vn = id => { const p = P(id), n = esc(p ? p.name : '?'); if(p && p.own) return `<span class="ownname">${n}<i class="owntag">${ic('crown')}Eigenaar</i></span>`; return p && p.vip ? `<span class="vipname">${n}<img class="vipk" src="img/vipkoning.webp?v=1" alt="VIP"></span>` : n; };
 const ICONS = {"left":"<path d=\"M15 5l-7 7 7 7\"/>","beer":"<path d=\"M17 11h1a3 3 0 0 1 0 6h-1\"/><path d=\"M9 12v6\"/><path d=\"M13 12v6\"/><path d=\"M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z\"/><path d=\"M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","cross":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","question":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","thumbup":"<path d=\"M7 10v12\"/><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"/>","thumbdown":"<path d=\"M17 14V2\"/><path d=\"M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","trophy":"<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"/><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"/><path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"/><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"/>","star":"<path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/>","fire":"<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>","skull":"<circle cx=\"9\" cy=\"12\" r=\"1\"/><circle cx=\"15\" cy=\"12\" r=\"1\"/><path d=\"M8 20v2h8v-2\"/><path d=\"m12.5 17-.5-1-.5 1h1z\"/><path d=\"M16 20a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20\"/>","dice":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 8h.01\"/><path d=\"M8 8h.01\"/><path d=\"M8 16h.01\"/><path d=\"M16 16h.01\"/><path d=\"M12 12h.01\"/>","ace":"<path d=\"M5 9c-1.5 1.5-3 3.2-3 5.5A5.5 5.5 0 0 0 7.5 20c1.8 0 3-.5 4.5-2 1.5 1.5 2.7 2 4.5 2a5.5 5.5 0 0 0 5.5-5.5c0-2.3-1.5-4-3-5.5l-7-7-7 7Z\"/><path d=\"M12 18v4\"/>","cards":"<rect x=\"3\" y=\"7\" width=\"13\" height=\"15\" rx=\"2\"/><path d=\"M8 3h11a2 2 0 0 1 2 2v13\"/>","stopwatch":"<path d=\"M10 2h4\"/><path d=\"m12 14 3-3\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","gauge":"<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>","flag":"<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\"/><path d=\"M4 22v-7\"/>","crown":"<path d=\"M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.29l4.27-3.66a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.66a1 1 0 0 0 1.52-.29z\"/><path d=\"M5 21h14\"/>","lock":"<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","unlock":"<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 9.9-1\"/>","gear":"<path d=\"M4 6h10\"/><path d=\"M18 6h2\"/><path d=\"M4 12h4\"/><path d=\"M12 12h8\"/><path d=\"M4 18h12\"/><path d=\"M20 18h0\"/><circle cx=\"16\" cy=\"6\" r=\"2\"/><circle cx=\"10\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/>","sound":"<path d=\"M11 4.7a.7.7 0 0 0-1.2-.5L6.41 7.59A1.4 1.4 0 0 1 5.42 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.42a1.4 1.4 0 0 1 1 .41l3.38 3.39A.7.7 0 0 0 11 19.3z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.36 18.36a9 9 0 0 0 0-12.73\"/>","mute":"<path d=\"M11 4.7a.7.7 0 0 0-1.2-.5L6.41 7.59A1.4 1.4 0 0 1 5.42 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.42a1.4 1.4 0 0 1 1 .41l3.38 3.39A.7.7 0 0 0 11 19.3z\"/><path d=\"m22 9-6 6\"/><path d=\"m16 9 6 6\"/>","shuffle":"<path d=\"m18 14 4 4-4 4\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 18h1.97a4 4 0 0 0 3.3-1.7l5.45-8.6a4 4 0 0 1 3.3-1.7H22\"/><path d=\"M2 6h1.97a4 4 0 0 1 3.6 2.2\"/><path d=\"M22 18h-6.04a4 4 0 0 1-3.3-1.8l-.36-.45\"/>","home":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","exit":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/>","refresh":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","party":"<path d=\"M5.8 11.3 2 22l10.7-3.79\"/><path d=\"M4 3h.01\"/><path d=\"M22 8h.01\"/><path d=\"M15 2h.01\"/><path d=\"M22 20h.01\"/><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\"/><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\"/>","cheers":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>","shots":"<path d=\"M5.12 4.1A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .99 1.1L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-1.99-1.79z\"/><path d=\"M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0\"/>","car":"<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/><circle cx=\"7\" cy=\"17\" r=\"2\"/><path d=\"M9 17h6\"/><circle cx=\"17\" cy=\"17\" r=\"2\"/>","camera":"<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","heart":"<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/>","bus":"<path d=\"M8 6v6\"/><path d=\"M15 6v6\"/><path d=\"M2 12h19.6\"/><path d=\"M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/><path d=\"M9 18h5\"/><circle cx=\"16\" cy=\"18\" r=\"2\"/>","up":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","down":"<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>","zip":"<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>"};
 Object.assign(ICONS, {
   scan:'<path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>',
@@ -2960,6 +2967,7 @@ const PREMIUM = {
 // Premium en VIP horen bij het account op deze telefoon (PROF.tier). Met de code zet je het terug op een andere telefoon
 const tierOf = () => PROF ? (PROF.tier || '') : '';
 const isVip = () => tierOf()==='vip';
+const isOwn = () => !!(PROF && PROF.own);
 const isPrem = () => isVip() || tierOf()==='premium';
 const ck = k => k + ':' + (PROF ? PROF.id : '-');
 /* VIP vroege toegang: geef een spelvorm vip:'2027-01-01'. Tot die datum speelt alleen VIP hem. */
@@ -2976,6 +2984,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-20', t:'Eigenaar herkenbaar', items:['De eigenaar van Slokkie heeft nu een gouden, dikgedrukte naam met een Eigenaar-label']},
   {d:'2026-12-20', t:'Slokkie flink uitgebreid', items:['Vier nieuwe rondes in Slokkie: Hete bom, Hoe goed ken je, Hoger of lager en Duel','Hete bom: gooi de bom snel door voor hij bij jou ontploft','Hoe goed ken je: raad wat je vriend kiest','Duel: twee spelers strijden om de snelste goede quizvraag, de rest gokt op de winnaar','Drie quizvragen op rij goed? Dan mag je 2 extra slokken uitdelen']},
   {d:'2026-12-20', t:'Bussen voor altijd bovenaan', items:['Bussen staat nu vast bovenaan als meest gespeelde spel']},
   {d:'2026-12-20', t:'Nieuwe prijzen in de Shop', items:['Premium kost nu eenmalig €3,69 en VIP eenmalig €8,99','Nieuw account? Je 15% welkomstkorting (Premium voor €3,14) zie je nu bij elke start, zolang hij loopt']},
@@ -3673,7 +3682,7 @@ function hostMsg(conn, m){
   if(!m || !m.t || !S) return;
   if(m.t==='join'){
     if(S.phase==='closed') return;
-    const pid = addPlayer(m.token, m.name, m.drive, m.g, m.vip);
+    const pid = addPlayer(m.token, m.name, m.drive, m.g, m.vip, m.own);
     const newAv = okAvatar(m.av) ? m.av : null;
     const avChanged = (AVS[pid]||null) !== newAv;
     if(newAv) AVS[pid] = newAv; else delete AVS[pid];
@@ -3721,15 +3730,15 @@ function hostMsg(conn, m){
 }
 
 function uniqName(n, id){ const base=n; let k=2; while(S.players.some(p => p.id!==id && p.name.toLowerCase()===n.toLowerCase())) n = base+' '+(k++); return n; }
-function addPlayer(token, name, drive, g, vip){
+function addPlayer(token, name, drive, g, vip, own){
   g = g==='boy' || g==='girl' ? g : '';
   name = String(name||'').trim().slice(0,16) || 'Speler';
   let id = H.tokens[token]; const p = id && P(id);
-  if(p){ p.name = uniqName(name, id); p.drive = !!drive; if(g) p.g = g; p.vip = !!vip; p.on = true; return id; }
+  if(p){ p.name = uniqName(name, id); p.drive = !!drive; if(g) p.g = g; p.vip = !!vip; if(own) p.own = 1; else delete p.own; p.on = true; return id; }
   id = 'p'+rid(3);
   H.tokens[token] = id;
   const color = COLORS.find(c => !S.players.some(q => q.color===c)) || COLORS[S.players.length % COLORS.length];
-  S.players.push({id, name:uniqName(name,id), color, drive:!!drive, g, drunk:0, given:0, on:true, vip:!!vip});
+  S.players.push({id, name:uniqName(name,id), color, drive:!!drive, g, drunk:0, given:0, on:true, vip:!!vip, own:own ? 1 : 0});
   return id;
 }
 
@@ -3763,7 +3772,7 @@ function hostCreate(){
         players:[], n:0, total:15, r:null, res:null, bus:null, seq:0 };
   H.tokens = {}; H.decks = {}; H.seen = {}; H.fresh = true; AVS = {};
   role = 'host'; offset = 0;
-  myId = addPlayer(TOKEN, me.name, me.drive, me.gender, isVip());
+  myId = addPlayer(TOKEN, me.name, me.drive, me.gender, isVip(), isOwn());
   if(me.avatar) AVS[myId] = me.avatar;
   hostNet(); hostRelay(); hostLoopStart(); push();
 }
@@ -6939,7 +6948,7 @@ function clientJoin(code){
   store.set('last', {role:'player', code, at:Date.now(), pid:PROF && PROF.id});
   clientNet(); render();
 }
-function joinMsg(){ return {t:'join', name:me.name, g:me.gender || '', drive:me.drive, av:me.avatar || '', vip:isVip()}; }
+function joinMsg(){ return {t:'join', name:me.name, g:me.gender || '', drive:me.drive, av:me.avatar || '', vip:isVip(), own:isOwn()}; }
 function clientNet(){
   if(role!=='player') return;
   if(LOCAL){
@@ -7710,7 +7719,7 @@ function accountBox(){
       ${ui.rnErr ? `<p class="err">${esc(ui.rnErr)}</p>` : ''}${freeChips(ui.rnFree || clash, 'pickName')}
       <div class="renrow"><button class="btn cream" data-a="doRename" ${ui.busy ? 'disabled' : ''}>${need ? 'Premium nemen' : 'Opslaan'}</button>${clash ? '' : '<button class="btn ghost" data-a="renameClose">Annuleren</button>'}</div></div>`;
   return `<div class="accbox">
-    <div class="acc-h">${profAv(PROF, 'lg')}<div><b class="${isVip() ? 'vipname' : ''}">${esc(PROF.name)}</b>${tier}</div><button class="mini" data-a="logout">Uitloggen</button></div>
+    <div class="acc-h">${profAv(PROF, 'lg')}<div><b class="${isOwn() ? 'ownname' : isVip() ? 'vipname' : ''}">${esc(PROF.name)}${isOwn() ? `<i class="owntag">${ic('crown')}Eigenaar</i>` : ''}</b>${tier}</div><button class="mini" data-a="logout">Uitloggen</button></div>
     <div class="acc-stats"><span><b>${st.games || 0}</b><small>${st.games===1 ? 'potje' : 'potjes'}</small></span><span><b>${st.drunk || 0}</b><small>slokken</small></span><span><b>${st.given || 0}</b><small>uitgedeeld</small></span><span class="c"><b><i class="coin"></i>${PROF.coins || 0}</b><small>munten</small></span></div>
     <button class="accbtn" data-a="tab" data-v="vrienden">${ic('users')}<span><b>Statistieken per dag</b><small>Je potjes en slokken in een grafiek</small></span><i>${ic('right')}</i></button>
     ${form}</div>`;
@@ -7781,7 +7790,7 @@ function viewLobby(){
     ${navigator.share ? `<button class="mini" data-a="share">Link delen</button>` : `<button class="mini" data-a="copy">Link kopiëren</button>`}
   </div>
   <h3>Spelers (${S.players.length})</h3>
-  <div class="chips">${S.players.map(q => `<button class="chip ${q.on?'':'off'} ${q.id===myId?'self':''}" data-anim="pl-${S.code}-${q.id}" ${host && q.id!==myId ? `data-a="kick" data-id="${q.id}"` : ''}>${av(q.id)}${q.vip ? `<span class="vipname">${esc(q.name)}</span><i class="viptag"><img src="img/vipkoning.webp?v=1" alt="">VIP</i>` : esc(q.name)}${q.drive?' '+DRV:''}${S.mode==='dow' ? gIcon(q.g) : ''}</button>`).join('')}</div>${frLobby()}
+  <div class="chips">${S.players.map(q => `<button class="chip ${q.on?'':'off'} ${q.id===myId?'self':''}" data-anim="pl-${S.code}-${q.id}" ${host && q.id!==myId ? `data-a="kick" data-id="${q.id}"` : ''}>${av(q.id)}${q.own ? `<span class="ownname">${esc(q.name)}</span><i class="owntag">${ic('crown')}Eigenaar</i>` : q.vip ? `<span class="vipname">${esc(q.name)}</span><i class="viptag"><img src="img/vipkoning.webp?v=1" alt="">VIP</i>` : esc(q.name)}${q.drive?' '+DRV:''}${S.mode==='dow' ? gIcon(q.g) : ''}</button>`).join('')}</div>${frLobby()}
   ${host && S.players.length>1 ? `<p class="hint">Tik op een speler om die uit het spel te halen.</p>` : ''}
   <div style="height:12px"></div>
   <button class="tog ${p && p.drive ? 'on' : ''}" data-a="drive"><span>${DRV} Ik moet nog rijden<small>Rustig aan: max 4 slokken per ronde, in de piramide van Bussen max 10. Moet je echt nog rijden? Drink dan fris.</small></span><i class="sw"></i></button>`;

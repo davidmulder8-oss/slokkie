@@ -34,6 +34,10 @@ function nlDay(){
 const pub = cur => ({nm:cur.nm, coins:cur.coins || 0, owned:cur.owned || [], rw:cur.rw || {}, ren:cur.ren || 0, email:cur.email || '', tier:cur.tier || '', blk:cur.blk || null});
 const rid = () => Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(3)), b => b.toString(16).padStart(2, '0')).join('');
 const TIERS = ['premium', 'vip'];
+// Eigenaar van Slokkie: herkend aan de hash van het e-mailadres. Zijn naam is goud en dik in de app
+const OWNER_H = '6ab5c944721210019fe1833f0a8c3d5be10072aab952d712b5139bd259d3b845';
+const isOwner = async c => !!(c && c.email) && Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(c.email))), x => x.toString(16).padStart(2, '0')).join('') === OWNER_H;
+const pubO = async c => Object.assign(pub(c), await isOwner(c) ? {own:1} : {});
 async function auth(env, name, ck){
   const n = low(name); ck = String(ck || '');
   if(!okName(n) || !okCk(ck)) return null;
@@ -110,7 +114,7 @@ export default {
         if(other !== n) await env.ACC.put('m:' + m, n);
       }
       if(!cur || JSON.stringify(Object.assign({}, cur, {upd:0})) !== JSON.stringify(Object.assign({}, rec, {upd:0}))) await save(env, n, rec);
-      return json(Object.assign({ok:true}, pub(rec)), 200, cors);
+      return json(Object.assign({ok:true}, await pubO(rec)), 200, cors);
     }
 
     // een potje gestart: tellen per dag, per spel en per speler
@@ -218,7 +222,7 @@ export default {
     // eigen gegevens: munten, gekochte spellen
     if(path === '/me'){
       const cur = await auth(env, b.name, b.ck); if(!cur) return json({err:'Log opnieuw in.'}, 401, cors);
-      return json(pub(cur), 200, cors);
+      return json(await pubO(cur), 200, cors);
     }
 
     // naam wijzigen: de eerste keer gratis, daarna met Premium
@@ -232,7 +236,7 @@ export default {
       await save(env, nl, rec);
       if(nl !== old) await env.ACC.delete('u:' + old);
       if(rec.email) await env.ACC.put('m:' + rec.email, nl);
-      return json(Object.assign({ok:true}, pub(rec)), 200, cors);
+      return json(Object.assign({ok:true}, await pubO(rec)), 200, cors);
     }
 
     // weekendbeloning ophalen (vrijdag 20, zaterdag 10, Nederlandse tijd)
