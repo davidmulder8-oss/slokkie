@@ -2415,6 +2415,11 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .pn-x{display:grid;place-items:center;width:36px;height:36px;flex:none;border:0;border-radius:10px;background:transparent;color:#6a5741}
 .pn-x svg.ic{width:18px!important;height:18px!important}
 .pn-space{height:76px}
+.pnudge.again{animation-delay:0s}
+.pnmini{position:fixed;left:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:40;display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:50%;background:#fbf4e3;border:1px solid rgba(74,50,24,.18);box-shadow:0 6px 18px rgba(40,24,8,.22);animation:pnMini .3s cubic-bezier(.2,.8,.3,1) both}
+.pnmini img{width:34px;height:44px;object-fit:contain}
+@keyframes pnMini{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pnmini{animation:none}}
 @keyframes pnIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pnudge{animation:none}}
 .wkban{display:grid;gap:2px;padding:12px 14px;margin-bottom:12px;border-radius:14px;background:var(--wine);color:#fbf3e0;border:2px solid var(--outline);box-shadow:0 3px 0 var(--outline)}
@@ -2714,7 +2719,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=19"></script>
+<script src="taal.js?v=20"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -3018,7 +3023,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
-  {d:'2026-12-20', t:'Premium-tip op het homescherm', items:['Met een gratis account zie je onderaan het homescherm een kleine tip over Premium. Tik op het kruisje om hem weg te halen']},
+  {d:'2026-12-20', t:'Premium-tip op het homescherm', items:['Met een gratis account zie je onderaan het homescherm een kleine tip over Premium. Met het kruisje wordt hij klein: dan staat alleen de ridder links onder']},
   {d:'2026-12-20', t:'Overzichtelijkere shop', items:['Premium en VIP staan nu naast elkaar uitgelegd in vier punten, met de prijs bovenaan','De volledige vergelijking klap je open als je hem wilt zien']},
   {d:'2026-12-20', t:'Bussen groter en undercover', items:['Bussen met meer dan 9 spelers: er komt een tweede kaartspel bij en de piramide wordt 6 rijen hoog, tot 6 slokken per kaart','Nieuw bij Bussen: Undercover. Zet het aan als host, dan ziet niemand wie wie slokken geeft','De weekendbeloning laat nu zien wat je hebt opgehaald, wat je hebt gemist en hoe lang het nog duurt','Riddertoernooi en Boer en Boerinnen horen nu bij Premium']},
   {d:'2026-12-20', t:'Eigenaar-label verbeterd', items:['Het Eigenaar-label verschijnt nu meteen, ook als je al in een potje zit','Ook in je vriendenlijst en op je accountpagina']},
@@ -7723,13 +7728,14 @@ function viewHome(){
   const t = ui.tab || 'home';
   const nudge = t==='home' ? premNudge() : '';
   const body = t==='vrienden' ? homeVrienden() : t==='uitleg' ? homeUitleg() : t==='shop' ? homeShop() : t==='updates' ? homeUpdates() : t==='meer' ? homeMeer() : homeMain();
-  return `<section class="home">${body}${nudge ? '<div class="pn-space"></div>' : ''}</section>${nudge}`;
+  return `<section class="home">${body}${nudge && !ui.nudgeX ? '<div class="pn-space"></div>' : ''}</section>${nudge}`;
 }
-// kleine Premium-melding op het homescherm, alleen voor gratis accounts. Kruisje: weg tot je de app opnieuw opent
+// kleine Premium-melding op het homescherm, alleen voor gratis accounts. Kruisje: klein, alleen de ridder links onder. Tik op de ridder: weer groot
 function premNudge(){
-  if(!PROF || isPrem() || ui.nudgeX || !shopOpen()) return '';
+  if(!PROF || isPrem() || !shopOpen()) return '';
   const wk = welkomOn();
-  return `<div class="pnudge" role="status"><img src="img/ridder.webp?v=1" alt="" width="40" height="52"><button class="pn-t" data-a="nudgeShop"><b>${wk ? 'Premium met ' + PREMIUM.welkom.pct + '% korting' : 'Haal Premium'}</b><small>Geen reclame en alle spellen, eenmalig ${esc(wk ? PREMIUM.welkom.price : PREMIUM.premium.price)}</small></button><button class="pn-x" data-a="nudgeX" aria-label="Sluiten">${ic('cross')}</button></div>`;
+  if(ui.nudgeX) return `<button class="pnmini" data-a="nudgeOpen" aria-label="Premium bekijken"><img src="img/ridder.webp?v=1" alt="" width="34" height="44"></button>`;
+  return `<div class="pnudge ${ui.nudgeAgain ? 'again' : ''}" role="status"><img src="img/ridder.webp?v=1" alt="" width="40" height="52"><button class="pn-t" data-a="nudgeShop"><b>${wk ? 'Premium met ' + PREMIUM.welkom.pct + '% korting' : 'Haal Premium'}</b><small>Geen reclame en alle spellen, eenmalig ${esc(wk ? PREMIUM.welkom.price : PREMIUM.premium.price)}</small></button><button class="pn-x" data-a="nudgeX" aria-label="Sluiten">${ic('cross')}</button></div>`;
 }
 function homeMain(){
   const st = PROF.stats || {games:0, drunk:0, given:0};
@@ -9374,6 +9380,7 @@ const A = {
   joinClose(){ ui.join = false; ui.err = ''; render(); },
   premClose(){ ui.prem = null; render(); },
   nudgeX(){ ui.nudgeX = true; render(); },
+  nudgeOpen(){ ui.nudgeX = false; ui.nudgeAgain = true; render(); },
   nudgeShop(){ ui.tab = 'shop'; ui.prem = null; render(); scrollTo(0,0); },
   cmpToggle(){ ui.cmpOpen = !ui.cmpOpen; render(); },
   welkomClose(){ ui.welkom = false; render(); },
