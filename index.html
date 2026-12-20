@@ -2405,6 +2405,8 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .spt{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .spt li{display:flex;align-items:flex-start;gap:8px;font-size:15px;line-height:1.35}
 .spt li svg.ic{width:18px!important;height:18px!important;flex:none;margin-top:1px;color:var(--green)}
+.sbeer{display:flex;align-items:flex-start;gap:10px;margin:4px 0 12px;padding:12px 14px;border-radius:14px;background:rgba(74,50,24,.06);font-size:14px;line-height:1.4}
+.sbeer svg.ic{width:20px!important;height:20px!important;flex:none;color:#b8862a}
 .scmp{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin:12px 0 8px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-weight:700;font-size:15px}
 .scmp svg.ic{width:18px!important;height:18px!important;color:var(--mute)}
 .pnudge{position:fixed;left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:10px;max-width:480px;margin:0 auto;padding:8px 8px 8px 12px;border-radius:16px;background:#fbf4e3;border:1px solid rgba(74,50,24,.18);box-shadow:0 6px 18px rgba(40,24,8,.22);animation:pnIn .35s cubic-bezier(.2,.8,.3,1) 2.9s both}
@@ -2422,6 +2424,11 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 @media (prefers-reduced-motion:reduce){.pnmini{animation:none}}
 @keyframes pnIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pnudge{animation:none}}
+.endprem{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:8px 12px;margin:16px 0 8px;padding:14px;border-radius:16px;background:#fbf4e3;border:1px solid rgba(74,50,24,.18);color:#2a1f14}
+.endprem img{width:44px;height:58px;object-fit:contain}
+.endprem b{display:block;font-size:16px;color:#8e2a24}
+.endprem small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:#6a5741}
+.endprem .btn{grid-column:1/-1}
 .wkban{display:grid;gap:2px;padding:12px 14px;margin-bottom:12px;border-radius:14px;background:var(--wine);color:#fbf3e0;border:2px solid var(--outline);box-shadow:0 3px 0 var(--outline)}
 .wkban b{font:800 20px/1.1 "Grenze","Figtree",serif}
 .wkban small{font-size:13px;opacity:.9}
@@ -2719,7 +2726,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=21"></script>
+<script src="taal.js?v=22"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -2882,6 +2889,7 @@ function accMerge(a, b){
   r.days = D;
   r.friends = Array.from(new Set((n.friends || []).concat(o.friends || [])));
   r.counted = Array.from(new Set((n.counted || []).concat(o.counted || []))).slice(-200);
+  const tr = Array.from(new Set((n.trial || []).concat(o.trial || []))); if(tr.length) r.trial = tr;
   const rank = t => t==='vip' ? 2 : t==='premium' ? 1 : 0;
   if(!n.revoked) r.tier = rank(n.tier) >= rank(o.tier) ? n.tier : o.tier;
   if(!r.tier) delete r.tier;
@@ -3023,6 +3031,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-20', t:'Premium proberen', items:['Elk Premium-spel speel je 1 keer gratis: Drinkopoly, Boer en Boerinnen en Riddertoernooi','Na een potje zie je hoe je de volgende keer zonder reclame speelt','Premium kost eenmalig minder dan één biertje, en alleen de host heeft het nodig']},
   {d:'2026-12-20', t:'Premium-tip op het homescherm', items:['Met een gratis account zie je onderaan het homescherm een kleine tip over Premium. Met het kruisje wordt hij klein: dan staat alleen de ridder links onder, en die brengt je naar de shop']},
   {d:'2026-12-20', t:'Overzichtelijkere shop', items:['Premium en VIP staan nu naast elkaar uitgelegd in vier punten, met de prijs bovenaan','De volledige vergelijking klap je open als je hem wilt zien']},
   {d:'2026-12-20', t:'Bussen groter en undercover', items:['Bussen met meer dan 9 spelers: er komt een tweede kaartspel bij en de piramide wordt 6 rijen hoog, tot 6 slokken per kaart','Nieuw bij Bussen: Undercover. Zet het aan als host, dan ziet niemand wie wie slokken geeft','De weekendbeloning laat nu zien wat je hebt opgehaald, wat je hebt gemist en hoe lang het nog duurt','Riddertoernooi en Boer en Boerinnen horen nu bij Premium']},
@@ -3152,7 +3161,9 @@ function viewSoon(){
       : `<p class="soonvip"><b>Eerdere toegang voor onze VIP's.</b> Koop jouw VIP nu in de shop en speel nieuwe spellen voordat ze uitkomen.</p><button class="btn cream" data-a="soonShop">Naar de shop</button><button class="btn ghost" data-a="soonClose">Sluiten</button>`}</div></div>`;
 }
 const owns = k => !!(PROF && (PROF.owned || []).includes(k));
-const premLocked = k => shopOpen() && !isPrem() && PREMIUM.modes.includes(k) && !owns(k);
+// elk Premium-spel mag een gratis account 1 keer helemaal spelen. Het proefpotje hoort bij het account
+const trialOk = k => shopOpen() && !isPrem() && PREMIUM.modes.includes(k) && !owns(k) && !(PROF && (PROF.trial || []).includes(k));
+const premLocked = k => shopOpen() && !isPrem() && PREMIUM.modes.includes(k) && !owns(k) && !trialOk(k);
 const dowxLocked = () => shopOpen() && PREMIUM.dowx && !isPrem();
 // zonder Premium: 70% van de vragen en alleen de Imposter-variant
 const freeLim = () => shopOpen() && !isPrem();
@@ -3245,7 +3256,7 @@ function shopHtml(){
   const price = (o, base) => `<div class="sprice">${o.wk ? `<s>${esc(base)}</s>` : ''}<b>${esc(o.price)}</b><small>eenmalig</small></div>`;
   return welkomBanner() + `<div class="sgrid">
     <div class="prod sp ${po.wk ? 'wk' : ''}">
-      <div class="prod-h"><img class="prod-p" src="img/ridder.webp?v=1" alt=""><div><b>Premium</b><small>${po.wk ? 'Met je welkomstkorting' : 'Voor de host van de avond'}</small></div>${price(po, PREMIUM.premium.price)}</div>
+      <div class="prod-h"><img class="prod-p" src="img/ridder.webp?v=1" alt=""><div><b>Premium</b><small>${po.wk ? 'Met je welkomstkorting' : 'Minder dan één biertje'}</small></div>${price(po, PREMIUM.premium.price)}</div>
       ${pt(['Geen reclame', 'Alle vragen, in plaats van 70%', 'Drinkopoly, Riddertoernooi en Boer en Boerinnen', 'Alle varianten: Imposteren, Spicy, Rustig en Extreem'])}
       ${buy(po, prem, 'Premium')}</div>
     <div class="prod sp vip">
@@ -3256,7 +3267,7 @@ function shopHtml(){
       <button class="togrow" data-a="weigerToggle"><span>Weigerkaart in spellen</span><i class="tg ${weigerOn() ? 'on' : ''}"></i></button>` : ''}</div></div>
     <button class="scmp ${ui.cmpOpen ? 'on' : ''}" data-a="cmpToggle" aria-expanded="${!!ui.cmpOpen}"><span>Vergelijk Gratis, Premium en VIP</span>${ic(ui.cmpOpen ? 'up' : 'down')}</button>
     ${ui.cmpOpen ? cmpTable() : ''}
-    <p class="hint">Eén keer betalen, geen abonnement. Alleen de host heeft Premium nodig, de rest speelt gewoon mee.</p>
+    <p class="sbeer">${ic('beer')}<span><b>Eén keer betalen, minder dan één biertje.</b> Alleen de host heeft Premium nodig, de rest van de groep speelt gratis mee. Geen abonnement.</span></p>
     ${coinProd}
     <div class="prod plain"><b>Al betaald?</b><small>Vul je code in. Nieuwe telefoon? Log in en vul dezelfde code opnieuw in.</small>
       <div class="premrow"><input id="premcode" placeholder="Je code" autocomplete="off" autocapitalize="characters"><button class="btn" data-a="premCode">Ontgrendel</button></div></div>`;
@@ -7469,10 +7480,10 @@ function gameCard(k, on, act){
   const M = MODES[k], vl = vipLocked(k), pl = premLocked(k), early = vipEarly(k);
   const badge = vl && !premOpen(k) ? `<span class="gbadge vip"><img src="img/vipkoning.webp?v=1" alt="">VIP</span>`
     : vl || pl ? `<span class="gbadge prem"><img src="img/ridder.webp?v=1" alt="">Premium</span>`
-    : early ? `<span class="gbadge early">${ic('star')}Vroeg</span>` : '';
+    : early ? `<span class="gbadge early">${ic('star')}Vroeg</span>` : trialOk(k) ? `<span class="gbadge early">${ic('star')}1x gratis</span>` : '';
   const lock = vl || pl ? `<span class="glock">${ic('lock')}</span>` : '';
   const when = early ? `<span class="gvip ${vl ? (premOpen(k) ? 'prem' : 'vip') : 'mine'}">${vl ? (premOpen(k) ? 'Nu voor Premium en VIP' : 'Nu alleen voor VIP') : 'Jij speelt hem al'} · iedereen vanaf ${vipDate(M.vip)}</span>`
-    : pl ? `<span class="gvip prem">Met Premium of VIP</span>` : '';
+    : pl ? `<span class="gvip prem">Met Premium of VIP</span>` : trialOk(k) ? `<span class="gvip prem">Probeer 1 keer gratis</span>` : '';
   return `<button class="gcard ${on ? 'on' : ''} ${vl || pl ? 'locked' : ''} ${vl && !premOpen(k) ? 'isvip' : vl || pl ? 'isprem' : ''}" ${act} style="--tone:${M.tone}">${badge}${lock}${gArt(k)}${M.tag && !vl && !pl ? `<span class="gtag">${M.tag}</span>` : ''}<span class="gtick">${ic('check')}</span><span class="gtxt"><b class="${M.l.length > 12 && !M.l.includes(' ') ? 'long' : ''}">${M.l}</b><small>${M.d}</small>${when}</span></button>`;
 }
 // nieuwe VIP-spellen in een eigen blok, daarna alle spellen in een rustig raster met halverwege een korte uitleg
@@ -7735,7 +7746,7 @@ function premNudge(){
   if(!PROF || isPrem() || !shopOpen()) return '';
   const wk = welkomOn();
   if(ui.nudgeX) return `<button class="pnmini" data-a="nudgeShop" aria-label="Premium bekijken"><img src="img/ridder.webp?v=1" alt="" width="34" height="44"></button>`;
-  return `<div class="pnudge ${ui.nudgeAgain ? 'again' : ''}" role="status"><img src="img/ridder.webp?v=1" alt="" width="40" height="52"><button class="pn-t" data-a="nudgeShop"><b>${wk ? 'Premium met ' + PREMIUM.welkom.pct + '% korting' : 'Haal Premium'}</b><small>Geen reclame en alle spellen, eenmalig ${esc(wk ? PREMIUM.welkom.price : PREMIUM.premium.price)}</small></button><button class="pn-x" data-a="nudgeX" aria-label="Sluiten">${ic('cross')}</button></div>`;
+  return `<div class="pnudge ${ui.nudgeAgain ? 'again' : ''}" role="status"><img src="img/ridder.webp?v=1" alt="" width="40" height="52"><button class="pn-t" data-a="nudgeShop"><b>${wk ? 'Premium met ' + PREMIUM.welkom.pct + '% korting' : 'Haal Premium'}</b><small>Geen reclame en alle spellen, eenmalig ${esc(wk ? PREMIUM.welkom.price : PREMIUM.premium.price)}. Minder dan één biertje</small></button><button class="pn-x" data-a="nudgeX" aria-label="Sluiten">${ic('cross')}</button></div>`;
 }
 function homeMain(){
   const st = PROF.stats || {games:0, drunk:0, given:0};
@@ -8200,6 +8211,12 @@ function viewResult(){
   return h;
 }
 
+// eindscherm: Premium-tip voor gratis accounts. Na een proefpotje gaat hij over dat spel
+function endPrem(){
+  if(!PROF || isPrem() || !shopOpen() || !S) return '';
+  const tk = S.trial && MODES[S.trial] && role==='host';
+  return `<div class="endprem"><img src="img/ridder.webp?v=1" alt="" width="48" height="62"><div><b>${tk ? 'Lekker gespeeld? Speel ' + esc(MODES[S.trial].l) + ' altijd' : 'Volgende keer zonder reclame'}</b><small>Premium kost eenmalig ${esc(offer('premium').price)}, minder dan één biertje. Alleen de host heeft het nodig.</small></div><button class="btn green" data-a="endPrem">Bekijk Premium</button></div>`;
+}
 function viewEnd(){
   if(S.mode==='bord' && S.bd && S.bd.winner) return viewBdEnd();
   const rows = S.players.slice().sort((a,b) => b.drunk-a.drunk || b.given-a.given);
@@ -8235,6 +8252,7 @@ function viewEnd(){
         <div class="hd">${e.note && e.text ? `<p>${esc(e.note)}</p>` : ''}${d.length ? `<div class="chips">${d.map(([id,n]) => `<span class="chip">${av(id)}${vn(id)} · ${n}</span>`).join('')}</div>` : '<p>Niemand hoefde te drinken.</p>'}</div></details>`;
     }).join('')}</div>`;
   }
+  h += endPrem();
   if(role!=='host') h += waitBox('Wachten op de host', 'Nog een potje of afsluiten?') + `<button class="link" data-a="leave">Spel verlaten</button>`;
   return h;
 }
@@ -9379,6 +9397,7 @@ const A = {
   joinOpen(){ ui.join = true; ui.err = ''; render(); const i = $('#code'); if(i) i.focus(); },
   joinClose(){ ui.join = false; ui.err = ''; render(); },
   premClose(){ ui.prem = null; render(); },
+  endPrem(){ ui.prem = true; render(); },
   nudgeX(){ ui.nudgeX = true; render(); },
   nudgeOpen(){ ui.nudgeX = false; ui.nudgeAgain = true; render(); },
   nudgeShop(){ ui.tab = 'shop'; ui.prem = null; render(); scrollTo(0,0); },
@@ -9563,6 +9582,7 @@ const A = {
     // gratis spelen = 10 seconden reclame voor het potje (niet als je net na het vorige potje reclame zag). Met Premium of VIP niet
     if(!isPrem() && !ui.adSeen && Date.now() - (ui.adAt || 0) > 120000){ adShow(); return; }
     ui.adSeen = false; S.hp = isPrem();
+    if(trialOk(S.mode)){ const k = S.mode; updateProfile(q => { q.trial = (q.trial || []).filter(x => x!==k).concat(k); }); S.trial = k; toast('Je proefpotje van ' + MODES[k].l + ': 1 keer gratis'); } else delete S.trial;
     wake(); hostStart();
   },
   gender(d){ if(d.v!=='boy' && d.v!=='girl') return; updateProfile(q => q.gender = d.v); me.gender = d.v; act({t:'gender', g:d.v}); },
