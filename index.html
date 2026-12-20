@@ -2394,6 +2394,19 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .streak{background:rgba(245,197,66,.14);border:1px solid rgba(245,197,66,.4);border-radius:14px;padding:10px 14px;font-weight:700;display:flex;gap:8px;align-items:center}
 .streak svg{width:20px;height:20px;color:#f5c542;flex:0 0 auto}
 /* welkomstkorting */
+.sgrid{display:grid;gap:12px;margin-bottom:4px}
+.prod.sp{gap:12px;margin:0}
+.prod.sp .prod-h>div{flex:1}
+.prod.sp .prod-h b{font:800 24px/1 "Grenze","Figtree",serif}
+.sprice{display:grid;justify-items:end;gap:2px;flex:none}
+.sprice b{font:800 26px/1 "Figtree",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.sprice small{font-size:12px;color:var(--mute)}
+.sprice s{font-size:13px}
+.spt{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.spt li{display:flex;align-items:flex-start;gap:8px;font-size:15px;line-height:1.35}
+.spt li svg.ic{width:18px!important;height:18px!important;flex:none;margin-top:1px;color:var(--green)}
+.scmp{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:48px;margin:12px 0 8px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-weight:700;font-size:15px}
+.scmp svg.ic{width:18px!important;height:18px!important;color:var(--mute)}
 .wkban{display:grid;gap:2px;padding:12px 14px;margin-bottom:12px;border-radius:14px;background:var(--wine);color:#fbf3e0;border:2px solid var(--outline);box-shadow:0 3px 0 var(--outline)}
 .wkban b{font:800 20px/1.1 "Grenze","Figtree",serif}
 .wkban small{font-size:13px;opacity:.9}
@@ -2691,7 +2704,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=17"></script>
+<script src="taal.js?v=18"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -2995,6 +3008,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-20', t:'Overzichtelijkere shop', items:['Premium en VIP staan nu naast elkaar uitgelegd in vier punten, met de prijs bovenaan','De volledige vergelijking klap je open als je hem wilt zien']},
   {d:'2026-12-20', t:'Bussen groter en undercover', items:['Bussen met meer dan 9 spelers: er komt een tweede kaartspel bij en de piramide wordt 6 rijen hoog, tot 6 slokken per kaart','Nieuw bij Bussen: Undercover. Zet het aan als host, dan ziet niemand wie wie slokken geeft','De weekendbeloning laat nu zien wat je hebt opgehaald, wat je hebt gemist en hoe lang het nog duurt','Riddertoernooi en Boer en Boerinnen horen nu bij Premium']},
   {d:'2026-12-20', t:'Eigenaar-label verbeterd', items:['Het Eigenaar-label verschijnt nu meteen, ook als je al in een potje zit','Ook in je vriendenlijst en op je accountpagina']},
   {d:'2026-12-20', t:'Eigenaar herkenbaar', items:['De eigenaar van Slokkie heeft nu een gouden, dikgedrukte naam met een Eigenaar-label']},
@@ -3208,21 +3222,28 @@ function shopHtml(){
   const tk = o => /tikkie/i.test(o.link || '');
   const buy = (o, own, nm2) => own ? `<div class="owned">${ic('check')} In je bezit</div>` : o.link ? `<button class="btn green" data-a="buyOpen" data-v="${nm2==='VIP' ? 'vip' : 'premium'}">Kopen · ${esc(o.price)}</button>${false ? `<ol class="tksteps"><li>Betaal ${esc(o.price)} via Tikkie</li><li>${PREMIUM.contact ? `<a href="${esc(PREMIUM.contact)}" target="_blank" rel="noopener">Stuur ons een berichtje</a>` : 'Stuur ons een berichtje'} met je naam en ${nm2}, dan krijg je je code</li><li>Vul de code hieronder in bij Al betaald?</li></ol>` : ''}` : `<div class="owned soon">Binnenkort te koop</div>`;
   const cn = (PROF && PROF.coins) || 0, has = owns('bord') || prem;
-  const coinProd = PROF ? `<div class="prod coins"><div class="prod-h"><img class="prod-p" src="img/g-bord.webp?v=1" alt=""><div><b>Drinkopoly met munten</b><small>55 munten, voor altijd</small></div></div>
+  const coinProd = PROF && !has ? `<div class="prod coins"><div class="prod-h"><img class="prod-p" src="img/g-bord.webp?v=1" alt=""><div><b>Drinkopoly met munten</b><small>55 munten, voor altijd</small></div></div>
       <p class="coinline">Je hebt <b><i class="coin"></i>${cn}</b> munten. Elk weekend krijg je er gratis bij: vrijdag 20, zaterdag 10.</p>
       ${has ? `<div class="owned">${ic('check')} ${prem && !owns('bord') ? 'Zit al in je ' + (vip ? 'VIP' : 'Premium') : 'In je bezit'}</div>` : `<button class="btn green" data-a="coinBuy" ${cn < 55 || ui.busy ? 'disabled' : ''}>${cn >= 55 ? 'Kopen voor 55 munten' : 'Nog ' + (55 - cn) + ' munten nodig'}</button>`}</div>` : '';
-  return welkomBanner() + cmpTable() + `<div class="prod ${po.wk ? 'wk' : ''}">
-      <div class="prod-h"><img class="prod-p" src="img/ridder.webp?v=1" alt="Premium-ridder"><div><b>Slokkie Premium</b><small>${po.wk ? `Eenmalig <s>${esc(PREMIUM.premium.price)}</s> ${esc(po.price)}, welkomstkorting` : `Eenmalig ${esc(PREMIUM.premium.price)}, voor altijd`}</small></div></div>
-      <ul class="premul">${pItems.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${buy(po, prem, 'Premium')}</div>
-    <div class="prod vip">
-      <div class="prod-h"><img class="prod-p" src="img/vipkoning.webp?v=1" alt="VIP-koning"><div><b>Slokkie VIP</b><small>Eenmalig ${esc(PREMIUM.vip.price)}, voor altijd</small></div></div>
-      <ul class="premul"><li>Alles van Premium zit erbij</li><li>Een gouden naam: iedereen ziet dat je supporter bent</li><li>De supportersbadge: het VIP-icoontje naast je naam</li><li>Je naam in de credits van Slokkie</li><li>Elke maand 100 credits. Weiger 1 keer per ronde je slokken voor 10 credits</li><li>4 keer per week iemand een slok geven zonder dat je er iets voor hoeft te doen, maximaal 2 per keer</li><li>Nieuwe spellen en updates spelen voordat ze uitkomen</li></ul>${buy(PREMIUM.vip, vip, 'VIP')}
+  const pt = (items) => `<ul class="spt">${items.map(x => `<li>${ic('check')}<span>${x}</span></li>`).join('')}</ul>`;
+  const price = (o, base) => `<div class="sprice">${o.wk ? `<s>${esc(base)}</s>` : ''}<b>${esc(o.price)}</b><small>eenmalig</small></div>`;
+  return welkomBanner() + `<div class="sgrid">
+    <div class="prod sp ${po.wk ? 'wk' : ''}">
+      <div class="prod-h"><img class="prod-p" src="img/ridder.webp?v=1" alt=""><div><b>Premium</b><small>${po.wk ? 'Met je welkomstkorting' : 'Voor de host van de avond'}</small></div>${price(po, PREMIUM.premium.price)}</div>
+      ${pt(['Geen reclame', 'Alle vragen, in plaats van 70%', 'Drinkopoly, Riddertoernooi en Boer en Boerinnen', 'Alle varianten: Imposteren, Spicy, Rustig en Extreem'])}
+      ${buy(po, prem, 'Premium')}</div>
+    <div class="prod sp vip">
+      <div class="prod-h"><img class="prod-p" src="img/vipkoning.webp?v=1" alt=""><div><b>VIP</b><small>Alles van Premium, plus</small></div>${price(PREMIUM.vip, PREMIUM.vip.price)}</div>
+      ${pt(['Nieuwe spellen eerder spelen', 'Gouden naam en VIP-badge', '100 credits per maand en de weigerkaart', '4 keer per week slokken uitdelen'])}
+      ${buy(PREMIUM.vip, vip, 'VIP')}
       ${vip ? `<div class="credrow"><span><b>${credits()}</b> credits</span><small>Volgende 100 op 1 ${MAANDEN[NEXT_UPDATE().getMonth()]}</small></div>
-      <button class="togrow" data-a="weigerToggle"><span>Weigerkaart in spellen</span><i class="tg ${weigerOn() ? 'on' : ''}"></i></button>` : ''}</div>
-    <div class="prod plain"><b>Al betaald?</b><small>Vul je code in om je aankoop op je account te zetten. Nieuwe telefoon? Log in en vul dezelfde code opnieuw in.</small>
-      <div class="premrow"><input id="premcode" placeholder="Je code" autocomplete="off" autocapitalize="characters"><button class="btn" data-a="premCode">Ontgrendel</button></div></div>
+      <button class="togrow" data-a="weigerToggle"><span>Weigerkaart in spellen</span><i class="tg ${weigerOn() ? 'on' : ''}"></i></button>` : ''}</div></div>
+    <button class="scmp ${ui.cmpOpen ? 'on' : ''}" data-a="cmpToggle" aria-expanded="${!!ui.cmpOpen}"><span>Vergelijk Gratis, Premium en VIP</span>${ic(ui.cmpOpen ? 'up' : 'down')}</button>
+    ${ui.cmpOpen ? cmpTable() : ''}
+    <p class="hint">Eén keer betalen, geen abonnement. Alleen de host heeft Premium nodig, de rest speelt gewoon mee.</p>
     ${coinProd}
-    <p class="hint">Gratis speel je alle andere spellen, met 70% van de vragen, de Imposter-variant, het normale aantal slokken en 10 seconden reclame voor en na een potje. Geen abonnement. Alleen de host heeft Premium nodig, de rest speelt gewoon mee.</p>`;
+    <div class="prod plain"><b>Al betaald?</b><small>Vul je code in. Nieuwe telefoon? Log in en vul dezelfde code opnieuw in.</small>
+      <div class="premrow"><input id="premcode" placeholder="Je code" autocomplete="off" autocapitalize="characters"><button class="btn" data-a="premCode">Ontgrendel</button></div></div>`;
 }
 // bestellen: eerst gegevens, dan betalen bij de bank, dan 'Ik heb betaald' (mailt de bestelling en zet het aan)
 const BUYF = [['bn', 'Naam op je bankrekening', 'Zoals die bij je betaling staat', 'name'], ['em', 'E-mailadres', 'naam@voorbeeld.nl', 'email'], ['st', 'Straat en huisnummer', 'Kerkstraat 12', 'street-address'], ['pc', 'Postcode en plaats', '1234 AB Utrecht', 'address-level2']];
@@ -9334,6 +9355,7 @@ const A = {
   joinOpen(){ ui.join = true; ui.err = ''; render(); const i = $('#code'); if(i) i.focus(); },
   joinClose(){ ui.join = false; ui.err = ''; render(); },
   premClose(){ ui.prem = null; render(); },
+  cmpToggle(){ ui.cmpOpen = !ui.cmpOpen; render(); },
   welkomClose(){ ui.welkom = false; render(); },
   soon(d){ ui.soon = +d.v || 0; render(); },
   soonClose(){ ui.soon = null; render(); },
