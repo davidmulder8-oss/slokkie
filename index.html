@@ -2779,7 +2779,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=27"></script>
+<script src="taal.js?v=28"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -3067,6 +3067,8 @@ const PREMIUM = {
   premium: {link:'https://betaalverzoek.rabobank.nl/betaalverzoek/?id=8YUBNjART-CxME8m0VPLDw', price:'€3,69', hash:'f784a687d078ca73a43d29da34f8c323cea4eeb435e0a8b90923ca22662a52e9'},
   // welkomstkorting voor nieuwe accounts: 15% op Premium, een week lang. link: een eigen betaalverzoek van €3,14. Leeg = we mailen de koper zelf een betaalverzoek
   welkom:  {pct:15, price:'€3,14', dagen:7, link:'https://betaalverzoek.rabobank.nl/betaalverzoek/?id=-C-FXr6xQ5i3Ev67vmSkVw'},
+  // kortingsactie voor iedereen: zelfde prijs en betaallink als de welkomstkorting, tot de eindtijd
+  actie:   {tot:Date.parse('2026-12-22T23:59:00+01:00'), eind:'dinsdag 22 december, 23:59'},
   vip:     {link:'https://betaalverzoek.rabobank.nl/betaalverzoek/?id=_PBSGUjTRZGh3EZQDJ1swg', price:'€8,99', hash:'9adcdf8988e5cfdd50bac60ea98fea4011574a9dcb191845c56b0c46b59f67e9'}
 };
 // Premium en VIP horen bij het account op deze telefoon (PROF.tier). Met de code zet je het terug op een andere telefoon
@@ -3089,6 +3091,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-20', t:'Kortingsactie Premium', items:['Tot en met dinsdag 22 december is Premium 15% goedkoper: €3,14 in plaats van €3,69','Je ziet de actieprijs in de Shop en op het homescherm']},
   {d:'2026-12-20', t:'Spelers en speelduur bij elk spel', items:['Op elk spel staat nu met hoeveel spelers je het speelt en hoe lang een potje ongeveer duurt','Bovenaan het homescherm zie je live hoeveel mensen nu een potje spelen']},
   {d:'2026-12-20', t:'Slokkie cadeau geven', items:['Geef Premium of VIP cadeau vanuit de Shop','Je krijgt een code die je kunt delen of kopiëren. Je vriend vult hem in bij Al betaald?','Je cadeaucodes vind je later terug in de Shop']},
   {d:'2026-12-20', t:'Premium-host zichtbaar', items:['Heeft de host Premium, dan ziet iedereen in de lobby dat het potje zonder reclame is, met een ridder bij de naam van de host']},
@@ -3178,15 +3181,19 @@ const shopOpen = () => !!PREMIUM.premium.link;
 // welkomstkorting: geldig de eerste dagen na het maken van je account, zolang je nog geen Premium of VIP hebt
 const welkomOn = () => !!(PROF && PROF.wk && !isPrem() && Date.now() - PROF.wk < PREMIUM.welkom.dagen * 864e5);
 const welkomDagen = () => PROF && PROF.wk ? Math.max(1, Math.ceil((PROF.wk + PREMIUM.welkom.dagen * 864e5 - Date.now()) / 864e5)) : 0;
-const offer = t => t==='premium' && welkomOn() ? {...PREMIUM.premium, price:PREMIUM.welkom.price, link:PREMIUM.welkom.link, wk:1} : PREMIUM[t];
+const actieOn = () => !!(PREMIUM.actie && Date.now() < PREMIUM.actie.tot && !isPrem());
+const actieUur = () => Math.max(1, Math.ceil((PREMIUM.actie.tot - Date.now()) / 36e5));
+const kortOn = () => welkomOn() || actieOn();
+const offer = t => t==='premium' && kortOn() ? {...PREMIUM.premium, price:PREMIUM.welkom.price, link:PREMIUM.welkom.link, wk:1} : PREMIUM[t];
 const PREM_ITEMS = ['Geen reclame, niet voor en niet na een potje', 'Alle vragen: zonder Premium speel je met 70%', 'Het bordspel Drinkopoly', 'Riddertoernooi en Boer en Boerinnen', 'Imposteren met alle varianten: Mr. Snap er geen bal van, Allebei en Chaos', 'Slokken op Rustig of Extreem zetten', 'Je naam zo vaak wijzigen als je wilt', 'Nieuwe gamemodes zoals Spicy bij Doen of Waarheid'];
 function cmpTable(){
   const Y = `<span class="cy">${ic('check')}</span>`, N = '<span class="cn">–</span>';
   const rows = [['Alle gewone spellen', Y, Y, Y], ['Vragen', '70%', 'Alle', 'Alle'], ['Reclame', '10 sec', 'Geen', 'Geen'], ['Drinkopoly', '55 munten', Y, Y], ['Riddertoernooi en Boer en Boerinnen', N, Y, Y], ['Imposteren', 'Imposter', 'Alle 4', 'Alle 4'], ['Slokken Rustig of Extreem', N, Y, Y], ['Naam wijzigen', '1 keer', 'Altijd', 'Altijd'], ['Nieuwe gamemodes zoals Spicy', N, Y, Y], ['Nieuwe spellen eerder spelen', N, N, Y], ['Gouden naam en VIP-badge', N, N, Y], ['100 credits per maand en de weigerkaart', N, N, Y], ['4 keer per week slokken uitdelen', N, N, Y], ['Je naam in de credits', N, N, Y]];
-  const pp = welkomOn() ? `<s>${esc(PREMIUM.premium.price)}</s> ${esc(PREMIUM.welkom.price)}` : esc(PREMIUM.premium.price);
+  const pp = kortOn() ? `<s>${esc(PREMIUM.premium.price)}</s> ${esc(PREMIUM.welkom.price)}` : esc(PREMIUM.premium.price);
   return `<table class="cmp"><thead><tr><th></th><th>Gratis</th><th class="cP">Premium</th><th class="cV">VIP</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="cP">${r[2]}</td><td class="cV">${r[3]}</td></tr>`).join('')}<tr class="cprice"><td>Eenmalig</td><td>€0</td><td class="cP">${pp}</td><td class="cV">${esc(PREMIUM.vip.price)}</td></tr></tbody></table>`;
 }
 function welkomBanner(){
+  if(actieOn() && !welkomOn()) return `<div class="wkban"><b>Kortingsactie: ${PREMIUM.welkom.pct}% korting</b><small>Premium voor ${esc(PREMIUM.welkom.price)} in plaats van ${esc(PREMIUM.premium.price)}. Nog ${actieUur()} uur, tot ${esc(PREMIUM.actie.eind)}.</small></div>`;
   return welkomOn() ? `<div class="wkban"><b>Welkomstbonus: ${PREMIUM.welkom.pct}% korting</b><small>Premium voor ${esc(PREMIUM.welkom.price)} in plaats van ${esc(PREMIUM.premium.price)}. Nog ${welkomDagen()} ${welkomDagen()===1 ? 'dag' : 'dagen'} geldig.</small></div>` : '';
 }
 function viewWelkom(){
@@ -3318,7 +3325,7 @@ function shopHtml(){
   const price = (o, base) => `<div class="sprice">${o.wk ? `<s>${esc(base)}</s>` : ''}<b>${esc(o.price)}</b><small>eenmalig</small></div>`;
   return welkomBanner() + `<div class="sgrid">
     <div class="prod sp ${po.wk ? 'wk' : ''}">
-      <div class="prod-h"><img class="prod-p" src="img/ridder.webp?v=1" alt=""><div><b>Premium</b><small>${po.wk ? 'Met je welkomstkorting' : 'Minder dan één biertje'}</small></div>${price(po, PREMIUM.premium.price)}</div>
+      <div class="prod-h"><img class="prod-p" src="img/ridder.webp?v=1" alt=""><div><b>Premium</b><small>${po.wk ? (welkomOn() ? 'Met je welkomstkorting' : 'Kortingsactie, nog ' + actieUur() + ' uur') : 'Minder dan één biertje'}</small></div>${price(po, PREMIUM.premium.price)}</div>
       ${pt(['Geen reclame', 'Alle vragen, in plaats van 70%', 'Drinkopoly, Riddertoernooi en Boer en Boerinnen', 'Alle varianten: Imposteren, Spicy, Rustig en Extreem'])}
       ${buy(po, prem, 'Premium')}</div>
     <div class="prod sp vip">
@@ -7829,9 +7836,9 @@ function viewHome(){
 // kleine Premium-melding op het homescherm, alleen voor gratis accounts. Kruisje: klein, alleen de ridder links onder. Tik op de ridder: weer groot
 function premNudge(){
   if(!PROF || isPrem() || !shopOpen()) return '';
-  const wk = welkomOn();
+  const wk = kortOn();
   if(ui.nudgeX) return `<button class="pnmini" data-a="nudgeShop" aria-label="Premium bekijken"><img src="img/ridder.webp?v=1" alt="" width="34" height="44"></button>`;
-  return `<div class="pnudge ${ui.nudgeAgain ? 'again' : ''}" role="status"><img src="img/ridder.webp?v=1" alt="" width="40" height="52"><button class="pn-t" data-a="nudgeShop"><b>${wk ? 'Premium met ' + PREMIUM.welkom.pct + '% korting' : 'Haal Premium'}</b><small>Geen reclame en alle spellen, eenmalig ${esc(wk ? PREMIUM.welkom.price : PREMIUM.premium.price)}. Minder dan één biertje</small></button><button class="pn-x" data-a="nudgeX" aria-label="Sluiten">${ic('cross')}</button></div>`;
+  return `<div class="pnudge ${ui.nudgeAgain ? 'again' : ''}" role="status"><img src="img/ridder.webp?v=1" alt="" width="40" height="52"><button class="pn-t" data-a="nudgeShop"><b>${wk ? (actieOn() && !welkomOn() ? 'Actie: Premium ' + PREMIUM.welkom.pct + '% korting, nog ' + actieUur() + ' uur' : 'Premium met ' + PREMIUM.welkom.pct + '% korting') : 'Haal Premium'}</b><small>Geen reclame en alle spellen, eenmalig ${esc(wk ? PREMIUM.welkom.price : PREMIUM.premium.price)}. Minder dan één biertje</small></button><button class="pn-x" data-a="nudgeX" aria-label="Sluiten">${ic('cross')}</button></div>`;
 }
 // live teller: hoeveel mensen nu in een potje zitten. De server telt het, elke 30 seconden opnieuw opgehaald zolang het homescherm open is
 const LIVE = {d:null, at:0, busy:false};
@@ -9833,6 +9840,7 @@ document.addEventListener('change', async e => {
   if(PROF && welkomOn() && !ui.joinCode) ui.welkom = true;
   const lastGame = store.get('last');
   premFromUrl(); vipCredits();
+  if(params.get('shop')){ ui.tab = 'shop'; try{ const u = new URL(location.href); u.searchParams.delete('shop'); history.replaceState(null, '', u.pathname + u.search + u.hash); }catch(e){} }
   const linkCode = ui.joinCode;
   if(PROF && lastGame && lastGame.pid===PROF.id && Date.now() - lastGame.at < 8*3600*1000){
     if(lastGame.role==='host'){

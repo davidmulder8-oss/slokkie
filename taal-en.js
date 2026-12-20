@@ -1,5 +1,8 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
 window.SLOKKIE_EN = {
+"Kortingsactie Premium":"Premium sale",
+"Tot en met dinsdag 22 december is Premium 15% goedkoper: €3,14 in plaats van €3,69":"Until Tuesday 22 December Premium is 15% cheaper: €3.14 instead of €3.69",
+"Je ziet de actieprijs in de Shop en op het homescherm":"You see the sale price in the Shop and on the home screen",
 "Bekijk adverteren op Slokkie":"See advertising on Slokkie",
 "Wil jij jouw reclame hier?":"Want your ad here?",
 "Adverteren":"Advertise",
