@@ -77,7 +77,7 @@ a.mail{color:var(--wine);font-weight:700;word-break:break-all}
 const API = new URLSearchParams(location.search).get('accapi') || 'https://slokkie-acc.slokkie.workers.dev';
 const $ = s => document.querySelector(s), app = $('#app');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let AC = null, acBusy = false, acMsg = '';
+let AC = null, acBusy = false, acMsg = '', acSkip = 0;
 let KEY = localStorage.getItem('slokkie-beheer') || '', D = null, err = '', q = '', busy = false, mlk = 'all';
 async function api(body){
   const r = await fetch(API + '/admin', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify(Object.assign({key:KEY}, body))});
@@ -181,10 +181,10 @@ function render(){
       <td><div class="acts"><button class="ok" data-mark="${o.id}" data-st="paid" ${o.st === 'paid' ? 'disabled' : ''}>Betaald</button><button class="no" data-mark="${o.id}" data-st="unpaid" ${o.st === 'unpaid' ? 'disabled' : ''}>Niet betaald</button></div></td></tr>`).join('')}</table>` : '<p class="muted">Nog geen bestellingen.</p>'}
     <p class="muted">Niet betaald blokkeert het account. De speler ziet dan de poortwachter tot je op Betaald klikt. Bij een cadeau werkt de cadeaucode dan ook niet meer.</p></div>
   <h2>Actiemail Premium</h2>
-  <div class="card ml"><div class="mlnum"><b>${AC ? AC.sent + ' van ' + AC.total : ML.news.length}</b><small>${AC ? 'verstuurd naar wie nieuws en acties aanvinkte' : 'adressen met het vinkje nieuws en acties'}</small></div>
+  <div class="card ml"><div class="mlnum"><b>${AC ? AC.sent + ' van ' + AC.total : ML.all.length}</b><small>${AC ? 'adressen klaar' : 'accounts met een e-mailadres'}</small></div>
     <div class="acts"><button id="acgo" ${acBusy || (AC && AC.left === 0) ? 'disabled' : ''}>${acBusy ? 'Bezig met versturen...' : AC && AC.left === 0 ? 'Iedereen heeft hem' : 'Verstuur de actiemail'}</button></div>
     ${acMsg ? `<p class="muted"><b>${esc(acMsg)}</b></p>` : ''}
-    <p class="muted">Gaat alleen naar accounts met het vinkje nieuws en acties, elk adres één keer, met een afmeldlink onderaan. Mensen zonder vinkje zien de actie in de app.</p></div>
+    <p class="muted">Gaat naar alle accounts met een e-mailadres, elk adres één keer, met een afmeldlink onderaan. Wie zich afmeldde of nieuws uitzette, wordt overgeslagen. Mislukt er iets (bijvoorbeeld de daglimiet van Brevo), klik dan later nog een keer: hij gaat verder waar hij was.</p></div>
   <h2>E-maillijst</h2>
   <div class="card ml"><div class="mlnum"><b>${ML.all.length}</b><small>unieke e-mailadressen${ML.wait ? ` · nog ${ML.wait} aan het laden, klik op Vernieuwen` : ''}</small></div>
     <div class="mlseg">${[['news', 'Wil nieuws en acties', ML.news.length], ['all', 'Alle', ML.all.length], ['free', 'Gratis', ML.free.length], ['paid', 'Premium en VIP', ML.paid.length], ['orders', 'Uit bestellingen', ML.orders.length]].map(([k, l, n]) => `<button class="${mlk === k ? 'on' : ''}" data-ml="${k}">${l} <span class="muted">${n}</span></button>`).join('')}</div>
@@ -201,11 +201,11 @@ function render(){
   $('#lo').onclick = () => { KEY = ''; D = null; localStorage.removeItem('slokkie-beheer'); render(); };
   const ag = $('#acgo'); if(ag) ag.onclick = async () => {
     if(acBusy) return;
-    try{ AC = await api({op:'actie', dry:1}); }catch(e){ acMsg = e.message; render(); return; }
-    if(!AC.left){ acMsg = 'Iedereen met het vinkje heeft hem al.'; render(); return; }
-    if(!confirm('De actiemail naar ' + AC.left + ' adressen met het vinkje nieuws en acties sturen?')) return;
-    acBusy = true; acMsg = ''; render();
-    try{ while(true){ const j = await api({op:'actie'}); AC = j; acMsg = j.sent + ' van ' + j.total + ' verstuurd' + (j.fail ? ', ' + j.fail + ' mislukt' : ''); render(); if(!j.left || !j.nu) break; } }
+    try{ AC = await api({op:'actie', dry:1, alle:1}); }catch(e){ acMsg = e.message; render(); return; }
+    if(!AC.left){ acMsg = 'Iedereen heeft hem al.'; render(); return; }
+    if(!confirm('De actiemail naar ' + AC.left + ' adressen sturen? Wie zich afmeldde of het vinkje uitzette, wordt overgeslagen.')) return;
+    acBusy = true; acMsg = ''; acSkip = 0; render();
+    try{ while(true){ const j = await api({op:'actie', alle:1}); AC = j; acSkip += j.skip || 0; acMsg = j.sent + ' van ' + j.total + ' klaar' + (acSkip ? ' (' + acSkip + ' overgeslagen: afgemeld)' : '') + (j.fail ? ', ' + j.fail + ' mislukt. Klik later nog een keer om verder te gaan' : ''); render(); if(!j.left || !j.nu) break; } }
     catch(e){ acMsg = e.message || 'Versturen stopte. Klik nog een keer om verder te gaan.'; }
     acBusy = false; render();
   };

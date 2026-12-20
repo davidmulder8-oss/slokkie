@@ -52,7 +52,7 @@ const unsubTok = async (env, n) => (await sha('unsub:' + env.BREVO_KEY + ':' + n
 const unsubUrl = async (env, n) => 'https://slokkie-acc.slokkie.workers.dev/unsub?n=' + encodeURIComponent(n) + '&t=' + await unsubTok(env, n);
 // de kortingsactie van december: eindtijd en campagnenaam (voorkomt dat iemand hem twee keer krijgt)
 const ACTIE = {id:'actie1', tot:Date.parse('2026-12-22T23:59:00+01:00'), eind:'dinsdag 22 december, 23:59'};
-const actieVul = (s, {naam, afmeld}) => s.replaceAll('{{IMG}}', SITE + '/img/mail').replaceAll('{{NAAM}}', esc(naam)).replaceAll('{{UUR}}', String(Math.max(1, Math.round((ACTIE.tot - Date.now()) / 36e5))))
+const actieVul = (s, {naam, afmeld, news = 1}) => s.replaceAll('{{WAAROM}}', news ? 'Je krijgt deze mail omdat je in Slokkie hebt aangevinkt dat je nieuws en acties wilt ontvangen.' : 'Je krijgt deze mail omdat je een account hebt bij Slokkie.').replaceAll('{{IMG}}', SITE + '/img/mail').replaceAll('{{NAAM}}', esc(naam)).replaceAll('{{UUR}}', String(Math.max(1, Math.round((ACTIE.tot - Date.now()) / 36e5))))
   .replaceAll('{{EIND}}', ACTIE.eind).replaceAll('{{LINK}}', SITE + '/?shop=1').replaceAll('{{AFMELD}}', afmeld);
 async function save(env, n, cur){
   const c = Object.assign({}, cur); delete c._n; c.upd = Date.now();
@@ -167,7 +167,7 @@ export default {
       rec.seen = nlDay().date;
       if(TIERS.includes(b.lt)) rec.lt = b.lt; else delete rec.lt;
       // toestemming voor nieuws en acties per mail, en 18+ bevestigd
-      if(b.news === 1 || b.news === 0){ if(!!rec.news !== !!b.news) rec.newsAt = Date.now(); if(b.news) rec.news = 1; else delete rec.news; }
+      if(b.news === 1 || b.news === 0){ if(rec.news !== b.news) rec.newsAt = Date.now(); rec.news = b.news; }
       if(b.adult === 1 && !rec.adult) rec.adult = Date.now();
       if(m){
         const other = await env.ACC.get('m:' + m);
@@ -268,22 +268,25 @@ export default {
         if(Date.now() > ACTIE.tot - 36e5) return json({err:'De actie is (bijna) voorbij. Niet meer versturen.'}, 400, cors);
         const lijst = [], gezien = new Set(); let cursor;
         do{ const l = await env.ACC.list({prefix:'u:', cursor}); for(const k of l.keys){ const m = k.metadata || {}, e = String(m.mail || '').trim().toLowerCase();
-            if(m.news === 1 && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) && !gezien.has(e)){ gezien.add(e); lijst.push({n:k.name.slice(2), nm:m.nm || k.name.slice(2), e}); } }
+            if((b.alle || m.news === 1) && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e) && !gezien.has(e)){ gezien.add(e); lijst.push({n:k.name.slice(2), nm:m.nm || k.name.slice(2), e, news:m.news === 1}); } }
           cursor = l.list_complete ? null : l.cursor; } while(cursor);
         const klaar = new Set((await env.ACC.list({prefix:'cs:' + ACTIE.id + ':'})).keys.map(k => k.name.split(':').slice(2).join(':')));
-        const open = lijst.filter(x => !klaar.has(x.e));
+        const open = lijst.filter(x => !klaar.has(x.e)).sort((p, q) => q.news - p.news);
         if(b.dry) return json({ok:true, total:lijst.length, sent:lijst.length - open.length, left:open.length}, 200, cors);
         const [h, t] = await Promise.all(['html', 'txt'].map(x => fetch(SITE + '/tools/mail/premium-actie.' + x + '?v=' + ACTIE.id).then(r => r.ok ? r.text() : '')));
         if(!h || !t) return json({err:'Mailtemplate niet gevonden.'}, 500, cors);
         let sent = 0, fail = 0;
+        let skip = 0;
         for(const x of open.slice(0, 40)){
-          const afmeld = await unsubUrl(env, x.n), v = {naam:x.nm, afmeld};
+          if(!x.news){ const c = await env.ACC.get('u:' + x.n, 'json'); // overslaan: afgemeld, nieuws uitgezet, of het vinkje gezien (18+ bevestigd) en niet aangezet
+            if(!c || c.news === 0 || (c.newsAt && !c.news) || (c.adult && !c.news)){ skip++; await env.ACC.put('cs:' + ACTIE.id + ':' + x.e, 'skip', {expirationTtl:60 * 864e2}); continue; } }
+          const afmeld = await unsubUrl(env, x.n), v = {naam:x.nm, afmeld, news:x.news ? 1 : 0};
           const r = await fetch('https://api.brevo.com/v3/smtp/email', {method:'POST', headers:{'api-key':env.BREVO_KEY, 'content-type':'application/json', accept:'application/json'},
             body:JSON.stringify({sender:FROM, to:[{email:x.e, name:x.nm}], subject:'Slokkie Premium nu 15% goedkoper, tot ' + ACTIE.eind.split(',')[0], htmlContent:actieVul(h, v), textContent:actieVul(t, v).replaceAll('&amp;', '&'),
               headers:{'List-Unsubscribe':'<' + afmeld + '>', 'List-Unsubscribe-Post':'List-Unsubscribe=One-Click'}, tags:[ACTIE.id]})}).catch(() => null);
           if(r && r.ok){ sent++; await env.ACC.put('cs:' + ACTIE.id + ':' + x.e, String(Date.now()), {expirationTtl:60 * 864e2}); } else fail++;
         }
-        return json({ok:true, total:lijst.length, sent:lijst.length - open.length + sent, left:open.length - sent - fail, nu:sent, fail}, 200, cors);
+        return json({ok:true, total:lijst.length, sent:lijst.length - open.length + sent + skip, left:open.length - sent - fail - skip, nu:sent + skip, fail, skip}, 200, cors);
       }
       if(b.op === 'overview'){
         const users = [], orders = [];

@@ -24,6 +24,6 @@ En verder
 Na {{EIND}} is Premium weer €3,69.
 
 --
-Je krijgt deze mail omdat je in Slokkie hebt aangevinkt dat je nieuws en acties wilt ontvangen.
+{{WAAROM}}
 Afmelden met één klik: {{AFMELD}}
 Slokkie is een app van Muldex · slokkiespel.nl · 18+ · Drink met mate
