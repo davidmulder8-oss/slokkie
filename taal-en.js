@@ -1,5 +1,8 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
 window.SLOKKIE_EN = {
+"Eigenaar-label verbeterd":"Owner label improved",
+"Het Eigenaar-label verschijnt nu meteen, ook als je al in een potje zit":"The Owner label now shows right away, even if you are already in a game",
+"Ook in je vriendenlijst en op je accountpagina":"Also in your friends list and on your account page",
 "Eigenaar":"Owner",
 "Eigenaar herkenbaar":"Owner badge",
 "De eigenaar van Slokkie heeft nu een gouden, dikgedrukte naam met een Eigenaar-label":"The owner of Slokkie now has a bold gold name with an Owner label",

@@ -2680,7 +2680,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=15"></script>
+<script src="taal.js?v=16"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -2759,7 +2759,7 @@ function accApply(j){
   else if(!j.blk && PROF.blk) updateProfile(q => { delete q.blk; });
   if(!j.blk && (j.tier==='vip' || j.tier==='premium') && PROF.tier!=='vip' && PROF.tier!==j.tier) updateProfile(q => { q.tier = j.tier; });
   // Eigenaar van Slokkie: dat bepaalt de server
-  if(!!j.own !== !!PROF.own) updateProfile(q => { if(j.own) q.own = 1; else delete q.own; });
+  if(!!j.own !== !!PROF.own){ updateProfile(q => { if(j.own) q.own = 1; else delete q.own; }); ownSync(); }
 }
 // Nederlandse datum en dag, voor de weekendbeloning
 function nlNow(){
@@ -2984,6 +2984,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-20', t:'Eigenaar-label verbeterd', items:['Het Eigenaar-label verschijnt nu meteen, ook als je al in een potje zit','Ook in je vriendenlijst en op je accountpagina']},
   {d:'2026-12-20', t:'Eigenaar herkenbaar', items:['De eigenaar van Slokkie heeft nu een gouden, dikgedrukte naam met een Eigenaar-label']},
   {d:'2026-12-20', t:'Slokkie flink uitgebreid', items:['Vier nieuwe rondes in Slokkie: Hete bom, Hoe goed ken je, Hoger of lager en Duel','Hete bom: gooi de bom snel door voor hij bij jou ontploft','Hoe goed ken je: raad wat je vriend kiest','Duel: twee spelers strijden om de snelste goede quizvraag, de rest gokt op de winnaar','Drie quizvragen op rij goed? Dan mag je 2 extra slokken uitdelen']},
   {d:'2026-12-20', t:'Bussen voor altijd bovenaan', items:['Bussen staat nu vast bovenaan als meest gespeelde spel']},
@@ -6948,6 +6949,14 @@ function clientJoin(code){
   store.set('last', {role:'player', code, at:Date.now(), pid:PROF && PROF.id});
   clientNet(); render();
 }
+// Eigenaar veranderd terwijl je al in een potje zit: meteen doorgeven, zonder opnieuw te joinen
+function ownSync(){
+  try{
+    if(role==='host' && S && myId){ const p = P(myId); if(p){ if(isOwn()) p.own = 1; else delete p.own; push(); } }
+    else if(role==='player' && S) csend(joinMsg());
+  }catch(e){}
+  render();
+}
 function joinMsg(){ return {t:'join', name:me.name, g:me.gender || '', drive:me.drive, av:me.avatar || '', vip:isVip(), own:isOwn()}; }
 function clientNet(){
   if(role!=='player') return;
@@ -7521,7 +7530,7 @@ function statAdd(drunk){
 function myCard(on){
   const st = PROF.stats || {games:0, drunk:0};
   const lobby = on && S && S.phase==='lobby' && S.code ? {c:S.code, m:(MODES[S.mode] || {}).l || ''} : null;
-  return {n:PROF.name, v:isVip() ? 1 : 0, on:on ? 1 : 0, t:Date.now(), g:st.games || 0, s:st.drunk || 0, d:PROF.days || {}, l:lobby, p:!!(S && S.phase && S.phase!=='lobby')};
+  return {n:PROF.name, v:isVip() ? 1 : 0, o:isOwn() ? 1 : 0, on:on ? 1 : 0, t:Date.now(), g:st.games || 0, s:st.drunk || 0, d:PROF.days || {}, l:lobby, p:!!(S && S.phase && S.phase!=='lobby')};
 }
 function frPublish(only){
   if(!FR.mq || !PROF || PROF.fc!==FR.code) return;
@@ -7626,7 +7635,7 @@ function homeVrienden(){
   const sorted = fs.slice().sort((a, b) => frOnline(b) - frOnline(a) || ((FR.info[a] || {}).n || '').localeCompare((FR.info[b] || {}).n || ''));
   const row = c => { const i = FR.info[c], on = frOnline(c), op = ui.frOpen===c, pn = (PROF.frn || {})[c], nmx = i ? esc(i.n) : pn ? esc(pn) : 'Code ' + c;
     const st = !i ? 'Verzoek verstuurd · komt erbij zodra die Slokkie opent' : on ? (i.l ? 'In de lobby van ' + esc(i.l.m) : i.p ? 'Is aan het spelen' : 'Online') : 'Laatst online ' + ago(i.t);
-    return '<div class="frrow ' + (on ? 'on' : '') + '"><button class="frmain" data-a="frOpen" data-v="' + c + '"><i class="fav">' + ini(i ? i.n : pn || '?') + '<em></em></i><span><b class="' + (i && i.v ? 'vipname' : '') + '">' + nmx + (i && i.v ? '<img class="vipk" src="img/vipkoning.webp?v=1" alt="VIP">' : '') + '</b><small>' + st + '</small></span></button>'
+    return '<div class="frrow ' + (on ? 'on' : '') + '"><button class="frmain" data-a="frOpen" data-v="' + c + '"><i class="fav">' + ini(i ? i.n : pn || '?') + '<em></em></i><span><b class="' + (i && i.o ? 'ownname' : i && i.v ? 'vipname' : '') + '">' + nmx + (i && i.o ? '<i class="owntag">' + ic('crown') + 'Eigenaar</i>' : i && i.v ? '<img class="vipk" src="img/vipkoning.webp?v=1" alt="VIP">' : '') + '</b><small>' + st + '</small></span></button>'
       + (on && i.l ? '<button class="btn cream frjoin" data-a="frJoin" data-v="' + esc(i.l.c) + '">Meedoen</button>' : '')
       + (op ? (i ? statBlock(i, true) : '<p class="sub">Klopt de code niet? Verwijder hem en vraag de juiste code.</p>') + '<button class="link" data-a="frDel" data-v="' + c + '">Vriend verwijderen</button>' : '') + '</div>'; };
   const list = '<h2 class="hsec">Je vrienden' + (fs.length ? ' (' + fs.filter(frOnline).length + ' online)' : '') + '</h2>'
@@ -7708,7 +7717,7 @@ function freeChips(list, act){
 }
 function accountBox(){
   const st = PROF.stats || {}, ren = PROF.ren || 0, clash = PROF.nameFree, edit = ui.rename || !!clash;
-  const tier = isVip() ? `<i class="viptag"><img src="img/vipkoning.webp?v=1" alt="">VIP</i>` : isPrem() ? `<i class="viptag prem"><img src="img/ridder.webp?v=1" alt="">Premium</i>` : '<small>Gratis account</small>';
+  const tier = isOwn() ? `<i class="owntag">${ic('crown')}Eigenaar</i>` : isVip() ? `<i class="viptag"><img src="img/vipkoning.webp?v=1" alt="">VIP</i>` : isPrem() ? `<i class="viptag prem"><img src="img/ridder.webp?v=1" alt="">Premium</i>` : '<small>Gratis account</small>';
   const canFree = !ren || clash, need = !canFree && !isPrem();
   const form = !edit ? `<button class="accbtn" data-a="renameOpen">${ic('pen')}<span><b>Naam wijzigen</b><small>${clash ? 'Gratis, je naam is bezet' : canFree ? '1 keer gratis' : isPrem() ? 'Kan met je ' + (isVip() ? 'VIP' : 'Premium') : 'Nog een keer kan met Premium'}</small></span><i>${ic('right')}</i></button>`
     : `<div class="renbox">${clash ? `<p class="warn">Iemand anders heet ook al ${esc(PROF.name)}. Kies gratis een nieuwe naam, dan kunnen vrienden je vinden.</p>` : `<p class="sub">${canFree ? 'De eerste keer is gratis. Daarna kan het met Premium.' : 'Je hebt je gratis wijziging al gebruikt. Met Premium kan het altijd.'}</p>`}
@@ -7719,7 +7728,7 @@ function accountBox(){
       ${ui.rnErr ? `<p class="err">${esc(ui.rnErr)}</p>` : ''}${freeChips(ui.rnFree || clash, 'pickName')}
       <div class="renrow"><button class="btn cream" data-a="doRename" ${ui.busy ? 'disabled' : ''}>${need ? 'Premium nemen' : 'Opslaan'}</button>${clash ? '' : '<button class="btn ghost" data-a="renameClose">Annuleren</button>'}</div></div>`;
   return `<div class="accbox">
-    <div class="acc-h">${profAv(PROF, 'lg')}<div><b class="${isOwn() ? 'ownname' : isVip() ? 'vipname' : ''}">${esc(PROF.name)}${isOwn() ? `<i class="owntag">${ic('crown')}Eigenaar</i>` : ''}</b>${tier}</div><button class="mini" data-a="logout">Uitloggen</button></div>
+    <div class="acc-h">${profAv(PROF, 'lg')}<div><b class="${isOwn() ? 'ownname' : isVip() ? 'vipname' : ''}">${esc(PROF.name)}</b>${tier}</div><button class="mini" data-a="logout">Uitloggen</button></div>
     <div class="acc-stats"><span><b>${st.games || 0}</b><small>${st.games===1 ? 'potje' : 'potjes'}</small></span><span><b>${st.drunk || 0}</b><small>slokken</small></span><span><b>${st.given || 0}</b><small>uitgedeeld</small></span><span class="c"><b><i class="coin"></i>${PROF.coins || 0}</b><small>munten</small></span></div>
     <button class="accbtn" data-a="tab" data-v="vrienden">${ic('users')}<span><b>Statistieken per dag</b><small>Je potjes en slokken in een grafiek</small></span><i>${ic('right')}</i></button>
     ${form}</div>`;
