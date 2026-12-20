@@ -12,6 +12,14 @@ id = "51e24ee51ba34a8ba023a4458ced1890"
 name = "HUB"
 class_name = "Hub"
 
+[[durable_objects.bindings]]
+name = "TELLER"
+class_name = "Teller"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Hub"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Teller"]

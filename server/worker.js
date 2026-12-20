@@ -71,6 +71,11 @@ async function mail(env, to, name, link){
   return r.ok;
 }
 
+const lastDays = n => { const now = Date.now(), f = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Amsterdam', year:'numeric', month:'2-digit', day:'2-digit'}); return Array.from({length:n}, (_, i) => f.format(new Date(now - i * 864e5))); };
+// samenvatting van een bestelling, past ruim binnen de 1024 bytes van KV
+const orderMeta = o => { const m = {nm:o.nm, n:o.n, tier:o.tier, bn:o.bn, email:o.email, addr:o.addr, at:o.at, st:o.st, done:o.done || 0}; while(new TextEncoder().encode(JSON.stringify(m)).length > 1000) m.addr = String(m.addr || '').slice(0, Math.max(0, String(m.addr || '').length - 40)); return m; };
+const teller = async (env, body) => { const r = await env.TELLER.get(env.TELLER.idFromName('teller')).fetch('https://teller/', {method:'POST', body:JSON.stringify(body)}); return r.json(); };
+
 export default {
   async fetch(req, env){
     const origin = req.headers.get('origin') || '';
@@ -113,14 +118,11 @@ export default {
       const day = nlDay().date, mode = String(b.mode || '?').slice(0, 30);
       const cur = b.ck ? await auth(env, b.name, b.ck) : null;
       const who = cur ? cur.nm : 'Gast';
-      const d = (await env.ACC.get('d:' + day, 'json')) || {t:0, m:{}, u:{}};
-      d.t++; d.m[mode] = (d.m[mode] || 0) + 1; d.u[who] = (d.u[who] || 0) + 1;
       // de party: wie er meespeelden, hoe groot en in welke taal
       const ps = Array.isArray(b.ps) ? b.ps.slice(0, 24).map(x => String(x || '').trim().slice(0, 16)).filter(Boolean) : [];
       const lang = ['nl', 'en', 'bra'].includes(b.lang) ? b.lang : 'nl';
-      d.g = d.g || []; d.g.push({at:Date.now(), m:mode, h:who, n:Math.max(ps.length, Math.min(99, +b.n || 0)), ps, l:lang}); if(d.g.length > 300) d.g = d.g.slice(-300);
-      d.l = d.l || {}; d.l[lang] = (d.l[lang] || 0) + 1;
-      await env.ACC.put('d:' + day, JSON.stringify(d), {expirationTtl:400 * 864e2});
+      // tellen gebeurt in een Durable Object: nooit dubbel schrijven, ook niet als honderden groepen tegelijk starten
+      await teller(env, {op:'play', day, mode, who, lang, g:{at:Date.now(), m:mode, h:who, n:Math.max(ps.length, Math.min(99, +b.n || 0)), ps, l:lang}});
       if(cur){ cur.plays = (cur.plays || 0) + 1; cur.last = Date.now(); await save(env, cur._n, cur); }
       return json({ok:true}, 200, cors);
     }
@@ -129,11 +131,8 @@ export default {
     if(path === '/top'){
       let top = await env.ACC.get('top30', 'json');
       if(!top){
-        const m = {}, now = Date.now();
-        for(let i = 0; i < 30; i++){
-          const date = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Amsterdam', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date(now - i * 864e5));
-          const d = await env.ACC.get('d:' + date, 'json'); if(d && d.m) for(const [k, v] of Object.entries(d.m)) m[k] = (m[k] || 0) + v;
-        }
+        const m = {};
+        for(const d of await teller(env, {op:'days', dates:lastDays(30), kaal:1})) if(d && d.m) for(const [k, v] of Object.entries(d.m)) m[k] = (m[k] || 0) + v;
         top = Object.entries(m).sort((x, y) => y[1] - x[1]).slice(0, 20);
         await env.ACC.put('top30', JSON.stringify(top), {expirationTtl:3600});
       }
@@ -144,7 +143,8 @@ export default {
     if(path === '/order'){
       const cur = await auth(env, b.name, b.ck); if(!cur) return json({err:'Log opnieuw in.'}, 401, cors);
       const tier = TIERS.includes(b.tier) ? b.tier : 'premium', id = rid(), t = v => String(v || '').trim().slice(0, 120);
-      await env.ACC.put('o:' + id, JSON.stringify({nm:cur.nm, n:cur._n, tier, bn:t(b.bn), email:t(b.email), addr:t(b.addr), at:Date.now(), st:'open'}));
+      const o = {nm:cur.nm, n:cur._n, tier, bn:t(b.bn), email:t(b.email), addr:t(b.addr), at:Date.now(), st:'open'};
+      await env.ACC.put('o:' + id, JSON.stringify(o), {metadata:orderMeta(o)});
       if(cur.tier !== 'vip'){ cur.tier = tier; await save(env, cur._n, cur); }
       return json({ok:true, id}, 200, cors);
     }
@@ -153,29 +153,31 @@ export default {
     if(path === '/admin'){
       if(!env.ADMIN_KEY || !same(String(b.key || ''), env.ADMIN_KEY)) return json({err:'Verkeerde beheercode.'}, 403, cors);
       if(b.op === 'overview'){
-        const users = [], orders = [], days = [];
-        let cursor;
+        const users = [], orders = [];
+        let cursor, bij = 0;
+        // alle accounts in stukken van 1000; oude accounts zonder samenvatting worden er per keer hooguit 150 bijgewerkt
         do{ const l = await env.ACC.list({prefix:'u:', cursor}); for(const k of l.keys){
             const n = k.name.slice(2);
             let m = k.metadata;
-            // accounts van voor de beheerpagina: samenvatting alsnog maken en bewaren
-            // ook oude samenvattingen (mail was alleen 1 of 0) bijwerken, zodat het e-mailadres zelf erin staat
-            if(!m || m.mail === 1){ const c = await env.ACC.get(k.name, 'json'); if(c){ m = metaOf(n, c); await env.ACC.put(k.name, JSON.stringify(c), {metadata:m}); } else m = {nm:n}; }
-            users.push(Object.assign({n}, m));
-          } cursor = l.list_complete ? null : l.cursor; }while(cursor && users.length < 5000);
-        const ol = await env.ACC.list({prefix:'o:'});
-        for(const k of ol.keys.slice(-300)){ const o = await env.ACC.get(k.name, 'json'); if(o) orders.push(Object.assign({id:k.name.slice(2)}, o)); }
-        const now = Date.now();
-        for(let i = 0; i < 30; i++){
-          const date = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Amsterdam', year:'numeric', month:'2-digit', day:'2-digit'}).format(new Date(now - i * 864e5));
-          days.push(Object.assign({date}, (await env.ACC.get('d:' + date, 'json')) || {t:0, m:{}, u:{}}));
-        }
-        return json({ok:true, users, orders:orders.sort((a, c) => c.at - a.at), days}, 200, cors);
+            if((!m || m.mail === 1) && bij < 150){ bij++; const c = await env.ACC.get(k.name, 'json'); if(c){ m = metaOf(n, c); await env.ACC.put(k.name, JSON.stringify(c), {metadata:m}); } }
+            users.push(Object.assign({n}, m || {nm:n}));
+          } cursor = l.list_complete ? null : l.cursor; }while(cursor && users.length < 100000);
+        // bestellingen: alles staat in de samenvatting, dus geen losse leesacties meer nodig
+        cursor = null; bij = 0;
+        do{ const l = await env.ACC.list({prefix:'o:', cursor}); for(const k of l.keys){
+            let o = k.metadata;
+            if(!o && bij < 150){ bij++; o = await env.ACC.get(k.name, 'json'); if(o) await env.ACC.put(k.name, JSON.stringify(o), {metadata:orderMeta(o)}); }
+            if(o) orders.push(Object.assign({id:k.name.slice(2)}, o));
+          } cursor = l.list_complete ? null : l.cursor; }while(cursor);
+        orders.sort((a, c) => c.at - a.at); orders.splice(1000);
+        // partijen alleen van de laatste 14 dagen meesturen, de tellingen van alle 30
+        const days = (await teller(env, {op:'days', dates:lastDays(30)})).map((d, i) => i < 14 ? d : Object.assign({}, d, {g:[]}));
+        return json({ok:true, users, orders, days}, 200, cors);
       }
       if(b.op === 'mark'){
         const o = await env.ACC.get('o:' + b.id, 'json'); if(!o) return json({err:'Bestelling niet gevonden.'}, 404, cors);
         if(!['paid', 'unpaid', 'open'].includes(b.st)) return json({err:'bad'}, 400, cors);
-        o.st = b.st; o.done = Date.now(); await env.ACC.put('o:' + b.id, JSON.stringify(o));
+        o.st = b.st; o.done = Date.now(); await env.ACC.put('o:' + b.id, JSON.stringify(o), {metadata:orderMeta(o)});
         const cur = await env.ACC.get('u:' + o.n, 'json');
         if(cur){
           if(b.st === 'paid'){ if(cur.tier !== 'vip') cur.tier = o.tier; delete cur.blk; }
@@ -347,4 +349,35 @@ export class Hub {
   }
   webSocketClose(ws){ this.subs.delete(ws); try{ ws.close(); }catch(e){} }
   webSocketError(ws){ this.subs.delete(ws); }
+}
+
+/* ---------- Teller: potjes per dag, per spel, per speler en de laatste partijen ----------
+   Een Durable Object verwerkt alles na elkaar, dus er gaat geen telling verloren als veel groepen tegelijk starten.
+   Dagen van voor de teller staan nog in KV (d:datum) en worden de eerste keer overgenomen. */
+export class Teller {
+  constructor(ctx, env){ this.ctx = ctx; this.env = env; }
+  async dag(date){
+    let d = await this.ctx.storage.get('d:' + date);
+    if(!d){ d = (await this.env.ACC.get('d:' + date, 'json')) || {t:0, m:{}, u:{}}; }
+    return d;
+  }
+  async fetch(req){
+    const b = await req.json();
+    if(b.op === 'play'){
+      const d = await this.dag(b.day);
+      d.t = (d.t || 0) + 1; d.m = d.m || {}; d.u = d.u || {}; d.m[b.mode] = (d.m[b.mode] || 0) + 1; d.u[b.who] = (d.u[b.who] || 0) + 1;
+      d.g = d.g || []; d.g.push(b.g); if(d.g.length > 600) d.g = d.g.slice(-600);
+      d.l = d.l || {}; d.l[b.lang] = (d.l[b.lang] || 0) + 1;
+      await this.ctx.storage.put('d:' + b.day, d);
+      // oude dagen opruimen (na 400 dagen)
+      if(Math.random() < .01){ const oud = await this.ctx.storage.list({prefix:'d:', end:'d:' + new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10)}); if(oud.size) await this.ctx.storage.delete([...oud.keys()]); }
+      return Response.json({ok:true});
+    }
+    if(b.op === 'days'){
+      const out = [];
+      for(const date of b.dates){ const d = await this.dag(date); out.push(b.kaal ? {m:d.m} : Object.assign({date}, d)); }
+      return Response.json(out);
+    }
+    return Response.json({err:'bad'}, {status:400});
+  }
 }
