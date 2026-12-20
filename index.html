@@ -9452,6 +9452,8 @@ document.addEventListener('change', async e => {
 (function boot(){
   const sid = store.get('session'); const sp = sid && profiles()[sid];
   if(sp){ setProfile(sp); setTimeout(accPull, 1500); }
+  // welkomstkorting loopt nog: bij elke start de pop-up, behalve als je via een spellink binnenkomt
+  if(PROF && welkomOn() && !ui.joinCode) ui.welkom = true;
   const lastGame = store.get('last');
   premFromUrl(); vipCredits();
   const linkCode = ui.joinCode;
