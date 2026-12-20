@@ -2437,6 +2437,15 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .chk.on>i svg.ic{opacity:1}
 .chk span small{display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:var(--mute)}
 .agesheet .chks{margin:4px 0 8px}
+.hpban{display:flex;align-items:center;gap:12px;width:100%;margin:12px 0 4px;padding:10px 14px;border-radius:14px;background:#fbf4e3;border:1px solid #d39a2a;color:#2a1f14;text-align:left}
+.hpban img{width:32px;height:42px;object-fit:contain;flex:none}
+.hpban span{flex:1;display:grid;gap:2px}
+.hpban b{font-size:15px;color:#8a5a0e}
+.hpban small{font-size:13px;line-height:1.35;color:#6a5741}
+.hpban.free{border-color:rgba(74,50,24,.18)}
+.hpban.free b{color:#8e2a24}
+.hpban>svg.ic{width:18px!important;height:18px!important;color:#6a5741;flex:none}
+.hpchip{width:16px;height:20px;object-fit:contain;margin-left:-4px}
 .wkban{display:grid;gap:2px;padding:12px 14px;margin-bottom:12px;border-radius:14px;background:var(--wine);color:#fbf3e0;border:2px solid var(--outline);box-shadow:0 3px 0 var(--outline)}
 .wkban b{font:800 20px/1.1 "Grenze","Figtree",serif}
 .wkban small{font-size:13px;opacity:.9}
@@ -2734,7 +2743,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=23"></script>
+<script src="taal.js?v=24"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -3044,6 +3053,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-20', t:'Premium-host zichtbaar', items:['Heeft de host Premium, dan ziet iedereen in de lobby dat het potje zonder reclame is, met een ridder bij de naam van de host']},
   {d:'2026-12-20', t:'18+ en nieuws per mail', items:['Bij een nieuw account vink je aan dat je 18 jaar of ouder bent','Wil je nieuws en acties per mail? Vink het aan, of zet het aan en uit onder Meer','Zonder vinkje krijg je geen reclame per mail']},
   {d:'2026-12-20', t:'Premium proberen', items:['Elk Premium-spel speel je 1 keer gratis: Drinkopoly, Boer en Boerinnen en Riddertoernooi','Na een potje zie je hoe je de volgende keer zonder reclame speelt','Premium kost eenmalig minder dan één biertje, en alleen de host heeft het nodig']},
   {d:'2026-12-20', t:'Premium-tip op het homescherm', items:['Met een gratis account zie je onderaan het homescherm een kleine tip over Premium. Met het kruisje wordt hij klein: dan staat alleen de ridder links onder, en die brengt je naar de shop']},
@@ -3848,6 +3858,7 @@ function hostCreate(){
   H.tokens = {}; H.decks = {}; H.seen = {}; H.fresh = true; AVS = {};
   role = 'host'; offset = 0;
   myId = addPlayer(TOKEN, me.name, me.drive, me.gender, isVip(), isOwn());
+  S.hid = myId; S.hp = isPrem();
   if(me.avatar) AVS[myId] = me.avatar;
   hostNet(); hostRelay(); hostLoopStart(); push();
 }
@@ -7033,7 +7044,7 @@ function clientJoin(code){
 // Eigenaar veranderd terwijl je al in een potje zit: meteen doorgeven, zonder opnieuw te joinen
 function ownSync(){
   try{
-    if(role==='host' && S && myId){ const p = P(myId); if(p){ if(isOwn()) p.own = 1; else delete p.own; push(); } }
+    if(role==='host' && S && myId){ const p = P(myId); S.hp = isPrem(); if(p){ if(isOwn()) p.own = 1; else delete p.own; push(); } }
     else if(role==='player' && S) csend(joinMsg());
   }catch(e){}
   render();
@@ -7885,6 +7896,13 @@ function viewConnecting(){
   </section>`;
 }
 
+// Premium-host: iedereen in de lobby ziet dat dit potje zonder reclame is dankzij de host
+function hpBanner(host){
+  const hn = S.hid && P(S.hid) ? P(S.hid).name : 'de host';
+  if(S.hp) return `<div class="hpban"><img src="img/ridder.webp?v=1" alt="" width="40" height="52"><span><b>Premium-potje</b><small>${host ? 'Dankzij jouw Premium speelt de hele groep zonder reclame, met alle spellen en vragen' : `Dit potje is zonder reclame dankzij ${esc(hn)}. Alle spellen en vragen staan open`}</small></span></div>`;
+  if(host && shopOpen()) return `<button class="hpban free" data-a="endPrem"><img src="img/ridder.webp?v=1" alt="" width="40" height="52"><span><b>Speel zonder reclame</b><small>Met Premium speelt de hele groep zonder reclame. Alleen jij hebt het nodig, minder dan één biertje</small></span>${ic('right')}</button>`;
+  return '';
+}
 function viewLobby(){
   const host = role==='host', s = S.set;
   const p = P(myId);
@@ -7895,8 +7913,9 @@ function viewLobby(){
     <p>Scan de QR-code of vul de code in op Slokkie</p>
     ${navigator.share ? `<button class="mini" data-a="share">Link delen</button>` : `<button class="mini" data-a="copy">Link kopiëren</button>`}
   </div>
+  ${hpBanner(host)}
   <h3>Spelers (${S.players.length})</h3>
-  <div class="chips">${S.players.map(q => `<button class="chip ${q.on?'':'off'} ${q.id===myId?'self':''}" data-anim="pl-${S.code}-${q.id}" ${host && q.id!==myId ? `data-a="kick" data-id="${q.id}"` : ''}>${av(q.id)}${q.own ? `<span class="ownname">${esc(q.name)}</span><i class="owntag">${ic('crown')}Eigenaar</i>` : q.vip ? `<span class="vipname">${esc(q.name)}</span><i class="viptag"><img src="img/vipkoning.webp?v=1" alt="">VIP</i>` : esc(q.name)}${q.drive?' '+DRV:''}${S.mode==='dow' ? gIcon(q.g) : ''}</button>`).join('')}</div>${frLobby()}
+  <div class="chips">${S.players.map(q => `<button class="chip ${q.on?'':'off'} ${q.id===myId?'self':''}" data-anim="pl-${S.code}-${q.id}" ${host && q.id!==myId ? `data-a="kick" data-id="${q.id}"` : ''}>${av(q.id)}${S.hp && q.id===S.hid ? `<img class="hpchip" src="img/ridder.webp?v=1" alt="Premium-host" title="Premium-host">` : ''}${q.own ? `<span class="ownname">${esc(q.name)}</span><i class="owntag">${ic('crown')}Eigenaar</i>` : q.vip ? `<span class="vipname">${esc(q.name)}</span><i class="viptag"><img src="img/vipkoning.webp?v=1" alt="">VIP</i>` : esc(q.name)}${q.drive?' '+DRV:''}${S.mode==='dow' ? gIcon(q.g) : ''}</button>`).join('')}</div>${frLobby()}
   ${host && S.players.length>1 ? `<p class="hint">Tik op een speler om die uit het spel te halen.</p>` : ''}
   <div style="height:12px"></div>
   <button class="tog ${p && p.drive ? 'on' : ''}" data-a="drive"><span>${DRV} Ik moet nog rijden<small>Rustig aan: max 4 slokken per ronde, in de piramide van Bussen max 10. Moet je echt nog rijden? Drink dan fris.</small></span><i class="sw"></i></button>`;

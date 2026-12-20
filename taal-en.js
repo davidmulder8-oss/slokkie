@@ -1,5 +1,14 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
 window.SLOKKIE_EN = {
+"Premium-host zichtbaar":"Premium host visible",
+"Heeft de host Premium, dan ziet iedereen in de lobby dat het potje zonder reclame is, met een ridder bij de naam van de host":"If the host has Premium, everyone in the lobby sees the game is ad-free, with a knight next to the host's name",
+"Premium-potje":"Premium game",
+"Dankzij jouw Premium speelt de hele groep zonder reclame, met alle spellen en vragen":"Thanks to your Premium the whole group plays without ads, with all games and questions",
+"Dit potje is zonder reclame dankzij":"This game is ad-free thanks to",
+"Alle spellen en vragen staan open":"All games and questions are unlocked",
+"Speel zonder reclame":"Play without ads",
+"Met Premium speelt de hele groep zonder reclame. Alleen jij hebt het nodig, minder dan één biertje":"With Premium the whole group plays without ads. Only you need it, less than one beer",
+"Premium-host":"Premium host",
 "18+ en nieuws per mail":"18+ and news by email",
 "Bij een nieuw account vink je aan dat je 18 jaar of ouder bent":"When you create an account you confirm you are 18 or older",
 "Wil je nieuws en acties per mail? Vink het aan, of zet het aan en uit onder Meer":"Want news and deals by email? Tick the box, or switch it on and off under More",
