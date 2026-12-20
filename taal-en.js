@@ -1,7 +1,7 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
 window.SLOKKIE_EN = {
 "Premium-tip op het homescherm":"Premium tip on the home screen",
-"Met een gratis account zie je onderaan het homescherm een kleine tip over Premium. Met het kruisje wordt hij klein: dan staat alleen de ridder links onder":"With a free account you see a small Premium tip at the bottom of the home screen. The cross makes it small: then only the knight stays in the bottom left",
+"Met een gratis account zie je onderaan het homescherm een kleine tip over Premium. Met het kruisje wordt hij klein: dan staat alleen de ridder links onder, en die brengt je naar de shop":"With a free account you see a small Premium tip at the bottom of the home screen. The cross makes it small: then only the knight stays in the bottom left, and it takes you to the shop",
 "Premium bekijken":"View Premium",
 "Haal Premium":"Get Premium",
 "Premium met":"Premium with",
