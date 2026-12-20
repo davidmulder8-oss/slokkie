@@ -61,6 +61,17 @@ async function suggest(env, name){
 }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
 
+// nieuwe bestelling: korte mail naar de eigenaar. Het adres staat in de geheime instelling ORDER_MAIL, niet in de code
+async function orderNote(env, o){
+  if(!env.ORDER_MAIL || !env.BREVO_KEY) return;
+  const L = (o.tier === 'vip' ? 'VIP' : 'Premium') + (o.gift ? ' als cadeau' : '') + (o.wk ? ' met welkomstkorting' : '');
+  const e = v => String(v || '').replace(/[<>&]/g, c => ({'<':'&lt;', '>':'&gt;', '&':'&amp;'})[c]);
+  const rows = [['Account', o.nm], ['Wat', L], ['Naam bank', o.bn], ['E-mail', o.email], ['Adres', o.addr]].concat(o.code ? [['Cadeaucode', o.code]] : []);
+  try{ await fetch('https://api.brevo.com/v3/smtp/email', {method:'POST', headers:{'api-key':env.BREVO_KEY, 'content-type':'application/json', accept:'application/json'},
+    body:JSON.stringify({sender:FROM, to:[{email:env.ORDER_MAIL}], subject:'Slokkie bestelling: ' + L + ' van ' + o.nm,
+      htmlContent:'<div style="font-family:Arial,sans-serif"><h2>Nieuwe bestelling</h2><table>' + rows.map(([k, v]) => '<tr><td style="padding:4px 12px 4px 0;color:#6b5a48">' + k + '</td><td><b>' + e(v) + '</b></td></tr>').join('') + '</table><p>Controleer de betaling in je bankapp en vink hem af in beheer.</p></div>',
+      textContent:rows.map(([k, v]) => k + ': ' + v).join('\n')})}); }catch(err){}
+}
 async function mail(env, to, name, link){
   const html = `<div style="font-family:Arial,sans-serif;max-width:480px;margin:auto;padding:24px;color:#2a1d12">
 <h1 style="font-size:24px;margin:0 0 12px">Hoi ${esc(name)},</h1>
@@ -81,7 +92,7 @@ const orderMeta = o => { const m = {nm:o.nm, n:o.n, tier:o.tier, bn:o.bn, email:
 const teller = async (env, body) => { const r = await env.TELLER.get(env.TELLER.idFromName('teller')).fetch('https://teller/', {method:'POST', body:JSON.stringify(body)}); return r.json(); };
 
 export default {
-  async fetch(req, env){
+  async fetch(req, env, ctx){
     const origin = req.headers.get('origin') || '';
     // eigen relay voor potjes, vrienden en de accountkopie (vervangt de openbare MQTT-servers)
     if(new URL(req.url).pathname === '/mq'){
@@ -151,6 +162,7 @@ export default {
       const cur = await auth(env, b.name, b.ck); if(!cur) return json({err:'Log opnieuw in.'}, 401, cors);
       const tier = TIERS.includes(b.tier) ? b.tier : 'premium', id = rid(), t = v => String(v || '').trim().slice(0, 120);
       const o = {nm:cur.nm, n:cur._n, tier, bn:t(b.bn), email:t(b.email), addr:t(b.addr), at:Date.now(), st:'open'};
+      if(b.wk) o.wk = 1;
       // cadeau: de koper krijgt een unieke code die één keer werkt. Zijn eigen account verandert niet
       if(b.gift){
         const AB = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(8));
@@ -159,10 +171,12 @@ export default {
         await env.ACC.put('pc:' + h, JSON.stringify({tier, max:1, used:[], gift:id, by:cur._n, at:Date.now()}));
         o.gift = 1; o.code = code; o.ph = h;
         await env.ACC.put('o:' + id, JSON.stringify(o), {metadata:orderMeta(o)});
+        if(ctx) ctx.waitUntil(orderNote(env, o));
         return json({ok:true, id, code, tier}, 200, cors);
       }
       await env.ACC.put('o:' + id, JSON.stringify(o), {metadata:orderMeta(o)});
       if(cur.tier !== 'vip'){ cur.tier = tier; await save(env, cur._n, cur); }
+      if(ctx) ctx.waitUntil(orderNote(env, o));
       return json({ok:true, id}, 200, cors);
     }
 

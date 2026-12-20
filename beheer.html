@@ -52,6 +52,8 @@ td.n{font-variant-numeric:tabular-nums;text-align:right}
 .filter{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
 .muted{color:var(--mute)}
 a.mail{color:var(--wine);font-weight:700;word-break:break-all}
+.live{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#3f7a4a;box-shadow:0 0 0 0 rgba(63,122,74,.5);animation:livep 2s infinite}
+@keyframes livep{70%{box-shadow:0 0 0 6px rgba(63,122,74,0)}100%{box-shadow:0 0 0 0 rgba(63,122,74,0)}}
 #mails{margin-left:auto;font-size:13px;padding:6px 10px}
 .ml{display:grid;gap:12px}
 .mlnum b{font-size:32px;line-height:1;font-variant-numeric:tabular-nums}
@@ -82,12 +84,20 @@ async function api(body){
   if(!r.ok) throw new Error(j.err || 'Er ging iets mis');
   return j;
 }
-async function load(){
-  busy = true; render();
+async function load(quiet){
+  if(busy) return;
+  busy = true; if(!quiet) render();
   try{ D = await api({op:'overview'}); err = ''; localStorage.setItem('slokkie-beheer', KEY); }
   catch(e){ err = e.message; if(/beheercode/.test(err)){ KEY = ''; localStorage.removeItem('slokkie-beheer'); D = null; } }
-  busy = false; render();
+  busy = false; liveAt = Date.now();
+  // tijdens typen in het zoekveld niet opnieuw tekenen, anders verspringt de cursor
+  if(quiet && document.activeElement && document.activeElement.id === 'q') return;
+  if(quiet && window.scrollY > 0){ const y = window.scrollY; render(); window.scrollTo(0, y); } else render();
 }
+// live: elke 30 seconden vernieuwen zolang de pagina open en zichtbaar is
+let liveAt = 0;
+setInterval(() => { if(KEY && D && !document.hidden && Date.now() - liveAt > 29000) load(true); }, 5000);
+document.addEventListener('visibilitychange', () => { if(!document.hidden && KEY && D && Date.now() - liveAt > 10000) load(true); });
 const fmtD = t => t ? new Date(t).toLocaleString('nl-NL', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : '';
 const sum = (arr, f) => arr.reduce((a, x) => a + f(x), 0);
 const TL = {premium:'Premium', vip:'VIP'}, SL = {open:'Open', paid:'Betaald', unpaid:'Niet betaald'};
@@ -131,7 +141,7 @@ function render(){
   const ML = {news:withMail.filter(x => x.news === 'ja'), all:withMail, free:withMail.filter(x => x.st === 'gratis'), paid:withMail.filter(x => x.st !== 'gratis'),
     orders:uniq(D.orders.filter(o => okm(o.email)).map(o => ({mail:o.email, nm:o.nm, st:o.tier, plays:0, last:o.at}))), wait:users.filter(u => u.mail === 1).length};
   const us = users.filter(u => !ql || String(u.nm).toLowerCase().includes(ql) || (typeof u.mail==='string' && u.mail.includes(ql))).sort((a, b) => (b.blk - a.blk) || ((b.tier || b.lt ? 1 : 0) - (a.tier || a.lt ? 1 : 0)) || (b.last || 0) - (a.last || 0));
-  app.innerHTML = `<div class="top"><div><h1>Slokkie beheer</h1><small>Bijgewerkt ${fmtD(now)}</small></div><div class="acts"><button id="rl" ${busy ? 'disabled' : ''}>${busy ? 'Laden...' : 'Vernieuwen'}</button><button id="lo">Uitloggen</button></div></div>
+  app.innerHTML = `<div class="top"><div><h1>Slokkie beheer</h1><small><i class="live"></i>Live · bijgewerkt ${new Date(liveAt || now).toLocaleTimeString('nl-NL', {hour:'2-digit', minute:'2-digit', second:'2-digit'})}</small></div><div class="acts"><button id="rl" ${busy ? 'disabled' : ''}>${busy ? 'Laden...' : 'Vernieuwen'}</button><button id="lo">Uitloggen</button></div></div>
   ${err ? `<p class="err">${esc(err)}</p>` : ''}
   <div class="stats">
     <div class="stat"><small>Potjes vandaag</small><b>${today.t}</b></div>
@@ -176,7 +186,7 @@ function render(){
       <td>${u.blk ? '<span class="tag blk">Geblokkeerd</span> ' : ''}${u.tier ? `<span class="tag ${u.tier}">${TL[u.tier]}</span>` : u.lt ? `<span class="tag ${u.lt}">${TL[u.lt]}</span> <span class="muted">alleen op telefoon</span>` : '<span class="muted">Gratis</span>'}</td>
       <td><div class="acts">${u.blk ? `<button class="ok" data-u="${esc(u.n)}" data-act="unblock">Vrijgeven</button>` : `<button class="no" data-u="${esc(u.n)}" data-act="block">Blokkeren</button>`}
         <select data-tier="${esc(u.n)}" aria-label="Status van ${esc(u.nm)}"><option value="" ${!u.tier ? 'selected' : ''}>Gratis</option><option value="premium" ${u.tier === 'premium' ? 'selected' : ''}>Premium</option><option value="vip" ${u.tier === 'vip' ? 'selected' : ''}>VIP</option></select></div></td></tr>`).join('')}</table></div>`;
-  $('#rl').onclick = load;
+  $('#rl').onclick = () => load();
   $('#lo').onclick = () => { KEY = ''; D = null; localStorage.removeItem('slokkie-beheer'); render(); };
   app.querySelectorAll('[data-ml]').forEach(b => b.onclick = () => { mlk = b.dataset.ml; render(); });
   const mc = $('#mlcopy'); if(mc) mc.onclick = async () => { const l = ML[mlk].map(x => x.mail).join(', '); try{ await navigator.clipboard.writeText(l); mc.textContent = 'Gekopieerd'; }catch(e){ prompt('Kopieer de e-mailadressen:', l); } };

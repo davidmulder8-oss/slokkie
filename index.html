@@ -3320,13 +3320,13 @@ function viewBuy(){
   if(ui.cadOk) return viewCadOk();
   if(ui.buyStep===2 && o.wk && !o.link) return '<div class="sheetbg"><div class="sheet prem buy" role="dialog" aria-label="Betalen"><small class="premk">Stap 2 van 2</small><h2>Welkomstkorting</h2>'
     + '<p class="sub">Je betaalt ' + esc(o.price) + ' in plaats van ' + esc(PREMIUM.premium.price) + '. Je krijgt van ons binnen 24 uur een betaalverzoek van ' + esc(o.price) + ' op je e-mailadres.</p>'
-    + '<p class="sub">Tik hieronder. Je mailapp opent met je bestelling: druk daar op Versturen. ' + L + ' staat dan meteen aan op je account.</p>'
-    + '<button class="btn cream" data-a="buyDone">Bestelling versturen</button>'
+    + '<p class="sub">Tik hieronder. ' + L + ' staat dan meteen aan op je account.</p>'
+    + '<button class="btn cream" data-a="buyDone" ' + (ui.busy ? 'disabled' : '') + '>' + (ui.busy || 'Bestelling versturen') + '</button>' + (ui.buyErr ? '<p class="err">' + esc(ui.buyErr) + '</p>' : '')
     + '<p class="hint">We controleren elke betaling. Wordt het betaalverzoek niet betaald, dan zetten we ' + L + ' weer stop.</p><button class="btn ghost" data-a="buyClose">Annuleren</button></div></div>';
   if(ui.buyStep===2) return '<div class="sheetbg"><div class="sheet prem buy" role="dialog" aria-label="Betalen"><small class="premk">Stap 2 van 2</small><h2>Betalen</h2>'
     + '<p class="sub">De betaalpagina van de bank is geopend. Betaal daar ' + esc(o.price) + ' voor ' + L + '.</p>'
     + '<button class="btn ghost" data-a="buyPay">Betaalpagina opnieuw openen</button>'
-    + (cad ? '<p class="sub">Klaar met betalen? Tik dan hieronder. Je krijgt meteen een cadeaucode die je kunt doorsturen. Je mailapp opent ook met je bestelling: druk daar op Versturen.</p>' : '<p class="sub">Klaar met betalen? Tik dan hieronder. Je mailapp opent met je bestelling: druk daar op Versturen. ' + L + ' staat dan meteen aan op je account.</p>')
+    + (cad ? '<p class="sub">Klaar met betalen? Tik dan hieronder. Je krijgt meteen een cadeaucode die je kunt doorsturen.</p>' : '<p class="sub">Klaar met betalen? Tik dan hieronder. ' + L + ' staat dan meteen aan op je account.</p>')
     + '<button class="btn cream" data-a="buyDone" ' + (ui.busy ? 'disabled' : '') + '>' + (ui.busy || 'Ik heb betaald') + '</button>' + (ui.buyErr ? '<p class="err">' + esc(ui.buyErr) + '</p>' : '')
     + '<p class="hint">We controleren elke betaling. Is er niet betaald, dan zetten we ' + L + ' weer stop.</p><button class="btn ghost" data-a="buyClose">Annuleren</button></div></div>';
   return '<div class="sheetbg"><div class="sheet prem buy" role="dialog" aria-label="Bestellen"><small class="premk">Stap 1 van 2</small><h2>' + L + ' · ' + esc(o.price) + '</h2>'
@@ -9551,16 +9551,16 @@ const A = {
         ui.busy = ''; const c = {code:j.code, tier:t, at:Date.now()};
         updateProfile(p => { p.email = p.email || f('em'); p.cads = (p.cads || []).concat(c).slice(-20); });
         ui.cadOk = c; render();
-        const body = ['Nieuwe bestelling: ' + L + ' als cadeau (' + o.price + ')', '', 'Naam op bankrekening: ' + f('bn'), 'E-mailadres: ' + f('em'), 'Adres: ' + f('st') + ', ' + f('pc'), '', 'Account: ' + PROF.name, 'Cadeaucode: ' + c.code].join('\n');
-        try{ location.href = 'mailto:' + PREMIUM.orderMail + '?subject=' + encodeURIComponent(L + ' cadeau: ' + f('bn')) + '&body=' + encodeURIComponent(body); }catch(e){}
       }catch(e){ ui.busy = ''; ui.buyErr = 'De code maken lukte niet. Controleer je internet en tik nog een keer.'; render(); }
       return;
     }
-    const body = ['Nieuwe bestelling: ' + L + ' (' + o.price + ')'].concat(o.wk ? ['Welkomstkorting ' + PREMIUM.welkom.pct + '%' + (o.link ? '' : ': stuur een betaalverzoek van ' + o.price + ' naar ' + f('em'))] : [], ['', 'Naam op bankrekening: ' + f('bn'), 'E-mailadres: ' + f('em'), 'Adres: ' + f('st') + ', ' + f('pc'), '', 'Account in Slokkie: ' + PROF.name, 'Vriendencode: ' + myFc(), 'Datum: ' + new Date().toLocaleString('nl-NL'), '', 'Niet betaald? Zet de vriendencode in REVOKED om het stop te zetten.']).join('\n');
+    if(ui.busy) return;
+    ui.busy = 'Bestelling versturen...'; ui.buyErr = ''; render();
+    try{ if(PROF.ck) await accApi('/order', {name:PROF.name, ck:PROF.ck, tier:t, wk:o.wk ? 1 : 0, bn:f('bn'), email:f('em'), addr:f('st') + ', ' + f('pc')}); }
+    catch(e){ ui.busy = ''; ui.buyErr = 'Versturen lukte niet. Controleer je internet en tik nog een keer.'; render(); return; }
+    ui.busy = '';
     updateProfile(p => { p.email = f('em'); p.order = {t, at:Date.now()}; });
-    if(PROF.ck) accApi('/order', {name:PROF.name, ck:PROF.ck, tier:t, bn:f('bn'), email:f('em'), addr:f('st') + ', ' + f('pc')}).catch(() => {});
     premSet(t);
-    try{ location.href = 'mailto:' + PREMIUM.orderMail + '?subject=' + encodeURIComponent(L + ' bestelling: ' + f('bn')) + '&body=' + encodeURIComponent(body); }catch(e){}
     ui.buy = null; ui.buyStep = 0; ui.prem = 'ok'; render();
   },
   tikkieGo(d){ const o = PREMIUM[d.v==='VIP' ? 'vip' : 'premium']; if(o && o.link) window.open(o.link, '_blank', 'noopener'); },
