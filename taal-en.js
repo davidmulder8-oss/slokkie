@@ -1,5 +1,7 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
 window.SLOKKIE_EN = {
+"Bussen voor altijd bovenaan":"Bussen always on top",
+"Bussen staat nu vast bovenaan als meest gespeelde spel":"Bussen is now pinned at the top as the most played game",
 "Nieuwe prijzen in de Shop":"New prices in the Shop",
 "Premium kost nu eenmalig €3,69 en VIP eenmalig €8,99":"Premium now costs a one-time €3.69 and VIP a one-time €8.99",
 "Nieuw account? Je 15% welkomstkorting (Premium voor €3,14) zie je nu bij elke start, zolang hij loopt":"New account? You now see your 15% welcome discount (Premium for €3.14) every time you open the app, while it lasts","Nieuwe update":"New update",

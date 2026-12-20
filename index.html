@@ -2655,7 +2655,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=12"></script>
+<script src="taal.js?v=13"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -2952,6 +2952,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-20', t:'Bussen voor altijd bovenaan', items:['Bussen staat nu vast bovenaan als meest gespeelde spel']},
   {d:'2026-12-20', t:'Nieuwe prijzen in de Shop', items:['Premium kost nu eenmalig €3,69 en VIP eenmalig €8,99','Nieuw account? Je 15% welkomstkorting (Premium voor €3,14) zie je nu bij elke start, zolang hij loopt']},
   {d:'2026-12-18', t:'Overzichtelijker spellenmenu', items:['Alle spellen als overzichtelijke tegels, drie naast elkaar','De nieuwe spellen voor VIP\'s staan in een eigen blok bovenaan','Duidelijk te zien wat VIP en wat Premium is','Nieuwe plaatjes voor Het Hof, De Schatkist, De Veiling en Kroegentocht']},
   {d:'2026-12-18', t:'Het Hof krijgt filmpjes en nieuwe plaatjes', items:['Neemt de koning een geschenk aan, dan zie je hem het opdrinken: met gif wordt hij groen','Nieuwe tekeningen voor goud, bier, kip en gif','Wijn is bier geworden','Bij het opstarten drinkt de koning een biertje']},
@@ -7298,7 +7299,9 @@ function gArt(k, cls=''){
 // meest gespeeld: komt van de server (zelfde telling als de beheerpagina), het eerste spel dat jij kunt spelen staat bovenaan
 const TOP_NIET = ['mini']; // deze komen nooit bovenaan
 let TOPG = (() => { try{ return JSON.parse(localStorage.getItem('slokkie-top') || '[]'); }catch(e){ return []; } })();
-const topMode = () => { const byL = {}; Object.keys(MODES).forEach(k => byL[MODES[k].l] = k);
+// Bussen staat voor altijd bovenaan als meest gespeelde spel
+const TOP_VAST = 'bus';
+const topMode = () => { if(TOP_VAST && MODES[TOP_VAST]) return TOP_VAST; const byL = {}; Object.keys(MODES).forEach(k => byL[MODES[k].l] = k);
   for(const [l] of TOPG){ const k = MODES[l] ? l : byL[l]; if(k && !TOP_NIET.includes(k) && !vipEarly(k) && !anyLocked(k)) return k; } return 'vier'; };
 function loadTop(){ fetch(ACC_API + '/top', {method:'POST', headers:{'content-type':'application/json'}, body:'{}'}).then(r => r.json()).then(d => {
   if(!d || !Array.isArray(d.top)) return; const was = topMode(); TOPG = d.top; try{ localStorage.setItem('slokkie-top', JSON.stringify(TOPG)); }catch(e){} if(topMode()!==was) render(); }).catch(() => {}); }
