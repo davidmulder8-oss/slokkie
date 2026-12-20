@@ -2482,6 +2482,55 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 @keyframes lvp{70%{box-shadow:0 0 0 7px rgba(63,138,78,0)}100%{box-shadow:0 0 0 0 rgba(63,138,78,0)}}
 @media (prefers-reduced-motion:reduce){.lv-dot{animation:none}}
 .adown{display:block;text-align:center;margin-top:2px;font-size:13px;color:var(--mute)}
+.kr-route{display:flex;justify-content:center;gap:6px;margin:10px 0 14px}
+.kr-route i{width:22px;height:8px;border-radius:3px;background:rgba(58,42,24,.14)}
+.kr-route i.w{background:#c99a3b}
+.kr-route i.nu{background:#8e2a24;width:34px}
+.kr-bord{position:relative;display:flex;align-items:flex-end;gap:12px;min-height:170px;border-radius:20px;overflow:hidden;padding:14px;background:#2a1f14;color:#fcf2e1}
+.kr-bord.sm{min-height:0;background:var(--card);color:var(--txt);border:1px solid var(--line)}
+.kr-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.35}
+.kr-baas{position:relative;width:96px;height:auto;flex:none;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.kr-bord.sm .kr-baas{width:64px}
+.kr-bord span{position:relative;display:grid;gap:2px}
+.kr-bord small{font-size:13px;font-weight:700;opacity:.8}
+.kr-bord b{font:800 30px/1.02 "Grenze","Figtree",serif!important}
+.kr-h{margin:18px 0 8px}
+.kr-regels{list-style:none;counter-reset:kr;margin:0;padding:0;display:grid;gap:8px}
+.kr-regels li{counter-increment:kr;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-weight:700;font-size:16.5px;line-height:1.3}
+.kr-regels li::before{content:counter(kr);display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:50%;background:#8e2a24;color:#fcf2e1;font:800 17px/1 "Grenze","Figtree",serif}
+.kr-regels.dicht li{color:var(--mute);font-weight:600;background:repeating-linear-gradient(135deg,rgba(58,42,24,.06) 0 8px,transparent 8px 16px),var(--card)}
+.kr-regels.dicht li::before{background:rgba(58,42,24,.25)}
+.kr-op{display:grid;gap:10px;padding:18px;border-radius:20px;background:#2a1f14;color:#fcf2e1;text-align:center;justify-items:center}
+.kr-who{display:flex;align-items:center;gap:10px;text-align:left}
+.kr-who small,.kr-tafel{font-size:13px;font-weight:700;color:#f3dc9f}
+.kr-who b{display:block;font-size:19px}
+.kr-optxt{font:800 25px/1.15 "Grenze","Figtree",serif!important}
+.kr-optxt.sm{font-size:19px!important}
+.kr-geheim{margin-top:14px;padding:14px;border-radius:18px;border:1.5px dashed rgba(142,42,36,.35);background:rgba(250,241,224,.88)}
+.kr-gh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.kr-gh span{flex:1;display:grid}
+.kr-gh small{font-size:12.5px;color:var(--mute)}
+.kr-gh b{font-size:16px}
+.kr-gh .btn.sm{min-height:38px;padding:0 14px;font-size:14px;width:auto}
+.kr-betbtn{margin-top:14px;width:100%}
+.kr-betlist{display:grid;gap:6px;margin-top:10px;padding:12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.kr-betlist>small{font-size:13px;color:var(--mute);font-weight:700}
+.kr-betp{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font-weight:700;text-align:left}
+.kr-betp span{flex:1}
+.kr-betp i{font-style:normal;font-size:12.5px;color:var(--mute);font-weight:600}
+.kr-betp:disabled{opacity:.55}
+.kr-log{display:grid;gap:4px;margin-top:12px;font-size:14px;color:var(--mute)}
+.kr-log b{color:#8e2a24}
+.kr-blik{display:grid;gap:6px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:center}
+.kr-blik small{font-size:13px;font-weight:700;color:#8e2a24}
+.kr-blik b{font:800 24px/1.15 "Grenze","Figtree",serif!important}
+.kr-opts{display:grid;gap:8px;margin-top:14px}
+.kr-opts .btn{white-space:normal;line-height:1.25;padding-top:12px;padding-bottom:12px;height:auto;min-height:54px}
+.kr-st{display:flex;gap:3px;flex:none}
+.kr-st i{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1.5px dashed rgba(58,42,24,.25)}
+.kr-st i.on{border:0;background:#8e2a24;color:#f3dc9f}
+.kr-st i.on svg.ic{width:12px!important;height:12px!important}
+@media (max-width:380px){.kr-st i{width:16px;height:16px}}
 .wkban{display:grid;gap:2px;padding:12px 14px;margin-bottom:12px;border-radius:14px;background:var(--wine);color:#fbf3e0;border:2px solid var(--outline);box-shadow:0 3px 0 var(--outline)}
 .wkban b{font:800 20px/1.1 "Grenze","Figtree",serif}
 .wkban small{font-size:13px;opacity:.9}
@@ -2779,7 +2828,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=28"></script>
+<script src="taal.js?v=29"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -3091,6 +3140,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-20', t:'Nieuw: Kroegentocht', items:['Trek langs 8 kroegen, elk met 3 eigen huisregels','Onthoud de regels en doe de opdrachten zonder ze te breken. Betrap je vrienden als ze het fout doen','Nu eerst voor VIP, vanaf 27 december voor Premium en vanaf 3 januari voor iedereen']},
   {d:'2026-12-20', t:'Kortingsactie Premium', items:['Tot en met dinsdag 22 december is Premium 15% goedkoper: €3,14 in plaats van €3,69','Je ziet de actieprijs in de Shop en op het homescherm']},
   {d:'2026-12-20', t:'Spelers en speelduur bij elk spel', items:['Op elk spel staat nu met hoeveel spelers je het speelt en hoe lang een potje ongeveer duurt','Bovenaan het homescherm zie je live hoeveel mensen nu een potje spelen']},
   {d:'2026-12-20', t:'Slokkie cadeau geven', items:['Geef Premium of VIP cadeau vanuit de Shop','Je krijgt een code die je kunt delen of kopiëren. Je vriend vult hem in bij Al betaald?','Je cadeaucodes vind je later terug in de Shop']},
@@ -3209,7 +3259,6 @@ function viewWelkom(){
 }
 // spellen die eraan komen. VIP's spelen ze eerder
 const SOON = [
-  {l:'Kroegentocht', d:'Trek langs de kroegen van het dorp. Elke kroeg heeft zijn eigen regel', art:'g-kroeg'}
 ];
 const soonCards = () => SOON.map((g, i) => `<button class="gcard soon" data-a="soon" data-v="${i}" style="--tone:#2a1f14"><span class="gbadge vip"><img src="img/vipkoning.webp?v=1" alt="">VIP eerst</span><span class="gart pic"><img src="img/${g.art}.webp" alt="" loading="lazy"></span><span class="gtag soontag">Coming soon</span><span class="gtxt"><b>${g.l}</b><small>${g.d}</small></span></button>`).join('');
 const soonLine = () => `<button class="soonlink" data-a="soonShop"><b>Eerdere toegang voor onze VIP's</b><span>Koop jouw VIP nu in de shop</span></button>`;
@@ -3394,6 +3443,7 @@ const MODES = {
   wof:    {l:'Wel of Niet', d:'Durf jij eerlijk antwoord te geven?', e:ic('fire'), cat:'eerlijk', art:'fire', tone:'#36190f', cover:1},
   dow:    {l:'Doen of Waarheid', d:'Hoe goed durf jij je vrienden écht te leren kennen?', e:ic('question'), cat:'eerlijk', art:'target', tone:'#2a1a30', tag:'Ook spicy', cover:1},
   mini:   {l:'Minigames', d:'14 partyspellen: reactie, raden, rekenen, vlaggen en meer', e:ic('dice'), cat:'party', art:'dice', tone:'#132a2c', cover:1},
+  kroeg:  {l:'Kroegentocht', d:'Acht kroegen, elk met eigen huisregels. Onthoud ze, doe de opdrachten en haal ze niet door elkaar', e:ic('beer'), cat:'origineel', art:'beer', tone:'#2a1f14', prem:'2026-12-27', vip:'2027-01-03'},
   hof:    {l:'Het Hof', d:'Breng de koning een geschenk en lieg erover als je durft. Gelooft hij je, dan win je zijn gunst', e:ic('crown'), cat:'hof', art:'crown', tone:'#3a2414', prem:'2026-12-19', vip:'2026-12-22'},
   kist:   {l:'De Schatkist', d:'Roof goud uit de schatkist. Pak je te veel, dan pakt de wachter jou', e:ic('star'), cat:'hof', art:'star', tone:'#2e2410', prem:'2026-12-19', vip:'2026-12-22'},
   veil:   {l:'De Veiling', d:'De koning veilt gunsten. Je betaalt met slokken, en wie de meeste gunsten heeft, wint', e:ic('trophy'), cat:'hof', art:'bell', tone:'#2a1a22', prem:'2026-12-19', vip:'2026-12-22'},
@@ -3402,7 +3452,7 @@ const MODES = {
   classic:{l:'Slokkie', d:'Kahoot-rondes: quiz, stemmen, tik-race en meer', e:ic('cheers'), cat:'party', art:'cheers', tone:'#33250f', cover:1}
 };
 // spelers (van, tot) en ongeveer hoe lang een potje duurt, in minuten
-const GMETA = {bord:[2,6,60], vier:[2,10,15], boer:[4,12,20], bus:[2,20,20], br:[2,10,10], ub:[2,10,10], rad:[2,20,15], wof:[2,20,15], dow:[2,15,20], mini:[2,20,20], hof:[3,10,20], kist:[2,10,15], veil:[2,10,20], rt:[3,16,25], snap:[3,15,15], classic:[2,30,20]};
+const GMETA = {kroeg:[3,12,30], bord:[2,6,60], vier:[2,10,15], boer:[4,12,20], bus:[2,20,20], br:[2,10,10], ub:[2,10,10], rad:[2,20,15], wof:[2,20,15], dow:[2,15,20], mini:[2,20,20], hof:[3,10,20], kist:[2,10,15], veil:[2,10,20], rt:[3,16,25], snap:[3,15,15], classic:[2,30,20]};
 // eigen middeleeuwse tekentjes: een schild voor de spelers, een zandloper voor de tijd
 const SHIELD = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.3 13.6 3.2v4.1c0 3.4-2.3 6.1-5.6 7.4C4.7 13.4 2.4 10.7 2.4 7.3V3.2Z" fill="currentColor" opacity=".22"/><path d="M8 1.3 13.6 3.2v4.1c0 3.4-2.3 6.1-5.6 7.4C4.7 13.4 2.4 10.7 2.4 7.3V3.2Z M8 1.6v12.8 M2.6 6.6h10.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 const GLASS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.8h9 M3.5 14.2h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.6 2v2.2c0 1.7 3.4 2.7 3.4 3.8S4.6 10.1 4.6 11.8V14 M11.4 2v2.2c0 1.7-3.4 2.7-3.4 3.8s3.4 2.1 3.4 3.8V14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 13.6c.4-1.3 1.2-1.9 2-1.9s1.6.6 2 1.9Z M6.3 4.6h3.4L8 6.2Z" fill="currentColor"/></svg>';
@@ -4967,6 +5017,108 @@ Object.assign(NEWG, {
   veil:{l:'De Veiling', e:ic('trophy'), min:2, start:veilStart, make:makeVeil, tick:veilTick, ans:veilAnswer, res:veilResult, view:r => viewVeil(r), rv:res => veilResView(res),
     prim:() => ['stopTime', 'Veiling sluiten'],
     hint:'De koning veilt elke ronde een gunst met een eigen kracht. Iedereen biedt in het geheim 0 tot 5 slokken. Het hoogste bod wint en drinkt. Meeste gunsten aan het eind wint. Minimaal 2 spelers.'}
+});
+
+/* ---------- Kroegentocht: acht kroegen, elk met drie eigen huisregels ----------
+   Bij binnenkomst zie je de regels even. Daarna zijn ze geheim en doe je opdrachten terwijl je je eraan houdt.
+   Iedereen mag een ander betrappen. Spieken mag, maar kost een slok. Vanaf de derde kroeg komt er een terugblik:
+   welke regel hoorde waar? Wie een kroeg doorkomt zonder betrapt te worden of te spieken, krijgt een stempel.
+   De regels lijken expres op elkaar (linker- of rechterhand, proost of ahoy), zodat je ze door elkaar gaat halen. */
+const KROEGEN = [
+  {n:'De Gouden Leeuw', baas:'npc-barman', bg:'bd-cafe', r:['Drink alleen met je linkerhand', 'Zeg "proost" voordat je drinkt', 'Niemand mag het woord "ja" zeggen']},
+  {n:'Het Zwijntje', baas:'npc-gast', bg:'bd-bruin', r:['Drink alleen met je rechterhand', 'Noem iedereen "heer" of "vrouwe"', 'Niemand mag wijzen']},
+  {n:'De Dansende Nar', baas:'npc-dj', bg:'bd-club', r:['Tik op tafel voordat je iets zegt', 'Drink zonder iets te zeggen', 'Eindig elke zin met "hoera"']},
+  {n:'De Zuipende Monnik', baas:'npc-bartender', bg:'bd-wijn', r:['Praat alleen fluisterend', 'Zeg "amen" na elke slok', 'Niemand mag het woord "nee" zeggen']},
+  {n:'De Wachttoren', baas:'npc-portier', bg:'bd-biergarten', r:['Je glas mag de tafel niet raken', 'Niemand mag vloeken', 'Sta even op na elke slok']},
+  {n:'De Blauwe Schuit', baas:'npc-wout', bg:'bd-strand', r:['Drink met je ogen dicht', 'Zeg "ahoy" in plaats van "proost"', 'Niemand mag zijn eigen naam zeggen']},
+  {n:'Het Gekke Paard', baas:'ridder', bg:'bd-festival', r:['Noem iedereen "kameraad"', 'Tik twee keer op tafel voordat je drinkt', 'Niemand mag het woord "drinken" zeggen']},
+  {n:'Het Hof', baas:'koning', bg:'bd-vip', r:['Buig je hoofd voordat je drinkt', 'Spreek de host aan met "majesteit"', 'Niemand mag het woord "ik" zeggen']}
+];
+// opdrachten voor één speler en voor de hele tafel. Ze laten je praten, drinken en wijzen, precies wat de regels lastig maken
+const KR_WHO = ['Vertel in 30 seconden hoe je hier vandaag bent gekomen', 'Beantwoord 5 vragen van de tafel, zo snel als je kan', 'Kies iemand aan tafel en vertel waarom diegene jouw beste drinkmaat is',
+  'Neem een slok en beschrijf wat je proeft, als een echte kenner', 'Breng een toost uit op de persoon tegenover je en neem een slok', 'Noem binnen 15 seconden 5 dingen die je in een kroeg vindt',
+  'Vertel een mop. Lacht niemand, dan neem je een slok', 'Bestel bij de persoon naast je een drankje, zo beleefd als je kan', 'Doe na hoe de kroegbaas van deze kroeg praat',
+  'Vertel wat je laatste berichtje was, zonder je telefoon te pakken', 'Vertel wie aan tafel het eerst dronken is, en waarom', 'Bedenk een nieuwe naam voor deze kroeg en leg uit waarom'];
+const KR_ALL = ['Iedereen neemt tegelijk een slok', 'Om de beurt noemt iedereen een biermerk. Wie herhaalt of niks weet, drinkt', 'Proost met de hele tafel en neem allemaal een slok',
+  'Op 3 wijst iedereen de grootste zuiplap aan tafel aan. Wie de meeste vingers krijgt, drinkt', 'Om de beurt antwoordt iedereen met ja of nee: ben jij ooit van een barkruk gevallen?',
+  'Iedereen vertelt om de beurt wat hij vandaag gegeten heeft', 'Zing samen het begin van een kroeglied. Wie niet meezingt, drinkt', 'Iedereen stelt de persoon links van zich een vraag. Die moet antwoorden',
+  'Om de beurt noemt iedereen zijn favoriete drankje', 'Iedereen neemt een slok en zet zijn glas tegelijk neer', 'Om de beurt zegt iedereen iets aardigs over de persoon rechts van zich',
+  'Om de beurt antwoordt iedereen met ja of nee: heb jij vandaag al iets stoms gedaan?'];
+const KR_N = KROEGEN.length, KR_STEP = 3;
+const krAt = r => KROEGEN[r.kr] || KROEGEN[0];
+function kroegStart(){
+  // het Hof is altijd de laatste kroeg, de rest in willekeurige volgorde
+  S.kroeg = {route:shuffle([...Array(KR_N - 1).keys()]).concat(KR_N - 1), i:0, w:0, stamps:{}, bad:{}};
+  S.total = KR_N * KR_STEP;
+  nextRound();
+}
+function makeKroeg(ids, t0){
+  const T = S.kroeg, i = T.i++, k = Math.floor(i / KR_STEP), step = i % KR_STEP, kr = T.route[k], K = KROEGEN[kr];
+  const base = {type:'kroeg', ids, ans:{}, t0, k, kr, step};
+  if(step===0){ T.bad = {}; return Object.assign(base, {stage:'in', dl:t0 + 25000, log:'De tafel loopt ' + K.n + ' binnen'}); }
+  if(step===2 && k >= 2){
+    // terugblik: een regel van een eerdere kroeg, tussen twee regels die er verdacht veel op lijken
+    const vk = pick(T.route.slice(0, k)), V = KROEGEN[vk], ok = pick(V.r);
+    const andere = shuffle(KROEGEN.filter((x, j) => j!==vk && (T.route.slice(0, k + 1).includes(j))).flatMap(x => x.r));
+    const opts = shuffle([ok].concat(andere.slice(0, 2)));
+    return Object.assign(base, {stage:'blik', vk, opts, ok:opts.indexOf(ok), pick:{}, dl:t0 + 25000, log:'Terugblik: welke regel hoorde bij ' + V.n + '?'});
+  }
+  const solo = Math.random() < .55;
+  const ord = ids.slice(), who = solo ? ord[T.w++ % ord.length] : null;
+  const op = solo ? draw('kroeg-who', KR_WHO) : draw('kroeg-all', KR_ALL);
+  return Object.assign(base, {stage:'op', who, op, bet:[], spiek:{}, dl:t0 + 75000, log:K.n + ': ' + (who ? nm(who) + ': ' : '') + op});
+}
+function kroegTick(r, now){
+  if(now >= r.dl){ endRound(); return 1; }
+  if(r.stage==='blik' && r.ids.filter(id => (P(id) || {}).on).every(id => r.pick[id]!=null)){ endRound(); return 1; }
+  return 2;
+}
+function kroegAnswer(id, m, r){
+  if(!r.ids.includes(id)) return;
+  if(r.stage==='op' && m.v==='spiek' && !r.spiek[id]){ r.spiek[id] = 1; push(); return; }
+  if(r.stage==='op' && m.v==='bet' && m.who!==id && r.ids.includes(m.who) && !r.bet.some(b => b.by===id && b.who===m.who)){ r.bet.push({by:id, who:m.who}); push(); return; }
+  if(r.stage==='blik' && m.v==='blik' && r.pick[id]==null){ const n = m.i | 0; if(n >= 0 && n < r.opts.length){ r.pick[id] = n; r.ans[id] = 1; push(); } }
+}
+function kroegResult(r, res, D, G){
+  const T = S.kroeg, K = krAt(r);
+  Object.assign(res, {mini:true, stage:r.stage, k:r.k, kr:r.kr});
+  if(r.stage==='in') res.note = 'De regels van ' + K.n + ' zijn nu geheim. Houd je eraan.';
+  if(r.stage==='op'){
+    const tel = {};
+    r.bet.forEach(b => tel[b.who] = (tel[b.who] || 0) + 1);
+    res.bet = Object.entries(tel).map(([id, n]) => ({id, n:Math.min(3, n), by:r.bet.filter(b => b.who===id).map(b => b.by)})).sort((a, b) => b.n - a.n);
+    res.bet.forEach(x => { D(x.id, x.n, 'Betrapt in ' + K.n); T.bad[x.id] = 1; });
+    res.spiek = Object.keys(r.spiek);
+    res.spiek.forEach(id => { D(id, 1, 'Gespiekt bij de regels'); T.bad[id] = 1; });
+    res.who = r.who; res.op = r.op;
+    res.note = res.bet.length || res.spiek.length ? '' : 'Niemand betrapt. Iedereen hield zich netjes aan de regels. Of jullie letten niet op.';
+  }
+  if(r.stage==='blik'){
+    const n = r.k >= 5 ? 2 : 1;
+    res.vk = r.vk; res.goed = r.opts[r.ok];
+    res.fout = r.ids.filter(id => r.pick[id]!==r.ok && (r.pick[id]!=null || (P(id) || {}).on));
+    res.fout.forEach(id => D(id, n, r.pick[id]==null ? 'Geen antwoord bij de terugblik' : 'Regels door elkaar gehaald'));
+    res.n = n;
+  }
+  // einde van een kroeg: een stempel voor wie niet betrapt werd en niet spiekte
+  if(r.step===KR_STEP - 1){
+    res.stempel = r.ids.filter(id => !T.bad[id]);
+    res.stempel.forEach(id => T.stamps[id] = (T.stamps[id] || 0) + 1);
+    if(r.k + 1 < KR_N) res.next = KROEGEN[T.route[r.k + 1]].n;
+  }
+  res.board = r.ids.map(id => ({id, s:T.stamps[id] || 0})).sort((a, b) => b.s - a.s);
+  if(S.n >= S.total && res.board.length > 1){
+    const top = res.board[0].s, bot = res.board[res.board.length - 1].s;
+    res.koning = res.board.filter(x => x.s===top).map(x => x.id);
+    res.laatst = top===bot ? [] : res.board.filter(x => x.s===bot).map(x => x.id);
+    res.koning.forEach(id => G(id, 5, 'Kroegkoning'));
+    res.laatst.forEach(id => D(id, 3, 'Verdwaald op de kroegentocht'));
+  }
+}
+Object.assign(NEWG, {
+  kroeg:{l:'Kroegentocht', e:ic('beer'), min:3, start:kroegStart, make:makeKroeg, tick:kroegTick, ans:kroegAnswer, res:kroegResult, view:r => viewKroeg(r), rv:res => kroegResView(res),
+    prim:r => r.stage==='in' ? ['stopTime', 'Iedereen heeft het gelezen'] : r.stage==='op' ? ['stopTime', 'Opdracht klaar'] : ['stopTime', 'Terugblik sluiten'],
+    hint:'Je trekt langs 8 kroegen. Elke kroeg heeft 3 eigen huisregels: die zie je even, daarna zijn ze geheim. Doe de opdrachten en houd je aan de regels. Zie je iemand een regel breken, tik dan op Betrapt. Spieken kost 1 slok. Minimaal 3 spelers.'}
 });
 
 /* ---------- Riddertoernooi: duels in een toernooischema ----------
@@ -7545,7 +7697,7 @@ const ART = {
   snap: ['#5b6e2a', `<circle cx="66" cy="66" r="40" fill="${ART_C}" stroke="none"/><path d="M66 50 l15 11 -6 18 h-18 l-6 -18z" fill="${ART_D}" stroke="none"/><path d="M66 50 v-16 M81 61 l15 -5 M75 79 l9 13 M57 79 l-9 13 M51 61 l-15 -5" stroke="${ART_D}" stroke-width="3"/><path d="M108 26 a14 14 0 1 1 20 12 c-5 3 -6 6 -6 11" stroke-width="7"/><circle cx="122" cy="64" r="4.5" fill="${ART_C}" stroke="none"/>`],
   classic:['#9c3446', `<rect x="30" y="70" width="32" height="36" rx="4" fill="${ART_C}" stroke="none" opacity=".75"/><rect x="64" y="50" width="32" height="56" rx="4" fill="${ART_C}" stroke="none"/><rect x="98" y="80" width="32" height="26" rx="4" fill="${ART_C}" stroke="none" opacity=".55"/><path d="M80 14 l5 10 11 1.5 -8 7.5 2 11 -10 -5.5 -10 5.5 2 -11 -8 -7.5 11 -1.5z" fill="${ART_C}" stroke="none"/><text x="80" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="${ART_D}" stroke="none" font-family="Grenze, serif">1</text>`]
 };
-const PICS = ['hof','kist','veil','rt','bord','vier','snap','rad','bus','ub','br','boer','wof','dow','mini','classic'];
+const PICS = ['kroeg','hof','kist','veil','rt','bord','vier','snap','rad','bus','ub','br','boer','wof','dow','mini','classic'];
 function gArt(k, cls=''){
   if(PICS.includes(k)) return `<span class="gart pic ${cls}"><img src="img/g-${k}.webp?v=2" alt="" loading="lazy" width="440" height="443"></span>`;
   const a = ART[k] || ['#444', ''];
@@ -8541,7 +8693,7 @@ function miniResView(res){
     case 'boer': return boerResView(res);
     case 'snap': return snapResView(res);
     case 'rt': return rtResView(res);
-    case 'hof': case 'kist': case 'veil': return NEWG[res.type].rv(res);
+    case 'hof': case 'kist': case 'veil': case 'kroeg': return NEWG[res.type].rv(res);
     case 'reken': case 'stroop': case 'vlag': return (res.flag ? `<div class="flag">${res.flag}</div>` : res.q ? `<div class="qbig">${esc(res.q)}</div>` : `<div class="stroop" style="color:${KLEUREN[res.ink][1]}">${KLEUREN[res.word][0].toUpperCase()}</div>`) + `<div class="verdict t">${esc(res.answer)}</div>` +
       (res.rows.length ? `<h3>Antwoorden</h3>` + rows(res.rows, x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>${esc(x.v)} · ${secs(x.t)}</small></div><span class="${x.ok ? 'ok' : 'ko'}">${x.ok ? '✓' : '✗'}</span></div>`) : '');
     case 'schat': return `<div class="q center" style="margin-top:12px">${esc(res.q)}</div><div class="bigreveal"><small>Het antwoord</small><div class="n disp">${fmtNum(res.a)}</div><small>${esc(res.u)}</small></div>` +
@@ -8615,6 +8767,54 @@ const hofPips = n => `<i class="hofg">${[...Array(HOF_KROON)].map((_, i) => `<em
 function hofBar(r){
   const me = S.hof.g[myId] || 0;
   return `<div class="hofbar">${av(r.king)}<span><small>Koning</small><b>${esc(nm(r.king))}</b></span>${r.king===myId ? '' : hofPips(me)}</div>`;
+}
+// de route als acht uithangborden: geweest, nu, nog te gaan
+const krRoute = k => `<div class="kr-route" aria-label="Kroeg ${k + 1} van ${KR_N}">${Array.from({length:KR_N}, (_, i) => `<i class="${i < k ? 'w' : i===k ? 'nu' : ''}"></i>`).join('')}</div>`;
+const krRegels = (K, open) => `<ol class="kr-regels ${open ? '' : 'dicht'}">${K.r.map(t => `<li>${open ? esc(t) : 'Geheim'}</li>`).join('')}</ol>`;
+const krStempels = n => `<span class="kr-st">${Array.from({length:KR_N}, (_, i) => `<i class="${i < n ? 'on' : ''}">${i < n ? ic('beer') : ''}</i>`).join('')}</span>`;
+function viewKroeg(r){
+  const K = krAt(r);
+  let h = head(`${ic('beer')} Kroeg ${r.k + 1} van ${KR_N}`, r) + krRoute(r.k);
+  if(r.stage==='in') return h + `<div class="kr-bord"><img class="kr-bg" src="img/${K.bg}.webp" alt=""><img class="kr-baas" src="img/${K.baas}.webp" alt=""><span><small>Welkom in</small><b>${esc(K.n)}</b></span></div>
+    <h3 class="kr-h">De huisregels</h3>${krRegels(K, true)}<p class="hint center">Onthoud ze goed. Zo meteen zijn ze geheim en moet je je er gewoon aan houden.</p>`;
+  if(r.stage==='blik'){
+    const V = KROEGEN[r.vk], mine = r.pick[myId];
+    h += `<div class="kr-blik"><small>Terugblik</small><b>Welke regel hoorde bij ${esc(V.n)}?</b></div>`;
+    if(!r.ids.includes(myId)) return h + waitBox('Je kijkt mee', 'Volgende kroeg doe je mee.');
+    h += `<div class="kr-opts">${r.opts.map((t, i) => `<button class="btn ${mine===i ? 'cream' : 'ghost'}" data-a="kroegBlik" data-v="${i}" ${mine!=null ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div>`;
+    return h + (mine!=null ? `<p class="hint center">Gekozen. Wachten op de rest.</p>` : `<p class="hint center">Fout of geen antwoord: ${r.k >= 5 ? 2 : 1} ${r.k >= 5 ? 'slokken' : 'slok'}</p>`) + countLine(r);
+  }
+  const spiek = !!r.spiek[myId];
+  h += `<div class="kr-op">${r.who ? `<div class="kr-who">${av(r.who, 'lg')}<span><small>${r.who===myId ? 'Jij bent aan de beurt' : 'Aan de beurt'}</small><b>${esc(nm(r.who))}</b></span></div>` : `<small class="kr-tafel">De hele tafel</small>`}<b class="kr-optxt">${esc(r.op)}</b></div>`;
+  h += `<div class="kr-geheim"><div class="kr-gh"><span><small>${esc(K.n)}</small><b>${spiek ? 'De huisregels' : 'Weet je de huisregels nog?'}</b></span>${spiek ? '' : `<button class="btn ghost sm" data-a="kroegSpiek">Spiek · 1 slok</button>`}</div>${krRegels(K, spiek)}</div>`;
+  if(r.ids.includes(myId)){
+    const others = r.ids.filter(id => id!==myId);
+    h += `<button class="btn cream kr-betbtn" data-a="kroegBetOpen">${ic('target')} Betrapt!</button>`;
+    if(ui.kbet) h += `<div class="kr-betlist"><small>Wie brak een regel?</small>${others.map(id => { const al = r.bet.some(b => b.by===myId && b.who===id); return `<button class="kr-betp" data-a="kroegBet" data-id="${id}" ${al ? 'disabled' : ''}>${av(id)}<span>${esc(nm(id))}</span>${al ? '<i>Al betrapt</i>' : ''}</button>`; }).join('')}</div>`;
+  }
+  if(r.bet.length) h += `<div class="kr-log">${r.bet.slice(-6).reverse().map(b => `<span>${esc(nm(b.by))} betrapt <b>${esc(nm(b.who))}</b></span>`).join('')}</div>`;
+  return h;
+}
+function kroegResView(res){
+  const K = KROEGEN[res.kr] || KROEGEN[0];
+  let h = '';
+  if(res.stage==='in') h += `<div class="kr-bord sm"><img class="kr-baas" src="img/${K.baas}.webp" alt=""><span><small>De regels zijn weg</small><b>${esc(K.n)}</b></span></div><p class="sub center">${esc(res.note)}</p>`;
+  if(res.stage==='op'){
+    h += `<p class="sub center kr-optxt sm">${res.who ? esc(nm(res.who)) + ': ' : ''}${esc(res.op)}</p>`;
+    if(res.bet.length) h += `<h3>Betrapt</h3><div class="dl">${res.bet.map(x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>door ${x.by.map(id => esc(nm(id))).join(', ')}</small></div><div class="n disp" style="color:var(--red)">${x.n}</div></div>`).join('')}</div>`;
+    if(res.spiek.length) h += `<h3>Gespiekt</h3><p class="sub">${res.spiek.map(id => esc(nm(id))).join(', ')} ${res.spiek.length > 1 ? 'keken' : 'keek'} stiekem naar de regels: 1 slok.</p>`;
+    if(res.note) h += `<p class="sub center">${esc(res.note)}</p>`;
+    h += `<h3>De regels van ${esc(K.n)}</h3>${krRegels(K, true)}`;
+  }
+  if(res.stage==='blik'){
+    const V = KROEGEN[res.vk];
+    h += `<div class="kr-blik"><small>Bij ${esc(V.n)} gold</small><b>${esc(res.goed)}</b></div>`;
+    h += res.fout.length ? `<p class="sub center">${res.fout.map(id => esc(nm(id))).join(', ')} ${res.fout.length > 1 ? 'haalden' : 'haalde'} de regels door elkaar: ${res.n} ${res.n > 1 ? 'slokken' : 'slok'}.</p>` : `<p class="sub center">Iedereen wist het nog. Knap.</p>`;
+  }
+  if(res.stempel) h += `<div class="hofridder">${ic('beer')}<span><b>${res.stempel.length ? res.stempel.map(id => esc(nm(id))).join(', ') + ' ' + (res.stempel.length > 1 ? 'krijgen' : 'krijgt') + ' een stempel' : 'Niemand krijgt een stempel'}</b><small>${res.next ? 'Op naar ' + esc(res.next) + '. Andere kroeg, andere regels.' : 'Dit was de laatste kroeg.'}</small></span></div>`;
+  if(res.koning) h += `<div class="hofridder">${ic('crown')}<span><b>${res.koning.map(id => esc(nm(id))).join(' en ')} ${res.koning.length > 1 ? 'zijn' : 'is'} Kroegkoning</b><small>Deel 5 slokken uit.${res.laatst.length ? ' ' + res.laatst.map(id => esc(nm(id))).join(' en ') + ' verdwaalde onderweg en drinkt 3.' : ''}</small></span></div>`;
+  h += `<h3>Stempelkaart</h3><div class="dl">${res.board.map(x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}</div>${krStempels(x.s)}</div>`).join('')}</div>`;
+  return h;
 }
 function viewHof(r){
   const hand = S.hof.hand[myId] || [];
@@ -8779,6 +8979,13 @@ function boerResView(res){
 
 /* ---------- speluitleg per spelvorm: doel, nodig, hoe, verliezen, kort ---------- */
 const RULES = {
+  kroeg: {
+    doel: 'Trek langs 8 kroegen en houd je aan de huisregels van elke kroeg. Haal ze niet door elkaar.',
+    nodig: ['Minimaal 3 spelers, ieder met een eigen telefoon', 'Een drankje per speler, alcoholvrij mag ook', 'Nu alleen voor VIP\'s. Vanaf 27 december ook Premium, vanaf 3 januari iedereen'],
+    hoe: ['Je loopt een kroeg binnen en ziet 25 seconden de 3 huisregels. Onthoud ze.', 'Daarna zijn de regels geheim. Je krijgt opdrachten, voor één speler of voor de hele tafel.', 'Houd je tijdens de opdrachten aan de regels van deze kroeg.', 'Zie je iemand een regel breken? Tik op Betrapt en kies wie.', 'Na een paar opdrachten ga je naar de volgende kroeg, met nieuwe regels. Vanaf de derde kroeg komt er een terugblik: welke regel hoorde waar?', 'De laatste kroeg is altijd Het Hof.'],
+    verlies: ['Betrapt: 1 slok per speler die jou betrapt, hooguit 3.', 'Spieken bij de regels: 1 slok.', 'Terugblik fout: 1 slok, in de laatste kroegen 2.', 'Kom je een kroeg door zonder betrapt te worden en zonder spieken, dan krijg je een stempel.', 'Meeste stempels: Kroegkoning en 5 slokken uitdelen. Minste stempels: 3 slokken.'],
+    kort: ['Lees de 3 huisregels', 'Doe de opdrachten', 'Betrap wie een regel breekt', 'Spieken kost 1 slok']
+  },
   hof: {
     doel: 'Win de gunst van de koning met geschenken. Je mag liegen over wat je geeft. Wie 5 gunsten heeft, wordt zelf koning.',
     nodig: ['Minimaal 3 spelers, ieder met een eigen telefoon', 'Nu alleen voor VIP\'s. Vanaf 19 december ook Premium, vanaf 22 december iedereen'],
@@ -9504,6 +9711,10 @@ const A = {
   boerFlip(){ ui.boerOpen = ui.boerOpen===rkey() ? null : rkey(); render(); },
   boerPick(d){ if(confirm('Weet je het zeker? Je wijst '+nm(d.id)+' aan.')) act({t:'answer', v:'pick', who:d.id}); },
   hofCard(d){ ui.hofCard = +d.i; render(); },
+  kroegSpiek(){ act({t:'answer', v:'spiek'}); },
+  kroegBetOpen(){ ui.kbet = !ui.kbet; render(); },
+  kroegBet(d){ act({t:'answer', v:'bet', who:d.id}); ui.kbet = false; toast(nm(d.id) + ' betrapt'); render(); },
+  kroegBlik(d){ act({t:'answer', v:'blik', i:+d.v}); },
   hofClaim(d){ if(ui.hofCard==null) return; act({t:'answer', v:'give', i:ui.hofCard, c:d.c}); ui.hofCard = null; render(); },
   hofJudge(d){ act({t:'answer', v:'judge', ok:d.v==='in'}); },
   kistGrab(){ act({t:'answer', v:'grab'}); },
