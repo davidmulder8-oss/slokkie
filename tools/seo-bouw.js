@@ -50,11 +50,11 @@ footer{max-width:760px;margin:0 auto;padding:24px 20px 40px;color:var(--mute);fo
 const allNav = () => `<h2>Meer drankspellen</h2><ul class="grid">${ORDER.filter(k => RULES[k] && MODES[k]).map(k => `<li><a href="/spellen/${SLUG[k]}.html"><b>${esc(MODES[k].l)}</b><small>${esc(MODES[k].d)}</small></a></li>`).join('')}</ul>
 <h2>Vragen voor drankspellen</h2><ul class="grid">${LISTS.map(l => `<li><a href="/${l.f}.html"><b>${esc(l.t)}</b><small>${esc(l.d.split('.')[0])}</small></a></li>`).join('')}</ul>`;
 
-function page({file, title, desc, h1, crumbs, body, ld}){
+function page({file, title, desc, h1, crumbs, body, ld, lang}){
   const url = SITE + '/' + file.replace(/index\.html$/, '');
   const bc = {'@type':'BreadcrumbList', itemListElement:[{name:'Slokkie', item:SITE + '/'}, ...crumbs].map((c, i) => ({'@type':'ListItem', position:i + 1, name:c.name, item:c.item}))};
   const out = `<!doctype html>
-<html lang="nl">
+<html lang="${lang || 'nl'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -64,7 +64,7 @@ function page({file, title, desc, h1, crumbs, body, ld}){
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#efe2c4">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-<meta property="og:type" content="article"><meta property="og:site_name" content="Slokkie"><meta property="og:locale" content="nl_NL">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Slokkie"><meta property="og:locale" content="${lang==='en' ? 'en_GB' : 'nl_NL'}">
 <meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
 <meta property="og:image" content="${SITE}/img/og.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -119,6 +119,24 @@ for (const l of LISTS) {
   const ld = l.qa ? [{'@type':'FAQPage', mainEntity:l.qa.slice(0, 20).map(([q, a]) => ({'@type':'Question', name:q, acceptedAnswer:{'@type':'Answer', text:a}}))}] : [];
   urls.push(page({file:l.f + '.html', title:`${l.h} | Slokkie`, desc:l.d, h1:l.h, crumbs:[{name:l.t, item:url}], body, ld}));
 }
+
+// landingspagina's voor de zoektermen gratis drankspel, drankapp en free drinking game
+const top = ORDER.filter(k => RULES[k] && MODES[k]).slice(0, 8);
+urls.push(page({file:'gratis-drankspel.html', title:'Gratis drankspel app: speel drankspellen online | Slokkie', desc:'Slokkie is een gratis drankspel en drankapp voor 18+. Speel Bussen, Drinkopoly, Ik heb nog nooit en meer op je eigen telefoon. Geen download, gewoon in de browser.', h1:'Gratis drankspel: de drankapp voor je vriendengroep', crumbs:[{name:'Gratis drankspel', item:SITE + '/gratis-drankspel.html'}],
+  body:`<p class="lead">Slokkie is een gratis drankspel app voor 18+. Eén persoon start een spel, de rest doet mee met een code of QR-code. Iedereen speelt op de eigen telefoon, de app houdt de regels en de slokken bij.</p>
+<a class="cta" href="/">Speel gratis</a>
+<h2>Waarom deze drankapp?</h2><ul class="q"><li>Gratis spel: alle gewone drankspellen speel je zonder te betalen</li><li>Geen download: werkt in de browser op iPhone, Android en computer</li><li>Iedereen op de eigen telefoon, ook met grote groepen</li><li>Klassiekers zoals Bussen en Ik heb nog nooit, plus eigen spellen zoals Drinkopoly</li><li>Ook in het Engels te spelen: <a href="/free-drinking-game.html">free drinking game</a></li></ul>
+<h2>Drankspellen in Slokkie</h2><ul class="q">${top.map(k => `<li><a href="/spellen/${SLUG[k]}.html"><b>${esc(MODES[k].l)}</b></a>: ${esc(MODES[k].d)}</li>`).join('')}</ul>
+<h2>Zo speel je</h2><ol class="q"><li>Open slokkiespel.nl en kies een drankspel</li><li>Je vrienden scannen de QR-code of vullen de code in</li><li>Speel, en de app zegt wie er drinkt</li></ol>
+<p>Drink bewust: niemand hoeft te drinken, alcoholvrij meespelen kan ook.</p><a class="cta" href="/">Start een gratis drankspel</a>`,
+  ld:[{'@type':'FAQPage', mainEntity:[['Is Slokkie een gratis drankspel?', 'Ja. Slokkie is gratis te spelen in de browser, zonder download. Premium en VIP zijn optioneel voor extra spellen en geen reclame.'], ['Moet ik een drankapp downloaden?', 'Nee. Slokkie werkt direct in de browser op iPhone, Android en computer via slokkiespel.nl.'], ['Met hoeveel mensen speel je Slokkie?', 'Vanaf 2 spelers. Bussen kan met maximaal 20 spelers, de meeste andere spellen met nog grotere groepen.']].map(([q, a]) => ({'@type':'Question', name:q, acceptedAnswer:{'@type':'Answer', text:a}}))}]}));
+urls.push(page({lang:'en', file:'free-drinking-game.html', title:'Free drinking game app: play online with friends | Slokkie', desc:'Slokkie is a free drinking game app for 18+. Play Bussen, Drinkopoly, Never Have I Ever and more, everyone on their own phone. No download, play in your browser.', h1:'Free drinking game app for your group', crumbs:[{name:'Free drinking game', item:SITE + '/free-drinking-game.html'}],
+  body:`<p class="lead">Slokkie is a free drinking game app for 18+. One person starts a game, the others join with a code or QR code. Everyone plays on their own phone and the app keeps track of the rules and the sips.</p>
+<a class="cta" href="/">Play for free</a>
+<h2>Why Slokkie?</h2><ul class="q"><li>Free to play, no download needed</li><li>Works in the browser on iPhone, Android and computer</li><li>Switch the app to English with the language button</li><li>Classics like Never Have I Ever and Most Likely To, plus card games and party games</li></ul>
+<h2>How to play</h2><ol class="q"><li>Open slokkiespel.nl and pick a game</li><li>Your friends scan the QR code or enter the code</li><li>Play, and the app tells you who drinks</li></ol>
+<p>Drink responsibly: nobody has to drink, and playing alcohol-free is fine too. Dutch version: <a href="/gratis-drankspel.html">gratis drankspel</a>.</p><a class="cta" href="/">Start a free drinking game</a>`,
+  ld:[{'@type':'FAQPage', mainEntity:[['Is Slokkie a free drinking game?', 'Yes. Slokkie is free to play in your browser without a download. Premium and VIP are optional extras.'], ['Is Slokkie available in English?', 'Yes. Tap the language button in the app to play in English.']].map(([q, a]) => ({'@type':'Question', name:q, acceptedAnswer:{'@type':'Answer', text:a}}))}]}));
 
 // sitemap
 const sm = `<?xml version="1.0" encoding="UTF-8"?>
