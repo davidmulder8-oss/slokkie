@@ -46,7 +46,7 @@ td.n{font-variant-numeric:tabular-nums;text-align:right}
 .wrap{overflow-x:auto}
 .tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(74,50,24,.08)}
 .tag.vip{background:#f3dc9b;color:#6b4a07}.tag.premium{background:#e5d6f0;color:#4b2a63}
-.tag.open{background:#fbe3b4;color:#6b4a07}.tag.paid{background:#d9ecd5;color:var(--green)}.tag.unpaid,.tag.blk{background:#f4d2cc;color:var(--red)}
+.tag.open{background:#fbe3b4;color:#6b4a07}.tag.wacht{background:#e6e0d4;color:#5b5346}.tag.paid{background:#d9ecd5;color:var(--green)}.tag.unpaid,.tag.blk{background:#f4d2cc;color:var(--red)}
 .acts{display:flex;gap:6px;flex-wrap:wrap}
 .acts button{min-height:34px;padding:4px 10px;font-size:13px}
 .filter{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
@@ -104,7 +104,7 @@ setInterval(() => { if(KEY && D && !document.hidden && Date.now() - liveAt > 290
 document.addEventListener('visibilitychange', () => { if(!document.hidden && KEY && D && Date.now() - liveAt > 10000) load(true); });
 const fmtD = t => t ? new Date(t).toLocaleString('nl-NL', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : '';
 const sum = (arr, f) => arr.reduce((a, x) => a + f(x), 0);
-const TL = {premium:'Premium', vip:'VIP'}, SL = {open:'Open', paid:'Betaald', unpaid:'Niet betaald'};
+const TL = {premium:'Premium', vip:'VIP'}, SL = {open:'Open', paid:'Betaald', unpaid:'Niet betaald', wacht:'Niet afgerond'};
 const LL = {nl:'Nederlands', en:'Engels', bra:'Brabants'};
 // party's: grootte, wie met wie, talen
 function partijen(days){
@@ -179,7 +179,7 @@ function render(){
   <div class="card wrap">${D.orders.length ? `<table><tr><th>Datum</th><th>Account</th><th>Wat</th><th>Naam bank</th><th>E-mail</th><th>Status</th><th></th></tr>
     ${D.orders.map(o => `<tr><td>${fmtD(o.at)}</td><td><b>${esc(o.nm)}</b></td><td><span class="tag ${o.tier}">${TL[o.tier] || o.tier}</span>${o.gift ? ` <span class="tag">Cadeau</span><br><small class="muted">${esc(o.code || '')}</small>` : ''}</td><td>${esc(o.bn)}</td><td>${esc(o.email)}</td><td><span class="tag ${o.st}">${SL[o.st] || o.st}</span></td>
       <td><div class="acts"><button class="ok" data-mark="${o.id}" data-st="paid" ${o.st === 'paid' ? 'disabled' : ''}>Betaald</button><button class="no" data-mark="${o.id}" data-st="unpaid" ${o.st === 'unpaid' ? 'disabled' : ''}>Niet betaald</button></div></td></tr>`).join('')}</table>` : '<p class="muted">Nog geen bestellingen.</p>'}
-    <p class="muted">Niet betaald blokkeert het account. De speler ziet dan de poortwachter tot je op Betaald klikt. Bij een cadeau werkt de cadeaucode dan ook niet meer.</p></div>
+    <p class="muted">Niet afgerond: iemand ging naar de betaalpagina maar tikte daarna niet op Ik heb betaald. Zie je de betaling in je bankapp, klik dan op Betaald: dan krijgt die speler het meteen. Niet betaald blokkeert het account. De speler ziet dan de poortwachter tot je op Betaald klikt. Bij een cadeau werkt de cadeaucode dan ook niet meer.</p></div>
   <h2>Actiemail Premium</h2>
   <div class="card ml"><div class="mlnum"><b>${AC ? AC.sent + ' van ' + AC.total : ML.all.length}</b><small>${AC ? 'adressen klaar' : 'accounts met een e-mailadres'}</small></div>
     <div class="acts"><button id="acgo" ${acBusy || (AC && AC.left === 0) ? 'disabled' : ''}>${acBusy ? 'Bezig met versturen...' : AC && AC.left === 0 ? 'Iedereen heeft hem' : 'Verstuur de actiemail'}</button></div>

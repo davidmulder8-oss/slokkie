@@ -9776,13 +9776,17 @@ const A = {
   cadOpen(d){ A.buyOpen(d); ui.buyGift = true; render(); },
   cadCopy(d){ const c = d && d.v ? (PROF.cads || []).find(x => x.code===d.v) : ui.cadOk; if(!c) return; navigator.clipboard.writeText(cadText(c)).then(() => toast('Gekopieerd'), () => prompt('Kopieer de code:', c.code)); },
   cadShare(){ const c = ui.cadOk; if(c && navigator.share) navigator.share({title:'Slokkie cadeau', text:cadText(c)}).catch(() => {}); },
-  buyOpen(d){ if(!PROF){ toast('Log eerst in'); return; } ui.welkom = false; ui.buyGift = false; ui.cadOk = null; ui.buy = d.v==='vip' ? 'vip' : 'premium'; ui.buyStep = 1; ui.buyErr = ''; ui.val = ui.val || {}; if(!ui.val.bem && PROF.email) ui.val.bem = PROF.email; render(); },
-  buyClose(){ ui.buy = null; ui.buyStep = 0; ui.buyErr = ''; ui.buyGift = false; ui.cadOk = null; ui.busy = ''; render(); },
+  buyOpen(d){ if(!PROF){ toast('Log eerst in'); return; } ui.welkom = false; ui.buyGift = false; ui.cadOk = null; ui.buy = d.v==='vip' ? 'vip' : 'premium'; ui.buyStep = 1; ui.buyId = ''; ui.buyErr = ''; ui.val = ui.val || {}; if(!ui.val.bem && PROF.email) ui.val.bem = PROF.email; render(); },
+  buyClose(){ if(PROF && PROF.buyWait) updateProfile(p => { delete p.buyWait; }); ui.buyId = ''; ui.buy = null; ui.buyStep = 0; ui.buyErr = ''; ui.buyGift = false; ui.cadOk = null; ui.busy = ''; render(); },
   buyNext(){
     const v = ui.val || {}, f = k => String(v['b' + k] || '').trim();
     ui.buyErr = !f('bn') ? 'Vul de naam op je bankrekening in.' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f('em')) ? 'Vul een geldig e-mailadres in.' : !f('st') ? 'Vul je straat en huisnummer in.' : !f('pc') ? 'Vul je postcode en plaats in.' : '';
     if(ui.buyErr){ render(); return; }
     ui.buyStep = 2; render(); A.buyPay();
+    // de bestelling meteen vastleggen, nog voor er betaald is. Herlaadt de telefoon tijdens het betalen, dan komt dit scherm terug
+    const t = ui.buy, o = offer(t);
+    if(!ui.buyGift && PROF.ck && !ui.buyId) accApi('/order', {name:PROF.name, ck:PROF.ck, tier:t, pre:1, wk:o && o.wk ? 1 : 0, bn:f('bn'), email:f('em'), addr:f('st') + ', ' + f('pc')})
+      .then(j => { if(!j.id) return; ui.buyId = j.id; updateProfile(p => { p.buyWait = {id:j.id, t, at:Date.now(), bn:f('bn'), em:f('em'), st:f('st'), pc:f('pc')}; }); }).catch(() => {});
   },
   buyPay(){ const o = offer(ui.buy); if(o && o.link) window.open(o.link, '_blank', 'noopener'); },
   async buyDone(){
@@ -9801,10 +9805,12 @@ const A = {
     }
     if(ui.busy) return;
     ui.busy = 'Bestelling versturen...'; ui.buyErr = ''; render();
-    try{ if(PROF.ck) await accApi('/order', {name:PROF.name, ck:PROF.ck, tier:t, wk:o.wk ? 1 : 0, bn:f('bn'), email:f('em'), addr:f('st') + ', ' + f('pc')}); }
+    const wid = ui.buyId || (PROF.buyWait && PROF.buyWait.t===t ? PROF.buyWait.id : '');
+    try{ if(PROF.ck) await accApi('/order', {name:PROF.name, ck:PROF.ck, tier:t, id:wid || undefined, wk:o.wk ? 1 : 0, bn:f('bn'), email:f('em'), addr:f('st') + ', ' + f('pc')}); }
     catch(e){ ui.busy = ''; ui.buyErr = 'Versturen lukte niet. Controleer je internet en tik nog een keer.'; render(); return; }
     ui.busy = '';
-    updateProfile(p => { p.email = f('em'); p.order = {t, at:Date.now()}; });
+    ui.buyId = '';
+    updateProfile(p => { p.email = f('em'); p.order = {t, at:Date.now()}; delete p.buyWait; });
     premSet(t);
     ui.buy = null; ui.buyStep = 0; ui.prem = 'ok'; render();
   },
@@ -10028,6 +10034,11 @@ document.addEventListener('change', async e => {
   if(PROF && welkomOn() && !ui.joinCode) ui.welkom = true;
   const lastGame = store.get('last');
   premFromUrl(); vipCredits();
+  // halverwege het betalen herladen (bankapp): terug naar 'Ik heb betaald', met de gegevens van daarnet
+  if(PROF && PROF.buyWait && !PROF.blk && Date.now() - PROF.buyWait.at < 2*86400000 && (PROF.buyWait.t==='vip' ? !isVip() : !isPrem())){
+    const w = PROF.buyWait; ui.buy = w.t; ui.buyStep = 2; ui.buyId = w.id; ui.buyGift = false; ui.welkom = false;
+    ui.val = Object.assign(ui.val || {}, {bbn:w.bn || '', bem:w.em || '', bst:w.st || '', bpc:w.pc || ''});
+  }
   if(params.get('shop')){ ui.tab = 'shop'; try{ const u = new URL(location.href); u.searchParams.delete('shop'); history.replaceState(null, '', u.pathname + u.search + u.hash); }catch(e){} }
   const linkCode = ui.joinCode;
   if(PROF && lastGame && lastGame.pid===PROF.id && Date.now() - lastGame.at < 8*3600*1000){

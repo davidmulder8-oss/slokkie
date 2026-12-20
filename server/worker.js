@@ -254,6 +254,22 @@ export default {
         if(ctx) ctx.waitUntil(orderNote(env, o));
         return json({ok:true, id, code, tier}, 200, cors);
       }
+      // naar de bank: de bestelling staat al vast als 'niet afgerond'. Zo raakt hij niet kwijt als de telefoon Slokkie herlaadt tijdens het betalen
+      if(b.pre){
+        o.st = 'wacht';
+        await env.ACC.put('o:' + id, JSON.stringify(o), {metadata:orderMeta(o)});
+        return json({ok:true, id}, 200, cors);
+      }
+      // 'Ik heb betaald': de bestelling van daarnet afronden in plaats van een nieuwe maken
+      const old = b.id ? await env.ACC.get('o:' + String(b.id).slice(0, 40), 'json') : null;
+      if(old && old.n === cur._n && old.st === 'wacht'){
+        Object.assign(old, {st:'open', bn:o.bn || old.bn, email:o.email || old.email, addr:o.addr || old.addr, paidAt:Date.now()});
+        await env.ACC.put('o:' + b.id, JSON.stringify(old), {metadata:orderMeta(old)});
+        if(cur.tier !== 'vip'){ cur.tier = old.tier; await save(env, cur._n, cur); }
+        if(ctx) ctx.waitUntil(orderNote(env, old));
+        return json({ok:true, id:b.id}, 200, cors);
+      }
+      if(old && old.n === cur._n && old.st !== 'wacht') return json({ok:true, id:b.id}, 200, cors);
       await env.ACC.put('o:' + id, JSON.stringify(o), {metadata:orderMeta(o)});
       if(cur.tier !== 'vip'){ cur.tier = tier; await save(env, cur._n, cur); }
       if(ctx) ctx.waitUntil(orderNote(env, o));
