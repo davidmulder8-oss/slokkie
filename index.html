@@ -2481,6 +2481,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 @media (max-width:380px){.gcompact .gtxt .gmeta small,.gcompact .gm-d{display:none!important}}
 @keyframes lvp{70%{box-shadow:0 0 0 7px rgba(63,138,78,0)}100%{box-shadow:0 0 0 0 rgba(63,138,78,0)}}
 @media (prefers-reduced-motion:reduce){.lv-dot{animation:none}}
+.adown{display:block;text-align:center;margin-top:2px;font-size:13px;color:var(--mute)}
 .wkban{display:grid;gap:2px;padding:12px 14px;margin-bottom:12px;border-radius:14px;background:var(--wine);color:#fbf3e0;border:2px solid var(--outline);box-shadow:0 3px 0 var(--outline)}
 .wkban b{font:800 20px/1.1 "Grenze","Figtree",serif}
 .wkban small{font-size:13px;opacity:.9}
@@ -2778,7 +2779,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=26"></script>
+<script src="taal.js?v=27"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -7872,7 +7873,7 @@ function homeMain(){
     <button class="hero" data-a="createWith" data-v="${F}">${gArt(F, 'big')}<span class="hero-t"><small>Meest gespeeld</small><b>${M.l}</b>${gMeta(F, 1)}<span>${M.d}</span><i class="hero-cta">Start dit spel</i></span></button>
     ${gameList(k => `data-a="createWith" data-v="${k}"`, null, F)}
     <button class="hlink" data-a="tab" data-v="uitleg">${ic('info')}<span><b>Snap je een spel niet?</b><small>De koning legt elk spel stap voor stap uit</small></span><i>${ic('right')}</i></button>
-    <p class="foot">Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · 18+ · Drink bewust</p>`;
+    <p class="foot">Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · <a class="mdx" href="/adverteren.html" target="_blank" rel="noopener">Adverteren</a> · 18+ · Drink bewust</p>`;
 }
 function viewJoin(){
   return `<div class="sheetbg"><div class="sheet joinsheet" role="dialog" aria-label="Meedoen"><h2>Meedoen</h2><p class="sub">Vul de code in die op het scherm van de host staat.</p>
@@ -7951,7 +7952,7 @@ function homeMeer(){
     </div>
     <div class="bewust"><b>18+ · Drink bewust</b><p>Slokkie is alleen voor volwassenen. Niemand hoeft te drinken, je mag elke slok vervangen door een slok water en je rijdt nooit onder invloed.</p></div>
     <div class="hacc"><button class="link" data-a="delProfile">Profiel verwijderen</button></div>
-    <p class="foot">Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · 18+ · Drink bewust</p>`;
+    <p class="foot">Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · <a class="mdx" href="/adverteren.html" target="_blank" rel="noopener">Adverteren</a> · 18+ · Drink bewust</p>`;
 }
 function homeShop(){
   return `<h1 class="htitle">Shop</h1><p class="hsub">Eén keer betalen, geen abonnement.</p>${shopHtml()}`;
@@ -9106,7 +9107,7 @@ const ADS = [
   {id:'vrij', w:1, html:() => `<div class="adbox"><img src="img/npc-barman.webp?v=1" alt="" width="150" height="176">
       <small>Plek vrij</small><b>Jouw advertentie hier?</b>
       <p>Elke avond spelen vriendengroepen samen Slokkie. Laat ze jouw kroeg, feest, drankje of merk zien.</p>
-      <a class="btn cream" href="mailto:${esc(PREMIUM.orderMail)}?subject=${encodeURIComponent('Adverteren op Slokkie')}">Mail ons over adverteren</a></div>`}
+      <a class="btn cream" href="/adverteren.html" target="_blank" rel="noopener">Bekijk adverteren op Slokkie</a></div>`}
 ];
 // kies een adverteerder op gewicht, en niet twee keer achter elkaar dezelfde
 function adPick(){
@@ -9139,7 +9140,8 @@ function viewAd(){
     <div class="adtop"><small>Advertentie</small><i class="adtrack"><i id="adbar" style="width:0%"></i></i></div>
     ${body}
     <button class="btn ghost" id="adclose" data-a="adClose" disabled>${adBtn(AD_SEC)}</button>
-    <button class="alink adprem" data-a="adPrem">Geen reclame? Met Premium of VIP speel je zonder</button></div></div>`;
+    <button class="alink adprem" data-a="adPrem">Geen reclame? Met Premium of VIP speel je zonder</button>
+    <a class="alink adown" href="/adverteren.html" target="_blank" rel="noopener">Wil jij jouw reclame hier?</a></div></div>`;
 }
 function viewBlock(){
   const t = PROF.blk.tier==='vip' ? 'vip' : 'premium', o = PREMIUM[t], L = t==='vip' ? 'Slokkie VIP' : 'Slokkie Premium';

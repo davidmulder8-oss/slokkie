@@ -162,6 +162,28 @@ export default {
       return json({ok:true, top}, 200, cors);
     }
 
+    // aanvraag van een adverteerder via adverteren.html: bewaren en een mail naar de eigenaar
+    if(path === '/adv'){
+      if(b.web) return json({ok:true}, 200, cors); // honingpot: alleen bots vullen dit veld
+      const t = (v, n) => String(v || '').trim().slice(0, n);
+      const a = {naam:t(b.naam, 80), bedrijf:t(b.bedrijf, 120), email:t(b.email, 120), tel:t(b.tel, 30), pakket:t(b.pakket, 40), bericht:t(b.bericht, 1500), at:Date.now()};
+      if(!a.naam || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(a.email)) return json({err:'Vul je naam en een geldig e-mailadres in.'}, 400, cors);
+      const ip = req.headers.get('cf-connecting-ip') || '', rk = 'advr:' + ip, n = +(await env.ACC.get(rk) || 0);
+      if(n >= 5) return json({err:'Je hebt al een paar aanvragen gestuurd. We nemen contact met je op.'}, 429, cors);
+      await env.ACC.put(rk, String(n + 1), {expirationTtl:3600});
+      await env.ACC.put('adv:' + rid(), JSON.stringify(a), {metadata:{naam:a.naam, bedrijf:a.bedrijf, pakket:a.pakket, at:a.at}});
+      if(env.ORDER_MAIL && env.BREVO_KEY){
+        const e = v => String(v || '').replace(/[<>&]/g, c => ({'<':'&lt;', '>':'&gt;', '&':'&amp;'})[c]);
+        const rows = [['Naam', a.naam], ['Bedrijf', a.bedrijf], ['E-mail', a.email], ['Telefoon', a.tel], ['Pakket', a.pakket], ['Bericht', a.bericht]];
+        const p = fetch('https://api.brevo.com/v3/smtp/email', {method:'POST', headers:{'api-key':env.BREVO_KEY, 'content-type':'application/json', accept:'application/json'},
+          body:JSON.stringify({sender:FROM, to:[{email:env.ORDER_MAIL}], replyTo:{email:a.email, name:a.naam}, subject:'Adverteren op Slokkie: ' + (a.bedrijf || a.naam),
+            htmlContent:'<div style="font-family:Arial,sans-serif"><h2>Nieuwe aanvraag om te adverteren</h2><table>' + rows.map(([k, v]) => '<tr><td style="padding:4px 12px 4px 0;color:#6b5a48;vertical-align:top">' + k + '</td><td><b>' + e(v).replace(/\n/g, '<br>') + '</b></td></tr>').join('') + '</table><p>Beantwoord deze mail om de adverteerder direct te mailen.</p></div>',
+            textContent:rows.map(([k, v]) => k + ': ' + v).join('\n')})}).catch(() => {});
+        if(ctx) ctx.waitUntil(p);
+      }
+      return json({ok:true}, 200, cors);
+    }
+
     // bestelling Premium of VIP: komt op de beheerpagina om af te vinken
     if(path === '/order'){
       const cur = await auth(env, b.name, b.ck); if(!cur) return json({err:'Log opnieuw in.'}, 401, cors);
