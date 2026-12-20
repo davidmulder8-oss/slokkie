@@ -2655,7 +2655,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=11"></script>
+<script src="taal.js?v=12"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -2928,10 +2928,10 @@ const PREMIUM = {
   contact: '',
   // bestellingen komen per e-mail binnen; daarna controleer je de betaling in je bankapp
   orderMail: 'davidmulder8@gmail.com',
-  premium: {link:'https://betaalverzoek.rabobank.nl/betaalverzoek/?id=gyhfauVsRzSdIj1-iptLYg', price:'€1,99', hash:'f784a687d078ca73a43d29da34f8c323cea4eeb435e0a8b90923ca22662a52e9'},
-  // welkomstkorting voor nieuwe accounts: 15% op Premium, een week lang. link: een eigen betaalverzoek van €1,69. Leeg = we mailen de koper zelf een betaalverzoek
-  welkom:  {pct:15, price:'€1,69', dagen:7, link:'https://betaalverzoek.rabobank.nl/betaalverzoek/?id=Dp5Ne-qNTyW-I_jdbqcTmQ'},
-  vip:     {link:'https://betaalverzoek.rabobank.nl/betaalverzoek/?id=kPkMPXBVR9uzmULhRDY3eQ', price:'€4,99', hash:'9adcdf8988e5cfdd50bac60ea98fea4011574a9dcb191845c56b0c46b59f67e9'}
+  premium: {link:'https://betaalverzoek.rabobank.nl/betaalverzoek/?id=8YUBNjART-CxME8m0VPLDw', price:'€3,69', hash:'f784a687d078ca73a43d29da34f8c323cea4eeb435e0a8b90923ca22662a52e9'},
+  // welkomstkorting voor nieuwe accounts: 15% op Premium, een week lang. link: een eigen betaalverzoek van €3,14. Leeg = we mailen de koper zelf een betaalverzoek
+  welkom:  {pct:15, price:'€3,14', dagen:7, link:'https://betaalverzoek.rabobank.nl/betaalverzoek/?id=-C-FXr6xQ5i3Ev67vmSkVw'},
+  vip:     {link:'https://betaalverzoek.rabobank.nl/betaalverzoek/?id=_PBSGUjTRZGh3EZQDJ1swg', price:'€8,99', hash:'9adcdf8988e5cfdd50bac60ea98fea4011574a9dcb191845c56b0c46b59f67e9'}
 };
 // Premium en VIP horen bij het account op deze telefoon (PROF.tier). Met de code zet je het terug op een andere telefoon
 const tierOf = () => PROF ? (PROF.tier || '') : '';
@@ -2952,6 +2952,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-20', t:'Nieuwe prijzen in de Shop', items:['Premium kost nu eenmalig €3,69 en VIP eenmalig €8,99','Nieuw account? Je 15% welkomstkorting (Premium voor €3,14) zie je nu bij elke start, zolang hij loopt']},
   {d:'2026-12-18', t:'Overzichtelijker spellenmenu', items:['Alle spellen als overzichtelijke tegels, drie naast elkaar','De nieuwe spellen voor VIP\'s staan in een eigen blok bovenaan','Duidelijk te zien wat VIP en wat Premium is','Nieuwe plaatjes voor Het Hof, De Schatkist, De Veiling en Kroegentocht']},
   {d:'2026-12-18', t:'Het Hof krijgt filmpjes en nieuwe plaatjes', items:['Neemt de koning een geschenk aan, dan zie je hem het opdrinken: met gif wordt hij groen','Nieuwe tekeningen voor goud, bier, kip en gif','Wijn is bier geworden','Bij het opstarten drinkt de koning een biertje']},
   {d:'2026-12-17', t:'Nieuw voor VIP\'s: drie spellen aan het hof', items:['Het Hof: breng de koning een geschenk en lieg erover als je durft','De Schatkist: roof goud, maar pas op voor de wachter','De Veiling: koop gunsten van de koning met slokken','Nu alleen voor VIP\'s. Vanaf 19 december ook voor Premium, vanaf 22 december voor iedereen']},
