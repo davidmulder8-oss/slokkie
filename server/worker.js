@@ -45,7 +45,7 @@ async function auth(env, name, ck){
   return cur && same(cur.ck, ck) ? Object.assign(cur, {_n:n}) : null;
 }
 // metadata staat naast de sleutel, zodat de beheerpagina alle spelers in een keer kan ophalen
-const metaOf = (n, c) => ({nm:c.nm || n, tier:c.tier || '', lt:c.lt || '', blk:c.blk ? 1 : 0, plays:c.plays || 0, last:c.last || 0, seen:c.seen || '', coins:c.coins || 0, mail:c.email || ''});
+const metaOf = (n, c) => ({nm:c.nm || n, tier:c.tier || '', lt:c.lt || '', blk:c.blk ? 1 : 0, plays:c.plays || 0, last:c.last || 0, seen:c.seen || '', coins:c.coins || 0, mail:c.email || '', news:c.news ? 1 : 0});
 async function save(env, n, cur){
   const c = Object.assign({}, cur); delete c._n; c.upd = Date.now();
   await env.ACC.put('u:' + n, JSON.stringify(c), {metadata:metaOf(n, c)});
@@ -106,6 +106,9 @@ export default {
       if(okFc(fc)) rec.fc = fc;
       rec.seen = nlDay().date;
       if(TIERS.includes(b.lt)) rec.lt = b.lt; else delete rec.lt;
+      // toestemming voor nieuws en acties per mail, en 18+ bevestigd
+      if(b.news === 1 || b.news === 0){ if(!!rec.news !== !!b.news) rec.newsAt = Date.now(); if(b.news) rec.news = 1; else delete rec.news; }
+      if(b.adult === 1 && !rec.adult) rec.adult = Date.now();
       if(m){
         const other = await env.ACC.get('m:' + m);
         if(other && other !== n) return json({err:'Dit e-mailadres hoort al bij een ander account.'}, 409, cors);

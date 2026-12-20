@@ -127,8 +127,8 @@ function render(){
   // e-maillijst: alle accounts met een e-mailadres, plus adressen uit bestellingen
   const okm = m => typeof m==='string' && m.includes('@');
   const uniq = a => [...new Map(a.map(x => [x.mail.toLowerCase(), x])).values()];
-  const withMail = uniq(users.filter(u => okm(u.mail)).map(u => ({mail:u.mail, nm:u.nm, st:u.tier || u.lt || 'gratis', plays:u.plays || 0, last:u.last || 0})));
-  const ML = {all:withMail, free:withMail.filter(x => x.st === 'gratis'), paid:withMail.filter(x => x.st !== 'gratis'),
+  const withMail = uniq(users.filter(u => okm(u.mail)).map(u => ({mail:u.mail, nm:u.nm, st:u.tier || u.lt || 'gratis', plays:u.plays || 0, last:u.last || 0, news:u.news ? 'ja' : 'nee'})));
+  const ML = {news:withMail.filter(x => x.news === 'ja'), all:withMail, free:withMail.filter(x => x.st === 'gratis'), paid:withMail.filter(x => x.st !== 'gratis'),
     orders:uniq(D.orders.filter(o => okm(o.email)).map(o => ({mail:o.email, nm:o.nm, st:o.tier, plays:0, last:o.at}))), wait:users.filter(u => u.mail === 1).length};
   const us = users.filter(u => !ql || String(u.nm).toLowerCase().includes(ql) || (typeof u.mail==='string' && u.mail.includes(ql))).sort((a, b) => (b.blk - a.blk) || ((b.tier || b.lt ? 1 : 0) - (a.tier || a.lt ? 1 : 0)) || (b.last || 0) - (a.last || 0));
   app.innerHTML = `<div class="top"><div><h1>Slokkie beheer</h1><small>Bijgewerkt ${fmtD(now)}</small></div><div class="acts"><button id="rl" ${busy ? 'disabled' : ''}>${busy ? 'Laden...' : 'Vernieuwen'}</button><button id="lo">Uitloggen</button></div></div>
@@ -166,9 +166,9 @@ function render(){
     <p class="muted">Niet betaald blokkeert het account. De speler ziet dan de poortwachter tot je op Betaald klikt.</p></div>
   <h2>E-maillijst</h2>
   <div class="card ml"><div class="mlnum"><b>${ML.all.length}</b><small>unieke e-mailadressen${ML.wait ? ` · nog ${ML.wait} aan het laden, klik op Vernieuwen` : ''}</small></div>
-    <div class="mlseg">${[['all', 'Alle', ML.all.length], ['free', 'Gratis', ML.free.length], ['paid', 'Premium en VIP', ML.paid.length], ['orders', 'Uit bestellingen', ML.orders.length]].map(([k, l, n]) => `<button class="${mlk === k ? 'on' : ''}" data-ml="${k}">${l} <span class="muted">${n}</span></button>`).join('')}</div>
+    <div class="mlseg">${[['news', 'Wil nieuws en acties', ML.news.length], ['all', 'Alle', ML.all.length], ['free', 'Gratis', ML.free.length], ['paid', 'Premium en VIP', ML.paid.length], ['orders', 'Uit bestellingen', ML.orders.length]].map(([k, l, n]) => `<button class="${mlk === k ? 'on' : ''}" data-ml="${k}">${l} <span class="muted">${n}</span></button>`).join('')}</div>
     <div class="acts"><button id="mlcopy">Kopieer ${ML[mlk].length} adressen</button><button id="mlcsv">Download als CSV</button></div>
-    <p class="muted">Deze adressen zijn gegeven om een wachtwoord terug te zetten, met de belofte "Geen reclame". Wil je ze mailen over Premium of acties, vraag dan eerst toestemming.</p></div>
+    <p class="muted">Mail over Premium en acties alleen naar <b>Wil nieuws en acties</b>: die hebben het zelf aangevinkt. De rest gaf hun adres alleen om hun wachtwoord terug te zetten.</p></div>
   <h2>Spelers</h2>
   <div class="card wrap"><div class="filter"><input id="q" placeholder="Zoek op naam of e-mail" value="${esc(q)}" aria-label="Zoek speler"><span class="muted">${us.length} van ${users.length}</span><button id="mails" title="Alle e-mailadressen van de spelers hieronder kopiëren">Kopieer e-mailadressen (${us.filter(u => typeof u.mail==='string' && u.mail).length})</button></div>
     <table><tr><th>Naam</th><th>E-mail</th><th class="n">Potjes</th><th>Laatst gespeeld</th><th>Speelt vaak met</th><th>Laatst open</th><th class="n">Munten</th><th>Status</th><th></th></tr>
@@ -181,7 +181,7 @@ function render(){
   app.querySelectorAll('[data-ml]').forEach(b => b.onclick = () => { mlk = b.dataset.ml; render(); });
   const mc = $('#mlcopy'); if(mc) mc.onclick = async () => { const l = ML[mlk].map(x => x.mail).join(', '); try{ await navigator.clipboard.writeText(l); mc.textContent = 'Gekopieerd'; }catch(e){ prompt('Kopieer de e-mailadressen:', l); } };
   const mv = $('#mlcsv'); if(mv) mv.onclick = () => { const c = v => '"' + String(v).replace(/"/g, '""') + '"';
-    const rows = [['email', 'naam', 'status', 'potjes', 'laatst'], ...ML[mlk].map(x => [x.mail, x.nm, x.st, x.plays, x.last ? new Date(x.last).toISOString().slice(0, 10) : ''])];
+    const rows = [['email', 'naam', 'status', 'nieuws', 'potjes', 'laatst'], ...ML[mlk].map(x => [x.mail, x.nm, x.st, x.news || '', x.plays, x.last ? new Date(x.last).toISOString().slice(0, 10) : ''])];
     const blob = new Blob(['\ufeff' + rows.map(r => r.map(c).join(';')).join('\r\n')], {type:'text/csv;charset=utf-8'});
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'slokkie-emails-' + mlk + '-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
   const mb = $('#mails'); if(mb) mb.onclick = async () => { const l = [...new Set(us.map(u => u.mail).filter(m => typeof m==='string' && m))].join(', '); try{ await navigator.clipboard.writeText(l); mb.textContent = 'Gekopieerd'; }catch(e){ prompt('Kopieer de e-mailadressen:', l); } };

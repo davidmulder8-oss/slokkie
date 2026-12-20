@@ -2429,6 +2429,14 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .endprem b{display:block;font-size:16px;color:#8e2a24}
 .endprem small{display:block;margin-top:2px;font-size:13px;line-height:1.35;color:#6a5741}
 .endprem .btn{grid-column:1/-1}
+.chks{display:grid;gap:8px;margin-top:12px}
+.chk{display:flex;align-items:flex-start;gap:10px;width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(74,50,24,.2);background:transparent;color:inherit;text-align:left;font-size:15px;font-weight:600;line-height:1.3}
+.chk>i{display:grid;place-items:center;width:22px;height:22px;flex:none;border-radius:6px;border:2px solid rgba(74,50,24,.45);background:#fff}
+.chk>i svg.ic{width:14px!important;height:14px!important;opacity:0;color:#fff}
+.chk.on>i{background:#3f7a4a;border-color:#3f7a4a}
+.chk.on>i svg.ic{opacity:1}
+.chk span small{display:block;margin-top:2px;font-size:12.5px;font-weight:400;color:var(--mute)}
+.agesheet .chks{margin:4px 0 8px}
 .wkban{display:grid;gap:2px;padding:12px 14px;margin-bottom:12px;border-radius:14px;background:var(--wine);color:#fbf3e0;border:2px solid var(--outline);box-shadow:0 3px 0 var(--outline)}
 .wkban b{font:800 20px/1.1 "Grenze","Figtree",serif}
 .wkban small{font-size:13px;opacity:.9}
@@ -2726,7 +2734,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=22"></script>
+<script src="taal.js?v=23"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -2814,13 +2822,18 @@ function nlNow(){
   const wd = new Intl.DateTimeFormat('en-US', {timeZone:'Europe/Amsterdam', weekday:'short'}).format(d);
   return {date, wd};
 }
+// toestemming: 18+ bevestigd en wel of geen nieuws en acties per mail. Gaat mee naar de server
+function consentSet(news, adult){
+  updateProfile(q => { if(adult && !q.adult) q.adult = Date.now(); if(news!=null && !!q.news !== !!news){ q.news = news ? 1 : 0; q.newsAt = Date.now(); } });
+  const p = PROF; if(p && p.ck) accApi('/register', {name:p.name, ck:p.ck, email:p.email || '', fc:myFc(), lt:p.tier || '', news:p.news ? 1 : 0, adult:p.adult ? 1 : 0}).catch(() => {});
+}
 // bij inloggen en elke nieuwe dag: naam vastleggen (uniek), e-mailadres en vriendencode doorgeven, weekendbeloning ophalen
 const accSyncDay = {};
 async function accMailSync(){
   const p = PROF; if(!p || !p.ck) return;
   if(Date.now() - (accSyncDay[p.id] || 0) < 3e5) return; accSyncDay[p.id] = Date.now();
   try{
-    const j = await accApi('/register', {name:p.name, ck:p.ck, email:p.email || '', fc:myFc(), lt:p.tier || ''});
+    const j = await accApi('/register', {name:p.name, ck:p.ck, email:p.email || '', fc:myFc(), lt:p.tier || '', news:p.news ? 1 : 0, adult:p.adult ? 1 : 0});
     if(!PROF || PROF.id!==p.id) return;
     accApply(j);
     if(p.email && !p.mailOk || p.mailErr || p.nameFree) updateProfile(q => { if(q.email) q.mailOk = 1; delete q.mailErr; delete q.nameFree; });
@@ -3031,6 +3044,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-20', t:'18+ en nieuws per mail', items:['Bij een nieuw account vink je aan dat je 18 jaar of ouder bent','Wil je nieuws en acties per mail? Vink het aan, of zet het aan en uit onder Meer','Zonder vinkje krijg je geen reclame per mail']},
   {d:'2026-12-20', t:'Premium proberen', items:['Elk Premium-spel speel je 1 keer gratis: Drinkopoly, Boer en Boerinnen en Riddertoernooi','Na een potje zie je hoe je de volgende keer zonder reclame speelt','Premium kost eenmalig minder dan één biertje, en alleen de host heeft het nodig']},
   {d:'2026-12-20', t:'Premium-tip op het homescherm', items:['Met een gratis account zie je onderaan het homescherm een kleine tip over Premium. Met het kruisje wordt hij klein: dan staat alleen de ridder links onder, en die brengt je naar de shop']},
   {d:'2026-12-20', t:'Overzichtelijkere shop', items:['Premium en VIP staan nu naast elkaar uitgelegd in vier punten, met de prijs bovenaan','De volledige vergelijking klap je open als je hem wilt zien']},
@@ -7512,11 +7526,12 @@ function viewAuth(){
         <input id="pname" class="inp" maxlength="16" autocomplete="username" placeholder="Bijv. Sanne" value="${esc(f.name)}">
         <label class="lbl" for="pmail">E-mailadres</label>
         <input id="pmail" class="inp" type="email" inputmode="email" maxlength="120" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="jij@voorbeeld.nl" value="${esc(f.email || '')}">
-        <p class="mailnote">Om je wachtwoord terug te zetten en om je persoonlijk te mailen als dat nodig is. Geen reclame. <button class="alink" data-a="ckOpen">Privacy en cookies</button></p>
+        <p class="mailnote">Om je wachtwoord terug te zetten en om je persoonlijk te mailen als dat nodig is. Geen reclame, tenzij je dat hieronder aanvinkt. <button class="alink" data-a="ckOpen">Privacy en cookies</button></p>
         <label class="lbl" for="ppass">Wachtwoord</label>
         <input id="ppass" class="inp" type="password" autocomplete="new-password" placeholder="Minstens 4 tekens" value="${esc(f.pass)}">
         <label class="lbl">Ik ben</label>
         <div class="seg">${['boy','girl'].map(g => `<button class="${f.gender===g ? 'on' : ''}" data-a="formGender" data-v="${g}">${GENL[g]}</button>`).join('')}</div>
+        <div class="chks"><button class="chk ${f.adult ? 'on' : ''}" data-a="formAdult" role="checkbox" aria-checked="${!!f.adult}"><i>${ic('check')}</i><span>Ik ben 18 jaar of ouder</span></button><button class="chk ${f.news ? 'on' : ''}" data-a="formNews" role="checkbox" aria-checked="${!!f.news}"><i>${ic('check')}</i><span>Stuur me nieuws en acties per mail<small>Mag, hoeft niet. Uitzetten kan altijd onder Meer</small></span></button></div>
       </div>${err}${freeChips(ui.nameFree)}
       <button class="btn cream" data-a="doCreate" ${ui.busy ? 'disabled' : ''}>${ui.busy || 'Account maken'}</button>
       <p class="hint center">Al een account? <button class="alink" data-a="loginForm">Inloggen</button></p></section>`;
@@ -7781,9 +7796,10 @@ function viewJoin(){
 }
 function mailBox(){
   const p = PROF, edit = ui.mailEdit || !p.email || p.mailErr;
-  if(!edit) return `<div class="bewust mailbox"><b>E-mailadres</b><p>${esc(p.email)} · <button class="link" data-a="mailEdit">Wijzigen</button></p></div>`;
+  const nw = p.email ? `<button class="tog ${p.news ? 'on' : ''}" data-a="newsTog"><span>Nieuws en acties per mail<small>Af en toe een mail over nieuwe spellen en acties</small></span><i class="sw"></i></button>` : '';
+  if(!edit) return `<div class="bewust mailbox"><b>E-mailadres</b><p>${esc(p.email)} · <button class="link" data-a="mailEdit">Wijzigen</button></p>${nw}</div>`;
   const e = ui.mailErr || p.mailErr;
-  return `<div class="bewust mailbox"><b>${p.email ? 'E-mailadres wijzigen' : 'Voeg je e-mailadres toe'}</b><p>Dan kun je je wachtwoord terugzetten als je het vergeet. Geen reclame.</p>
+  return `<div class="bewust mailbox"><b>${p.email ? 'E-mailadres wijzigen' : 'Voeg je e-mailadres toe'}</b><p>Dan kun je je wachtwoord terugzetten als je het vergeet. Geen reclame, tenzij je nieuws en acties aanzet.</p>
     <div class="fradd"><input id="memail" class="inp" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" data-keep="memail" data-enter="saveMail" placeholder="jij@voorbeeld.nl" value="${esc(ui.val.memail || p.email || '')}"><button class="btn cream" data-a="saveMail" ${ui.busy ? 'disabled' : ''}>Opslaan</button></div>
     ${e ? `<p class="err">${esc(e)}</p>` : ''}</div>`;
 }
@@ -9043,8 +9059,16 @@ function viewBlock(){
     <a class="btn ghost" href="mailto:${esc(PREMIUM.orderMail)}?subject=${encodeURIComponent('Ik heb betaald: ' + PROF.name)}">Ik heb al betaald, mail ons</a>
     <button class="alink" data-a="logout">Uitloggen</button></div></div>`;
 }
+// bestaande accounts zonder 18+-bevestiging: één keer vragen
+function viewAge(){
+  const g = ui.ag || {};
+  return `<div class="sheetbg"><div class="sheet prem agesheet" role="dialog" aria-label="18+"><img class="wkimg" src="img/koning.webp?v=1" alt="" width="110" height="99"><small class="premk">Even checken</small><h2>Slokkie is voor 18+</h2>
+    <div class="chks"><button class="chk ${g.adult ? 'on' : ''}" data-a="agAdult" role="checkbox" aria-checked="${!!g.adult}"><i>${ic('check')}</i><span>Ik ben 18 jaar of ouder</span></button><button class="chk ${g.news ? 'on' : ''}" data-a="agNews" role="checkbox" aria-checked="${!!g.news}"><i>${ic('check')}</i><span>Stuur me nieuws en acties per mail<small>Mag, hoeft niet. Uitzetten kan altijd onder Meer</small></span></button></div>
+    <button class="btn cream" data-a="agOk" ${g.adult ? '' : 'disabled'}>Doorgaan</button><button class="alink" data-a="agNo">Ik ben nog geen 18</button></div></div>`;
+}
 function viewMenu(){
   if(PROF && PROF.blk) return viewBlock();
+  if(PROF && !PROF.adult && !role) return viewAge();
   if(ui.ad && S && (S.phase==='lobby' || S.phase==='end')) return viewAd();
   if(ui.welkom && welkomOn()) return viewWelkom();
   if(ui.soon!=null) return viewSoon();
@@ -9271,6 +9295,7 @@ const A = {
     if(!okMail(email)){ ui.err = 'Vul je e-mailadres in, dan kun je je wachtwoord terugzetten als je het vergeet.'; render(); return; }
     if(pass.length < 4){ ui.err = 'Kies een wachtwoord van minstens 4 tekens.'; render(); return; }
     if(f.gender!=='boy' && f.gender!=='girl'){ ui.err = 'Kies of je een jongen of een meisje bent.'; render(); return; }
+    if(!f.adult){ ui.err = 'Slokkie is alleen voor 18+. Vink aan dat je 18 jaar of ouder bent.'; render(); return; }
     const ps = profiles();
     if(Object.values(ps).some(p => p.name.toLowerCase()===name.toLowerCase())){ ui.err = 'Er is al een profiel met die naam op deze telefoon. Log daarmee in.'; render(); return; }
     if(ui.busy) return;
@@ -9280,12 +9305,12 @@ const A = {
       // bestaat dit account (zelfde naam en wachtwoord) al op een andere telefoon? Dan terugzetten
       const ex = await accFetch(ck);
       ui.busy = '';
-      if(ex){ await A.accRestore(ex, ck, pass); if(!PROF.email) updateProfile(q => { q.email = email; }); accMailSync(); return; }
+      if(ex){ await A.accRestore(ex, ck, pass); if(!PROF.email) updateProfile(q => { q.email = email; }); consentSet(!!f.news, true); accMailSync(); return; }
       let chk = null; try{ chk = await accApi('/check', {name, ck}); }catch(e){}
       if(chk && chk.taken && !chk.mine){ ui.err = 'Deze naam is al in gebruik. Kies een andere naam, of log in als dit jouw account is.'; ui.nameFree = chk.free || []; render(); return; }
       ui.nameFree = null;
       const salt = rid(16), id = 'u'+rid(6);
-      const p = {id, name, email, salt, hash:await hashPw(pass, salt), ck, upd:Date.now(), avatar:f.avatar || '', gender:f.gender, token:rid(12), drive:false, stats:{games:0, drunk:0, given:0}, counted:[], used:Date.now(), wk:Date.now()};
+      const p = {id, name, email, salt, hash:await hashPw(pass, salt), ck, upd:Date.now(), avatar:f.avatar || '', gender:f.gender, token:rid(12), drive:false, stats:{games:0, drunk:0, given:0}, counted:[], used:Date.now(), wk:Date.now(), adult:Date.now(), news:f.news ? 1 : 0, newsAt:Date.now()};
       ps[id] = p; saveProfiles(ps);
       ui.auth = null; ui.form = null; ui.err = ''; setProfile(p); ui.welkom = true; render();
       toast('Welkom, '+name); accMailSync();
@@ -9588,6 +9613,13 @@ const A = {
   gender(d){ if(d.v!=='boy' && d.v!=='girl') return; updateProfile(q => q.gender = d.v); me.gender = d.v; act({t:'gender', g:d.v}); },
   dowPick(d){ act({t:'answer', v:'pick', who:d.id}); },
   formGender(d){ ui.form = ui.form || {}; ui.form.gender = d.v; ui.err = ''; render(); },
+  formAdult(){ ui.form = ui.form || {}; ui.form.adult = !ui.form.adult; ui.err = ''; render(); },
+  formNews(){ ui.form = ui.form || {}; ui.form.news = !ui.form.news; render(); },
+  agAdult(){ ui.ag = ui.ag || {}; ui.ag.adult = !ui.ag.adult; render(); },
+  agNews(){ ui.ag = ui.ag || {}; ui.ag.news = !ui.ag.news; render(); },
+  agOk(){ const g = ui.ag || {}; if(!g.adult) return; consentSet(!!g.news, true); ui.ag = null; render(); },
+  agNo(){ ui.ag = null; toast('Slokkie is alleen voor 18+'); A.logout(); },
+  newsTog(){ consentSet(!PROF.news, false); toast(PROF.news ? 'Je krijgt nieuws en acties per mail' : 'Geen nieuws en acties meer per mail'); render(); },
   stopTime(){ if(!isHost() || S.phase!=='play') return;
     const r = S.r;
     if(r.type==='rad' && r.stage==='spin'){ r.stage = 'dare'; r.ts = Date.now(); r.dl = r.ts + 60000; push(); return; }
