@@ -74,6 +74,12 @@ async function mail(env, to, name, link){
 export default {
   async fetch(req, env){
     const origin = req.headers.get('origin') || '';
+    // eigen relay voor potjes, vrienden en de accountkopie (vervangt de openbare MQTT-servers)
+    if(new URL(req.url).pathname === '/mq'){
+      if(req.headers.get('upgrade') !== 'websocket') return new Response('websocket nodig', {status:426});
+      if(origin && !ORIGINS.includes(origin) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return new Response('nee', {status:403});
+      return env.HUB.get(env.HUB.idFromName('hub')).fetch(req);
+    }
     const cors = {'access-control-allow-origin':ORIGINS.includes(origin) ? origin : SITE, 'access-control-allow-methods':'POST, OPTIONS', 'access-control-allow-headers':'content-type', vary:'origin'};
     if(req.method === 'OPTIONS') return new Response(null, {headers:cors});
     if(req.method !== 'POST') return json({ok:true, app:'slokkie-acc'}, 200, cors);
@@ -301,3 +307,44 @@ export default {
     return json({err:'onbekend'}, 404, cors);
   }
 };
+
+/* ---------- Relay: klein publiceren/abonneren via WebSockets ----------
+   Berichten van de app: {t:'s', id, topics} abonneren, {t:'u', topics} opzeggen, {t:'p', id, topic, m, r} publiceren (r = bewaren).
+   Terug: {t:'m', topic, m, r} een bericht, {t:'a', id} bevestiging. 'ping' krijgt 'pong' zonder de Durable Object wakker te maken. */
+const okTopic = t => typeof t === 'string' && t.length < 160 && t.startsWith('slokkie/v1/');
+const past = (f, t) => { const a = f.split('/'), b = t.split('/'); for(let i = 0; i < a.length; i++){ if(a[i] === '#') return true; if(i >= b.length || (a[i] !== '+' && a[i] !== b[i])) return false; } return a.length === b.length; };
+export class Hub {
+  constructor(ctx, env){ this.ctx = ctx; this.subs = new Map(); ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong')); }
+  subsOf(ws){ let s = this.subs.get(ws); if(!s){ s = new Set((ws.deserializeAttachment() || {}).s || []); this.subs.set(ws, s); } return s; }
+  async fetch(req){
+    const [client, server] = Object.values(new WebSocketPair());
+    this.ctx.acceptWebSocket(server); server.serializeAttachment({s:[]});
+    return new Response(null, {status:101, webSocket:client});
+  }
+  async webSocketMessage(ws, raw){
+    if(typeof raw !== 'string' || raw.length > 48000) return;
+    let d; try{ d = JSON.parse(raw); }catch(e){ return; }
+    const ack = () => { if(d.id) try{ ws.send(JSON.stringify({t:'a', id:d.id})); }catch(e){} };
+    if(d.t === 's' && Array.isArray(d.topics)){
+      const s = this.subsOf(ws), nieuw = d.topics.filter(okTopic).slice(0, 60);
+      nieuw.forEach(t => s.add(t)); if(s.size > 200) return ws.close(1008, 'te veel');
+      ws.serializeAttachment({s:[...s]});
+      for(const f of nieuw){
+        const w = f.search(/[+#]/);
+        if(w < 0){ const m = await this.ctx.storage.get('r:' + f); if(m) ws.send(JSON.stringify({t:'m', topic:f, m, r:1})); }
+        else { const lijst = await this.ctx.storage.list({prefix:'r:' + f.slice(0, w), limit:100}); for(const [k, m] of lijst){ const t = k.slice(2); if(past(f, t)) ws.send(JSON.stringify({t:'m', topic:t, m, r:1})); } }
+      }
+      return ack();
+    }
+    if(d.t === 'u' && Array.isArray(d.topics)){ const s = this.subsOf(ws); d.topics.forEach(t => s.delete(t)); ws.serializeAttachment({s:[...s]}); return ack(); }
+    if(d.t === 'p' && okTopic(d.topic) && !/[+#]/.test(d.topic)){
+      const m = String(d.m ?? '');
+      if(d.r){ if(m) await this.ctx.storage.put('r:' + d.topic, m); else await this.ctx.storage.delete('r:' + d.topic); }
+      if(m){ const uit = JSON.stringify({t:'m', topic:d.topic, m, r:0});
+        for(const o of this.ctx.getWebSockets()){ for(const f of this.subsOf(o)) if(past(f, d.topic)){ try{ o.send(uit); }catch(e){} break; } } }
+      return ack();
+    }
+  }
+  webSocketClose(ws){ this.subs.delete(ws); try{ ws.close(); }catch(e){} }
+  webSocketError(ws){ this.subs.delete(ws); }
+}

@@ -2787,14 +2787,14 @@ function accPush(now){
 // profiel ophalen; geeft null als er niks is
 function accFetch(k){
   return new Promise(res => {
-    if(LOCAL || typeof mqtt==='undefined') return res(null);
+    if(LOCAL || false) return res(null);
     let best = null, left = BROKERS.length, end = false;
     const cs = [];
     const fin = () => { if(end) return; end = true; clearTimeout(to); cs.forEach(c => { try{ c.end(true); }catch(e){} }); res(best); };
     const to = setTimeout(fin, 8000);
     BROKERS.forEach(url => {
       let done = false; const one = () => { if(done) return; done = true; if(--left <= 0) fin(); };
-      const c = mqtt.connect(url, Object.assign(MQOPT(), {reconnectPeriod:0}));
+      const c = mqConnect(url, Object.assign(MQOPT(), {reconnectPeriod:0}));
       cs.push(c);
       c.on('connect', () => c.subscribe(accTopic(k), () => setTimeout(one, 2500)));
       c.on('message', async (t, buf) => {
@@ -3518,7 +3518,39 @@ const H = { tokens:{}, decks:{}, conns:new Map(), lconns:{}, mconns:{}, mq:[], s
 
 /* Relay via MQTT over WebSocket: werkt ook als WebRTC niet door de NAT komt (4G vs wifi).
    Spelers verbinden via PeerJS én de relay; wat het eerst werkt, wordt gebruikt. */
-const BROKERS = ['wss://broker.emqx.io:8084/mqtt', 'wss://broker.hivemq.com:8884/mqtt'];
+// eerst onze eigen relay op Cloudflare, een openbare server als reserve
+const RELAY = params.get('relay') || 'wss://slokkie-acc.slokkie.workers.dev/mq';
+const BROKERS = [RELAY, 'wss://broker.emqx.io:8084/mqtt'];
+// eigen relay met dezelfde aanroepen als mqtt.js: on, subscribe, unsubscribe, publish, end, connected
+function relayConnect(url, opt = {}){
+  const ev = {}, subs = new Set(), cbs = {}; let ws = null, n = 0, dicht = false, pingT = 0;
+  const emit = (e, ...a) => (ev[e] || []).forEach(f => { try{ f(...a); }catch(x){} });
+  const reg = cb => { if(typeof cb !== 'function') return 0; const id = ++n; cbs[id] = cb; return id; };
+  const send = o => { if(ws && ws.readyState === 1){ try{ ws.send(JSON.stringify(o)); return; }catch(e){} } if(o.id && cbs[o.id]){ const f = cbs[o.id]; delete cbs[o.id]; try{ f(new Error('offline')); }catch(e){} } };
+  const c = {
+    connected:false,
+    on(e, f){ (ev[e] = ev[e] || []).push(f); return c; },
+    subscribe(t, o, cb){ if(typeof o === 'function') cb = o; const ts = [].concat(t); ts.forEach(x => subs.add(x)); send({t:'s', id:reg(cb), topics:ts}); return c; },
+    unsubscribe(t){ const ts = [].concat(t); ts.forEach(x => subs.delete(x)); send({t:'u', topics:ts}); return c; },
+    publish(topic, m, o, cb){ if(typeof o === 'function'){ cb = o; o = {}; } o = o || {}; send({t:'p', id:reg(cb), topic, m:String(m), r:o.retain ? 1 : 0}); return c; },
+    end(){ dicht = true; clearInterval(pingT); const was = c.connected; c.connected = false; try{ if(ws) ws.close(); }catch(e){} if(was) emit('close'); return c; }
+  };
+  function open(){
+    if(dicht) return;
+    let s; try{ s = new WebSocket(url); }catch(e){ emit('error', e); return later(); }
+    ws = s; const to = setTimeout(() => { try{ s.close(); }catch(e){} }, opt.connectTimeout || 8000);
+    s.onopen = () => { clearTimeout(to); if(dicht){ try{ s.close(); }catch(e){} return; } c.connected = true; if(subs.size) s.send(JSON.stringify({t:'s', id:0, topics:[...subs]})); emit('connect');
+      clearInterval(pingT); pingT = setInterval(() => { try{ s.send('ping'); }catch(e){} }, (opt.keepalive || 30) * 1000); };
+    s.onmessage = e => { if(e.data === 'pong') return; let d; try{ d = JSON.parse(e.data); }catch(x){ return; }
+      if(d.t === 'a'){ const f = cbs[d.id]; delete cbs[d.id]; if(f) try{ f(null); }catch(x){} }
+      else if(d.t === 'm') emit('message', d.topic, {toString:() => d.m}, {retain:!!d.r}); };
+    s.onerror = () => {};
+    s.onclose = () => { clearTimeout(to); clearInterval(pingT); if(ws !== s) return; const was = c.connected; c.connected = false; if(was) emit('close'); else emit('error', new Error('relay')); later(); };
+  }
+  function later(){ if(!dicht && opt.reconnectPeriod) setTimeout(open, opt.reconnectPeriod); }
+  open(); return c;
+}
+const mqConnect = (url, opt) => url === RELAY ? relayConnect(url, opt) : (typeof mqtt === 'undefined' ? relayConnect('wss://0.invalid', {}) : mqtt.connect(url, opt));
 const TOP = code => 'slokkie/v1/' + code;
 const MQOPT = () => ({clientId:'slk-'+rid(6), reconnectPeriod:2500, connectTimeout:8000, keepalive:30, clean:true});
 function hostNetState(){
@@ -3527,10 +3559,10 @@ function hostNetState(){
 }
 function hostRelay(){
   hostRelayStop();
-  if(LOCAL || typeof mqtt==='undefined' || !S) return;
+  if(LOCAL || false || !S) return;
   const code = S.code;
   H.mq = BROKERS.map((url, bi) => {
-    const c = mqtt.connect(url, MQOPT());
+    const c = mqConnect(url, MQOPT());
     c.on('connect', () => { c.subscribe(TOP(code)+'/h'); hostNetState(); });
     c.on('close', hostNetState);
     c.on('error', () => {});
@@ -6873,10 +6905,10 @@ function cconnect(){
 }
 function retry(ms){ clearTimeout(C.retryT); C.retryT = setTimeout(clientNet, ms||2500); }
 function clientRelay(){
-  if(LOCAL || C.mq || typeof mqtt==='undefined') return;
+  if(LOCAL || C.mq || false) return;
   const code = ui.code, cid = C.cid;
   C.mq = BROKERS.map(url => {
-    const c = mqtt.connect(url, MQOPT());
+    const c = mqConnect(url, MQOPT());
     c.on('connect', () => {
       c.subscribe(TOP(code)+'/c/'+cid, () => {
         if(!(C.conn && C.conn.open)) c.publish(TOP(code)+'/h', JSON.stringify({from:cid, m:Object.assign(joinMsg(), {token:TOKEN})}));
@@ -7413,12 +7445,12 @@ function frClose(){
   FR.mq = null; FR.code = ''; FR.info = {}; FR.seen = {}; FR.last = null;
 }
 function frConnect(){
-  if(LOCAL || typeof mqtt==='undefined' || !PROF) return;
+  if(LOCAL || false || !PROF) return;
   const me = myFc(); if(!me || (FR.mq && FR.code===me)) return;
   if(FR.mq) frClose();
   FR.code = me;
   FR.mq = BROKERS.map(url => {
-    const c = mqtt.connect(url, MQOPT());
+    const c = mqConnect(url, MQOPT());
     c.on('connect', () => { c.subscribe([FTOP(me) + '/i', FTOP(me) + '/r/+']); friends().forEach(f => c.subscribe(FTOP(f) + '/p')); frPublish(c); accPush(); });
     c.on('message', (t, buf, pk) => frMsg(t, buf, pk));
     c.on('error', () => {});
