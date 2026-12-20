@@ -2446,6 +2446,18 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .hpban.free b{color:#8e2a24}
 .hpban>svg.ic{width:18px!important;height:18px!important;color:#6a5741;flex:none}
 .hpchip{width:16px;height:20px;object-fit:contain;margin-left:-4px}
+.prod.cad{gap:12px}
+.cadic{display:grid;place-items:center;width:48px;height:48px;flex:none;border-radius:14px;background:rgba(142,42,36,.1);color:#8e2a24}
+.cadic svg.ic{width:24px!important;height:24px!important}
+.prod.cad .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.prod.cad .two .btn{font-size:15px;padding-left:8px;padding-right:8px;white-space:nowrap}
+.cadlist{display:grid;gap:6px}
+.cadlist>small{font-size:12.5px;color:var(--mute)}
+.cadrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;border:1px dashed rgba(74,50,24,.35);background:transparent;color:inherit;text-align:left}
+.cadrow b{font:700 15px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em}
+.cadrow span{font-size:12.5px;color:var(--mute)}
+.cadcode{margin:6px 0 12px;padding:16px;border-radius:14px;border:2px dashed #b8862a;background:#fbf4e3;color:#2a1f14;text-align:center;font:800 22px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;user-select:all}
+.cadok .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .wkban{display:grid;gap:2px;padding:12px 14px;margin-bottom:12px;border-radius:14px;background:var(--wine);color:#fbf3e0;border:2px solid var(--outline);box-shadow:0 3px 0 var(--outline)}
 .wkban b{font:800 20px/1.1 "Grenze","Figtree",serif}
 .wkban small{font-size:13px;opacity:.9}
@@ -2743,7 +2755,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=24"></script>
+<script src="taal.js?v=25"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -3053,6 +3065,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-20', t:'Slokkie cadeau geven', items:['Geef Premium of VIP cadeau vanuit de Shop','Je krijgt een code die je kunt delen of kopiëren. Je vriend vult hem in bij Al betaald?','Je cadeaucodes vind je later terug in de Shop']},
   {d:'2026-12-20', t:'Premium-host zichtbaar', items:['Heeft de host Premium, dan ziet iedereen in de lobby dat het potje zonder reclame is, met een ridder bij de naam van de host']},
   {d:'2026-12-20', t:'18+ en nieuws per mail', items:['Bij een nieuw account vink je aan dat je 18 jaar of ouder bent','Wil je nieuws en acties per mail? Vink het aan, of zet het aan en uit onder Meer','Zonder vinkje krijg je geen reclame per mail']},
   {d:'2026-12-20', t:'Premium proberen', items:['Elk Premium-spel speel je 1 keer gratis: Drinkopoly, Boer en Boerinnen en Riddertoernooi','Na een potje zie je hoe je de volgende keer zonder reclame speelt','Premium kost eenmalig minder dan één biertje, en alleen de host heeft het nodig']},
@@ -3292,15 +3305,19 @@ function shopHtml(){
     <button class="scmp ${ui.cmpOpen ? 'on' : ''}" data-a="cmpToggle" aria-expanded="${!!ui.cmpOpen}"><span>Vergelijk Gratis, Premium en VIP</span>${ic(ui.cmpOpen ? 'up' : 'down')}</button>
     ${ui.cmpOpen ? cmpTable() : ''}
     <p class="sbeer">${ic('beer')}<span><b>Eén keer betalen, minder dan één biertje.</b> Alleen de host heeft Premium nodig, de rest van de groep speelt gratis mee. Geen abonnement.</span></p>
+    <div class="prod cad"><div class="prod-h"><span class="cadic">${ic('party')}</span><div><b>Geef Slokkie cadeau</b><small>Voor een verjaardag of gewoon omdat het kan. Je krijgt een code die je vriend zelf invult</small></div></div>
+      <div class="two"><button class="btn cream" data-a="cadOpen" data-v="premium">Premium ${esc(PREMIUM.premium.price)}</button><button class="btn ghost" data-a="cadOpen" data-v="vip">VIP ${esc(PREMIUM.vip.price)}</button></div>
+      ${(PROF && PROF.cads || []).length ? `<div class="cadlist"><small>Jouw cadeaucodes</small>${PROF.cads.slice().reverse().map(c => `<button class="cadrow notr" data-a="cadCopy" data-v="${esc(c.code)}"><b>${esc(c.code)}</b><span>${c.tier==='vip' ? 'VIP' : 'Premium'} · kopieer</span></button>`).join('')}</div>` : ''}</div>
     ${coinProd}
-    <div class="prod plain"><b>Al betaald?</b><small>Vul je code in. Nieuwe telefoon? Log in en vul dezelfde code opnieuw in.</small>
+    <div class="prod plain"><b>Al betaald of een cadeaucode?</b><small>Vul je code in. Nieuwe telefoon? Log in en vul dezelfde code opnieuw in.</small>
       <div class="premrow"><input id="premcode" placeholder="Je code" autocomplete="off" autocapitalize="characters"><button class="btn" data-a="premCode">Ontgrendel</button></div></div>`;
 }
 // bestellen: eerst gegevens, dan betalen bij de bank, dan 'Ik heb betaald' (mailt de bestelling en zet het aan)
 const BUYF = [['bn', 'Naam op je bankrekening', 'Zoals die bij je betaling staat', 'name'], ['em', 'E-mailadres', 'naam@voorbeeld.nl', 'email'], ['st', 'Straat en huisnummer', 'Kerkstraat 12', 'street-address'], ['pc', 'Postcode en plaats', '1234 AB Utrecht', 'address-level2']];
 function viewBuy(){
-  const t = ui.buy, o = offer(t), L = t==='vip' ? 'Slokkie VIP' : 'Slokkie Premium', v = ui.val || {};
+  const t = ui.buy, cad = !!ui.buyGift, o = cad ? PREMIUM[t] : offer(t), L = (t==='vip' ? 'Slokkie VIP' : 'Slokkie Premium') + (cad ? ' als cadeau' : ''), v = ui.val || {};
   if(!o) return '';
+  if(ui.cadOk) return viewCadOk();
   if(ui.buyStep===2 && o.wk && !o.link) return '<div class="sheetbg"><div class="sheet prem buy" role="dialog" aria-label="Betalen"><small class="premk">Stap 2 van 2</small><h2>Welkomstkorting</h2>'
     + '<p class="sub">Je betaalt ' + esc(o.price) + ' in plaats van ' + esc(PREMIUM.premium.price) + '. Je krijgt van ons binnen 24 uur een betaalverzoek van ' + esc(o.price) + ' op je e-mailadres.</p>'
     + '<p class="sub">Tik hieronder. Je mailapp opent met je bestelling: druk daar op Versturen. ' + L + ' staat dan meteen aan op je account.</p>'
@@ -3309,8 +3326,8 @@ function viewBuy(){
   if(ui.buyStep===2) return '<div class="sheetbg"><div class="sheet prem buy" role="dialog" aria-label="Betalen"><small class="premk">Stap 2 van 2</small><h2>Betalen</h2>'
     + '<p class="sub">De betaalpagina van de bank is geopend. Betaal daar ' + esc(o.price) + ' voor ' + L + '.</p>'
     + '<button class="btn ghost" data-a="buyPay">Betaalpagina opnieuw openen</button>'
-    + '<p class="sub">Klaar met betalen? Tik dan hieronder. Je mailapp opent met je bestelling: druk daar op Versturen. ' + L + ' staat dan meteen aan op je account.</p>'
-    + '<button class="btn cream" data-a="buyDone">Ik heb betaald</button>'
+    + (cad ? '<p class="sub">Klaar met betalen? Tik dan hieronder. Je krijgt meteen een cadeaucode die je kunt doorsturen. Je mailapp opent ook met je bestelling: druk daar op Versturen.</p>' : '<p class="sub">Klaar met betalen? Tik dan hieronder. Je mailapp opent met je bestelling: druk daar op Versturen. ' + L + ' staat dan meteen aan op je account.</p>')
+    + '<button class="btn cream" data-a="buyDone" ' + (ui.busy ? 'disabled' : '') + '>' + (ui.busy || 'Ik heb betaald') + '</button>' + (ui.buyErr ? '<p class="err">' + esc(ui.buyErr) + '</p>' : '')
     + '<p class="hint">We controleren elke betaling. Is er niet betaald, dan zetten we ' + L + ' weer stop.</p><button class="btn ghost" data-a="buyClose">Annuleren</button></div></div>';
   return '<div class="sheetbg"><div class="sheet prem buy" role="dialog" aria-label="Bestellen"><small class="premk">Stap 1 van 2</small><h2>' + L + ' · ' + esc(o.price) + '</h2>'
     + '<p class="sub">Vul je gegevens in. Daarmee koppelen we je betaling aan je account.</p>'
@@ -3319,6 +3336,16 @@ function viewBuy(){
     + '<button class="btn cream" data-a="buyNext">Verder naar betalen</button><button class="btn ghost" data-a="buyClose">Annuleren</button>'
     + '<p class="hint">Je gegevens gaan alleen naar Slokkie, om je betaling te controleren.</p></div></div>';
 }
+// cadeau gekocht: de code groot in beeld, met kopiëren en delen
+function viewCadOk(){
+  const c = ui.cadOk, L = c.tier==='vip' ? 'VIP' : 'Premium';
+  return `<div class="sheetbg"><div class="sheet prem cadok" role="dialog" aria-label="Cadeaucode"><img class="wkimg" src="img/${c.tier==='vip' ? 'vipkoning' : 'ridder'}.webp?v=1" alt="" width="96" height="120"><small class="premk">Jouw cadeau</small><h2>Slokkie ${L} cadeau</h2>
+    <p class="sub">Geef deze code aan je vriend. Die vult hem in de Shop in bij Al betaald? en heeft dan meteen ${L}. De code werkt één keer.</p>
+    <div class="cadcode notr">${esc(c.code)}</div>
+    <div class="two">${navigator.share ? `<button class="btn cream" data-a="cadShare">Delen</button>` : ''}<button class="btn ${navigator.share ? 'ghost' : 'cream'}" data-a="cadCopy">Kopiëren</button></div>
+    <p class="hint">Je vindt de code later terug in de Shop.</p><button class="btn ghost" data-a="buyClose">Klaar</button></div></div>`;
+}
+const cadText = c => `Ik geef je Slokkie ${c.tier==='vip' ? 'VIP' : 'Premium'} cadeau! Ga naar slokkiespel.nl, open de Shop en vul bij Al betaald? deze code in: ${c.code}`;
 function viewPremium(){
   const what = PREMIUM.modes.map(k => MODES[k] ? MODES[k].l : k).concat(isVip() ? ['Vroege toegang tot nieuwe updates'] : []);
   if(ui.prem==='ok' && isPrem()) return `<div class="sheetbg"><div class="sheet prem" role="dialog" aria-label="Premium"><div class="premok">${ic('check')}</div><h2>${isVip() ? 'VIP' : 'Premium'} staat aan</h2><p class="sub">Bedankt voor je steun. Alles is ontgrendeld op deze telefoon:</p><ul class="premul">${what.map(x => `<li>${esc(x)}</li>`).join('')}</ul><button class="btn green" data-a="premClose">Proost</button></div></div>`;
@@ -9501,8 +9528,11 @@ const A = {
   },
   weiger(){ const n = canWeiger(); if(!n) return; store.set(ck('credits'), credits() - WEIGER_COST); act({t:'weiger'}); toast('Weigerkaart gespeeld: '+n+' '+sl(n)+' geweigerd'); },
   // de klik-afhandeling houdt links tegen, dus de Tikkie zelf openen
-  buyOpen(d){ if(!PROF){ toast('Log eerst in'); return; } ui.welkom = false; ui.buy = d.v==='vip' ? 'vip' : 'premium'; ui.buyStep = 1; ui.buyErr = ''; ui.val = ui.val || {}; if(!ui.val.bem && PROF.email) ui.val.bem = PROF.email; render(); },
-  buyClose(){ ui.buy = null; ui.buyStep = 0; ui.buyErr = ''; render(); },
+  cadOpen(d){ A.buyOpen(d); ui.buyGift = true; render(); },
+  cadCopy(d){ const c = d && d.v ? (PROF.cads || []).find(x => x.code===d.v) : ui.cadOk; if(!c) return; navigator.clipboard.writeText(cadText(c)).then(() => toast('Gekopieerd'), () => prompt('Kopieer de code:', c.code)); },
+  cadShare(){ const c = ui.cadOk; if(c && navigator.share) navigator.share({title:'Slokkie cadeau', text:cadText(c)}).catch(() => {}); },
+  buyOpen(d){ if(!PROF){ toast('Log eerst in'); return; } ui.welkom = false; ui.buyGift = false; ui.cadOk = null; ui.buy = d.v==='vip' ? 'vip' : 'premium'; ui.buyStep = 1; ui.buyErr = ''; ui.val = ui.val || {}; if(!ui.val.bem && PROF.email) ui.val.bem = PROF.email; render(); },
+  buyClose(){ ui.buy = null; ui.buyStep = 0; ui.buyErr = ''; ui.buyGift = false; ui.cadOk = null; ui.busy = ''; render(); },
   buyNext(){
     const v = ui.val || {}, f = k => String(v['b' + k] || '').trim();
     ui.buyErr = !f('bn') ? 'Vul de naam op je bankrekening in.' : !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f('em')) ? 'Vul een geldig e-mailadres in.' : !f('st') ? 'Vul je straat en huisnummer in.' : !f('pc') ? 'Vul je postcode en plaats in.' : '';
@@ -9510,9 +9540,22 @@ const A = {
     ui.buyStep = 2; render(); A.buyPay();
   },
   buyPay(){ const o = offer(ui.buy); if(o && o.link) window.open(o.link, '_blank', 'noopener'); },
-  buyDone(){
-    const t = ui.buy, o = offer(t), v = ui.val || {}, f = k => String(v['b' + k] || '').trim(), L = t==='vip' ? 'Slokkie VIP' : 'Slokkie Premium';
+  async buyDone(){
+    const t = ui.buy, o = ui.buyGift ? PREMIUM[t] : offer(t), v = ui.val || {}, f = k => String(v['b' + k] || '').trim(), L = t==='vip' ? 'Slokkie VIP' : 'Slokkie Premium';
     if(!o || !PROF) return;
+    if(ui.buyGift){
+      if(ui.busy || !PROF.ck) return;
+      ui.busy = 'Code maken...'; ui.buyErr = ''; render();
+      try{
+        const j = await accApi('/order', {name:PROF.name, ck:PROF.ck, tier:t, gift:1, bn:f('bn'), email:f('em'), addr:f('st') + ', ' + f('pc')});
+        ui.busy = ''; const c = {code:j.code, tier:t, at:Date.now()};
+        updateProfile(p => { p.email = p.email || f('em'); p.cads = (p.cads || []).concat(c).slice(-20); });
+        ui.cadOk = c; render();
+        const body = ['Nieuwe bestelling: ' + L + ' als cadeau (' + o.price + ')', '', 'Naam op bankrekening: ' + f('bn'), 'E-mailadres: ' + f('em'), 'Adres: ' + f('st') + ', ' + f('pc'), '', 'Account: ' + PROF.name, 'Cadeaucode: ' + c.code].join('\n');
+        try{ location.href = 'mailto:' + PREMIUM.orderMail + '?subject=' + encodeURIComponent(L + ' cadeau: ' + f('bn')) + '&body=' + encodeURIComponent(body); }catch(e){}
+      }catch(e){ ui.busy = ''; ui.buyErr = 'De code maken lukte niet. Controleer je internet en tik nog een keer.'; render(); }
+      return;
+    }
     const body = ['Nieuwe bestelling: ' + L + ' (' + o.price + ')'].concat(o.wk ? ['Welkomstkorting ' + PREMIUM.welkom.pct + '%' + (o.link ? '' : ': stuur een betaalverzoek van ' + o.price + ' naar ' + f('em'))] : [], ['', 'Naam op bankrekening: ' + f('bn'), 'E-mailadres: ' + f('em'), 'Adres: ' + f('st') + ', ' + f('pc'), '', 'Account in Slokkie: ' + PROF.name, 'Vriendencode: ' + myFc(), 'Datum: ' + new Date().toLocaleString('nl-NL'), '', 'Niet betaald? Zet de vriendencode in REVOKED om het stop te zetten.']).join('\n');
     updateProfile(p => { p.email = f('em'); p.order = {t, at:Date.now()}; });
     if(PROF.ck) accApi('/order', {name:PROF.name, ck:PROF.ck, tier:t, bn:f('bn'), email:f('em'), addr:f('st') + ', ' + f('pc')}).catch(() => {});

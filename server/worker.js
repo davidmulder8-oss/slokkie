@@ -77,7 +77,7 @@ async function mail(env, to, name, link){
 
 const lastDays = n => { const now = Date.now(), f = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Amsterdam', year:'numeric', month:'2-digit', day:'2-digit'}); return Array.from({length:n}, (_, i) => f.format(new Date(now - i * 864e5))); };
 // samenvatting van een bestelling, past ruim binnen de 1024 bytes van KV
-const orderMeta = o => { const m = {nm:o.nm, n:o.n, tier:o.tier, bn:o.bn, email:o.email, addr:o.addr, at:o.at, st:o.st, done:o.done || 0}; while(new TextEncoder().encode(JSON.stringify(m)).length > 1000) m.addr = String(m.addr || '').slice(0, Math.max(0, String(m.addr || '').length - 40)); return m; };
+const orderMeta = o => { const m = {nm:o.nm, n:o.n, tier:o.tier, bn:o.bn, email:o.email, addr:o.addr, at:o.at, st:o.st, done:o.done || 0, gift:o.gift || 0, code:o.code || ''}; while(new TextEncoder().encode(JSON.stringify(m)).length > 1000) m.addr = String(m.addr || '').slice(0, Math.max(0, String(m.addr || '').length - 40)); return m; };
 const teller = async (env, body) => { const r = await env.TELLER.get(env.TELLER.idFromName('teller')).fetch('https://teller/', {method:'POST', body:JSON.stringify(body)}); return r.json(); };
 
 export default {
@@ -151,6 +151,16 @@ export default {
       const cur = await auth(env, b.name, b.ck); if(!cur) return json({err:'Log opnieuw in.'}, 401, cors);
       const tier = TIERS.includes(b.tier) ? b.tier : 'premium', id = rid(), t = v => String(v || '').trim().slice(0, 120);
       const o = {nm:cur.nm, n:cur._n, tier, bn:t(b.bn), email:t(b.email), addr:t(b.addr), at:Date.now(), st:'open'};
+      // cadeau: de koper krijgt een unieke code die één keer werkt. Zijn eigen account verandert niet
+      if(b.gift){
+        const AB = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = crypto.getRandomValues(new Uint8Array(8));
+        const code = 'CADEAU-' + Array.from(r, x => AB[x % AB.length]).join('').replace(/^(....)/, '$1-');
+        const h = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code))), x => x.toString(16).padStart(2, '0')).join('');
+        await env.ACC.put('pc:' + h, JSON.stringify({tier, max:1, used:[], gift:id, by:cur._n, at:Date.now()}));
+        o.gift = 1; o.code = code; o.ph = h;
+        await env.ACC.put('o:' + id, JSON.stringify(o), {metadata:orderMeta(o)});
+        return json({ok:true, id, code, tier}, 200, cors);
+      }
       await env.ACC.put('o:' + id, JSON.stringify(o), {metadata:orderMeta(o)});
       if(cur.tier !== 'vip'){ cur.tier = tier; await save(env, cur._n, cur); }
       return json({ok:true, id}, 200, cors);
@@ -185,8 +195,11 @@ export default {
         const o = await env.ACC.get('o:' + b.id, 'json'); if(!o) return json({err:'Bestelling niet gevonden.'}, 404, cors);
         if(!['paid', 'unpaid', 'open'].includes(b.st)) return json({err:'bad'}, 400, cors);
         o.st = b.st; o.done = Date.now(); await env.ACC.put('o:' + b.id, JSON.stringify(o), {metadata:orderMeta(o)});
+        // cadeau niet betaald: de code werkt niet meer en de koper wordt geblokkeerd. Betaald: de code werkt weer
+        if(o.gift && o.ph){ const pc = await env.ACC.get('pc:' + o.ph, 'json'); if(pc){ if(b.st === 'unpaid') pc.void = 1; else delete pc.void; await env.ACC.put('pc:' + o.ph, JSON.stringify(pc)); } }
         const cur = await env.ACC.get('u:' + o.n, 'json');
-        if(cur){
+        if(cur && o.gift){ if(b.st === 'unpaid'){ cur.blk = {tier:o.tier, at:Date.now()}; } else delete cur.blk; await save(env, o.n, cur); }
+        else if(cur){
           if(b.st === 'paid'){ if(cur.tier !== 'vip') cur.tier = o.tier; delete cur.blk; }
           else if(b.st === 'unpaid'){ delete cur.tier; delete cur.lt; cur.blk = {tier:o.tier, at:Date.now()}; }
           await save(env, o.n, cur);
@@ -259,9 +272,10 @@ export default {
       const h = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code))), x => x.toString(16).padStart(2, '0')).join('');
       const rec = await env.ACC.get('pc:' + h, 'json');
       if(!rec) return json({err:'Deze code klopt niet.'}, 404, cors);
+      if(rec.void) return json({err:'Deze cadeaucode werkt niet meer.'}, 410, cors);
       const used = rec.used || [];
       if(!used.includes(cur._n)){
-        if(used.length >= (rec.max || 1)) return json({err:'Deze code is al ' + (rec.max || 1) + ' keer gebruikt.'}, 410, cors);
+        if(used.length >= (rec.max || 1)) return json({err:rec.gift ? 'Deze cadeaucode is al gebruikt.' : 'Deze code is al ' + (rec.max || 1) + ' keer gebruikt.'}, 410, cors);
         used.push(cur._n); rec.used = used; await env.ACC.put('pc:' + h, JSON.stringify(rec));
       }
       if(cur.tier !== 'vip'){ cur.tier = rec.tier; await save(env, cur._n, cur); }
