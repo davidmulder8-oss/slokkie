@@ -2359,6 +2359,26 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .cmp tr:last-child td{border-bottom:0}
 .cmp .cprice td{font:800 16px "Grenze","Figtree",serif}
 .cmp s,.prod s,.wkprice s{color:var(--mute2);font-weight:600}
+/* Slokkie: hete bom, hoger of lager, duel */
+.bom{position:relative;width:170px;height:176px;margin:16px auto 14px;animation:bomPuls var(--sp,.8s) ease-in-out infinite}
+.bom-bal{position:absolute;left:12px;right:12px;bottom:0;top:30px;border-radius:50%;background:radial-gradient(circle at 34% 30%,#6a6a74,#16141a 58%);box-shadow:0 12px 30px rgba(0,0,0,.55)}
+.bom-lont{position:absolute;left:98px;top:6px;width:10px;height:38px;background:#9a7a4a;border-radius:5px;transform:rotate(28deg)}
+.bom-vonk{position:absolute;left:104px;top:-8px;width:26px;height:26px;border-radius:50%;background:radial-gradient(#fff,#ffd34a 38%,#ff6a00 66%,transparent 70%);animation:vonk .16s steps(2) infinite}
+@keyframes bomPuls{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.08) rotate(-4deg)}}
+@keyframes vonk{50%{transform:scale(1.45)}}
+.bom.mijn .bom-bal{box-shadow:0 0 0 7px #e0392b,0 0 40px rgba(224,57,43,.6)}
+.bompass{width:100%;font-size:32px;min-height:116px;animation:bomPuls .5s ease-in-out infinite}
+.bom.boem{animation:none}.bom.boem .bom-bal{background:radial-gradient(circle,#ffd34a,#ff6a00 45%,#a3200f 70%);animation:boemIn .5s both}
+.boemtxt{position:absolute;inset:30px 0 0;display:grid;place-items:center;font:400 48px "Bowlby One";color:#fff4d6;-webkit-text-stroke:2px #120d10;animation:boemIn .5s .1s both}
+@keyframes boemIn{0%{transform:scale(.2)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+.hlkaart{display:flex;justify-content:center;align-items:center;gap:18px;margin:14px 0 18px}
+.hlvraag{width:96px;height:136px;border-radius:12px;border:3px dashed rgba(255,244,214,.45);display:grid;place-items:center;font:400 56px "Bowlby One";color:#f5c542;animation:bomPuls 1.2s ease-in-out infinite}
+.two-h{grid-template-columns:1fr 1fr}
+.duelkop{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:12px}
+.duelkop b{font:400 36px "Bowlby One";color:#f5c542;animation:bomPuls .9s ease-in-out infinite}
+.duelnm{font-weight:700;margin:6px 0 10px}
+.streak{background:rgba(245,197,66,.14);border:1px solid rgba(245,197,66,.4);border-radius:14px;padding:10px 14px;font-weight:700;display:flex;gap:8px;align-items:center}
+.streak svg{width:20px;height:20px;color:#f5c542;flex:0 0 auto}
 /* welkomstkorting */
 .wkban{display:grid;gap:2px;padding:12px 14px;margin-bottom:12px;border-radius:14px;background:var(--wine);color:#fbf3e0;border:2px solid var(--outline);box-shadow:0 3px 0 var(--outline)}
 .wkban b{font:800 20px/1.1 "Grenze","Figtree",serif}
@@ -2655,7 +2675,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=13"></script>
+<script src="taal.js?v=14"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -2915,7 +2935,11 @@ const TYPES = {
   never: {l:'Ik heb nog nooit', e:ic('thumbdown')},
   tot:   {l:'Dit of dat', e:ic('shuffle')},
   tap:   {l:'Tik-race', e:ic('stopwatch')},
-  wheel: {l:'Slokkenrad', e:ic('dice')}
+  wheel: {l:'Slokkenrad', e:ic('dice')},
+  bom:   {l:'Hete bom', e:ic('fire'), min:2},
+  kent:  {l:'Hoe goed ken je', e:ic('crown'), min:2},
+  hl:    {l:'Hoger of lager', e:ic('cards')},
+  duel:  {l:'Duel', e:ic('trophy'), min:3}
 };
 /* ---------- Premium (eenmalig betalen via Stripe) ----------
    link: de Stripe-betaallink. Na betaling stuurt Stripe de koper terug naar ?premium=CODE.
@@ -2952,6 +2976,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-20', t:'Slokkie flink uitgebreid', items:['Vier nieuwe rondes in Slokkie: Hete bom, Hoe goed ken je, Hoger of lager en Duel','Hete bom: gooi de bom snel door voor hij bij jou ontploft','Hoe goed ken je: raad wat je vriend kiest','Duel: twee spelers strijden om de snelste goede quizvraag, de rest gokt op de winnaar','Drie quizvragen op rij goed? Dan mag je 2 extra slokken uitdelen']},
   {d:'2026-12-20', t:'Bussen voor altijd bovenaan', items:['Bussen staat nu vast bovenaan als meest gespeelde spel']},
   {d:'2026-12-20', t:'Nieuwe prijzen in de Shop', items:['Premium kost nu eenmalig €3,69 en VIP eenmalig €8,99','Nieuw account? Je 15% welkomstkorting (Premium voor €3,14) zie je nu bij elke start, zolang hij loopt']},
   {d:'2026-12-18', t:'Overzichtelijker spellenmenu', items:['Alle spellen als overzichtelijke tegels, drie naast elkaar','De nieuwe spellen voor VIP\'s staan in een eigen blok bovenaan','Duidelijk te zien wat VIP en wat Premium is','Nieuwe plaatjes voor Het Hof, De Schatkist, De Veiling en Kroegentocht']},
@@ -3734,7 +3759,7 @@ function hostLoopStart(){
 
 function hostCreate(){
   S = { code:genCode(), mode:'classic', phase:'lobby',
-        set:{ rounds:15, intensity:'normal', types:{quiz:1,likely:1,never:1,tot:1,tap:1,wheel:1}, rad:{flirt:1,drama:1}, mini:allMini(), dow:'normaal', boer:{n:'auto', inzet:'slokken', tijd:15} },
+        set:{ rounds:15, intensity:'normal', types:{quiz:1,likely:1,never:1,tot:1,tap:1,wheel:1,bom:1,kent:1,hl:1,duel:1}, rad:{flirt:1,drama:1}, mini:allMini(), dow:'normaal', boer:{n:'auto', inzet:'slokken', tijd:15} },
         players:[], n:0, total:15, r:null, res:null, bus:null, seq:0 };
   H.tokens = {}; H.decks = {}; H.seen = {}; H.fresh = true; AVS = {};
   role = 'host'; offset = 0;
@@ -3802,7 +3827,7 @@ function archive(){
 }
 function goEnd(){ archive(); S.phase = 'end'; push(); }
 function allIn(r){
-  if(!r || !['quiz','likely','never','tot','tap','bq','getal','emo','wnw','wof','mem','snel','react','reken','stroop','vlag','schat'].includes(r.type)) return false;
+  if(!r || !['quiz','likely','never','tot','tap','kent','hl','duel','bq','getal','emo','wnw','wof','mem','snel','react','reken','stroop','vlag','schat'].includes(r.type)) return false;
   const elig = r.ids.filter(id => { const p = P(id); return p && p.on; });
   return elig.length>0 && elig.every(id => r.ans[id]);
 }
@@ -3836,7 +3861,8 @@ function pickType(){
   if(S.mode==='rt') return 'rt';
   if(NEWG[S.mode]) return S.mode;
   const mini = S.mode==='mini', src = mini ? (S.set.mini || allMini()) : S.set.types;
-  let types = Object.keys(mini ? MINI : TYPES).filter(k => src[k]);
+  const nOn = active().length;
+  let types = Object.keys(mini ? MINI : TYPES).filter(k => src[k] && (mini || !TYPES[k].min || nOn >= TYPES[k].min));
   if(!types.length) types = [mini ? 'getal' : 'quiz'];
   if(types.length>1) types = types.filter(t => t!==S.last);
   const t = pick(types); S.last = t; return t;
@@ -3891,7 +3917,11 @@ function startRound(type){
   else if(type==='tot'){ r.opts = draw('tot', V.thisorthat).slice(); r.dl = t0+12000; }
   else if(type==='tap'){ r.goAt = t0 + 2500 + Math.random()*3500; r.dl = r.goAt + 7000; }
   else if(type==='wheel'){ r.who = pick(ids); r.out = pick(['drink','give','buddy','all','safe']); r.dl = t0+4500; }
-  const txt = type==='likely' ? `Wie is het meest waarschijnlijk om ${r.q}?` : type==='never' ? `Ik heb nog nooit ${r.q}` : type==='tot' ? `${r.opts[0]} of ${r.opts[1]}?` : (r.q || '');
+  else if(type==='bom'){ r.holder = pick(ids); r.prev = null; r.sub = 0; r.passes = 0; r.boom = t0 + RS_MS + 9000 + Math.random()*14000; r.dl = r.boom; }
+  else if(type==='kent'){ r.who = pick(ids); r.opts = draw('tot', V.thisorthat).slice(); r.dl = t0 + RS_MS + 20000; }
+  else if(type==='hl'){ const d = newDeck(); r.card = d.find(c => cv(c) > 3 && cv(c) < 13); r.next = d.find(c => c !== r.card); r.dl = t0 + RS_MS + 14000; }
+  else if(type==='duel'){ const two = shuffle(ids.slice()).slice(0, 2); r.a = two[0]; r.b = two[1]; const q = draw('quiz', V.quiz), order = shuffle([0,1,2,3]); r.q = q[0]; r.opts = order.map(i => q[i+1]); r.ok = order.indexOf(0); r.dl = t0 + RS_MS + 20000; }
+  const txt = type==='bom' ? 'De bom gaat rond' : type==='kent' ? `Wat kiest ${nm(r.who)}: ${r.opts[0]} of ${r.opts[1]}?` : type==='hl' ? `Hoger of lager dan ${cardName(r.card)}?` : type==='duel' ? `${nm(r.a)} tegen ${nm(r.b)}: ${r.q}` : type==='likely' ? `Wie is het meest waarschijnlijk om ${r.q}?` : type==='never' ? `Ik heb nog nooit ${r.q}` : type==='tot' ? `${r.opts[0]} of ${r.opts[1]}?` : (r.q || '');
   bucket(TYPES[type].l, txt);
   S.r = r; S.phase = 'play'; push();
 }
@@ -3916,6 +3946,17 @@ function onAnswer(id, m){
   if(r.type==='br'){ brAct(id, m.v); return; }
   if(r.type==='bd'){ bdAct(id, m.v); return; }
   if(r.type==='ub'){ ubAct(id, m.v); return; }
+  if(r.type==='bom'){
+    if(id!==r.holder || m.v!=='pass' || Date.now() >= r.boom) return;
+    const others = r.ids.filter(x => x!==id && (P(x)||{}).on); if(!others.length) return;
+    r.prev = id; r.holder = pick(others); r.sub++; r.passes++; push(); return;
+  }
+  if(r.type==='duel'){
+    if(!r.ids.includes(id) || r.ans[id]) return;
+    let v = m.v;
+    if(id===r.a || id===r.b){ v = Number(v); if(!(v>=0 && v<4)) return; } else if(v!==r.a && v!==r.b) return;
+    r.ans[id] = {v, t:Date.now()-r.t0}; if(allIn(r)) endRound(); else push(); return;
+  }
   if(!r.ids || !r.ids.includes(id) || r.ans[id]) return;
   if(r.type==='tap'){
     const at = Math.min(Number(m.at)||Date.now(), Date.now());
@@ -3959,6 +4000,9 @@ function endRound(){
         else if(!best || a.t<best.t) best = {id, t:a.t};
       });
       if(best) G(best.id,3,'Snelste goede antwoord');
+      // reeks: drie keer op rij goed levert extra uitdelen op
+      S.streak = S.streak || {}; res.streaks = [];
+      r.ids.forEach(id => { const a = A[id]; S.streak[id] = a && a.v===r.ok ? (S.streak[id] || 0) + 1 : 0; if(S.streak[id] >= 3 && S.streak[id] % 3 === 0){ G(id, 2, `${S.streak[id]} keer op rij goed`); res.streaks.push(id); } });
       res.q = r.q; res.bars = r.opts.map((o,i) => ({label:o, n:cnt[i], hi:i===r.ok, k:i}));
       res.note = best ? `${nm(best.id)} was het snelst met het goede antwoord (${secs(best.t)})` : 'Niemand had het goed';
       break;
@@ -4004,6 +4048,41 @@ function endRound(){
       if(valid.length){ G(valid[0].id,2,'Snelste tikker'); if(valid.length>1) D(valid[valid.length-1].id,2,'Laatste tikker'); }
       res.bars = valid.map((v,i) => ({label:nm(v.id), n:v.t, txt:secs(v.t), hi:i===0, color:(P(v.id)||{}).color}));
       res.note = valid.length ? `${nm(valid[0].id)} was het snelst` : 'Niemand tikte op tijd.';
+      break;
+    }
+    case 'bom': {
+      res.who = r.holder; res.passes = r.passes;
+      D(r.holder, 3, 'De bom ontplofte');
+      if(r.prev) G(r.prev, 1, 'Gaf de bom op tijd door');
+      res.note = `BOEM! De bom ontplofte bij ${nm(r.holder)}` + (r.passes ? ` na ${r.passes} keer doorgeven.` : '.');
+      break;
+    }
+    case 'kent': {
+      const w = r.who, keus = A[w]; res.who = w; res.q = `Wat kiest ${nm(w)}?`;
+      const cnt = [0, 0]; let goed = 0, gegokt = 0;
+      r.ids.filter(id => id!==w).forEach(id => { const a = A[id]; if(!a){ if(on(id)) D(id, 1, 'Geen gok'); return; } cnt[a.v]++; gegokt++; if(keus && a.v===keus.v) goed++; else if(keus) D(id, 2, `Je kent ${nm(w)} niet`); });
+      if(!keus){ D(w, 2, 'Geen keuze gemaakt'); res.note = `${nm(w)} koos niks en drinkt.`; }
+      else if(gegokt && !goed){ G(w, 3, 'Niemand kent je'); res.note = `Niemand wist dat ${nm(w)} voor ${r.opts[keus.v]} gaat.`; }
+      else res.note = `${nm(w)} kiest ${r.opts[keus.v]}. ${goed} van de ${gegokt} wist het.`;
+      res.bars = r.opts.map((o, i) => ({label:o, n:cnt[i], hi:keus && keus.v===i, color:i ? '#2f7de1' : '#f08a24'}));
+      break;
+    }
+    case 'hl': {
+      const a = cv(r.card), b = cv(r.next), juist = b > a ? 0 : b < a ? 1 : -1; res.card = r.card; res.next = r.next;
+      const cnt = [0, 0];
+      r.ids.forEach(id => { const x = A[id]; if(!x){ if(on(id)) D(id, 2, 'Geen keuze'); return; } cnt[x.v]++; if(juist===-1) D(id, 1, 'Gelijke kaart'); else if(x.v!==juist) D(id, 2, 'Verkeerd geraden'); });
+      res.note = juist===-1 ? `Allebei een ${VAL(a)}: iedereen drinkt 1.` : `De kaart was ${cardName(r.next)}: ${juist ? 'lager' : 'hoger'}.`;
+      res.bars = [{label:'Hoger', n:cnt[0], hi:juist===0, color:'#3a9a4a'}, {label:'Lager', n:cnt[1], hi:juist===1, color:'#c0392b'}];
+      break;
+    }
+    case 'duel': {
+      const x = A[r.a], y = A[r.b], ok = q => q && q.v===r.ok;
+      let win = null;
+      if(ok(x) && ok(y)) win = x.t <= y.t ? r.a : r.b; else if(ok(x)) win = r.a; else if(ok(y)) win = r.b;
+      if(win){ const los = win===r.a ? r.b : r.a; D(los, 3, 'Duel verloren'); G(win, 2, 'Duel gewonnen'); res.note = `${nm(win)} wint het duel van ${nm(los)}.`; }
+      else { D(r.a, 2, 'Geen van beiden goed'); D(r.b, 2, 'Geen van beiden goed'); res.note = 'Allebei fout: ze drinken allebei.'; }
+      r.ids.filter(id => id!==r.a && id!==r.b).forEach(id => { const g = A[id]; if(!g){ if(on(id)) D(id, 1, 'Niet gegokt'); return; } if(win && g.v!==win) D(id, 1, 'Op de verliezer gegokt'); });
+      res.q = r.q; res.duel = {a:r.a, b:r.b, win, ta:x ? x.t : null, tb:y ? y.t : null, oa:ok(x), ob:ok(y)}; res.ans = r.opts[r.ok];
       break;
     }
     case 'wheel': {
@@ -7801,9 +7880,34 @@ function viewPlay(){
   const T = TYPES[r.type];
   const inR = r.ids.includes(myId);
   const mine = inR ? myAns() : null;
-  let h = head(`${T.e} ${T.l}`, r);
+  let h = head(`${T.e} ${T.l}`, r.type==='bom' ? {} : r);
   if(r.type==='wheel') return h + wheelHtml(r.ids, r.who, r.t0) + `<p class="count">Het slokkenrad draait…</p>`;
   if(!inR) return h + waitBox('Even wachten', 'Je doet vanaf de volgende ronde mee.');
+  if(r.type==='bom'){
+    const mijn = r.holder===myId, sp = Math.max(.2, .9 - r.passes * .07 - (hnow() - r.t0) / 40000);
+    h += `<div class="bom ${mijn ? 'mijn' : ''}" style="--sp:${sp.toFixed(2)}s"><div class="bom-bal"></div><i class="bom-lont"></i><i class="bom-vonk"></i></div>`;
+    return h + (mijn ? `<button class="bigopt o-red bompass" data-a="ans" data-v="pass">${ic('fire')} Gooi door!</button><p class="sub center">Snel, voor hij ontploft</p>`
+      : `<div class="turn" style="margin-top:6px">${av(r.holder)}<span>${esc(nm(r.holder))} heeft de bom</span></div><p class="sub center">Hoop maar dat hij niet bij jou komt</p>`);
+  }
+  if(r.type==='kent'){
+    const ik = r.who===myId;
+    h += ik ? `<p class="pre">Jij ligt onder het vergrootglas</p><div class="q">Wat kies jij?</div><p class="sub">De rest raadt wat jij kiest. Weet niemand het, dan deel jij uit.</p>`
+      : `<p class="pre">Hoe goed ken je ${esc(nm(r.who))}?</p><div class="q">Wat kiest ${esc(nm(r.who))}?</div>`;
+    h += mine ? waitBox(esc(r.opts[mine.v])) : `<div class="two"><button class="bigopt o-org" data-a="ans" data-v="0">${esc(r.opts[0])}</button><div class="vs">of</div><button class="bigopt o-blue" data-a="ans" data-v="1">${esc(r.opts[1])}</button></div>`;
+    return h + countLine(r);
+  }
+  if(r.type==='hl'){
+    h += `<p class="pre center">Is de volgende kaart hoger of lager?</p><div class="hlkaart">${cardHtml(r.card, 'big')}<div class="hlvraag">?</div></div>`;
+    h += mine ? waitBox(mine.v ? 'Lager' : 'Hoger') : `<div class="two two-h"><button class="bigopt o-green" data-a="ans" data-v="0">${ic('up')} Hoger</button><button class="bigopt o-red" data-a="ans" data-v="1">${ic('down')} Lager</button></div><p class="sub center">Gelijke kaart? Dan drinkt iedereen 1.</p>`;
+    return h + countLine(r);
+  }
+  if(r.type==='duel'){
+    const ik = myId===r.a || myId===r.b, tegen = myId===r.a ? r.b : r.a;
+    h += `<div class="duelkop">${av(r.a, 'lg')}<b>VS</b>${av(r.b, 'lg')}</div><p class="center duelnm">${esc(nm(r.a))} tegen ${esc(nm(r.b))}</p>`;
+    if(ik) h += `<div class="q">${esc(r.q)}</div>` + (mine ? waitBox('Antwoord binnen', `Hopelijk ben je sneller dan ${esc(nm(tegen))}`) : `<div class="tiles">${r.opts.map((o,i) => `<button class="tile k${i}" data-a="ans" data-v="${i}">${SHAPES[i]}<span>${esc(o)}</span></button>`).join('')}</div>`);
+    else h += `<div class="q">Wie wint het duel?</div><p class="sub">De vraag: ${esc(r.q)}</p>` + (mine ? waitBox(`Je gokt op ${esc(nm(mine.v))}`, 'Fout gegokt is 1 slok.') : `<div class="pgrid">${[r.a, r.b].map(id => `<button class="pbtn" data-a="ans" data-v="${id}">${av(id)}<span>${vn(id)}</span></button>`).join('')}</div>`);
+    return h + countLine(r);
+  }
   if(r.type==='quiz'){
     h += `<div class="q">${esc(r.q)}</div>`;
     if(mine) h += `<div class="tiles"><div class="tile k${mine.v}" style="grid-column:1/-1;min-height:80px">${SHAPES[mine.v]}<span>${esc(r.opts[mine.v])}</span></div></div>` + waitBox();
@@ -7829,6 +7933,8 @@ function viewPlay(){
   return h + countLine(r);
 }
 
+// extra tijd voor de ronde-intro bij de nieuwe Slokkie-rondes
+const RS_MS = 1400;
 function viewRad(r){
   const isMe = r.who===myId, host = proxy();
   if(r.stage==='spin') return head(ic('refresh')+' Het Rad', {}) + wheelHtml(r.ids, r.who, r.t0) + `<p class="count">Wie is er aan de beurt…</p>`;
@@ -7975,6 +8081,11 @@ function viewResult(){
   else if(res.type==='likely') h += `<p class="pre">Wie is het meest waarschijnlijk om…</p><div class="q">${esc(res.q)}?</div>`;
   else if(res.type==='never') h += `<p class="pre">Ik heb nog nooit…</p><div class="q">${esc(res.q)}</div>`;
   else if(res.type==='tot') h += `<div class="q">${esc(res.q)}</div>`;
+  else if(res.type==='bom') h += `<div class="bom boem"><div class="bom-bal"></div><b class="boemtxt">BOEM!</b></div><div class="turn">${av(res.who)}<span>${esc(nm(res.who))}</span></div>`;
+  else if(res.type==='kent') h += `<div class="q">${esc(res.q)}</div>`;
+  else if(res.type==='hl') h += `<div class="hlkaart">${cardHtml(res.card, 'big')}${cardHtml(res.next, 'big')}</div>`;
+  else if(res.type==='duel'){ const d = res.duel;
+    h += `<div class="duelkop">${av(d.a, 'lg')}<b>VS</b>${av(d.b, 'lg')}</div><div class="q">${esc(res.q)}</div><p class="center">Antwoord: <b>${esc(res.ans)}</b></p><div class="dl">${[[d.a, d.oa, d.ta], [d.b, d.ob, d.tb]].map(([id, ok, t]) => `<div class="row">${av(id)}<div class="nm">${esc(nm(id))}<small>${t==null ? 'geen antwoord' : (ok ? 'goed' : 'fout') + ' · ' + secs(t)}</small></div>${d.win===id ? `<span class="ok">${ic('trophy')}</span>` : ''}</div>`).join('')}</div>`; }
   else if(res.type==='bq' && res.cards[myId]){
     const c = res.cards[myId];
     h += `<div class="table deal">${potHtml(S.bus ? S.bus.deck.length : 0)}<div class="hand">${cardHtml(c.c,'big','','pot:bq'+S.r.t0)}</div></div><p class="center ${c.ok?'ok':'ko'}">${c.ok ? 'Goed geraden' : c.v==null ? 'Geen antwoord gegeven' : 'Fout geraden'}</p>`;
@@ -7983,11 +8094,12 @@ function viewResult(){
     h += `<div class="turn" style="margin-top:16px">${av(res.who)}<span>${esc(nm(res.who))}: ${map[res.out]}</span></div>`;
   }
   if(res.note) h += `<p class="note">${esc(res.note)}</p>`;
+  if(res.streaks && res.streaks.length) h += `<p class="streak">${ic('fire')} ${res.streaks.map(id => esc(nm(id))).join(', ')}: ${S.streak[res.streaks[0]]} keer op rij goed, deelt 2 extra uit</p>`;
   h += personal(res, false);
   h += pendingOthers(res);
   if(res.type==='quiz') h += `<h3>Antwoorden</h3>` + barsHtml(res.bars, {check:true});
   else if(res.type==='likely') h += `<h3>Stemmen</h3>` + (res.bars.length ? barsHtml(res.bars) : `<div class="empty">Geen stemmen</div>`);
-  else if(res.type==='never' || res.type==='tot') h += `<h3>Antwoorden</h3>` + barsHtml(res.bars);
+  else if(['never', 'tot', 'kent', 'hl'].includes(res.type)) h += `<h3>${res.type==='kent' ? 'Gokken' : 'Antwoorden'}</h3>` + barsHtml(res.bars);
   else if(res.type==='tap') h += `<h3>Reactietijden</h3>` + (res.bars.length ? barsHtml(res.bars) : `<div class="empty">Niemand op tijd</div>`);
   else if(res.type==='bq'){
     h += `<h3>Getrokken kaarten</h3><div class="dl cardlist">${Object.keys(res.cards).map(id => { const c = res.cards[id];
@@ -8942,6 +9054,7 @@ function viewBar(){
     else if(r.type==='ub') prim = r.st==='sunk' ? ['ubNext', S.n>=S.total ? ic('flag')+' Naar eindstand' : 'Nieuwe U-boot'] : null;
     else if(r.type==='vk') prim = r.st==='shown' ? ['vkNext', vkFull() && S.vk.sq>=vkSquares() ? ic('flag')+' Naar eindstand' : vkFull() ? 'Nieuw vierkant' : r.streak>=2 ? 'Pot doorgeven' : 'Volgende kaart'] : null;
     else if(r.type==='rad' && r.stage==='dare') prim = null;
+    else if(r.type==='bom') prim = null;
     else if(r.type==='dow') prim = null;
     else if(NEWG[r.type]) prim = NEWG[r.type].prim(r);
     else if(r.type==='rt') prim = r.stage==='ready' ? ['rtGo', 'Start de 40 seconden'] : ['rtStop', 'Beurt afronden'];
