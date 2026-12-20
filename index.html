@@ -2472,11 +2472,6 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .gcompact .gmeta{align-self:center;padding:2px 7px 2px 6px;gap:4px;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 50%,calc(100% - 4px) 100%,4px 100%,0 50%)}
 .gcompact .gmeta b{font-size:12px!important}.gcompact .gtxt .gmeta small{display:inline!important;font-size:10.5px!important}
 .vipzaal .gmeta{gap:3px;padding:2px 5px}.vipzaal .gmeta .gm-d,.vipzaal .gtxt .gmeta small{display:none!important}.vipzaal .gmeta b{font-size:11.5px!important}.vipzaal .gmeta svg{width:10px;height:10px}.gcompact .gmeta svg{width:11px;height:11px}
-.livecnt{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14.5px}
-.livecnt>span{flex:1;min-width:0}
-.livecnt b{font:800 18px/1 "Grenze","Figtree",serif!important;color:#8e2a24}
-.livecnt small{color:var(--mute);font-size:13px;white-space:nowrap}
-.livecnt small b{font-size:14px!important;color:inherit}
 .lv-dot{width:9px;height:9px;flex:none;border-radius:50%;background:#3f8a4e;box-shadow:0 0 0 0 rgba(63,138,78,.5);animation:lvp 2.2s infinite}
 @media (max-width:380px){.gcompact .gtxt .gmeta small,.gcompact .gm-d{display:none!important}}
 @keyframes lvp{70%{box-shadow:0 0 0 7px rgba(63,138,78,0)}100%{box-shadow:0 0 0 0 rgba(63,138,78,0)}}
@@ -3142,7 +3137,7 @@ const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.
 const UPDATES = [
   {d:'2026-12-20', t:'Nieuw: Kroegentocht', items:['Trek langs 8 kroegen, elk met 3 eigen huisregels','Onthoud de regels en doe de opdrachten zonder ze te breken. Betrap je vrienden als ze het fout doen','Nu eerst voor VIP, vanaf 27 december voor Premium en vanaf 3 januari voor iedereen']},
   {d:'2026-12-20', t:'Kortingsactie Premium', items:['Tot en met dinsdag 22 december is Premium 15% goedkoper: €3,14 in plaats van €3,69','Je ziet de actieprijs in de Shop en op het homescherm']},
-  {d:'2026-12-20', t:'Spelers en speelduur bij elk spel', items:['Op elk spel staat nu met hoeveel spelers je het speelt en hoe lang een potje ongeveer duurt','Bovenaan het homescherm zie je live hoeveel mensen nu een potje spelen']},
+  {d:'2026-12-20', t:'Spelers en speelduur bij elk spel', items:['Op elk spel staat nu met hoeveel spelers je het speelt en hoe lang een potje ongeveer duurt']},
   {d:'2026-12-20', t:'Slokkie cadeau geven', items:['Geef Premium of VIP cadeau vanuit de Shop','Je krijgt een code die je kunt delen of kopiëren. Je vriend vult hem in bij Al betaald?','Je cadeaucodes vind je later terug in de Shop']},
   {d:'2026-12-20', t:'Premium-host zichtbaar', items:['Heeft de host Premium, dan ziet iedereen in de lobby dat het potje zonder reclame is, met een ridder bij de naam van de host']},
   {d:'2026-12-20', t:'18+ en nieuws per mail', items:['Bij een nieuw account vink je aan dat je 18 jaar of ouder bent','Wil je nieuws en acties per mail? Vink het aan, of zet het aan en uit onder Meer','Zonder vinkje krijg je geen reclame per mail']},
@@ -7992,22 +7987,6 @@ function premNudge(){
   if(ui.nudgeX) return `<button class="pnmini" data-a="nudgeShop" aria-label="Premium bekijken"><img src="img/ridder.webp?v=1" alt="" width="34" height="44"></button>`;
   return `<div class="pnudge ${ui.nudgeAgain ? 'again' : ''}" role="status"><img src="img/ridder.webp?v=1" alt="" width="40" height="52"><button class="pn-t" data-a="nudgeShop"><b>${wk ? (actieOn() && !welkomOn() ? 'Actie: Premium ' + PREMIUM.welkom.pct + '% korting, nog ' + actieUur() + ' uur' : 'Premium met ' + PREMIUM.welkom.pct + '% korting') : 'Haal Premium'}</b><small>Geen reclame en alle spellen, eenmalig ${esc(wk ? PREMIUM.welkom.price : PREMIUM.premium.price)}. Minder dan één biertje</small></button><button class="pn-x" data-a="nudgeX" aria-label="Sluiten">${ic('cross')}</button></div>`;
 }
-// live teller: hoeveel mensen nu in een potje zitten. De server telt het, elke 30 seconden opnieuw opgehaald zolang het homescherm open is
-const LIVE = {d:null, at:0, busy:false};
-function liveHtml(){
-  const d = LIVE.d; if(!d || (d.play < 1 && d.on < 2)) return '<div id="livecnt"></div>';
-  return `<div id="livecnt"><div class="livecnt" role="status"><i class="lv-dot"></i><span>${d.play > 0 ? `<b class="notr">${d.play}</b> ${d.play===1 ? 'speler zit' : 'spelers zitten'} nu in een potje` : `<b class="notr">${d.on}</b> mensen hebben Slokkie open`}</span>${d.play > 0 && d.on > d.play ? `<small><b class="notr">${d.on}</b> online</small>` : ''}</div></div>`;
-}
-function liveTick(){
-  if(LIVE.busy || document.hidden || !PROF || (ui.tab || 'home')!=='home' || Date.now() - LIVE.at < 28000) return;
-  LIVE.busy = true;
-  fetch(ACC_API + '/live').then(r => r.json()).then(d => {
-    LIVE.d = {play:+d.play || 0, on:+d.on || 0}; LIVE.at = Date.now();
-    const el = document.getElementById('livecnt'); if(el) el.outerHTML = liveHtml();
-  }).catch(() => {}).finally(() => { LIVE.busy = false; });
-}
-setInterval(liveTick, 5000); setTimeout(liveTick, 1500);
-document.addEventListener('visibilitychange', liveTick);
 function homeMain(){
   const st = PROF.stats || {games:0, drunk:0, given:0};
   // via een QR-code of link: meteen meedoen, zonder venster. Het venster opent alleen met de knop bovenin
@@ -8018,7 +7997,6 @@ function homeMain(){
       <button class="musbtn" data-a="music" aria-label="Muziek ${MUS.on ? 'uit' : 'aan'}zetten">${ic(MUS.on ? 'music' : 'mute')}</button>
       <label class="avpick small">${profAv(PROF,'lg')}<input type="file" accept="image/*" data-file="me" hidden></label></div>
     ${ui.err && !ui.join ? `<p class="err">${esc(ui.err)}</p>` : ''}
-    ${liveHtml()}
     ${frInvites()}
     ${updCountdown()}
     <div class="hacts">

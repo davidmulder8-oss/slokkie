@@ -159,7 +159,6 @@ footer a{color:var(--mute)}
 </div>
 
 <div class="strip" id="strip">
-  <div class="stat" id="st-live" hidden><b id="v-live">-</b><span><i class="dot"></i>spelers nu in een potje</span></div>
   <div class="stat" id="st-month" hidden><b id="v-month">-</b><span>potjes in de laatste 30 dagen</span></div>
   <div class="stat"><b>18+</b><span>Alleen volwassen spelers</span></div>
   <div class="stat"><b>NL</b><span>Een Nederlandse app</span></div>
@@ -246,7 +245,6 @@ footer a{color:var(--mute)}
   var API = 'https://slokkie-acc.slokkie.workers.dev', $ = function(s){ return document.querySelector(s); };
   var fmt = function(n){ return Number(n).toLocaleString('nl-NL'); };
   // echte cijfers, alleen tonen als ze iets voorstellen
-  fetch(API + '/live').then(function(r){ return r.json(); }).then(function(d){ if(d && d.play >= 3){ $('#v-live').textContent = fmt(d.play); $('#st-live').hidden = false; } }).catch(function(){});
   fetch(API + '/top', {method:'POST', headers:{'content-type':'application/json'}, body:'{}'}).then(function(r){ return r.json(); }).then(function(d){
     var n = (d && d.top || []).reduce(function(s, x){ return s + (+x[1] || 0); }, 0);
     if(n >= 100){ $('#v-month').textContent = fmt(n); $('#st-month').hidden = false; }
