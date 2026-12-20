@@ -1,5 +1,12 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
 window.SLOKKIE_EN = {
+"Spelers en speelduur bij elk spel":"Players and play time for every game",
+"Op elk spel staat nu met hoeveel spelers je het speelt en hoe lang een potje ongeveer duurt":"Every game now shows how many players it is for and roughly how long a round takes",
+"Bovenaan het homescherm zie je live hoeveel mensen nu een potje spelen":"At the top of the home screen you see live how many people are playing right now",
+"speler zit nu in een potje":"player is in a game right now",
+"spelers zitten nu in een potje":"players are in a game right now",
+"mensen hebben Slokkie open":"people have Slokkie open",
+"online":"online",
 "Slokkie cadeau geven":"Give Slokkie as a gift",
 "Geef Premium of VIP cadeau vanuit de Shop":"Give Premium or VIP as a gift from the Shop",
 "Je krijgt een code die je kunt delen of kopiëren. Je vriend vult hem in bij Al betaald?":"You get a code to share or copy. Your friend enters it under Already paid?",

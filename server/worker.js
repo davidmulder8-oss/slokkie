@@ -102,6 +102,11 @@ export default {
     }
     const cors = {'access-control-allow-origin':ORIGINS.includes(origin) ? origin : SITE, 'access-control-allow-methods':'POST, OPTIONS', 'access-control-allow-headers':'content-type', vary:'origin'};
     if(req.method === 'OPTIONS') return new Response(null, {headers:cors});
+    // live: hoeveel mensen nu in een potje zitten en hoeveel de app open hebben. 15 seconden bewaard, zodat de relay niet bij elk verzoek hoeft te tellen
+    if(new URL(req.url).pathname === '/live'){
+      if(Date.now() - LIVE.at > 15000){ try{ const r = await env.HUB.get(env.HUB.idFromName('hub')).fetch('https://hub/count'); LIVE.d = await r.json(); LIVE.at = Date.now(); }catch(e){} }
+      return json(LIVE.d || {play:0, on:0}, 200, Object.assign({'cache-control':'public, max-age=15', 'access-control-allow-methods':'GET, POST, OPTIONS'}, cors));
+    }
     if(req.method !== 'POST') return json({ok:true, app:'slokkie-acc'}, 200, cors);
     let b; try{ b = await req.json(); }catch(e){ return json({err:'bad'}, 400, cors); }
     const path = new URL(req.url).pathname;
@@ -350,10 +355,18 @@ export default {
    Terug: {t:'m', topic, m, r} een bericht, {t:'a', id} bevestiging. 'ping' krijgt 'pong' zonder de Durable Object wakker te maken. */
 const okTopic = t => typeof t === 'string' && t.length < 160 && t.startsWith('slokkie/v1/');
 const past = (f, t) => { const a = f.split('/'), b = t.split('/'); for(let i = 0; i < a.length; i++){ if(a[i] === '#') return true; if(i >= b.length || (a[i] !== '+' && a[i] !== b[i])) return false; } return a.length === b.length; };
+const LIVE = {at:0, d:null};
 export class Hub {
   constructor(ctx, env){ this.ctx = ctx; this.subs = new Map(); ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong')); }
   subsOf(ws){ let s = this.subs.get(ws); if(!s){ s = new Set((ws.deserializeAttachment() || {}).s || []); this.subs.set(ws, s); } return s; }
   async fetch(req){
+    if(new URL(req.url).pathname === '/count'){
+      // in een potje = geabonneerd op een spelcode (4 hoofdletters). Online = de app staat open
+      // in een potje: verbindingen op een spelcode (host /h, speler /c/..). Online: unieke accounts met vriendenstatus open
+      let play = 0; const ik = new Set(), spel = /^slokkie\/v1\/[A-Z]{4}\/(h$|c\/)/, vr = /^slokkie\/v1\/u\/([A-Z]{6})\/i$/;
+      for(const ws of this.ctx.getWebSockets()){ let p = 0; for(const t of this.subsOf(ws)){ if(spel.test(t)) p = 1; const m = vr.exec(t); if(m) ik.add(m[1]); } play += p; }
+      return new Response(JSON.stringify({play, on:Math.max(ik.size, play)}), {headers:{'content-type':'application/json'}});
+    }
     const [client, server] = Object.values(new WebSocketPair());
     this.ctx.acceptWebSocket(server); server.serializeAttachment({s:[]});
     return new Response(null, {status:101, webSocket:client});

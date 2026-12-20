@@ -2458,6 +2458,29 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .cadrow span{font-size:12.5px;color:var(--mute)}
 .cadcode{margin:6px 0 12px;padding:16px;border-radius:14px;border:2px dashed #b8862a;background:#fbf4e3;color:#2a1f14;text-align:center;font:800 22px/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;user-select:all}
 .cadok .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gmeta{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;padding:3px 9px 3px 7px;border-radius:4px;background:linear-gradient(#f6ead0,#ead7ae);color:#5a3a16;border:1px solid rgba(122,82,30,.45);box-shadow:0 1px 0 rgba(255,255,255,.5) inset,0 1px 2px rgba(40,25,10,.18);clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 50%,calc(100% - 5px) 100%,5px 100%,0 50%);font:700 13px/1 "Grenze","Figtree",serif!important;letter-spacing:.01em}
+.gmeta .gm{display:inline-flex;align-items:center;gap:3px}
+.gmeta,.gmeta *{white-space:nowrap}
+.gtxt .gmeta b,.gcompact .gtxt .gmeta b{display:inline!important;padding:0!important;text-align:left}
+.gmeta svg{width:13px;height:13px;flex:none;color:#8e2a24}
+.gmeta b{font:800 13.5px/1 "Grenze","Figtree",serif!important}
+.gmeta small{font:600 12px/1 "Grenze","Figtree",serif!important;color:#7a5a32}
+.gm-d{width:4px;height:4px;transform:rotate(45deg);background:#b8862a;flex:none}
+.gmeta.big{justify-self:start;margin:2px 0 4px;padding:5px 14px 5px 11px;gap:9px;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%)}
+.gmeta.big b{font-size:16px!important}.gmeta.big small{font-size:14px!important}.gmeta.big svg{width:16px;height:16px}
+.gcompact .gtxt{display:grid;justify-items:center;gap:5px}
+.gcompact .gmeta{align-self:center;padding:2px 7px 2px 6px;gap:4px;clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 50%,calc(100% - 4px) 100%,4px 100%,0 50%)}
+.gcompact .gmeta b{font-size:12px!important}.gcompact .gtxt .gmeta small{display:inline!important;font-size:10.5px!important}
+.vipzaal .gmeta{gap:3px;padding:2px 5px}.vipzaal .gmeta .gm-d,.vipzaal .gtxt .gmeta small{display:none!important}.vipzaal .gmeta b{font-size:11.5px!important}.vipzaal .gmeta svg{width:10px;height:10px}.gcompact .gmeta svg{width:11px;height:11px}
+.livecnt{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14.5px}
+.livecnt>span{flex:1;min-width:0}
+.livecnt b{font:800 18px/1 "Grenze","Figtree",serif!important;color:#8e2a24}
+.livecnt small{color:var(--mute);font-size:13px;white-space:nowrap}
+.livecnt small b{font-size:14px!important;color:inherit}
+.lv-dot{width:9px;height:9px;flex:none;border-radius:50%;background:#3f8a4e;box-shadow:0 0 0 0 rgba(63,138,78,.5);animation:lvp 2.2s infinite}
+@media (max-width:380px){.gcompact .gtxt .gmeta small,.gcompact .gm-d{display:none!important}}
+@keyframes lvp{70%{box-shadow:0 0 0 7px rgba(63,138,78,0)}100%{box-shadow:0 0 0 0 rgba(63,138,78,0)}}
+@media (prefers-reduced-motion:reduce){.lv-dot{animation:none}}
 .wkban{display:grid;gap:2px;padding:12px 14px;margin-bottom:12px;border-radius:14px;background:var(--wine);color:#fbf3e0;border:2px solid var(--outline);box-shadow:0 3px 0 var(--outline)}
 .wkban b{font:800 20px/1.1 "Grenze","Figtree",serif}
 .wkban small{font-size:13px;opacity:.9}
@@ -2755,7 +2778,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=25"></script>
+<script src="taal.js?v=26"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -3065,6 +3088,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-20', t:'Spelers en speelduur bij elk spel', items:['Op elk spel staat nu met hoeveel spelers je het speelt en hoe lang een potje ongeveer duurt','Bovenaan het homescherm zie je live hoeveel mensen nu een potje spelen']},
   {d:'2026-12-20', t:'Slokkie cadeau geven', items:['Geef Premium of VIP cadeau vanuit de Shop','Je krijgt een code die je kunt delen of kopiëren. Je vriend vult hem in bij Al betaald?','Je cadeaucodes vind je later terug in de Shop']},
   {d:'2026-12-20', t:'Premium-host zichtbaar', items:['Heeft de host Premium, dan ziet iedereen in de lobby dat het potje zonder reclame is, met een ridder bij de naam van de host']},
   {d:'2026-12-20', t:'18+ en nieuws per mail', items:['Bij een nieuw account vink je aan dat je 18 jaar of ouder bent','Wil je nieuws en acties per mail? Vink het aan, of zet het aan en uit onder Meer','Zonder vinkje krijg je geen reclame per mail']},
@@ -3352,9 +3376,9 @@ function viewPremium(){
   return `<div class="sheetbg"><div class="sheet prem" role="dialog" aria-label="Shop"><button class="sheetx" data-a="premClose" aria-label="Sluiten"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><small class="premk">Slokkie Shop</small><h2>Ontgrendel meer</h2>${shopHtml()}<button class="btn ghost" data-a="premClose">Sluiten</button></div></div>`;
 }
 const MODES = {
-  bord:   {l:'Drinkopoly', d:'Gooi de dobbelstenen, koop kroegen en clubs, win duels en verzamel 5 trofeeën', e:ic('dice'), cat:'origineel', art:'trophy', tone:'#1f2a1a', tag:'2 tot 6 spelers'},
+  bord:   {l:'Drinkopoly', d:'Gooi de dobbelstenen, koop kroegen en clubs, win duels en verzamel 5 trofeeën', e:ic('dice'), cat:'origineel', art:'trophy', tone:'#1f2a1a'},
   vier:   {l:'Vier Kanten', d:'Een vierkant van kaarten. Fout is één slok per open kaart', e:ic('cards'), cat:'origineel', art:'cards', tone:'#16263a'},
-  boer:   {l:'Boer en Boerinnen', d:'Psychologisch drankspel: wie dronk er stiekem? Ontmasker de geheime drinker', e:ic('ace'), cat:'origineel', art:'ace', tone:'#1d1913', tag:'Min. 4 spelers'},
+  boer:   {l:'Boer en Boerinnen', d:'Psychologisch drankspel: wie dronk er stiekem? Ontmasker de geheime drinker', e:ic('ace'), cat:'origineel', art:'ace', tone:'#1d1913'},
   bus:    {l:'Bussen', d:'Het kaartspel: 4 vragen, de piramide en de bus', e:ic('cards'), cat:'klassiek', art:'cards', tone:'#173326', cover:1},
   br:     {l:'Bier Roulette', d:'Zes glazen en een dobbelsteen. Gooi je een vol glas, dan drink je het leeg', e:ic('dice'), cat:'origineel', art:'dice', tone:'#2e2410'},
   ub:     {l:'U-Boten', d:'Schenk om en om bij in het drijvende shotje. Zinkt hij bij jou, dan drink jij de U-boot leeg', e:ic('beer'), cat:'origineel', art:'shot', tone:'#2a1a12'},
@@ -3369,6 +3393,13 @@ const MODES = {
   snap:   {l:'Imposteren', d:'Iedereen krijgt hetzelfde woord, op één na. Wie snapt er geen bal van?', e:ic('question'), cat:'party', art:'cheers', tone:'#5f8f1f'},
   classic:{l:'Slokkie', d:'Kahoot-rondes: quiz, stemmen, tik-race en meer', e:ic('cheers'), cat:'party', art:'cheers', tone:'#33250f', cover:1}
 };
+// spelers (van, tot) en ongeveer hoe lang een potje duurt, in minuten
+const GMETA = {bord:[2,6,60], vier:[2,10,15], boer:[4,12,20], bus:[2,20,20], br:[2,10,10], ub:[2,10,10], rad:[2,20,15], wof:[2,20,15], dow:[2,15,20], mini:[2,20,20], hof:[3,10,20], kist:[2,10,15], veil:[2,10,20], rt:[3,16,25], snap:[3,15,15], classic:[2,30,20]};
+// eigen middeleeuwse tekentjes: een schild voor de spelers, een zandloper voor de tijd
+const SHIELD = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.3 13.6 3.2v4.1c0 3.4-2.3 6.1-5.6 7.4C4.7 13.4 2.4 10.7 2.4 7.3V3.2Z" fill="currentColor" opacity=".22"/><path d="M8 1.3 13.6 3.2v4.1c0 3.4-2.3 6.1-5.6 7.4C4.7 13.4 2.4 10.7 2.4 7.3V3.2Z M8 1.6v12.8 M2.6 6.6h10.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
+const GLASS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.8h9 M3.5 14.2h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.6 2v2.2c0 1.7 3.4 2.7 3.4 3.8S4.6 10.1 4.6 11.8V14 M11.4 2v2.2c0 1.7-3.4 2.7-3.4 3.8s3.4 2.1 3.4 3.8V14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 13.6c.4-1.3 1.2-1.9 2-1.9s1.6.6 2 1.9Z M6.3 4.6h3.4L8 6.2Z" fill="currentColor"/></svg>';
+const gMeta = (k, big) => { const m = GMETA[k]; if(!m) return ''; const [a, b, t] = m;
+  return `<span class="gmeta ${big ? 'big' : ''}" aria-label="${a} tot ${b} spelers, ongeveer ${t} minuten"><span class="gm">${SHIELD}<b>${a}-${b}</b>${big ? '<small>spelers</small>' : ''}</span><i class="gm-d"></i><span class="gm">${GLASS}<b>${t}</b><small>min</small></span></span>`; };
 // nieuwe spelvormen: voeg ze toe aan MODES met een cat uit CATS, een art-plaatje en een tint
 const CATS = [['origineel','Slokkie Originals'], ['klassiek','Klassiekers'], ['hof','Aan het hof'], ['eerlijk','Eerlijk en spannend'], ['party','Party']];
 const CAT_SUB = {origineel:'Alleen in Slokkie', klassiek:'De bekende kroegspellen', hof:'Bluffen, roven en bieden bij de koning', eerlijk:'Vragen en opdrachten', party:'Snel, gek en goed voor grote groepen'};
@@ -7536,7 +7567,7 @@ function gameCard(k, on, act){
   const lock = vl || pl ? `<span class="glock">${ic('lock')}</span>` : '';
   const when = early ? `<span class="gvip ${vl ? (premOpen(k) ? 'prem' : 'vip') : 'mine'}">${vl ? (premOpen(k) ? 'Nu voor Premium en VIP' : 'Nu alleen voor VIP') : 'Jij speelt hem al'} · iedereen vanaf ${vipDate(M.vip)}</span>`
     : pl ? `<span class="gvip prem">Met Premium of VIP</span>` : trialOk(k) ? `<span class="gvip prem">Probeer 1 keer gratis</span>` : '';
-  return `<button class="gcard ${on ? 'on' : ''} ${vl || pl ? 'locked' : ''} ${vl && !premOpen(k) ? 'isvip' : vl || pl ? 'isprem' : ''}" ${act} style="--tone:${M.tone}">${badge}${lock}${gArt(k)}${M.tag && !vl && !pl ? `<span class="gtag">${M.tag}</span>` : ''}<span class="gtick">${ic('check')}</span><span class="gtxt"><b class="${M.l.length > 12 && !M.l.includes(' ') ? 'long' : ''}">${M.l}</b><small>${M.d}</small>${when}</span></button>`;
+  return `<button class="gcard ${on ? 'on' : ''} ${vl || pl ? 'locked' : ''} ${vl && !premOpen(k) ? 'isvip' : vl || pl ? 'isprem' : ''}" ${act} style="--tone:${M.tone}">${badge}${lock}${gArt(k)}${M.tag && !vl && !pl ? `<span class="gtag">${M.tag}</span>` : ''}<span class="gtick">${ic('check')}</span><span class="gtxt"><b class="${M.l.length > 12 && !M.l.includes(' ') ? 'long' : ''}">${M.l}</b>${gMeta(k)}<small>${M.d}</small>${when}</span></button>`;
 }
 // nieuwe VIP-spellen in een eigen blok, daarna alle spellen in een rustig raster met halverwege een korte uitleg
 function gameList(act, sel, skip){
@@ -7801,6 +7832,22 @@ function premNudge(){
   if(ui.nudgeX) return `<button class="pnmini" data-a="nudgeShop" aria-label="Premium bekijken"><img src="img/ridder.webp?v=1" alt="" width="34" height="44"></button>`;
   return `<div class="pnudge ${ui.nudgeAgain ? 'again' : ''}" role="status"><img src="img/ridder.webp?v=1" alt="" width="40" height="52"><button class="pn-t" data-a="nudgeShop"><b>${wk ? 'Premium met ' + PREMIUM.welkom.pct + '% korting' : 'Haal Premium'}</b><small>Geen reclame en alle spellen, eenmalig ${esc(wk ? PREMIUM.welkom.price : PREMIUM.premium.price)}. Minder dan één biertje</small></button><button class="pn-x" data-a="nudgeX" aria-label="Sluiten">${ic('cross')}</button></div>`;
 }
+// live teller: hoeveel mensen nu in een potje zitten. De server telt het, elke 30 seconden opnieuw opgehaald zolang het homescherm open is
+const LIVE = {d:null, at:0, busy:false};
+function liveHtml(){
+  const d = LIVE.d; if(!d || (d.play < 1 && d.on < 2)) return '<div id="livecnt"></div>';
+  return `<div id="livecnt"><div class="livecnt" role="status"><i class="lv-dot"></i><span>${d.play > 0 ? `<b class="notr">${d.play}</b> ${d.play===1 ? 'speler zit' : 'spelers zitten'} nu in een potje` : `<b class="notr">${d.on}</b> mensen hebben Slokkie open`}</span>${d.play > 0 && d.on > d.play ? `<small><b class="notr">${d.on}</b> online</small>` : ''}</div></div>`;
+}
+function liveTick(){
+  if(LIVE.busy || document.hidden || !PROF || (ui.tab || 'home')!=='home' || Date.now() - LIVE.at < 28000) return;
+  LIVE.busy = true;
+  fetch(ACC_API + '/live').then(r => r.json()).then(d => {
+    LIVE.d = {play:+d.play || 0, on:+d.on || 0}; LIVE.at = Date.now();
+    const el = document.getElementById('livecnt'); if(el) el.outerHTML = liveHtml();
+  }).catch(() => {}).finally(() => { LIVE.busy = false; });
+}
+setInterval(liveTick, 5000); setTimeout(liveTick, 1500);
+document.addEventListener('visibilitychange', liveTick);
 function homeMain(){
   const st = PROF.stats || {games:0, drunk:0, given:0};
   // via een QR-code of link: meteen meedoen, zonder venster. Het venster opent alleen met de knop bovenin
@@ -7811,6 +7858,7 @@ function homeMain(){
       <button class="musbtn" data-a="music" aria-label="Muziek ${MUS.on ? 'uit' : 'aan'}zetten">${ic(MUS.on ? 'music' : 'mute')}</button>
       <label class="avpick small">${profAv(PROF,'lg')}<input type="file" accept="image/*" data-file="me" hidden></label></div>
     ${ui.err && !ui.join ? `<p class="err">${esc(ui.err)}</p>` : ''}
+    ${liveHtml()}
     ${frInvites()}
     ${updCountdown()}
     <div class="hacts">
@@ -7821,7 +7869,7 @@ function homeMain(){
       ${howOpen ? `<ol><li><b>Eén iemand start een spel</b><span>Kies hieronder een spel. Jij bent dan de host.</span></li><li><b>De rest doet mee</b><span>Vrienden scannen de QR-code of tikken op Meedoen en vullen de code in.</span></li><li><b>Iedereen speelt op zijn eigen telefoon</b><span>Slokkie vertelt wie er moet drinken. Water mag altijd.</span></li></ol>` : ''}</div>
     ${PROF.email ? '' : `<button class="hlink mailnudge" data-a="tab" data-v="meer">${ic('info')}<span><b>Voeg je e-mailadres toe</b><small>Dan kun je je wachtwoord terugzetten als je het vergeet</small></span><i>${ic('right')}</i></button>`}
     <h2 class="hsec" id="spellen">Kies een spel <small>${ALLG().length} spellen · tik om te starten</small></h2>
-    <button class="hero" data-a="createWith" data-v="${F}">${gArt(F, 'big')}<span class="hero-t"><small>Meest gespeeld</small><b>${M.l}</b><span>${M.d}</span><i class="hero-cta">Start dit spel</i></span></button>
+    <button class="hero" data-a="createWith" data-v="${F}">${gArt(F, 'big')}<span class="hero-t"><small>Meest gespeeld</small><b>${M.l}</b>${gMeta(F, 1)}<span>${M.d}</span><i class="hero-cta">Start dit spel</i></span></button>
     ${gameList(k => `data-a="createWith" data-v="${k}"`, null, F)}
     <button class="hlink" data-a="tab" data-v="uitleg">${ic('info')}<span><b>Snap je een spel niet?</b><small>De koning legt elk spel stap voor stap uit</small></span><i>${ic('right')}</i></button>
     <p class="foot">Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · 18+ · Drink bewust</p>`;
