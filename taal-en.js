@@ -1,5 +1,11 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
 window.SLOKKIE_EN = {
+"Premium-tip op het homescherm":"Premium tip on the home screen",
+"Met een gratis account zie je onderaan het homescherm een kleine tip over Premium. Tik op het kruisje om hem weg te halen":"With a free account you see a small Premium tip at the bottom of the home screen. Tap the cross to hide it",
+"Haal Premium":"Get Premium",
+"Premium met":"Premium with",
+"% korting":"% off",
+"Geen reclame en alle spellen, eenmalig":"No ads and all games, one-time",
 "Overzichtelijkere shop":"Clearer shop",
 "Premium en VIP staan nu naast elkaar uitgelegd in vier punten, met de prijs bovenaan":"Premium and VIP are now explained in four points each, with the price at the top",
 "De volledige vergelijking klap je open als je hem wilt zien":"Open the full comparison when you want to see it",
