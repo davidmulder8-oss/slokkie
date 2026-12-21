@@ -2842,6 +2842,12 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .sbtop .ic{width:14px!important;height:14px!important;stroke-width:2.6;color:#1f2e4a}
 /* Bussen: Disco-knop over de hele breedte */
 .bigopt.o-disco{grid-column:1/-1;min-height:64px!important;background:linear-gradient(110deg,#8e2a24,#c9973e 35%,#2f4f86 70%,#4f7a35)!important;border:2px solid #f3d68a!important;color:#fff!important;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+/* viering 750+ gebruikers */
+.viering{position:relative;margin:4px 0 16px;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#1f2e4a url(img/viering-750.jpg?v=1) center/cover;box-shadow:inset 0 0 0 2px #b8862a,0 4px 12px rgba(40,24,8,.3)}
+.viering #vierslot,.viering video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
+.viering:after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 2px #b8862a;pointer-events:none}
+.vsnd{position:absolute;right:10px;bottom:10px;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(31,46,74,.88);border:1.5px solid #b8862a;color:#f3e3c0;padding:0}
+.vsnd svg{width:18px;height:18px}
 /* tekst op de houten tafel leesbaar houden */
 .vk .vmid,.table small,.pyr small,.ridebox,.vk small{text-shadow:0 1px 2px rgba(30,15,3,.9),0 0 8px rgba(30,15,3,.55)}
 /* Zo werkt Slokkie: navy met goud */
@@ -2898,7 +2904,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=33"></script>
+<script src="taal.js?v=34"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -3210,6 +3216,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-22', t:'750+ gebruikers', items:['Proost: Slokkie heeft nu meer dan 750 gebruikers. Bekijk het filmpje op de startpagina']},
   {d:'2026-12-22', t:'Disco bij Bussen en Vier Kanten sneller', items:['Bussen vraag 4 heeft nu Disco: zijn al je vier kaarten een andere soort? Goed: iedereen behalve jij drinkt 5. Fout: jij drinkt 5','Vier Kanten gaat na elke kaart vanzelf door, de host hoeft niet meer te klikken']},
   {d:'2026-12-21', t:'Nieuwe spelkaarten en alles vrijgegeven', items:['Elk spel heeft een eigen banner, per soort onder elkaar','Op elk spel zie je meteen het aantal spelers en hoe lang het duurt','Alle nieuwe spellen zijn vrijgegeven: geen wachten meer','Premium-spellen hebben een slotje. Met Premium staat het open']},
   {d:'2026-12-21', t:'Nieuw: Vals Gespeeld', items:['Gooi in het geheim twee dobbelstenen en kies: eerlijk of vals spelen','Beschuldig de valsspelers, maar zit je ernaast, dan drink jij','Te spelen met Premium']},
@@ -7693,6 +7700,13 @@ function sayFx(a){
   }, 32);
 }
 function postApp(){
+  const vs = document.getElementById('vierslot');
+  if(vs){
+    let v = ui.vierVid;
+    if(!v){ v = ui.vierVid = document.createElement('video'); v.src = 'img/viering-750.mp4?v=1'; v.poster = 'img/viering-750.jpg?v=1'; v.loop = true; v.autoplay = true; v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); }
+    if(v.parentNode!==vs) vs.appendChild(v);
+    v.muted = !ui.vierSnd; if(v.paused) v.play().catch(() => {});
+  } else if(ui.vierVid && !ui.vierVid.paused) ui.vierVid.pause();
   document.querySelectorAll('#app video[data-t0]').forEach(v => { const t = (hnow() - +v.dataset.t0) / 1000; const go = () => { if(t > .4 && Math.abs(v.currentTime - t) > .4) try{ v.currentTime = t; }catch(e){} v.play().catch(() => {}); }; v.readyState ? go() : v.addEventListener('loadedmetadata', go, {once:true}); });
   const a = $('#app'), k = screenKey();
   if(k!==ui.sk){ ui.sk = k; a.classList.remove('enter'); void a.offsetWidth; a.classList.add('enter'); clearTimeout(ui.enT); ui.enT = setTimeout(() => a.classList.remove('enter'), 1200); }
@@ -8184,6 +8198,7 @@ function homeMain(){
       <label class="avpick small">${profAv(PROF,'lg')}<input type="file" accept="image/*" data-file="me" hidden></label></div>
     ${ui.err && !ui.join ? `<p class="err">${esc(ui.err)}</p>` : ''}
     ${frInvites()}
+    <div class="viering"><div id="vierslot" role="img" aria-label="Proost op 750+ gebruikers"></div><button class="vsnd" data-a="vierSnd" aria-label="${ui.vierSnd ? 'Geluid uit' : 'Geluid aan'}">${ic(ui.vierSnd ? 'music' : 'mute')}</button></div>
     <div class="hacts">
       <button class="hact main" data-a="pickGame"><span class="hact-t"><small>Jij bent de host</small><b>Spel starten</b><i>Kies een spel ${ic('right')}</i></span><img class="hact-art" src="img/koning.webp?v=1" alt="" width="140" height="126"></button>
       <button class="hact" data-a="joinOpen"><span class="hact-t"><small>Start een vriend al?</small><b>Meedoen</b><i>Code invullen ${ic('right')}</i></span><img class="hact-art r" src="img/ridder.webp?v=1" alt="" width="96" height="128"></button>
@@ -10103,6 +10118,7 @@ const A = {
   tab(d){ ui.tab = d.v; ui.prem = null; if(d.v==='uitleg') ui.ul = null; render(); scrollTo(0,0); },
   pickGame(){ const el = document.getElementById('spellen'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); },
   howToggle(){ const st = (PROF && PROF.stats) || {}; ui.howOpen = !(ui.howOpen ?? !st.games); render(); },
+  vierSnd(){ ui.vierSnd = !ui.vierSnd; const v = ui.vierVid; if(v){ v.muted = !ui.vierSnd; if(ui.vierSnd){ v.currentTime = 0; } v.play().catch(() => {}); } render(); },
   music(){ MUS.on = !MUS.on; store.set('music', MUS.on); musLast = null; musSync(); render(); },
   lang(d){ if(window.SLK_I18N){ SLK_I18N.set(d.v); last.app = null; last.menu = null; last.tabs = null; last.top = null; render(); } },
   sound(){ SND.on = !SND.on; store.set('sound', SND.on); if(SND.on){ ac(); setTimeout(() => sfx('join'), 30); } render(); },
