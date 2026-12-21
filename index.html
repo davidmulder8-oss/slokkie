@@ -2809,6 +2809,30 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .updcd-n span{display:grid;justify-items:center;min-width:38px;padding:5px 2px 4px;border-radius:8px;background:#faf2df;color:#2a1f14}
 .updcd-n b{font:700 20px/1 Grenze,Georgia,serif;font-variant-numeric:tabular-nums}
 .updcd-n i{font:700 9px/1 Figtree,sans-serif;font-style:normal;color:#6a5741;margin-top:2px}
+
+/* spellen als banners per soort: de banner zelf is de knop, met een naambordje op de onderrand */
+.sbcat{display:flex!important;align-items:baseline;justify-content:space-between;gap:12px;font-family:Grenze,Georgia,serif!important;font-weight:800!important;font-size:24px!important;line-height:1.1!important;color:#2a1f14!important;margin:30px 4px 14px!important;text-transform:none!important;letter-spacing:0!important}
+.sbcat small{font:600 13px/1 Figtree,sans-serif!important;color:#6a5741!important}
+.sblist{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;min-width:0;padding-bottom:6px}
+.sbcard{position:relative;display:block;width:100%;min-width:0;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sbcard>img{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 0 #3a2a18) drop-shadow(0 8px 10px rgba(42,31,20,.18));transition:transform .08s,filter .08s}
+.sbcard:active>img{transform:translateY(3px);filter:drop-shadow(0 1px 0 #3a2a18)}
+.sbcard:active .sbplate{transform:translateY(3px)}
+.sbcard:focus-visible{outline:3px solid #c9973e;outline-offset:4px;border-radius:14px}
+.sbplate{position:absolute;left:14px;bottom:-12px;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;height:27px;padding:0 13px;border-radius:999px;background:#1f2e4a;color:#f6e7c4;border:1.5px solid #c9973e;font:700 13px/1 Figtree,sans-serif;font-variant-numeric:tabular-nums;transition:transform .08s}
+.sbplate b{font-weight:700}
+.sbplate i{width:1px;height:13px;background:rgba(246,231,196,.3);margin:0 5px}
+.sbplate svg{width:13px;height:13px;color:#e0ac45;flex:none}
+.sbplate .ic{width:13px!important;height:13px!important;stroke-width:2.8;color:#fff}
+.sbslot{position:absolute;top:-16px;right:-4px;display:flex;flex-direction:column;align-items:center;transition:transform .08s;filter:drop-shadow(0 2px 0 rgba(42,31,20,.35))}
+.sbslot svg{width:34px;height:44px}
+.sbslot i{margin-top:-3px;padding:2px 6px;border-radius:5px;background:#8e2a24;color:#fcf2e1;border:1.5px solid #3a2a18;font:800 9.5px/1 Figtree,sans-serif;font-style:normal;letter-spacing:.2px}
+.sbslot.open i{background:#4f7a35}
+.sbcard:active .sbslot{transform:translateY(3px)}
+.sbcard.locked>img{filter:saturate(.6) brightness(.96) drop-shadow(0 4px 0 #3a2a18)}
+.sbcard.on .sbplate{background:#4f7a35;border-color:#2f4a20;color:#fff}
+.sbcard.on .sbplate svg{color:#fff}
+.sbcard.on>img{filter:drop-shadow(0 4px 0 #2f4a20) drop-shadow(0 0 6px rgba(79,122,53,.7))}
 </style>
 </head>
 <body>
@@ -2854,7 +2878,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=30"></script>
+<script src="taal.js?v=31"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -3132,7 +3156,7 @@ const TYPES = {
    link: de Stripe-betaallink. Na betaling stuurt Stripe de koper terug naar ?premium=CODE.
    In de code staat alleen de hash van CODE; de code zelf staat in Slokkie-premium-code.txt (buiten de repo). */
 const PREMIUM = {
-  modes: ['bord', 'rt', 'boer'],  // spelvormen die alleen met premium te spelen zijn
+  modes: ['bord', 'boer', 'ub', 'vals', 'kroeg', 'hof', 'kist', 'veil', 'rt'],  // spelvormen die alleen met premium te spelen zijn
   dowx: true,                     // de geheime modus bij Doen of Waarheid alleen met premium
   // link: de Tikkie-link (https://tikkie.me/pay/...). Een Tikkie verloopt: zet hier dan een nieuwe neer.
   // contact: waar de koper na het betalen zijn code haalt, bijvoorbeeld https://wa.me/316xxxxxxxx of een Instagram-link
@@ -3166,8 +3190,9 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
-  {d:'2026-12-21', t:'Nieuw: Vals Gespeeld', items:['Gooi in het geheim twee dobbelstenen en kies: eerlijk of vals spelen','Beschuldig de valsspelers, maar zit je ernaast, dan drink jij','Nu eerst voor VIP, vanaf 28 december voor Premium en vanaf 4 januari voor iedereen']},
-  {d:'2026-12-20', t:'Nieuw: Kroegentocht', items:['Trek langs 8 kroegen, elk met 3 eigen huisregels','Onthoud de regels en doe de opdrachten zonder ze te breken. Betrap je vrienden als ze het fout doen','Nu eerst voor VIP, vanaf 27 december voor Premium en vanaf 3 januari voor iedereen']},
+  {d:'2026-12-21', t:'Nieuwe spelkaarten en alles vrijgegeven', items:['Elk spel heeft een eigen banner, per soort onder elkaar','Op elk spel zie je meteen het aantal spelers en hoe lang het duurt','Alle nieuwe spellen zijn vrijgegeven: geen wachten meer','Premium-spellen hebben een slotje. Met Premium staat het open']},
+  {d:'2026-12-21', t:'Nieuw: Vals Gespeeld', items:['Gooi in het geheim twee dobbelstenen en kies: eerlijk of vals spelen','Beschuldig de valsspelers, maar zit je ernaast, dan drink jij','Te spelen met Premium']},
+  {d:'2026-12-20', t:'Nieuw: Kroegentocht', items:['Trek langs 8 kroegen, elk met 3 eigen huisregels','Onthoud de regels en doe de opdrachten zonder ze te breken. Betrap je vrienden als ze het fout doen','Te spelen met Premium']},
   {d:'2026-12-20', t:'Kortingsactie Premium', items:['Tot en met dinsdag 22 december is Premium 15% goedkoper: €3,14 in plaats van €3,69','Je ziet de actieprijs in de Shop en op het homescherm']},
   {d:'2026-12-20', t:'Spelers en speelduur bij elk spel', items:['Op elk spel staat nu met hoeveel spelers je het speelt en hoe lang een potje ongeveer duurt']},
   {d:'2026-12-20', t:'Slokkie cadeau geven', items:['Geef Premium of VIP cadeau vanuit de Shop','Je krijgt een code die je kunt delen of kopiëren. Je vriend vult hem in bij Al betaald?','Je cadeaucodes vind je later terug in de Shop']},
@@ -3262,10 +3287,10 @@ const actieOn = () => !!(PREMIUM.actie && Date.now() < PREMIUM.actie.tot && !isP
 const actieUur = () => Math.max(1, Math.ceil((PREMIUM.actie.tot - Date.now()) / 36e5));
 const kortOn = () => welkomOn() || actieOn();
 const offer = t => t==='premium' && kortOn() ? {...PREMIUM.premium, price:PREMIUM.welkom.price, link:PREMIUM.welkom.link, wk:1} : PREMIUM[t];
-const PREM_ITEMS = ['Geen reclame, niet voor en niet na een potje', 'Alle vragen: zonder Premium speel je met 70%', 'Het bordspel Drinkopoly', 'Riddertoernooi en Boer en Boerinnen', 'Imposteren met alle varianten: Mr. Snap er geen bal van, Allebei en Chaos', 'Slokken op Rustig of Extreem zetten', 'Je naam zo vaak wijzigen als je wilt', 'Nieuwe gamemodes zoals Spicy bij Doen of Waarheid'];
+const PREM_ITEMS = ['Geen reclame, niet voor en niet na een potje', 'Alle vragen: zonder Premium speel je met 70%', '9 Premium-spellen: Drinkopoly, Vals Gespeeld, Kroegentocht, Het Hof en meer', 'Imposteren met alle varianten: Mr. Snap er geen bal van, Allebei en Chaos', 'Slokken op Rustig of Extreem zetten', 'Je naam zo vaak wijzigen als je wilt', 'Nieuwe gamemodes zoals Spicy bij Doen of Waarheid'];
 function cmpTable(){
   const Y = `<span class="cy">${ic('check')}</span>`, N = '<span class="cn">–</span>';
-  const rows = [['Alle gewone spellen', Y, Y, Y], ['Vragen', '70%', 'Alle', 'Alle'], ['Reclame', '10 sec', 'Geen', 'Geen'], ['Drinkopoly', '55 munten', Y, Y], ['Riddertoernooi en Boer en Boerinnen', N, Y, Y], ['Imposteren', 'Imposter', 'Alle 4', 'Alle 4'], ['Slokken Rustig of Extreem', N, Y, Y], ['Naam wijzigen', '1 keer', 'Altijd', 'Altijd'], ['Nieuwe gamemodes zoals Spicy', N, Y, Y], ['Nieuwe spellen eerder spelen', N, N, Y], ['Gouden naam en VIP-badge', N, N, Y], ['100 credits per maand en de weigerkaart', N, N, Y], ['4 keer per week slokken uitdelen', N, N, Y], ['Je naam in de credits', N, N, Y]];
+  const rows = [['Alle gewone spellen', Y, Y, Y], ['Vragen', '70%', 'Alle', 'Alle'], ['Reclame', '10 sec', 'Geen', 'Geen'], ['9 Premium-spellen', '1x proberen', Y, Y], ['Imposteren', 'Imposter', 'Alle 4', 'Alle 4'], ['Slokken Rustig of Extreem', N, Y, Y], ['Naam wijzigen', '1 keer', 'Altijd', 'Altijd'], ['Nieuwe gamemodes zoals Spicy', N, Y, Y], ['Nieuwe spellen eerder spelen', N, N, Y], ['Gouden naam en VIP-badge', N, N, Y], ['100 credits per maand en de weigerkaart', N, N, Y], ['4 keer per week slokken uitdelen', N, N, Y], ['Je naam in de credits', N, N, Y]];
   const pp = kortOn() ? `<s>${esc(PREMIUM.premium.price)}</s> ${esc(PREMIUM.welkom.price)}` : esc(PREMIUM.premium.price);
   return `<table class="cmp"><thead><tr><th></th><th>Gratis</th><th class="cP">Premium</th><th class="cV">VIP</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="cP">${r[2]}</td><td class="cV">${r[3]}</td></tr>`).join('')}<tr class="cprice"><td>Eenmalig</td><td>€0</td><td class="cP">${pp}</td><td class="cV">${esc(PREMIUM.vip.price)}</td></tr></tbody></table>`;
 }
@@ -3402,7 +3427,7 @@ function shopHtml(){
   return welkomBanner() + `<div class="sgrid">
     <div class="prod sp ${po.wk ? 'wk' : ''}">
       <div class="prod-h"><img class="prod-p" src="img/ridder.webp?v=1" alt=""><div><b>Premium</b><small>${po.wk ? (welkomOn() ? 'Met je welkomstkorting' : 'Kortingsactie, nog ' + actieUur() + ' uur') : 'Minder dan één biertje'}</small></div>${price(po, PREMIUM.premium.price)}</div>
-      ${pt(['Geen reclame', 'Alle vragen, in plaats van 70%', 'Drinkopoly, Riddertoernooi en Boer en Boerinnen', 'Alle varianten: Imposteren, Spicy, Rustig en Extreem'])}
+      ${pt(['Geen reclame', 'Alle vragen, in plaats van 70%', '9 Premium-spellen, zoals Vals Gespeeld en Kroegentocht', 'Alle varianten: Imposteren, Spicy, Rustig en Extreem'])}
       ${buy(po, prem, 'Premium')}</div>
     <div class="prod sp vip">
       <div class="prod-h"><img class="prod-p" src="img/vipkoning.webp?v=1" alt=""><div><b>VIP</b><small>Alles van Premium, plus</small></div>${price(PREMIUM.vip, PREMIUM.vip.price)}</div>
@@ -3470,12 +3495,12 @@ const MODES = {
   wof:    {l:'Wel of Niet', d:'Durf jij eerlijk antwoord te geven?', e:ic('fire'), cat:'eerlijk', art:'fire', tone:'#36190f', cover:1},
   dow:    {l:'Doen of Waarheid', d:'Hoe goed durf jij je vrienden écht te leren kennen?', e:ic('question'), cat:'eerlijk', art:'target', tone:'#2a1a30', tag:'Ook spicy', cover:1},
   mini:   {l:'Minigames', d:'14 partyspellen: reactie, raden, rekenen, vlaggen en meer', e:ic('dice'), cat:'party', art:'dice', tone:'#132a2c', cover:1},
-  vals:   {l:'Vals Gespeeld', d:'Gooi eerlijk of speel vals. Beschuldig de valsspelers, maar zit je ernaast, dan drink jij', e:ic('dice'), cat:'origineel', art:'dice', tone:'#241c2a', prem:'2026-12-28', vip:'2027-01-04'},
-  kroeg:  {l:'Kroegentocht', d:'Acht kroegen, elk met eigen huisregels. Onthoud ze, doe de opdrachten en haal ze niet door elkaar', e:ic('beer'), cat:'origineel', art:'beer', tone:'#2a1f14', prem:'2026-12-27', vip:'2027-01-03'},
-  hof:    {l:'Het Hof', d:'Breng de koning een geschenk en lieg erover als je durft. Gelooft hij je, dan win je zijn gunst', e:ic('crown'), cat:'hof', art:'crown', tone:'#3a2414', prem:'2026-12-19', vip:'2026-12-22'},
-  kist:   {l:'De Schatkist', d:'Roof goud uit de schatkist. Pak je te veel, dan pakt de wachter jou', e:ic('star'), cat:'hof', art:'star', tone:'#2e2410', prem:'2026-12-19', vip:'2026-12-22'},
-  veil:   {l:'De Veiling', d:'De koning veilt gunsten. Je betaalt met slokken, en wie de meeste gunsten heeft, wint', e:ic('trophy'), cat:'hof', art:'bell', tone:'#2a1a22', prem:'2026-12-19', vip:'2026-12-22'},
-  rt:     {l:'Riddertoernooi', d:'Duels van 40 seconden: omschrijf 5 woorden, de tafel raadt. Wie verliest, drinkt en ligt eruit', e:ic('trophy'), cat:'hof', art:'cheers', tone:'#3a2a18', tag:'Toernooi', vip:'2026-12-22'},
+  vals:   {l:'Vals Gespeeld', d:'Gooi eerlijk of speel vals. Beschuldig de valsspelers, maar zit je ernaast, dan drink jij', e:ic('dice'), cat:'origineel', art:'dice', tone:'#241c2a'},
+  kroeg:  {l:'Kroegentocht', d:'Acht kroegen, elk met eigen huisregels. Onthoud ze, doe de opdrachten en haal ze niet door elkaar', e:ic('beer'), cat:'origineel', art:'beer', tone:'#2a1f14'},
+  hof:    {l:'Het Hof', d:'Breng de koning een geschenk en lieg erover als je durft. Gelooft hij je, dan win je zijn gunst', e:ic('crown'), cat:'hof', art:'crown', tone:'#3a2414'},
+  kist:   {l:'De Schatkist', d:'Roof goud uit de schatkist. Pak je te veel, dan pakt de wachter jou', e:ic('star'), cat:'hof', art:'star', tone:'#2e2410'},
+  veil:   {l:'De Veiling', d:'De koning veilt gunsten. Je betaalt met slokken, en wie de meeste gunsten heeft, wint', e:ic('trophy'), cat:'hof', art:'bell', tone:'#2a1a22'},
+  rt:     {l:'Riddertoernooi', d:'Duels van 40 seconden: omschrijf 5 woorden, de tafel raadt. Wie verliest, drinkt en ligt eruit', e:ic('trophy'), cat:'hof', art:'cheers', tone:'#3a2a18', tag:'Toernooi'},
   snap:   {l:'Imposteren', d:'Iedereen krijgt hetzelfde woord, op één na. Wie snapt er geen bal van?', e:ic('question'), cat:'party', art:'cheers', tone:'#5f8f1f'},
   classic:{l:'Slokkie', d:'Kahoot-rondes: quiz, stemmen, tik-race en meer', e:ic('cheers'), cat:'party', art:'cheers', tone:'#33250f', cover:1}
 };
@@ -7853,14 +7878,20 @@ function gameCard(k, on, act){
     : pl ? `<span class="gvip prem">Met Premium of VIP</span>` : trialOk(k) ? `<span class="gvip prem">Probeer 1 keer gratis</span>` : '';
   return `<button class="gcard ${on ? 'on' : ''} ${vl || pl ? 'locked' : ''} ${vl && !premOpen(k) ? 'isvip' : vl || pl ? 'isprem' : ''}" ${act} style="--tone:${M.tone}">${badge}${lock}${gArt(k)}${M.tag && !vl && !pl ? `<span class="gtag">${M.tag}</span>` : ''}<span class="gtick">${ic('check')}</span><span class="gtxt"><b class="${M.l.length > 12 && !M.l.includes(' ') ? 'long' : ''}">${M.l}</b>${gMeta(k)}<small>${M.d}</small>${when}</span></button>`;
 }
-// nieuwe VIP-spellen in een eigen blok, daarna alle spellen in een rustig raster met halverwege een korte uitleg
-function gameList(act, sel, skip){
-  const all = ALLG().filter(k => k!==skip), nieuw = all.filter(k => vipEarly(k)), rest = all.filter(k => !nieuw.includes(k));
-  const tiles = rest.map(k => gameCard(k, sel===k, act(k))).concat(soonCards().match(/<button[\s\S]*?<\/button>/g) || []);
-  const mid = Math.round(tiles.length / 2 / 3) * 3;
-  tiles.splice(mid, 0, `<div class="gnote">${ic('info')}<span><b>Klik op een spel om het te spelen</b><small>Jij bent dan de host. Je vrienden doen mee met de code of de QR-code op hun eigen telefoon.</small></span></div>`);
-  const vip = nieuw.length ? `<section class="vipzaal"><div class="vz-head"><img src="img/vipkoning.webp?v=1" alt="" width="56" height="56"><div><small>De koninklijke zaal</small><b>Nieuw voor VIP</b><span>Speel ze nu al, iedereen vanaf ${vipDate(MODES[nieuw[0]].vip)}</span></div></div><div class="vz-rule"><i></i></div><div class="ggrid gcompact">${nieuw.map(k => gameCard(k, sel===k, act(k))).join('')}</div>${isVip() ? '' : `<button class="vz-shop" data-a="soonShop">Nog geen VIP? Bekijk het in de shop ${ic('right')}</button>`}</section>` : '';
-  return vip + `<div class="ggrid gcompact">${tiles.join('')}</div>`;
+// spellen als banners onder elkaar, per soort spel; nieuwe VIP-spellen bovenaan in de koninklijke zaal
+// middeleeuws hangslot: dicht zonder Premium, open met Premium
+const SLOT = open => `<svg viewBox="0 -6 40 52" aria-hidden="true"><path d="${open ? 'M12 21V5a8 8 0 0 1 16 0v1' : 'M12 21v-7a8 8 0 0 1 16 0v7'}" fill="none" stroke="#3a2a18" stroke-width="5.5" stroke-linecap="round"/><path d="${open ? 'M12 21V5a8 8 0 0 1 16 0v1' : 'M12 21v-7a8 8 0 0 1 16 0v7'}" fill="none" stroke="${open ? '#e9c56b' : '#8d8273'}" stroke-width="2.2" stroke-linecap="round"/><path d="M6 20h28a2 2 0 0 1 2 2v9c0 7.5-7 12.5-16 13.5C11 43.5 4 38.5 4 31v-9a2 2 0 0 1 2-2z" fill="${open ? '#e0ac45' : '#b8862a'}" stroke="#3a2a18" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 20.5h30v4H5z" fill="${open ? '#c9973e' : '#8e5f16'}"/><circle cx="9.5" cy="28" r="1.6" fill="#3a2a18"/><circle cx="30.5" cy="28" r="1.6" fill="#3a2a18"/><circle cx="20" cy="30" r="3.2" fill="#2a1f14"/><path d="M18.4 31.5 17.6 38h4.8l-.8-6.5z" fill="#2a1f14"/></svg>`;
+const POP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z" fill="currentColor"/></svg>';
+const KLOK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 7v5l3.5 2.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function bannerCard(k, on, act){
+  const M = MODES[k], m = GMETA[k] || [], prem = PREMIUM.modes.includes(k), dicht = prem && !isPrem() && !owns(k);
+  const slot = prem ? `<span class="sbslot ${dicht ? 'dicht' : 'open'}">${SLOT(!dicht)}<i>${dicht ? (trialOk(k) ? '1x gratis' : 'Premium') : 'Premium'}</i></span>` : '';
+  return `<button class="sbcard ${on ? 'on' : ''} ${dicht ? 'locked' : ''}" ${act} aria-label="${M.l}${dicht ? ', alleen met Premium' : ''}"><img src="img/b-${k}.webp?v=2" alt="" width="900" height="240">${slot}<span class="sbplate">${on ? `${ic('check')}<b>Gekozen</b><i></i>` : ''}${POP}<b>${m[0]}-${m[1]}</b><i></i>${KLOK}<b>${m[2]} min</b></span></button>`;
+}
+function gameList(act, sel){
+  const all = ALLG(), nieuw = all.filter(k => vipEarly(k));
+  const sec = (t, sub, ks) => ks.length ? `<h3 class="sbcat">${t}${sub ? `<small>${sub}</small>` : ''}</h3><div class="sblist">${ks.map(k => bannerCard(k, sel===k, act(k))).join('')}</div>` : '';
+  return sec('Nieuw', 'VIP speelt ze nu al', nieuw) + CATS.map(([c, t]) => sec(t, '', all.filter(k => MODES[k].cat===c && !nieuw.includes(k)))).join('');
 }
 function catalog(sel){
   return gameList(k => `data-a="set" data-k="mode" data-v="${k}"`, sel);
@@ -8127,7 +8158,6 @@ function homeMain(){
       <label class="avpick small">${profAv(PROF,'lg')}<input type="file" accept="image/*" data-file="me" hidden></label></div>
     ${ui.err && !ui.join ? `<p class="err">${esc(ui.err)}</p>` : ''}
     ${frInvites()}
-    ${updCountdown()}
     <div class="hacts">
       <button class="hact main" data-a="pickGame"><span class="hact-t"><small>Jij bent de host</small><b>Spel starten</b><i>Kies een spel ${ic('right')}</i></span><img class="hact-art" src="img/koning.webp?v=1" alt="" width="140" height="126"></button>
       <button class="hact" data-a="joinOpen"><span class="hact-t"><small>Start een vriend al?</small><b>Meedoen</b><i>Code invullen ${ic('right')}</i></span><img class="hact-art r" src="img/ridder.webp?v=1" alt="" width="96" height="128"></button>
@@ -8136,8 +8166,7 @@ function homeMain(){
       ${howOpen ? `<ol><li><b>Eén iemand start een spel</b><span>Kies hieronder een spel. Jij bent dan de host.</span></li><li><b>De rest doet mee</b><span>Vrienden scannen de QR-code of tikken op Meedoen en vullen de code in.</span></li><li><b>Iedereen speelt op zijn eigen telefoon</b><span>Slokkie vertelt wie er moet drinken. Water mag altijd.</span></li></ol>` : ''}</div>
     ${PROF.email ? '' : `<button class="hlink mailnudge" data-a="tab" data-v="meer">${ic('info')}<span><b>Voeg je e-mailadres toe</b><small>Dan kun je je wachtwoord terugzetten als je het vergeet</small></span><i>${ic('right')}</i></button>`}
     <h2 class="hsec" id="spellen">Kies een spel <small>${ALLG().length} spellen · tik om te starten</small></h2>
-    <button class="hero" data-a="createWith" data-v="${F}">${gArt(F, 'big')}<span class="hero-t"><small>Meest gespeeld</small><b>${M.l}</b>${gMeta(F, 1)}<span>${M.d}</span><i class="hero-cta">Start dit spel</i></span></button>
-    ${gameList(k => `data-a="createWith" data-v="${k}"`, null, F)}
+    ${gameList(k => `data-a="createWith" data-v="${k}"`, null)}
     <button class="hlink" data-a="tab" data-v="uitleg">${ic('info')}<span><b>Snap je een spel niet?</b><small>De koning legt elk spel stap voor stap uit</small></span><i>${ic('right')}</i></button>
     <p class="foot">Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · <a class="mdx" href="/adverteren.html" target="_blank" rel="noopener">Adverteren</a> · 18+ · Drink bewust</p>`;
 }

@@ -1,5 +1,18 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
 window.SLOKKIE_EN = {
+"Te spelen met Premium":"Playable with Premium",
+"Nieuwe spelkaarten en alles vrijgegeven":"New game cards and everything released",
+"Elk spel heeft een eigen banner, per soort onder elkaar":"Every game has its own banner, grouped by type",
+"Op elk spel zie je meteen het aantal spelers en hoe lang het duurt":"Every game shows the number of players and how long it takes",
+"Alle nieuwe spellen zijn vrijgegeven: geen wachten meer":"All new games are released: no more waiting",
+"Premium-spellen hebben een slotje. Met Premium staat het open":"Premium games have a lock. With Premium it is open",
+"9 Premium-spellen: Drinkopoly, Vals Gespeeld, Kroegentocht, Het Hof en meer":"9 Premium games: Drinkopoly, Vals Gespeeld, Kroegentocht, Het Hof and more",
+"9 Premium-spellen":"9 Premium games",
+"1x proberen":"Try once",
+"9 Premium-spellen, zoals Vals Gespeeld en Kroegentocht":"9 Premium games, like Vals Gespeeld and Kroegentocht",
+"Gekozen":"Chosen",
+", alleen met Premium":", Premium only",
+"VIP speelt ze nu al":"VIP plays them already",
 "Vals Gespeeld":"Cheated",
 "Gooi eerlijk of speel vals. Beschuldig de valsspelers, maar zit je ernaast, dan drink jij":"Roll fair or cheat. Accuse the cheaters, but if you are wrong, you drink",
 "Jouw worp, alleen jij ziet hem":"Your roll, only you can see it",
