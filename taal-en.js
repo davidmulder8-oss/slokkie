@@ -1,5 +1,7 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
 window.SLOKKIE_EN = {
+"Nr. 1 meest gespeeld":"No. 1 most played",
+"Hier begint iedereen mee":"Where everyone starts",
 "Te spelen met Premium":"Playable with Premium",
 "Nieuwe spelkaarten en alles vrijgegeven":"New game cards and everything released",
 "Elk spel heeft een eigen banner, per soort onder elkaar":"Every game has its own banner, grouped by type",

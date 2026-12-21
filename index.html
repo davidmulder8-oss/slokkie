@@ -2833,6 +2833,13 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .sbcard.on .sbplate{background:#4f7a35;border-color:#2f4a20;color:#fff}
 .sbcard.on .sbplate svg{color:#fff}
 .sbcard.on>img{filter:drop-shadow(0 4px 0 #2f4a20) drop-shadow(0 0 6px rgba(79,122,53,.7))}
+/* meest gespeeld: gouden kop, gouden gloed en een lint op de banner */
+.sbcat.gold{color:#8e5f16!important;justify-content:flex-start;gap:8px;margin-bottom:22px!important}
+.sbcat.gold .ic{width:24px!important;height:24px!important;color:#c9973e;align-self:center}
+.sbcat.gold small{margin-left:auto}
+.sbcard.istop>img{filter:drop-shadow(0 4px 0 #3a2a18) drop-shadow(0 0 10px rgba(224,172,69,.85)) drop-shadow(0 0 3px rgba(224,172,69,.9))}
+.sbtop{position:absolute;top:-13px;left:14px;display:inline-flex;align-items:center;gap:5px;height:25px;padding:0 11px 0 9px;border-radius:7px;background:linear-gradient(#f3d68a,#c9973e);color:#1f2e4a;border:1.5px solid #8e5f16;box-shadow:0 2px 0 #3a2a18;font:800 12px/1 Figtree,sans-serif;white-space:nowrap}
+.sbtop .ic{width:14px!important;height:14px!important;stroke-width:2.6;color:#1f2e4a}
 /* Zo werkt Slokkie: navy met goud */
 .how{background:#1f2e4a!important;border:2px solid #c9973e!important;border-radius:16px!important;box-shadow:inset 0 0 0 3px #1f2e4a,inset 0 0 0 4.5px rgba(201,151,62,.55),0 3px 0 #0f1828!important;color:#f6e7c4!important}
 .how-h{color:#f3d68a!important;min-height:52px}
@@ -2887,7 +2894,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=31"></script>
+<script src="taal.js?v=32"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -7892,15 +7899,15 @@ function gameCard(k, on, act){
 const SLOT = open => `<svg viewBox="0 -6 40 52" aria-hidden="true"><path d="${open ? 'M12 21V5a8 8 0 0 1 16 0v1' : 'M12 21v-7a8 8 0 0 1 16 0v7'}" fill="none" stroke="#3a2a18" stroke-width="5.5" stroke-linecap="round"/><path d="${open ? 'M12 21V5a8 8 0 0 1 16 0v1' : 'M12 21v-7a8 8 0 0 1 16 0v7'}" fill="none" stroke="${open ? '#e9c56b' : '#8d8273'}" stroke-width="2.2" stroke-linecap="round"/><path d="M6 20h28a2 2 0 0 1 2 2v9c0 7.5-7 12.5-16 13.5C11 43.5 4 38.5 4 31v-9a2 2 0 0 1 2-2z" fill="${open ? '#e0ac45' : '#b8862a'}" stroke="#3a2a18" stroke-width="2.2" stroke-linejoin="round"/><path d="M5 20.5h30v4H5z" fill="${open ? '#c9973e' : '#8e5f16'}"/><circle cx="9.5" cy="28" r="1.6" fill="#3a2a18"/><circle cx="30.5" cy="28" r="1.6" fill="#3a2a18"/><circle cx="20" cy="30" r="3.2" fill="#2a1f14"/><path d="M18.4 31.5 17.6 38h4.8l-.8-6.5z" fill="#2a1f14"/></svg>`;
 const POP = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4" fill="currentColor"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8z" fill="currentColor"/></svg>';
 const KLOK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12 7v5l3.5 2.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-function bannerCard(k, on, act){
+function bannerCard(k, on, act, top){
   const M = MODES[k], m = GMETA[k] || [], prem = PREMIUM.modes.includes(k), dicht = prem && !isPrem() && !owns(k);
   const slot = prem ? `<span class="sbslot ${dicht ? 'dicht' : 'open'}">${SLOT(!dicht)}<i>${dicht ? (trialOk(k) ? '1x gratis' : 'Premium') : 'Premium'}</i></span>` : '';
-  return `<button class="sbcard ${on ? 'on' : ''} ${dicht ? 'locked' : ''}" ${act} aria-label="${M.l}${dicht ? ', alleen met Premium' : ''}"><img src="img/b-${k}.webp?v=2" alt="" width="900" height="240">${slot}<span class="sbplate">${on ? `${ic('check')}<b>Gekozen</b><i></i>` : ''}${POP}<b>${m[0]}-${m[1]}</b><i></i>${KLOK}<b>${m[2]} min</b></span></button>`;
+  return `<button class="sbcard ${on ? 'on' : ''} ${dicht ? 'locked' : ''} ${top ? 'istop' : ''}" ${act} aria-label="${M.l}${dicht ? ', alleen met Premium' : ''}"><img src="img/b-${k}.webp?v=2" alt="" width="900" height="240">${top ? `<span class="sbtop">${ic('crown')}Nr. 1 meest gespeeld</span>` : ''}${slot}<span class="sbplate">${on ? `${ic('check')}<b>Gekozen</b><i></i>` : ''}${POP}<b>${m[0]}-${m[1]}</b><i></i>${KLOK}<b>${m[2]} min</b></span></button>`;
 }
-function gameList(act, sel){
-  const all = ALLG(), nieuw = all.filter(k => vipEarly(k));
+function gameList(act, sel, top){
+  const all = ALLG().filter(k => k!==top), nieuw = all.filter(k => vipEarly(k));
   const sec = (t, sub, ks) => ks.length ? `<h3 class="sbcat">${t}${sub ? `<small>${sub}</small>` : ''}</h3><div class="sblist">${ks.map(k => bannerCard(k, sel===k, act(k))).join('')}</div>` : '';
-  return sec('Nieuw', 'VIP speelt ze nu al', nieuw) + CATS.map(([c, t]) => sec(t, '', all.filter(k => MODES[k].cat===c && !nieuw.includes(k)))).join('');
+  return (top ? `<h3 class="sbcat gold">${ic('crown')}Meest gespeeld</h3><div class="sblist">${bannerCard(top, sel===top, act(top), 1)}</div>` : '') + sec('Nieuw', 'VIP speelt ze nu al', nieuw) + CATS.map(([c, t]) => sec(t, '', all.filter(k => MODES[k].cat===c && !nieuw.includes(k)))).join('');
 }
 function catalog(sel){
   return gameList(k => `data-a="set" data-k="mode" data-v="${k}"`, sel);
@@ -8175,7 +8182,7 @@ function homeMain(){
       ${howOpen ? `<ol><li><b>Eén iemand start een spel</b><span>Kies hieronder een spel. Jij bent dan de host.</span></li><li><b>De rest doet mee</b><span>Vrienden scannen de QR-code of tikken op Meedoen en vullen de code in.</span></li><li><b>Iedereen speelt op zijn eigen telefoon</b><span>Slokkie vertelt wie er moet drinken. Water mag altijd.</span></li></ol>` : ''}</div>
     ${PROF.email ? '' : `<button class="hlink mailnudge" data-a="tab" data-v="meer">${ic('info')}<span><b>Voeg je e-mailadres toe</b><small>Dan kun je je wachtwoord terugzetten als je het vergeet</small></span><i>${ic('right')}</i></button>`}
     <h2 class="hsec" id="spellen">Kies een spel <small>${ALLG().length} spellen · tik om te starten</small></h2>
-    ${gameList(k => `data-a="createWith" data-v="${k}"`, null)}
+    ${gameList(k => `data-a="createWith" data-v="${k}"`, null, F)}
     <button class="hlink" data-a="tab" data-v="uitleg">${ic('info')}<span><b>Snap je een spel niet?</b><small>De koning legt elk spel stap voor stap uit</small></span><i>${ic('right')}</i></button>
     <p class="foot">Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · <a class="mdx" href="/adverteren.html" target="_blank" rel="noopener">Adverteren</a> · 18+ · Drink bewust</p>`;
 }
