@@ -1,5 +1,11 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
 window.SLOKKIE_EN = {
+"Disco bij Bussen en Vier Kanten sneller":"Disco in Bussen and faster Vier Kanten",
+"Bussen vraag 4 heeft nu Disco: zijn al je vier kaarten een andere soort? Goed: iedereen behalve jij drinkt 5. Fout: jij drinkt 5":"Bussen question 4 now has Disco: are all four of your cards a different suit? Right: everyone except you drinks 5. Wrong: you drink 5",
+"Vier Kanten gaat na elke kaart vanzelf door, de host hoeft niet meer te klikken":"Vier Kanten moves on by itself after every card, the host no longer has to tap",
+"Disco":"Disco",
+"Harten, ruiten, schoppen of klaveren. Disco: al je vier kaarten zijn een andere soort.":"Hearts, diamonds, spades or clubs. Disco: all four of your cards are a different suit.",
+"Disco fout":"Disco wrong",
 "Nr. 1 meest gespeeld":"No. 1 most played",
 "Hier begint iedereen mee":"Where everyone starts",
 "Te spelen met Premium":"Playable with Premium",

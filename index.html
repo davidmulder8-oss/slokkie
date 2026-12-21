@@ -2840,6 +2840,8 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .sbcard.istop>img{filter:drop-shadow(0 4px 0 #3a2a18) drop-shadow(0 0 10px rgba(224,172,69,.85)) drop-shadow(0 0 3px rgba(224,172,69,.9))}
 .sbtop{position:absolute;top:-13px;left:14px;display:inline-flex;align-items:center;gap:5px;height:25px;padding:0 11px 0 9px;border-radius:7px;background:linear-gradient(#f3d68a,#c9973e);color:#1f2e4a;border:1.5px solid #8e5f16;box-shadow:0 2px 0 #3a2a18;font:800 12px/1 Figtree,sans-serif;white-space:nowrap}
 .sbtop .ic{width:14px!important;height:14px!important;stroke-width:2.6;color:#1f2e4a}
+/* Bussen: Disco-knop over de hele breedte */
+.bigopt.o-disco{grid-column:1/-1;min-height:64px!important;background:linear-gradient(110deg,#8e2a24,#c9973e 35%,#2f4f86 70%,#4f7a35)!important;border:2px solid #f3d68a!important;color:#fff!important;text-shadow:0 2px 0 rgba(0,0,0,.35)}
 /* Zo werkt Slokkie: navy met goud */
 .how{background:#1f2e4a!important;border:2px solid #c9973e!important;border-radius:16px!important;box-shadow:inset 0 0 0 3px #1f2e4a,inset 0 0 0 4.5px rgba(201,151,62,.55),0 3px 0 #0f1828!important;color:#f6e7c4!important}
 .how-h{color:#f3d68a!important;min-height:52px}
@@ -2894,7 +2896,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=32"></script>
+<script src="taal.js?v=33"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -3206,6 +3208,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-22', t:'Disco bij Bussen en Vier Kanten sneller', items:['Bussen vraag 4 heeft nu Disco: zijn al je vier kaarten een andere soort? Goed: iedereen behalve jij drinkt 5. Fout: jij drinkt 5','Vier Kanten gaat na elke kaart vanzelf door, de host hoeft niet meer te klikken']},
   {d:'2026-12-21', t:'Nieuwe spelkaarten en alles vrijgegeven', items:['Elk spel heeft een eigen banner, per soort onder elkaar','Op elk spel zie je meteen het aantal spelers en hoe lang het duurt','Alle nieuwe spellen zijn vrijgegeven: geen wachten meer','Premium-spellen hebben een slotje. Met Premium staat het open']},
   {d:'2026-12-21', t:'Nieuw: Vals Gespeeld', items:['Gooi in het geheim twee dobbelstenen en kies: eerlijk of vals spelen','Beschuldig de valsspelers, maar zit je ernaast, dan drink jij','Te spelen met Premium']},
   {d:'2026-12-20', t:'Nieuw: Kroegentocht', items:['Trek langs 8 kroegen, elk met 3 eigen huisregels','Onthoud de regels en doe de opdrachten zonder ze te breken. Betrap je vrienden als ze het fout doen','Te spelen met Premium']},
@@ -3554,7 +3557,7 @@ const BUSQ = [
   {t:'Rood of zwart?', o:['Rood','Zwart'], c:['o-red','o-black'], h:'Gok de kleur van je eerste kaart.'},
   {t:'Hoger of lager?', o:['Hoger','Lager'], c:['o-org','o-blue'], h:'Dan je eerste kaart. Gelijk is fout.'},
   {t:'Binnen of buiten?', o:['Binnen','Buiten'], c:['o-org','o-blue'], h:'Ten opzichte van je eerste twee kaarten. Gelijk is fout.'},
-  {t:'Heb je de soort al?', o:['Heb ik al','Heb ik nog niet'], c:['o-green','o-red'], h:'Harten, ruiten, schoppen of klaveren.'}
+  {t:'Heb je de soort al?', o:['Heb ik al','Heb ik nog niet','Disco'], c:['o-green','o-red','o-disco'], h:'Harten, ruiten, schoppen of klaveren. Disco: al je vier kaarten zijn een andere soort.'}
 ];
 const SHAPES = [
   '<svg viewBox="0 0 24 24"><path d="M12 3 22.5 20.5H1.5z"/></svg>',
@@ -4026,6 +4029,7 @@ function hostLoopStart(){
       const r = S.r;
       if(r.type==='rad' && r.stage==='spin' && now>=r.dl){ r.stage='dare'; r.ts=now; r.dl=now+60000; push(); return; }
       if(r.type==='bd' && bdTick(r, now)) return;
+      if(r.type==='vk' && r.st==='shown' && r.autoAt && now>=r.autoAt){ vkTurn(); return; }
       const mt = MINI[r.type] ? miniTick(r, now) : r.type==='dow' ? dowTick(r, now) : r.type==='boer' ? boerTick(r, now) : r.type==='snap' ? snapTick(r, now) : r.type==='rt' ? rtTick(r, now) : NEWG[r.type] ? NEWG[r.type].tick(r, now) : 0;
       if(mt===1) return;
       if(mt===2){ if(ch || now - H.lastPush > 4000) push(); return; }
@@ -4244,7 +4248,7 @@ function onAnswer(id, m){
   } else {
     let v = m.v;
     if(r.type==='likely'){ if(!P(v)) return; }
-    else { v = Number(v); if(!(v>=0 && v<(r.type==='quiz'?4:2))) return; }
+    else { v = Number(v); if(!(v>=0 && v<(r.type==='quiz'?4:r.type==='bq'&&r.q===4?3:2))) return; }
     r.ans[id] = {v, t:Date.now()-r.t0};
   }
   if(allIn(r)) endRound(); else push();
@@ -4389,7 +4393,8 @@ function endRound(){
         const ok = a ? busCheck(r.q, hand.map(h => h.c), c, a.v) : false;
         hand.push({c, u:0});
         res.cards[id] = {c, ok, v:a ? a.v : null};
-        if(ok) G(id, r.q, 'Goed geraden');
+        if(a && r.q===4 && a.v===2){ if(ok){ r.ids.filter(o => o!==id && on(o)).forEach(o => D(o, sip(5), 'Disco van ' + nm(id))); res.note = (res.note ? res.note + ' ' : '') + nm(id) + ' heeft Disco! Iedereen behalve ' + nm(id) + ' drinkt ' + sip(5) + '.'; } else D(id, sip(5), 'Disco fout'); }
+        else if(ok) G(id, r.q, 'Goed geraden');
         else if(a || on(id)) D(id, r.q, a ? 'Fout geraden' : 'Geen antwoord');
       });
       break;
@@ -7253,6 +7258,8 @@ function vkAct(id, v){
   else { const a = cv(V.cards[r.ref[0]]), b = cv(V.cards[r.ref[1]]), lo = Math.min(a,b), hi = Math.max(a,b); ok = v==='binnen' ? (x>lo && x<hi) : (x<lo || x>hi); }
   V.open[r.pos] = true;
   r.v = v; r.ok = ok; r.st = 'shown';
+  // automatisch door: goed na 2,5 seconde, fout na 4,5 zodat er tijd is om te drinken
+  r.autoAt = Date.now() + (ok ? 2500 : 4500);
   V.streak = ok ? V.streak + 1 : 0; r.streak = V.streak;
   if(V.streak >= 2){ const L = S.players; r.pass = null; for(let j=1;j<=L.length;j++){ const p = L[(V.turn + j) % L.length]; if(p && p.on){ r.pass = p.id; break; } } }
   if(!ok){
@@ -7348,6 +7355,7 @@ function busCheck(q, prev, c, v){
   if(q===1) return (v===0) === isRed(c);
   if(q===2){ const p = cv(prev[0]); return v===0 ? x>p : x<p; }
   if(q===3){ const a = cv(prev[0]), b = cv(prev[1]), lo = Math.min(a,b), hi = Math.max(a,b); return v===0 ? (x>lo && x<hi) : (x<lo || x>hi); }
+  if(v===2) return prev.length===3 && new Set(prev.concat([c]).map(cs)).size===4;
   const has = prev.some(p => cs(p)===cs(c)); return v===0 ? has : !has;
 }
 function busPyramid(){
@@ -8478,7 +8486,7 @@ function viewBusQ(r){
   if(!inR) return h + waitBox('Je kijkt mee', 'Dit potje Bussen was al begonnen. Volgende keer doe je mee');
   const hand = B.hands[myId] || [];
   h += `<div class="table">${potHtml(B.deck.length)}<div class="hand">${hand.map(x => cardHtml(x.c)).join('')}<div class="pc next">?</div></div></div>`;
-  h += `<div class="q center">${Q.t}</div><p class="sub center">${Q.h}<br>Goed: deel ${n} uit · Fout: drink ${n}</p>`;
+  h += `<div class="q center">${Q.t}</div><p class="sub center">${Q.h}<br>Goed: deel ${n} uit · Fout: drink ${n}${r.q===4 ? `<br><b>Disco</b> goed: iedereen behalve jij drinkt ${sip(5)} · fout: jij drinkt ${sip(5)}` : ''}</p>`;
   if(mine) h += waitBox(esc(Q.o[mine.v]), 'Wachten tot iedereen gekozen heeft…');
   else h += `<div class="two">${Q.o.map((o,i) => `<button class="bigopt ${Q.c[i]}" data-a="ans" data-v="${i}">${o}</button>`).join('')}</div>`;
   return h + countLine(r);
