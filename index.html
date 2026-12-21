@@ -2477,6 +2477,37 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 @keyframes lvp{70%{box-shadow:0 0 0 7px rgba(63,138,78,0)}100%{box-shadow:0 0 0 0 rgba(63,138,78,0)}}
 @media (prefers-reduced-motion:reduce){.lv-dot{animation:none}}
 .adown{display:block;text-align:center;margin-top:2px;font-size:13px;color:var(--mute)}
+.vworp{display:flex;justify-content:center;gap:18px;margin:16px 0 6px}
+.vdie{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:4px;width:84px;height:84px;padding:12px;border-radius:18px;background:#fffaf0;border:1px solid rgba(58,42,24,.18);box-shadow:0 3px 0 rgba(58,42,24,.18),0 8px 18px rgba(58,42,24,.12)}
+.vdie i{border-radius:50%}
+.vdie i.on{background:#2a1f14}
+.vdie.vals{background:#f6e4e1;border-color:rgba(142,42,36,.4)}
+.vdie.vals i.on{background:#8e2a24}
+.vdie.sm{width:30px;height:30px;padding:5px;gap:2px;border-radius:7px;box-shadow:0 2px 0 rgba(58,42,24,.16)}
+.vtot{text-align:center;font:800 40px/1 "Grenze","Figtree",serif;margin:4px 0 14px}
+.vkeus{display:grid;gap:10px;margin-top:6px}
+.vbtn{background:#2a1f14;color:#fcf2e1;border-color:#2a1f14}
+.vbtn svg.ic{margin-right:6px}
+.vstel{display:grid;justify-items:center;gap:8px}
+.vpm{width:56px;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);font:800 22px/1 "Figtree",sans-serif;color:var(--txt)}
+.vworp.kies{gap:28px}
+.vlabel{text-align:center;font-weight:700;margin:10px 0}
+.vlabel.vals{color:#8e2a24}
+.vtafel{display:grid;gap:8px;margin:10px 0 14px}
+.vrij{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:inherit;text-align:left}
+.vrij.sel{border-color:#8e2a24;box-shadow:0 0 0 3px rgba(142,42,36,.18)}
+.vrij.me{opacity:.75}
+.vrij:disabled{cursor:default}
+.vnm{flex:1;min-width:0;font-weight:700}
+.vnm small{color:var(--mute);font-weight:600}
+.vds{display:flex;gap:5px;flex:none}
+.vrij b{font-size:24px;min-width:30px;text-align:right}
+.vverd{font-weight:800;font-size:14px;padding:4px 10px;border-radius:999px}
+.vverd.f{background:#f4d2cc;color:#8e2a24}
+.vverd.t{background:#d9ecd5;color:#2c6b3a}
+.row.vuit{opacity:.6}
+.row .vds{margin-left:auto;margin-right:8px}
+@media (max-width:370px){.vdie{width:72px;height:72px;padding:10px}.vrij .vds{display:none}}
 .kr-route{display:flex;justify-content:center;gap:6px;margin:10px 0 14px}
 .kr-route i{width:22px;height:8px;border-radius:3px;background:rgba(58,42,24,.14)}
 .kr-route i.w{background:#c99a3b}
@@ -2823,7 +2854,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=29"></script>
+<script src="taal.js?v=30"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -3135,6 +3166,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-21', t:'Nieuw: Vals Gespeeld', items:['Gooi in het geheim twee dobbelstenen en kies: eerlijk of vals spelen','Beschuldig de valsspelers, maar zit je ernaast, dan drink jij','Nu eerst voor VIP, vanaf 28 december voor Premium en vanaf 4 januari voor iedereen']},
   {d:'2026-12-20', t:'Nieuw: Kroegentocht', items:['Trek langs 8 kroegen, elk met 3 eigen huisregels','Onthoud de regels en doe de opdrachten zonder ze te breken. Betrap je vrienden als ze het fout doen','Nu eerst voor VIP, vanaf 27 december voor Premium en vanaf 3 januari voor iedereen']},
   {d:'2026-12-20', t:'Kortingsactie Premium', items:['Tot en met dinsdag 22 december is Premium 15% goedkoper: €3,14 in plaats van €3,69','Je ziet de actieprijs in de Shop en op het homescherm']},
   {d:'2026-12-20', t:'Spelers en speelduur bij elk spel', items:['Op elk spel staat nu met hoeveel spelers je het speelt en hoe lang een potje ongeveer duurt']},
@@ -3438,6 +3470,7 @@ const MODES = {
   wof:    {l:'Wel of Niet', d:'Durf jij eerlijk antwoord te geven?', e:ic('fire'), cat:'eerlijk', art:'fire', tone:'#36190f', cover:1},
   dow:    {l:'Doen of Waarheid', d:'Hoe goed durf jij je vrienden écht te leren kennen?', e:ic('question'), cat:'eerlijk', art:'target', tone:'#2a1a30', tag:'Ook spicy', cover:1},
   mini:   {l:'Minigames', d:'14 partyspellen: reactie, raden, rekenen, vlaggen en meer', e:ic('dice'), cat:'party', art:'dice', tone:'#132a2c', cover:1},
+  vals:   {l:'Vals Gespeeld', d:'Gooi eerlijk of speel vals. Beschuldig de valsspelers, maar zit je ernaast, dan drink jij', e:ic('dice'), cat:'origineel', art:'dice', tone:'#241c2a', prem:'2026-12-28', vip:'2027-01-04'},
   kroeg:  {l:'Kroegentocht', d:'Acht kroegen, elk met eigen huisregels. Onthoud ze, doe de opdrachten en haal ze niet door elkaar', e:ic('beer'), cat:'origineel', art:'beer', tone:'#2a1f14', prem:'2026-12-27', vip:'2027-01-03'},
   hof:    {l:'Het Hof', d:'Breng de koning een geschenk en lieg erover als je durft. Gelooft hij je, dan win je zijn gunst', e:ic('crown'), cat:'hof', art:'crown', tone:'#3a2414', prem:'2026-12-19', vip:'2026-12-22'},
   kist:   {l:'De Schatkist', d:'Roof goud uit de schatkist. Pak je te veel, dan pakt de wachter jou', e:ic('star'), cat:'hof', art:'star', tone:'#2e2410', prem:'2026-12-19', vip:'2026-12-22'},
@@ -3447,7 +3480,7 @@ const MODES = {
   classic:{l:'Slokkie', d:'Kahoot-rondes: quiz, stemmen, tik-race en meer', e:ic('cheers'), cat:'party', art:'cheers', tone:'#33250f', cover:1}
 };
 // spelers (van, tot) en ongeveer hoe lang een potje duurt, in minuten
-const GMETA = {kroeg:[3,12,30], bord:[2,6,60], vier:[2,10,15], boer:[4,12,20], bus:[2,20,20], br:[2,10,10], ub:[2,10,10], rad:[2,20,15], wof:[2,20,15], dow:[2,15,20], mini:[2,20,20], hof:[3,10,20], kist:[2,10,15], veil:[2,10,20], rt:[3,16,25], snap:[3,15,15], classic:[2,30,20]};
+const GMETA = {vals:[3,10,20], kroeg:[3,12,30], bord:[2,6,60], vier:[2,10,15], boer:[4,12,20], bus:[2,20,20], br:[2,10,10], ub:[2,10,10], rad:[2,20,15], wof:[2,20,15], dow:[2,15,20], mini:[2,20,20], hof:[3,10,20], kist:[2,10,15], veil:[2,10,20], rt:[3,16,25], snap:[3,15,15], classic:[2,30,20]};
 // eigen middeleeuwse tekentjes: een schild voor de spelers, een zandloper voor de tijd
 const SHIELD = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.3 13.6 3.2v4.1c0 3.4-2.3 6.1-5.6 7.4C4.7 13.4 2.4 10.7 2.4 7.3V3.2Z" fill="currentColor" opacity=".22"/><path d="M8 1.3 13.6 3.2v4.1c0 3.4-2.3 6.1-5.6 7.4C4.7 13.4 2.4 10.7 2.4 7.3V3.2Z M8 1.6v12.8 M2.6 6.6h10.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 const GLASS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.8h9 M3.5 14.2h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.6 2v2.2c0 1.7 3.4 2.7 3.4 3.8S4.6 10.1 4.6 11.8V14 M11.4 2v2.2c0 1.7-3.4 2.7-3.4 3.8s3.4 2.1 3.4 3.8V14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 13.6c.4-1.3 1.2-1.9 2-1.9s1.6.6 2 1.9Z M6.3 4.6h3.4L8 6.2Z" fill="currentColor"/></svg>';
@@ -5114,6 +5147,102 @@ Object.assign(NEWG, {
   kroeg:{l:'Kroegentocht', e:ic('beer'), min:3, start:kroegStart, make:makeKroeg, tick:kroegTick, ans:kroegAnswer, res:kroegResult, view:r => viewKroeg(r), rv:res => kroegResView(res),
     prim:r => r.stage==='in' ? ['stopTime', 'Iedereen heeft het gelezen'] : r.stage==='op' ? ['stopTime', 'Opdracht klaar'] : ['stopTime', 'Terugblik sluiten'],
     hint:'Je trekt langs 8 kroegen. Elke kroeg heeft 3 eigen huisregels: die zie je even, daarna zijn ze geheim. Doe de opdrachten en houd je aan de regels. Zie je iemand een regel breken, tik dan op Betrapt. Spieken kost 5 slokken. Minimaal 3 spelers.'}
+});
+
+/* ---------- Vals Gespeeld: gooi eerlijk of speel vals ----------
+   Iedereen gooit in het geheim twee dobbelstenen. Daarna kies je: eerlijk houden, of vals spelen en zelf kiezen wat je gooide.
+   Alle worpen komen op tafel. Iedereen mag één speler beschuldigen. Betrapt: de valsspeler drinkt en telt niet mee.
+   Onterecht beschuldigd: de beschuldiger drinkt. Hoogste worp wint de ronde, laagste drinkt.
+   Eerlijk dubbel zes: iedereen drinkt. Eerlijk dubbel één: slangenogen, jij drinkt. */
+const VALS_N = 8;
+const valsDie = () => 1 + Math.floor(Math.random() * 6);
+function valsStart(){
+  S.vals = {pts:{}, vals:{}, bet:{}};
+  S.total = VALS_N;
+  nextRound();
+}
+function makeVals(ids, t0){
+  const roll = {};
+  ids.forEach(id => roll[id] = [valsDie(), valsDie()]);
+  return {type:'vals', ids, ans:{}, t0, stage:'gooi', roll, keus:{}, acc:{}, dl:t0 + 40000, log:'Ronde ' + S.n + ': iedereen gooit'};
+}
+const valsWorp = (r, id) => (r.keus[id] && r.keus[id].v==='vals') ? r.keus[id].d : r.roll[id];
+const valsOn = r => r.ids.filter(id => (P(id) || {}).on);
+function valsNaarTafel(r, now){
+  r.stage = 'besch'; r.t0 = now; r.dl = now + 35000; r.ans = {};
+  // wie niks koos, gooide eerlijk
+  r.ids.forEach(id => { if(!r.keus[id]) r.keus[id] = {v:'eerlijk'}; });
+  push();
+}
+function valsTick(r, now){
+  if(r.stage==='gooi'){
+    if(now >= r.dl || valsOn(r).every(id => r.keus[id])){ valsNaarTafel(r, now); return 1; }
+    return 2;
+  }
+  if(now >= r.dl || valsOn(r).every(id => r.acc[id]!==undefined)){ endRound(); return 1; }
+  return 2;
+}
+function valsStop(r){ if(r.stage==='gooi'){ valsNaarTafel(r, Date.now()); return true; } return false; }
+function valsAnswer(id, m, r){
+  if(!r.ids.includes(id)) return;
+  if(r.stage==='gooi' && !r.keus[id]){
+    if(m.v==='eerlijk'){ r.keus[id] = {v:'eerlijk'}; r.ans[id] = 1; push(); return; }
+    if(m.v==='vals'){ const a = m.a | 0, b = m.b | 0; if(a < 1 || a > 6 || b < 1 || b > 6) return; const e = r.roll[id]; if((a===e[0] && b===e[1]) || (a===e[1] && b===e[0])){ r.keus[id] = {v:'eerlijk'}; r.ans[id] = 1; push(); return; } r.keus[id] = {v:'vals', d:[a, b]}; r.ans[id] = 1; push(); return; }
+  }
+  if(r.stage==='besch' && r.acc[id]===undefined && m.v==='acc'){
+    if(m.who && (m.who===id || !r.ids.includes(m.who))) return;
+    r.acc[id] = m.who || null; r.ans[id] = 1; push();
+  }
+}
+function valsResult(r, res, D, G){
+  const T = S.vals, som = id => valsWorp(r, id)[0] + valsWorp(r, id)[1];
+  const vals = id => r.keus[id] && r.keus[id].v==='vals';
+  res.mini = true;
+  // beschuldigingen per speler
+  const door = {};
+  Object.entries(r.acc).forEach(([by, who]) => { if(who) (door[who] = door[who] || []).push(by); });
+  res.acc = Object.entries(door).map(([id, by]) => ({id, by, vals:vals(id)}));
+  const uit = new Set();
+  res.acc.forEach(x => {
+    if(x.vals){
+      uit.add(x.id); T.bet[x.id] = (T.bet[x.id] || 0) + 1;
+      x.n = Math.min(6, 3 + x.by.length); D(x.id, x.n, 'Betrapt op vals spelen');
+      x.by.forEach(b => G(b, 2, 'Valsspeler betrapt'));
+    } else {
+      x.by.forEach(b => D(b, 3, 'Onterecht beschuldigd'));
+      G(x.id, 2, 'Onterecht beschuldigd');
+    }
+  });
+  r.ids.forEach(id => { if(vals(id)) T.vals[id] = (T.vals[id] || 0) + 1; });
+  // de worpen, hoogste eerst. Betrapte valsspelers tellen niet mee
+  res.rows = r.ids.map(id => ({id, d:valsWorp(r, id), echt:r.roll[id], s:som(id), vals:vals(id), uit:uit.has(id)})).sort((a, b) => (a.uit - b.uit) || (b.s - a.s));
+  const mee = res.rows.filter(x => !x.uit);
+  if(mee.length){
+    const hi = mee[0].s, lo = mee[mee.length - 1].s;
+    res.win = mee.filter(x => x.s===hi).map(x => x.id);
+    res.win.forEach(id => { T.pts[id] = (T.pts[id] || 0) + 1; G(id, 3, 'Hoogste worp'); });
+    res.lo = hi===lo ? [] : mee.filter(x => x.s===lo).map(x => x.id);
+    res.lo.forEach(id => D(id, 2, 'Laagste worp'));
+  } else { res.win = []; res.lo = []; }
+  // eerlijk gegooid en bijzonder
+  res.zes = r.ids.filter(id => !vals(id) && r.roll[id][0]===6 && r.roll[id][1]===6);
+  res.zes.forEach(z => r.ids.filter(id => id!==z).forEach(id => D(id, 1, 'Eerlijk dubbel zes van ' + nm(z))));
+  res.slang = r.ids.filter(id => !vals(id) && r.roll[id][0]===1 && r.roll[id][1]===1);
+  res.slang.forEach(id => D(id, 3, 'Slangenogen'));
+  res.ontkomen = r.ids.filter(id => vals(id) && !uit.has(id));
+  res.board = r.ids.map(id => ({id, p:T.pts[id] || 0, b:T.bet[id] || 0})).sort((a, b) => b.p - a.p || a.b - b.b);
+  if(S.n >= S.total && res.board.length > 1){
+    const top = res.board[0].p; res.meester = res.board.filter(x => x.p===top).map(x => x.id);
+    res.meester.forEach(id => G(id, 5, 'Meester van het spel'));
+    const mb = Math.max(...res.board.map(x => x.b));
+    res.sukkel = mb > 0 ? res.board.filter(x => x.b===mb).map(x => x.id) : [];
+    res.sukkel.forEach(id => D(id, 4, 'Vaakst betrapt'));
+  }
+}
+Object.assign(NEWG, {
+  vals:{l:'Vals Gespeeld', e:ic('dice'), min:3, start:valsStart, make:makeVals, tick:valsTick, ans:valsAnswer, res:valsResult, stop:valsStop, view:r => viewVals(r), rv:res => valsResView(res),
+    prim:r => r.stage==='gooi' ? ['stopTime', 'Iedereen heeft gegooid'] : ['stopTime', 'Beschuldigen sluiten'],
+    hint:'Iedereen gooit in het geheim twee dobbelstenen. Hou je worp, of speel vals en kies zelf wat je gooide. Daarna beschuldig je wie volgens jou vals speelde. Betrapt kost slokken, maar onterecht beschuldigen ook. Minimaal 3 spelers.'}
 });
 
 /* ---------- Riddertoernooi: duels in een toernooischema ----------
@@ -7692,7 +7821,7 @@ const ART = {
   snap: ['#5b6e2a', `<circle cx="66" cy="66" r="40" fill="${ART_C}" stroke="none"/><path d="M66 50 l15 11 -6 18 h-18 l-6 -18z" fill="${ART_D}" stroke="none"/><path d="M66 50 v-16 M81 61 l15 -5 M75 79 l9 13 M57 79 l-9 13 M51 61 l-15 -5" stroke="${ART_D}" stroke-width="3"/><path d="M108 26 a14 14 0 1 1 20 12 c-5 3 -6 6 -6 11" stroke-width="7"/><circle cx="122" cy="64" r="4.5" fill="${ART_C}" stroke="none"/>`],
   classic:['#9c3446', `<rect x="30" y="70" width="32" height="36" rx="4" fill="${ART_C}" stroke="none" opacity=".75"/><rect x="64" y="50" width="32" height="56" rx="4" fill="${ART_C}" stroke="none"/><rect x="98" y="80" width="32" height="26" rx="4" fill="${ART_C}" stroke="none" opacity=".55"/><path d="M80 14 l5 10 11 1.5 -8 7.5 2 11 -10 -5.5 -10 5.5 2 -11 -8 -7.5 11 -1.5z" fill="${ART_C}" stroke="none"/><text x="80" y="88" text-anchor="middle" font-size="22" font-weight="800" fill="${ART_D}" stroke="none" font-family="Grenze, serif">1</text>`]
 };
-const PICS = ['kroeg','hof','kist','veil','rt','bord','vier','snap','rad','bus','ub','br','boer','wof','dow','mini','classic'];
+const PICS = ['vals','kroeg','hof','kist','veil','rt','bord','vier','snap','rad','bus','ub','br','boer','wof','dow','mini','classic'];
 function gArt(k, cls=''){
   if(PICS.includes(k)) return `<span class="gart pic ${cls}"><img src="img/g-${k}.webp?v=2" alt="" loading="lazy" width="440" height="443"></span>`;
   const a = ART[k] || ['#444', ''];
@@ -8671,7 +8800,7 @@ function miniResView(res){
     case 'boer': return boerResView(res);
     case 'snap': return snapResView(res);
     case 'rt': return rtResView(res);
-    case 'hof': case 'kist': case 'veil': case 'kroeg': return NEWG[res.type].rv(res);
+    case 'hof': case 'kist': case 'veil': case 'kroeg': case 'vals': return NEWG[res.type].rv(res);
     case 'reken': case 'stroop': case 'vlag': return (res.flag ? `<div class="flag">${res.flag}</div>` : res.q ? `<div class="qbig">${esc(res.q)}</div>` : `<div class="stroop" style="color:${KLEUREN[res.ink][1]}">${KLEUREN[res.word][0].toUpperCase()}</div>`) + `<div class="verdict t">${esc(res.answer)}</div>` +
       (res.rows.length ? `<h3>Antwoorden</h3>` + rows(res.rows, x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>${esc(x.v)} · ${secs(x.t)}</small></div><span class="${x.ok ? 'ok' : 'ko'}">${x.ok ? '✓' : '✗'}</span></div>`) : '');
     case 'schat': return `<div class="q center" style="margin-top:12px">${esc(res.q)}</div><div class="bigreveal"><small>Het antwoord</small><div class="n disp">${fmtNum(res.a)}</div><small>${esc(res.u)}</small></div>` +
@@ -8791,6 +8920,46 @@ function kroegResView(res){
   if(res.stempel) h += `<div class="hofridder">${ic('beer')}<span><b>${res.stempel.length ? res.stempel.map(id => esc(nm(id))).join(', ') + ' ' + (res.stempel.length > 1 ? 'krijgen' : 'krijgt') + ' een stempel' : 'Niemand krijgt een stempel'}</b><small>${res.next ? 'Op naar ' + esc(res.next) + '. Andere kroeg, andere regels.' : 'Dit was de laatste kroeg.'}</small></span></div>`;
   if(res.koning) h += `<div class="hofridder">${ic('crown')}<span><b>${res.koning.map(id => esc(nm(id))).join(' en ')} ${res.koning.length > 1 ? 'zijn' : 'is'} Kroegkoning</b><small>Deel 5 slokken uit.${res.laatst.length ? ' ' + res.laatst.map(id => esc(nm(id))).join(' en ') + ' verdwaalde onderweg en drinkt 3.' : ''}</small></span></div>`;
   h += `<h3>Stempelkaart</h3><div class="dl">${res.board.map(x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}</div>${krStempels(x.s)}</div>`).join('')}</div>`;
+  return h;
+}
+// een dobbelsteen met ogen
+const VALS_PIPS = {1:[5], 2:[1,9], 3:[1,5,9], 4:[1,3,7,9], 5:[1,3,5,7,9], 6:[1,3,4,6,7,9]};
+const valsDieH = (n, cls='') => `<span class="vdie ${cls}" aria-label="${n}">${[1,2,3,4,5,6,7,8,9].map(i => `<i class="${VALS_PIPS[n].includes(i) ? 'on' : ''}"></i>`).join('')}</span>`;
+function viewVals(r){
+  let h = head(`${ic('dice')} Vals Gespeeld · ronde ${S.n}/${S.total}`, r);
+  if(!r.ids.includes(myId)) return h + waitBox('Je kijkt mee', 'Volgende ronde doe je mee.');
+  if(r.stage==='gooi'){
+    const k = r.keus[myId], d = r.roll[myId];
+    if(k) return h + `<div class="vworp">${valsDieH(valsWorp(r, myId)[0])}${valsDieH(valsWorp(r, myId)[1])}</div>`
+      + `<p class="vlabel ${k.v}">${k.v==='vals' ? 'Je speelt vals. Hou je gezicht in de plooi.' : 'Je gooit eerlijk.'}</p>` + waitBox('Wachten op de rest', countLine(r).replace(/<[^>]+>/g, ''));
+    if(ui.vals){
+      const v = ui.vals;
+      return h + `<p class="sub center">Kies wat je zogenaamd gooide</p><div class="vworp kies">${[0,1].map(i => `<div class="vstel"><button class="vpm" data-a="valsZet" data-i="${i}" data-d="1" aria-label="Hoger">+</button>${valsDieH(v[i], 'vals')}<button class="vpm" data-a="valsZet" data-i="${i}" data-d="-1" aria-label="Lager">−</button></div>`).join('')}</div>
+        <p class="hint center">Totaal ${v[0] + v[1]}. Te hoog valt op. Te laag win je niet.</p>
+        <button class="btn cream" data-a="valsKlaar">Zo heb ik gegooid</button><button class="btn ghost" data-a="valsTerug">Toch eerlijk</button>`;
+    }
+    return h + `<p class="sub center">Jouw worp, alleen jij ziet hem</p><div class="vworp">${valsDieH(d[0])}${valsDieH(d[1])}</div><p class="vtot">${d[0] + d[1]}</p>
+      <div class="vkeus"><button class="btn cream" data-a="valsEerlijk">Eerlijk houden</button><button class="btn vbtn" data-a="valsOpen">${ic('dice')} Vals spelen</button></div>
+      <p class="hint center">Hoogste worp wint. Betrapt op vals spelen: 3 slokken of meer en je telt niet mee.</p>`;
+  }
+  // op tafel: iedereen ziet alle worpen
+  const mine = r.acc[myId];
+  h += `<p class="sub center">Alle worpen op tafel. Wie speelde er vals?</p><div class="vtafel">${r.ids.map(id => { const w = valsWorp(r, id), me = id===myId, sel = ui.vacc===id;
+    return `<button class="vrij ${sel ? 'sel' : ''} ${me ? 'me' : ''}" ${me || mine!==undefined ? 'disabled' : `data-a="valsKies" data-id="${id}"`}>${av(id)}<span class="vnm">${esc(nm(id))}${me ? ' <small>jij</small>' : ''}</span><span class="vds">${valsDieH(w[0], 'sm')}${valsDieH(w[1], 'sm')}</span><b class="disp">${w[0] + w[1]}</b></button>`; }).join('')}</div>`;
+  if(mine!==undefined) return h + `<p class="vlabel">${mine ? 'Jij beschuldigt ' + esc(nm(mine)) + '.' : 'Jij gelooft iedereen.'}</p>` + countLine(r);
+  return h + `<div class="vkeus">${ui.vacc ? `<button class="btn cream" data-a="valsBeschuldig">${esc(nm(ui.vacc))} speelde vals</button>` : ''}<button class="btn ghost" data-a="valsGeloof">Ik geloof iedereen</button></div>
+    <p class="hint center">Terecht: de valsspeler drinkt en jij deelt 2 uit. Onterecht: jij drinkt 3.</p>` + countLine(r);
+}
+function valsResView(res){
+  let h = '';
+  if(res.acc.length) h += `<h3>Beschuldigd</h3><div class="dl">${res.acc.map(x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>door ${x.by.map(b => esc(nm(b))).join(', ')}</small></div><span class="vverd ${x.vals ? 'f' : 't'}">${x.vals ? 'Vals' : 'Eerlijk'}</span></div>`).join('')}</div>`;
+  else h += `<p class="sub center">Niemand werd beschuldigd.</p>`;
+  if(res.ontkomen.length) h += `<div class="hofridder">${ic('dice')}<span><b>${res.ontkomen.map(id => esc(nm(id))).join(' en ')} ${res.ontkomen.length > 1 ? 'speelden' : 'speelde'} vals en ${res.ontkomen.length > 1 ? 'kwamen' : 'kwam'} ermee weg</b><small>Jullie hebben niks gemerkt.</small></span></div>`;
+  if(res.zes.length) h += `<div class="hofridder">${ic('star')}<span><b>Eerlijk dubbel zes van ${res.zes.map(id => esc(nm(id))).join(' en ')}</b><small>Iedereen anders drinkt 1.</small></span></div>`;
+  if(res.slang.length) h += `<div class="hofridder">${ic('skull')}<span><b>Slangenogen voor ${res.slang.map(id => esc(nm(id))).join(' en ')}</b><small>Eerlijk dubbel één: 3 slokken.</small></span></div>`;
+  h += `<h3>De worpen</h3><div class="dl">${res.rows.map(x => `<div class="row ${x.uit ? 'vuit' : ''}">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>${x.uit ? 'Betrapt, telt niet mee' : res.win.includes(x.id) ? 'Hoogste worp' : res.lo.includes(x.id) ? 'Laagste worp' : ''}${x.vals ? ` · echt gegooid: ${x.echt[0] + x.echt[1]}` : ''}</small></div><span class="vds">${valsDieH(x.d[0], 'sm' + (x.vals ? ' vals' : ''))}${valsDieH(x.d[1], 'sm' + (x.vals ? ' vals' : ''))}</span><b class="n disp">${x.s}</b></div>`).join('')}</div>`;
+  if(res.meester) h += `<div class="hofridder">${ic('crown')}<span><b>${res.meester.map(id => esc(nm(id))).join(' en ')} ${res.meester.length > 1 ? 'winnen' : 'wint'} Vals Gespeeld</b><small>Deel 5 slokken uit.${res.sukkel.length ? ' ' + res.sukkel.map(id => esc(nm(id))).join(' en ') + ' werd het vaakst betrapt en drinkt 4.' : ''}</small></span></div>`;
+  h += `<h3>Stand</h3><div class="dl">${res.board.map(x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>${x.b ? x.b + ' keer betrapt' : 'Nooit betrapt'}</small></div><b class="n disp" style="color:var(--gold)">${x.p}</b></div>`).join('')}</div>`;
   return h;
 }
 function viewHof(r){
@@ -8956,6 +9125,13 @@ function boerResView(res){
 
 /* ---------- speluitleg per spelvorm: doel, nodig, hoe, verliezen, kort ---------- */
 const RULES = {
+  vals: {
+    doel: 'Gooi de hoogste worp. Eerlijk of vals, zolang je maar niet betrapt wordt.',
+    nodig: ['Minimaal 3 spelers, ieder met een eigen telefoon', 'Een drankje per speler, alcoholvrij mag ook', 'Nu alleen voor VIP\'s. Vanaf 28 december ook Premium, vanaf 4 januari iedereen'],
+    hoe: ['Iedereen gooit in het geheim twee dobbelstenen. Alleen jij ziet je worp.', 'Kies: eerlijk houden, of vals spelen en zelf kiezen wat je gooide.', 'Daarna komen alle worpen op tafel.', 'Iedereen mag één speler beschuldigen van vals spelen, of iedereen geloven.', 'Hoogste worp die niet betrapt is, wint de ronde. Na 8 rondes wint wie de meeste rondes won.'],
+    verlies: ['Betrapt op vals spelen: 3 slokken plus 1 per beschuldiger, hooguit 6. Je telt niet mee.', 'Terecht beschuldigd: jij deelt 2 slokken uit.', 'Onterecht beschuldigd: jij drinkt 3, de eerlijke speler deelt 2 uit.', 'Hoogste worp: deel 3 uit. Laagste worp: drink 2.', 'Eerlijk dubbel zes: iedereen anders drinkt 1. Eerlijk dubbel één: jij drinkt 3.', 'Einde: de winnaar deelt 5 uit, wie het vaakst betrapt werd drinkt 4.'],
+    kort: ['Gooi in het geheim', 'Eerlijk of vals', 'Beschuldig de valsspeler', 'Ernaast? Jij drinkt']
+  },
   kroeg: {
     doel: 'Trek langs 8 kroegen en houd je aan de huisregels van elke kroeg. Haal ze niet door elkaar.',
     nodig: ['Minimaal 3 spelers, ieder met een eigen telefoon', 'Een drankje per speler, alcoholvrij mag ook', 'Nu alleen voor VIP\'s. Vanaf 27 december ook Premium, vanaf 3 januari iedereen'],
@@ -9688,6 +9864,14 @@ const A = {
   boerFlip(){ ui.boerOpen = ui.boerOpen===rkey() ? null : rkey(); render(); },
   boerPick(d){ if(confirm('Weet je het zeker? Je wijst '+nm(d.id)+' aan.')) act({t:'answer', v:'pick', who:d.id}); },
   hofCard(d){ ui.hofCard = +d.i; render(); },
+  valsEerlijk(){ act({t:'answer', v:'eerlijk'}); },
+  valsOpen(){ const r = S && S.r; ui.vals = r && r.roll && r.roll[myId] ? r.roll[myId].slice() : [3, 3]; render(); },
+  valsTerug(){ ui.vals = null; render(); },
+  valsZet(d){ if(!ui.vals) return; const i = +d.i ? 1 : 0; ui.vals[i] = Math.min(6, Math.max(1, ui.vals[i] + (+d.d > 0 ? 1 : -1))); render(); },
+  valsKlaar(){ if(!ui.vals) return; act({t:'answer', v:'vals', a:ui.vals[0], b:ui.vals[1]}); ui.vals = null; },
+  valsKies(d){ ui.vacc = ui.vacc===d.id ? null : d.id; render(); },
+  valsBeschuldig(){ if(!ui.vacc) return; act({t:'answer', v:'acc', who:ui.vacc}); ui.vacc = null; },
+  valsGeloof(){ act({t:'answer', v:'acc', who:null}); ui.vacc = null; },
   kroegSpiek(){ act({t:'answer', v:'spiek'}); },
   kroegBetOpen(){ ui.kbet = !ui.kbet; render(); },
   kroegBet(d){ act({t:'answer', v:'bet', who:d.id}); ui.kbet = false; toast(nm(d.id) + ' betrapt'); render(); },
@@ -9936,6 +10120,7 @@ const A = {
   stopTime(){ if(!isHost() || S.phase!=='play') return;
     const r = S.r;
     if(r.type==='rad' && r.stage==='spin'){ r.stage = 'dare'; r.ts = Date.now(); r.dl = r.ts + 60000; push(); return; }
+    if(NEWG[r.type] && NEWG[r.type].stop && NEWG[r.type].stop(r)) return;
     endRound();
   },
   next(){ if(!isHost()) return;
