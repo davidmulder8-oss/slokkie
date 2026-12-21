@@ -1,5 +1,8 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
 window.SLOKKIE_EN = {
+"1000+ gebruikers":"1000+ users",
+"Duizend keer proost: Slokkie heeft nu meer dan 1000 gebruikers. Bekijk het nieuwe filmpje op de startpagina":"A thousand cheers: Slokkie now has more than 1000 users. Watch the new video on the home screen",
+"Proost op 1000+ gebruikers":"Cheers to 1000+ users",
 "750+ gebruikers":"750+ users",
 "Proost: Slokkie heeft nu meer dan 750 gebruikers. Bekijk het filmpje op de startpagina":"Cheers: Slokkie now has more than 750 users. Watch the video on the home screen",
 "Geluid aan":"Sound on",
