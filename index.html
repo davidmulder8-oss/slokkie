@@ -2070,7 +2070,7 @@ html,body,button,a,input,select,textarea,label,[data-a],.btn{touch-action:manipu
 .pc.back{background:url(img/kaart/back.webp?v=1) center/100% 100% no-repeat!important;box-shadow:0 1px 0 rgba(60,20,16,.6),0 6px 12px rgba(40,24,8,.3)!important;border:0!important}
 .pc.back::after{content:none!important}
 /* kaarttafels: eikenhouten taverne-tafel in plaats van groen vilt */
-.table,.pyr,.ridebox,.vk{background:repeating-linear-gradient(90deg,rgba(0,0,0,0) 0 7px,rgba(0,0,0,.07) 7px 8px,rgba(255,220,160,.04) 8px 13px),repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 38px,rgba(20,10,2,.35) 38px 40px),radial-gradient(130% 120% at 50% 0%,#7a4f2a 0%,#5a3818 60%,#3f260f 100%)!important;box-shadow:inset 0 0 0 2px #b8862a,inset 0 0 0 4px #3f260f,inset 0 6px 18px rgba(0,0,0,.35),0 4px 10px rgba(40,24,8,.3)!important;color:#f6ead0}
+.table,.pyr,.ridebox,.vk{background:radial-gradient(130% 110% at 50% 45%,rgba(40,22,6,0) 40%,rgba(40,22,6,.38) 100%),url(img/hout.webp?v=1) center/400px repeat,#a8743a!important;box-shadow:inset 0 0 0 2px #b8862a,inset 0 0 0 4px #3f260f,inset 0 6px 18px rgba(0,0,0,.35),0 4px 10px rgba(40,24,8,.3)!important;color:#f6ead0}
 .table small,.pyr small,.ridebox small,.vk small,.table .pot small b,.ridebox .sub{color:#f3e3c0!important}
 .pc.next{border-color:rgba(243,227,192,.45)!important;color:rgba(243,227,192,.7)!important;background:rgba(0,0,0,.12)!important}
 /* slokmoment in perkament */
@@ -2842,6 +2842,8 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .sbtop .ic{width:14px!important;height:14px!important;stroke-width:2.6;color:#1f2e4a}
 /* Bussen: Disco-knop over de hele breedte */
 .bigopt.o-disco{grid-column:1/-1;min-height:64px!important;background:linear-gradient(110deg,#8e2a24,#c9973e 35%,#2f4f86 70%,#4f7a35)!important;border:2px solid #f3d68a!important;color:#fff!important;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+/* tekst op de houten tafel leesbaar houden */
+.vk .vmid,.table small,.pyr small,.ridebox,.vk small{text-shadow:0 1px 2px rgba(30,15,3,.9),0 0 8px rgba(30,15,3,.55)}
 /* Zo werkt Slokkie: navy met goud */
 .how{background:#1f2e4a!important;border:2px solid #c9973e!important;border-radius:16px!important;box-shadow:inset 0 0 0 3px #1f2e4a,inset 0 0 0 4.5px rgba(201,151,62,.55),0 3px 0 #0f1828!important;color:#f6e7c4!important}
 .how-h{color:#f3d68a!important;min-height:52px}
