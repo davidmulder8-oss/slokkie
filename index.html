@@ -7287,7 +7287,7 @@ function viewVk(r){
   let nextCost = 0;
   if(r.st==='guess'){ const was = V.open[r.pos]; V.open[r.pos] = true; nextCost = sip(vkChain(r.pos).length); V.open[r.pos] = was; }
   const dots = n => `<span class="vdots">${[0,1].map(i => `<i class="${i<n ? 'on' : ''}"></i>`).join('')}</span>`;
-  let mid = `${r.st!=='shown' ? potHtml(V.deck.length) : ''}<div class="vwho">${av(r.who)}<b>${isMe ? 'Jij' : esc(nm(r.who))}</b>${dots(r.st==='shown' ? Math.min(2, r.streak) : r.streak)}</div>`;
+  let mid = `${potHtml(V.deck.length)}<div class="vwho">${av(r.who)}<b>${isMe ? 'Jij' : esc(nm(r.who))}</b>${dots(r.st==='shown' ? Math.min(2, r.streak) : r.streak)}</div>`;
   if(r.st==='pick') mid += `<p class="vq">${isMe || host ? 'Kies je kaart' : esc(nm(r.who)) + ' kiest een kaart'}</p><small class="vcost">Fout kost een slok per open kaart die eraan vastzit</small>`;
   if(r.st==='guess') mid += `<p class="vq">${vkQuestion(r)}</p><small class="vcost">Fout kost nu ${nextCost} ${sl(nextCost)}</small>`;
   const passTxt = r.st==='shown' ? (r.streak>=2 ? (r.pass ? `Twee goed: de pot gaat naar ${r.pass===myId ? 'jou' : esc(nm(r.pass))}` : 'Twee goed achter elkaar') : r.ok ? (isMe ? 'Nog één goed en je geeft de pot door' : 'Nog één goed en de pot gaat door') : (isMe ? 'Je blijft aan de beurt' : esc(nm(r.who))+' blijft aan de beurt')) : '';
