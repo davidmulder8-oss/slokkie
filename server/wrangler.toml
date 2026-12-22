@@ -16,6 +16,10 @@ class_name = "Hub"
 name = "TELLER"
 class_name = "Teller"
 
+[[durable_objects.bindings]]
+name = "HOF"
+class_name = "Hof"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Hub"]
@@ -23,3 +27,7 @@ new_sqlite_classes = ["Hub"]
 [[migrations]]
 tag = "v2"
 new_sqlite_classes = ["Teller"]
+
+[[migrations]]
+tag = "v3"
+new_sqlite_classes = ["Hof"]

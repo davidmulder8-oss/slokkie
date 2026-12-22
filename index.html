@@ -2899,6 +2899,75 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .bvstap span{display:flex;flex-direction:column}
 .bvstap small{opacity:.75;font-size:13px}
 @media (prefers-reduced-motion:reduce){.bvperk,.bvin,#bevel{transition:none}}
+
+/* Koningsbel */
+.kbban{display:flex;align-items:center;gap:12px;width:100%;margin:0 0 14px;padding:14px 16px;border-radius:16px;background:#3a2414;border:1px solid rgba(232,190,110,.35);color:#f6ead2;text-align:left}
+.kbban svg{width:22px;height:22px;flex:none;color:#e8be6e}.kbban span{flex:1}.kbban b{display:block;font-size:16px}.kbban small{display:block;opacity:.75;font-size:13px;margin-top:2px}.kbban i svg{width:16px;height:16px}
+.kb{display:flex;flex-direction:column;gap:12px}
+.kbhero{position:relative;border-radius:20px;overflow:hidden;min-height:240px;background:#1c1208;display:flex;align-items:flex-end}
+.kbhero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.kbtx{position:relative;width:100%;padding:60px 18px 18px;background:linear-gradient(transparent,rgba(16,10,4,.92) 55%);color:#f6ead2}
+.kbtx small{color:#e8be6e;font-weight:700;letter-spacing:.02em}.kbtx h2{font:800 38px/1 Grenze,Georgia,serif;margin:4px 0 6px;color:#f6ead2}.kbtx p{margin:0;opacity:.85;font-size:15px;line-height:1.45}
+.kb h3{margin:8px 0 0}
+.kblist,.kblog{display:flex;flex-direction:column;border-radius:14px;overflow:hidden;border:1px solid rgba(42,31,20,.14)}
+.kbrow,.kblog>div{display:flex;align-items:center;gap:10px;padding:12px 14px;background:rgba(255,255,255,.55)}
+.kbrow+.kbrow,.kblog>div+div{border-top:1px solid rgba(42,31,20,.1)}
+.kbrow b{flex:1}.kbrow span{opacity:.75;font-variant-numeric:tabular-nums}.kbrow.mij b{color:#8e2a24}
+.kblog time{font-variant-numeric:tabular-nums;opacity:.6;width:44px;flex:none}.kblog span{flex:1}.kblog i{font-style:normal;font-size:13px;opacity:.6;display:flex;align-items:center;gap:4px}.kblog i.ok{opacity:1;color:#3f6b35}.kblog i svg{width:14px;height:14px}
+.kbwie{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.kbwie span{display:flex;align-items:center;gap:6px;padding:6px 10px;border-radius:999px;font-size:14px;background:rgba(42,31,20,.07);opacity:.75}
+.kbwie span.aan{opacity:1;background:rgba(63,107,53,.14);color:#2f5a26}.kbwie svg{width:14px;height:14px}
+.kbinst{margin-top:8px}
+/* uitleg: Slokkie als app */
+.inst h2{margin-bottom:12px}.isegs{margin:0 0 14px}.icent{text-align:center;margin:8px 0 0}
+.iph{width:196px;height:372px;margin:4px auto 14px;border-radius:32px;background:#120d09;padding:8px;box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 0 0 1.5px #3a2c20}
+.iscr{position:relative;width:100%;height:100%;border-radius:25px;overflow:hidden;background:#f4ead6;color:#1d1d1f;font:500 10.5px/1.3 -apple-system,system-ui,Roboto,sans-serif}
+.iscr svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ipage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;gap:8px;padding:56px 16px 0}
+.ipage img{width:74px;height:auto;margin-bottom:6px}.ipage i{display:block;height:7px;width:80%;border-radius:4px;background:rgba(42,31,20,.12)}.ipage i.s{width:56%}.ipage b.k{display:block;width:72%;height:24px;border-radius:12px;background:#8e2a24;margin:4px 0}
+.isaf{position:absolute;left:8px;right:8px;bottom:12px;height:32px;border-radius:16px;background:rgba(255,255,255,.96);box-shadow:0 2px 10px rgba(0,0,0,.16);display:flex;align-items:center;gap:6px;padding:0 10px;color:#0a6cff;font-size:15px}
+.isaf .url{flex:1;text-align:center;font-size:10.5px;color:#1d1d1f;border-radius:10px;padding:3px 0}
+.ish,.dots,.irow,.ja,.iapp{position:relative}
+.ichr{position:absolute;left:0;right:0;top:0;height:46px;padding:18px 8px 0;background:#fff;display:flex;align-items:center;gap:6px;z-index:1}
+.ichr .url{flex:1;height:22px;border-radius:11px;background:#eef0f3;display:flex;align-items:center;padding:0 10px;color:#333}
+.ichr .dots{width:16px;text-align:center;font:700 15px/1 sans-serif;color:#333}
+.ihl{animation:ihl 3.6s infinite}
+@keyframes ihl{0%,15%{box-shadow:0 0 0 0 rgba(10,108,255,0)}35%,75%{box-shadow:0 0 0 3px rgba(10,108,255,.55)}100%{box-shadow:0 0 0 0 rgba(10,108,255,0)}}
+.ifin{position:absolute;left:var(--x);top:var(--y);width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:rgba(142,42,36,.3);border:2px solid #8e2a24;opacity:0;pointer-events:none;animation:ifin 3.6s infinite;z-index:3}
+.ifin.a{animation-name:ifina}.ifin.b{animation-name:ifinb}
+@keyframes ifin{0%,18%{opacity:0;transform:scale(1.7)}32%{opacity:1;transform:scale(1)}40%{transform:scale(.7)}48%{transform:scale(1)}72%{opacity:1}86%,100%{opacity:0}}
+@keyframes ifina{0%,6%{opacity:0;transform:scale(1.7)}16%{opacity:1;transform:scale(1)}22%{transform:scale(.7)}28%{transform:scale(1)}36%,100%{opacity:0}}
+@keyframes ifinb{0%,50%{opacity:0;transform:scale(1.7)}60%{opacity:1;transform:scale(1)}66%{transform:scale(.7)}72%{transform:scale(1)}86%{opacity:1}96%,100%{opacity:0}}
+.isheet{position:absolute;left:0;right:0;bottom:0;background:#f2f2f7;border-radius:18px 18px 0 0;padding:12px 10px 22px;box-shadow:0 -8px 24px rgba(0,0,0,.2);animation:iup 3.6s var(--ease) infinite}
+@keyframes iup{0%{transform:translateY(100%)}16%,100%{transform:none}}
+.ihead{display:flex;align-items:center;gap:8px;padding:2px 4px 10px}.ihead img{width:30px;height:30px;border-radius:7px}.ihead b{display:block;font-size:11px}.ihead small{display:block;opacity:.55;font-size:9.5px}
+.irow{display:flex;align-items:center;justify-content:space-between;padding:9px 10px;background:#fff;color:#1d1d1f}
+.irow:first-of-type{border-radius:10px 10px 0 0}.irow+.irow{border-top:1px solid #e5e5ea}.isheet .irow:last-child{border-radius:0 0 10px 10px}
+.irow.on{animation:ion 3.6s infinite}
+@keyframes ion{0%,36%{background:#fff}42%,80%{background:#dfe7f5}100%{background:#fff}}
+.iadd{position:absolute;inset:0;background:#f2f2f7;padding:40px 10px 0}
+.itop{display:flex;justify-content:space-between;align-items:center;gap:4px;font-size:9px;color:#0a6cff;margin-bottom:16px;white-space:nowrap}.itop b{color:#1d1d1f;font-size:9.5px}.itop .ja{font-weight:700}
+.iadd .ihead{background:#fff;border-radius:10px;padding:10px;margin-bottom:10px}.iadd .irow{border-radius:10px}
+.itog{width:28px;height:16px;border-radius:8px;background:#34c759;position:relative}.itog::after{content:'';position:absolute;right:2px;top:2px;width:12px;height:12px;border-radius:50%;background:#fff}
+.ihome{position:absolute;inset:0;background:#2f4a5f;padding:44px 14px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px 12px;align-content:start}
+.ihome>i{display:block;aspect-ratio:1;border-radius:10px;background:rgba(255,255,255,.22)}
+.iapp{display:block}.iapp img{display:block;width:100%;border-radius:10px;animation:ipop 3.6s var(--ease) infinite}
+.iapp small{position:absolute;left:-6px;right:-6px;top:100%;margin-top:3px;text-align:center;color:#fff;font-size:8px}
+@keyframes ipop{0%{transform:scale(0)}8%{transform:scale(1.12)}12%,100%{transform:scale(1)}}
+.idlg{position:absolute;left:14px;right:14px;top:34%;background:#fff;border-radius:16px;padding:14px 12px 10px;box-shadow:0 10px 30px rgba(0,0,0,.3);text-align:center;z-index:2}
+.idlg>b{display:block;font-size:11px;line-height:1.35;margin-bottom:10px}.idlg .ihead{text-align:left}
+.ibtn{display:flex;gap:6px}.ibtn span{flex:1;padding:7px 0;border-radius:9px;background:#eef0f3;font-size:10px}.ibtn .ja{background:#0a6cff;color:#fff;font-weight:700}
+.later{animation:ilater 3.6s var(--ease) infinite}
+@keyframes ilater{0%,40%{opacity:0;transform:scale(.92)}48%,100%{opacity:1;transform:none}}
+.imenu{position:absolute;right:6px;top:40px;width:126px;background:#fff;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.22);padding:4px 0;z-index:2;display:flex;flex-direction:column}
+.imenu span{padding:8px 12px;color:#222}.imenu span.on{font-weight:700;animation:ion 3.6s infinite}
+.later2{animation:ilater2 3.6s var(--ease) infinite}
+@keyframes ilater2{0%,26%{opacity:0;transform:translateY(-6px)}34%,100%{opacity:1;transform:none}}
+.istap{text-align:center;min-height:86px}.istap b{display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px}
+.istap b i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#e8be6e;color:#2a1f14;font:700 13px/1 inherit;font-style:normal}
+.istap p{margin:6px 0 0;opacity:.8;line-height:1.45}
+.idots{display:flex;justify-content:center;gap:8px;margin:10px 0 14px}.idots button{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:rgba(42,31,20,.2)}.idots button.on{background:#e8be6e;width:22px;border-radius:4px}
+.inav{display:flex;gap:10px}.inav .btn{flex:1;margin:0}.inav .btn[disabled]{opacity:.35}
+@media (prefers-reduced-motion:reduce){.ifin,.isheet,.later,.later2,.iapp img,.ihl,.irow.on,.imenu span.on{animation:none}.ifin{opacity:1}}
 </style>
 </head>
 <body>
@@ -2944,7 +3013,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=37"></script>
+<script src="taal.js?v=38"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -3256,6 +3325,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-22', t:'Koningsbel', items:['Nieuw spel aan het hof: telefoons op zak, en de hele avond kan de Koning bellen. Wie hij roept, doet een atje','Nieuwe uitleg met animatie: zo zet je Slokkie als app op je iPhone of Android. Te vinden onder Meer','Het Koninklijk Bevel staat nu bovenin de lobby']},
   {d:'2026-12-22', t:'Koninklijk Bevel', items:['Op een willekeurig moment roept de Koning iemand voor een atje. Het scherm wordt zwart en de heraut blaast op zijn trompet','Zet meldingen aan in de lobby, dan krijg je het bevel ook als Slokkie dicht is','De host kiest in de lobby hoe vaak: uit, soms of vaak']},
   {d:'2026-12-21', t:'1000+ gebruikers', items:['Duizend keer proost: Slokkie heeft nu meer dan 1000 gebruikers. Bekijk het nieuwe filmpje op de startpagina']},
   {d:'2026-12-22', t:'750+ gebruikers', items:['Proost: Slokkie heeft nu meer dan 750 gebruikers. Bekijk het filmpje op de startpagina']},
@@ -3571,11 +3641,12 @@ const MODES = {
   kist:   {l:'De Schatkist', d:'Roof goud uit de schatkist. Pak je te veel, dan pakt de wachter jou', e:ic('star'), cat:'hof', art:'star', tone:'#2e2410'},
   veil:   {l:'De Veiling', d:'De koning veilt gunsten. Je betaalt met slokken, en wie de meeste gunsten heeft, wint', e:ic('trophy'), cat:'hof', art:'bell', tone:'#2a1a22'},
   rt:     {l:'Riddertoernooi', d:'Duels van 40 seconden: omschrijf 5 woorden, de tafel raadt. Wie verliest, drinkt en ligt eruit', e:ic('trophy'), cat:'hof', art:'cheers', tone:'#3a2a18', tag:'Toernooi'},
+  kb:     {l:'Koningsbel', d:'Telefoons op zak. De hele avond kan de Koning bellen, en wie hij roept, doet een atje', e:ic('crown'), cat:'hof', art:'bell', tone:'#2e1c10', tag:'Nieuw'},
   snap:   {l:'Imposteren', d:'Iedereen krijgt hetzelfde woord, op één na. Wie snapt er geen bal van?', e:ic('question'), cat:'party', art:'cheers', tone:'#5f8f1f'},
   classic:{l:'Slokkie', d:'Kahoot-rondes: quiz, stemmen, tik-race en meer', e:ic('cheers'), cat:'party', art:'cheers', tone:'#33250f', cover:1}
 };
 // spelers (van, tot) en ongeveer hoe lang een potje duurt, in minuten
-const GMETA = {vals:[3,10,20], kroeg:[3,12,30], bord:[2,6,60], vier:[2,10,15], boer:[4,12,20], bus:[2,20,20], br:[2,10,10], ub:[2,10,10], rad:[2,20,15], wof:[2,20,15], dow:[2,15,20], mini:[2,20,20], hof:[3,10,20], kist:[2,10,15], veil:[2,10,20], rt:[3,16,25], snap:[3,15,15], classic:[2,30,20]};
+const GMETA = {kb:[2,20,120], vals:[3,10,20], kroeg:[3,12,30], bord:[2,6,60], vier:[2,10,15], boer:[4,12,20], bus:[2,20,20], br:[2,10,10], ub:[2,10,10], rad:[2,20,15], wof:[2,20,15], dow:[2,15,20], mini:[2,20,20], hof:[3,10,20], kist:[2,10,15], veil:[2,10,20], rt:[3,16,25], snap:[3,15,15], classic:[2,30,20]};
 // eigen middeleeuwse tekentjes: een schild voor de spelers, een zandloper voor de tijd
 const SHIELD = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.3 13.6 3.2v4.1c0 3.4-2.3 6.1-5.6 7.4C4.7 13.4 2.4 10.7 2.4 7.3V3.2Z" fill="currentColor" opacity=".22"/><path d="M8 1.3 13.6 3.2v4.1c0 3.4-2.3 6.1-5.6 7.4C4.7 13.4 2.4 10.7 2.4 7.3V3.2Z M8 1.6v12.8 M2.6 6.6h10.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 const GLASS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.8h9 M3.5 14.2h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.6 2v2.2c0 1.7 3.4 2.7 3.4 3.8S4.6 10.1 4.6 11.8V14 M11.4 2v2.2c0 1.7-3.4 2.7-3.4 3.8s3.4 2.1 3.4 3.8V14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 13.6c.4-1.3 1.2-1.9 2-1.9s1.6.6 2 1.9Z M6.3 4.6h3.4L8 6.2Z" fill="currentColor"/></svg>';
@@ -4008,6 +4079,7 @@ function hostMsg(conn, m){
   if(m.t==='join'){
     if(S.phase==='closed') return;
     const pid = addPlayer(m.token, m.name, m.drive, m.g, m.vip, m.own);
+    P(pid).pu = m.pu ? 1 : 0;
     const newAv = okAvatar(m.av) ? m.av : null;
     const avChanged = (AVS[pid]||null) !== newAv;
     if(newAv) AVS[pid] = newAv; else delete AVS[pid];
@@ -4136,10 +4208,11 @@ function bevelCheck(){
 }
 function bevelShow(b){
   const B = BEVELEN.find(x => x.k===b.k); if(!B) return;
-  const mij = b.to===myId, n = nm(b.to);
+  const mij = b.mij!=null ? b.mij : b.to===myId, n = b.nm || nm(b.to);
+  BV.cur = Object.assign({}, b, {mij});
   let el = document.getElementById('bevel');
   if(!el){ el = document.createElement('div'); el.id = 'bevel'; document.body.appendChild(el);
-    el.addEventListener('click', e => { if(e.target.closest('[data-bv]')) bevelClose(); }); }
+    el.addEventListener('click', e => { if(e.target.closest('[data-bv]')){ if(BV.cur && BV.cur.kb && BV.cur.mij) kbOk(); bevelClose(); } }); }
   const vid = B.vid ? `<video class="bvvid" src="${B.vid}" poster="${B.poster || ''}" playsinline preload="auto"></video>` : '';
   el.className = (B.vid ? 'vid ' : '') + (mij ? 'mij' : '');
   el.innerHTML = `${vid}<div class="bvrol" role="dialog" aria-label="Koninklijk Bevel"><div class="bvstok"></div><div class="bvperk"><div class="bvin">
@@ -4176,7 +4249,7 @@ async function pushAan(){
   if(!VAPID_PUB || !TOKEN){ toast('Meldingen zijn er bijna. Probeer het later nog eens'); return; }
   let perm = 'default'; try{ perm = await Notification.requestPermission(); }catch(e){}
   if(perm!=='granted'){ toast('Meldingen staan uit in je instellingen'); return; }
-  try{ await pushAbo(); store.set('push', 1); ui.bvUitleg = 0; toast('Meldingen staan aan'); render(); }
+  try{ await pushAbo(); store.set('push', 1); ui.bvUitleg = 0; toast('Meldingen staan aan'); if(role==='player') csend(joinMsg()); render(); }
   catch(e){ toast('Aanzetten lukte niet. Probeer het zo nog eens'); }
 }
 // bij het openen van de app het abonnement opnieuw doorgeven, voor het geval het token of het abonnement is veranderd
@@ -4199,9 +4272,157 @@ function viewBevelUitleg(){
   </div></div>`;
 }
 
+/* ---------- Koningsbel ----------
+   De host opent het Hof op de server (/hof-start). Daarna belt de server zelf op willekeurige momenten, ook als alle telefoons op zak zitten.
+   Elke telefoon onthoudt het potje (store 'hof') en vraagt de stand op als de app open is. Zo werkt het ook als je via de melding binnenkomt. */
+const KB = {d:null, t:null};
+const kbInfo = () => { const k = store.get('hof'); return k && k.g && Date.now() < k.tot + 3 * 3600e3 ? k : null; };
+const kbTijd = t => new Date(t).toLocaleTimeString('nl-NL', {hour:'2-digit', minute:'2-digit'});
+function kbStart(){
+  S.phase = 'kb'; S.kb = {wacht:1}; push();
+  const leden = S.players.filter(p => p.on).map(p => ({tk:p.id===myId ? TOKEN : Object.keys(H.tokens).find(t => H.tokens[t]===p.id), nm:p.name, rij:p.drive ? 1 : 0})).filter(l => l.tk);
+  fetch(ACC_API + '/hof-start', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({tk:TOKEN, uur:S.set.kbu || 2, vaak:S.set.kbv==='vaak' ? 1 : 0, leden})})
+    .then(r => r.json()).then(d => { if(!d.ok) throw 0; S.kb = {g:d.g, tot:d.tot}; push(); kbZet(); render(); })
+    .catch(() => { S.phase = 'lobby'; S.kb = null; push(); toast('Het Hof kon niet open. Probeer het zo nog eens'); render(); });
+}
+function kbZet(){
+  if(!(S && S.phase==='kb' && S.kb && S.kb.g)) return;
+  const k = kbInfo(); if(!k || k.g!==S.kb.g){ store.set('hof', {g:S.kb.g, tot:S.kb.tot}); KB.d = null; kbPoll(); }
+}
+async function kbOp(op){
+  const k = kbInfo(); if(!k || !TOKEN) return null;
+  try{
+    const r = await fetch(ACC_API + '/hof', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({g:k.g, tk:TOKEN, op})});
+    const d = await r.json();
+    if(d.err==='weg' || d.err==='nee'){ store.del('hof'); KB.d = null; ui.kbOpen = 0; render(); return null; }
+    if(d.ok){ KB.d = d; if(d.tot!==k.tot) store.set('hof', {g:k.g, tot:d.tot}); kbCheck(d); render(); }
+    return d;
+  }catch(e){ return null; }
+}
+function kbPoll(){
+  clearTimeout(KB.t); if(!kbInfo()) return;
+  KB.t = setTimeout(kbPoll, 15000);
+  if(!document.hidden && TOKEN) kbOp('stand');
+}
+function kbOk(){ kbOp('ok'); }
+// een nieuw bevel: wie geroepen is ziet het nog een kwartier, de rest alleen als het net gebeurt
+function kbCheck(d){
+  const b = d.bev[d.bev.length - 1]; if(!b || b.at===BV.seen) return;
+  const mij = b.i===d.ik, age = Date.now() - b.at;
+  BV.seen = b.at;
+  if(mij ? (b.ok || age > 900000 || store.get('bvSeen')===b.at) : age > 45000) return;
+  bevelShow({at:b.at, k:'atje', x:5, nm:d.leden[b.i].nm, mij, kb:1});
+}
+document.addEventListener('visibilitychange', () => { if(!document.hidden && kbInfo()) kbPoll(); });
+setTimeout(kbPoll, 1200);
+function kbBanner(){
+  const k = kbInfo(); if(!k || Date.now() > k.tot) return '';
+  return `<button class="kbban" data-a="kbOpen">${ic('crown')}<span><b>Het Hof is open</b><small>Koningsbel tot ${kbTijd(k.tot)}. Kijk wie er geroepen is</small></span><i>${ic('right')}</i></button>`;
+}
+function kbMeldKnop(){
+  return pushAanStaat() ? `<div class="bvmeld aan">${ic('check')}<span><b>Jouw meldingen staan aan</b><small>De Koning kan je bellen, ook als je telefoon op zak zit</small></span></div>`
+    : `<button class="bvmeld" data-a="bevelMeld">${ic('crown')}<span><b>Zet meldingen aan</b><small>Anders kan de Koning je niet bellen</small></span></button>`;
+}
+const kbAppKnop = () => isApp() ? '' : `<button class="hlink kbinst" data-a="instOpen">${ic('info')}<span><b>Zet Slokkie als app op je telefoon</b><small>Stap voor stap, voor iPhone en Android</small></span><i>${ic('right')}</i></button>`;
+function kbMeld(){
+  const wie = S.players.filter(p => p.on), aan = p => p.id===myId ? pushAanStaat() : !!p.pu;
+  return `<h3>Koningsbel</h3><p class="hint">Iedereen zet meldingen aan. Dan kan de Koning je bellen, ook als je telefoon op zak zit.</p>
+    ${kbMeldKnop()}${kbAppKnop()}
+    <div class="kbwie">${wie.map(p => `<span class="${aan(p) ? 'aan' : ''}">${ic(aan(p) ? 'check' : 'cross')}${esc(p.name)}</span>`).join('')}</div>`;
+}
+function kbLobby(){
+  const s = S.set, u = s.kbu || 2, v = s.kbv || 'soms';
+  return `<h3>Hoe lang is het Hof open</h3><div class="seg">${[1, 2, 4].map(n => `<button class="${u===n ? 'on' : ''}" data-a="set" data-k="kbu" data-v="${n}">${n} uur</button>`).join('')}</div>
+    <h3>Hoe vaak belt de Koning</h3><div class="seg">${[['soms', 'Soms'], ['vaak', 'Vaak']].map(([k, l]) => `<button class="${v===k ? 'on' : ''}" data-a="set" data-k="kbv" data-v="${k}">${l}</button>`).join('')}</div>
+    <p class="hint">${v==='vaak' ? 'Ongeveer elke 5 tot 12 minuten' : 'Ongeveer elke 12 tot 25 minuten'} belt de Koning iemand voor een atje. Wie nog moet rijden, wordt nooit gebeld.</p>`;
+}
+function viewKb(){
+  if(role && S && S.kb && S.kb.wacht) return `<section class="kb"><div class="kbhero"><img src="img/bevel-atje.jpg?v=1" alt=""><div class="kbtx"><small>Koningsbel</small><h2>Het Hof gaat open</h2><p>Even geduld</p></div></div></section>`;
+  const d = KB.d, k = kbInfo() || (S && S.kb) || {};
+  const klaar = d ? !!d.klaar : Date.now() > (k.tot || 0), host = d ? !!d.host : role==='host';
+  const leden = d ? d.leden.map((l, i) => Object.assign({i}, l)).sort((a, b) => b.n - a.n || a.nm.localeCompare(b.nm)) : [];
+  const bev = d ? d.bev.slice().reverse() : [];
+  return `<section class="kb">
+    <div class="kbhero"><img src="img/bevel-atje.jpg?v=1" alt=""><div class="kbtx"><small>Koningsbel</small><h2>${klaar ? 'Het Hof is gesloten' : 'Het Hof is open'}</h2>
+      <p>${klaar ? 'De Koning belt vanavond niemand meer. Proost' : `Tot ${kbTijd(k.tot)}. Stop je telefoon weg. Belt de Koning jou, open dan de melding en doe je atje`}</p></div></div>
+    ${klaar ? '' : kbMeldKnop() + kbAppKnop()}
+    <h3>Geroepen</h3>
+    <div class="kblist">${leden.map(l => `<div class="kbrow ${l.i===d.ik ? 'mij' : ''}"><b>${esc(l.nm)}</b><span>${l.rij ? 'Rijdt, wordt niet gebeld' : l.n===1 ? '1 atje' : l.n + ' atjes'}</span></div>`).join('') || '<p class="hint">Even de stand ophalen</p>'}</div>
+    ${bev.length ? `<h3>Bevelen</h3><div class="kblog">${bev.map(b => `<div><time>${kbTijd(b.at)}</time><span>${esc(d.leden[b.i].nm)} doet een atje</span>${b.ok ? `<i class="ok">${ic('check')}Uitgevoerd</i>` : b.i===d.ik ? `<button class="mini" data-a="kbZie" data-v="${b.at}">Bekijk</button>` : '<i>Nog niet gemeld</i>'}</div>`).join('')}</div>`
+      : klaar ? '' : '<p class="hint">Nog niemand gebeld. De eerste keer is binnen een paar minuten.</p>'}
+    ${host && !klaar ? `<button class="btn cream" data-a="kbNu">${ic('crown')} Laat de Koning nu bellen</button><button class="btn ghost" data-a="kbStop">Hof sluiten</button>` : ''}
+    ${role==='host' && klaar ? `<button class="btn" data-a="toLobby">${ic('home')} Terug naar de lobby</button>` : ''}
+    ${!role ? `<button class="btn ghost" data-a="kbDicht">Terug</button>` : ''}
+  </section>`;
+}
+
+/* ---------- Slokkie als app: geanimeerde uitleg voor iPhone en Android ----------
+   Elke stap heeft een telefoontje met een vinger die tikt. Op Android kan Chrome de app ook in één tik installeren (beforeinstallprompt). */
+const INST = {ev:null};
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); INST.ev = e; if(ui.inst) render(); });
+addEventListener('appinstalled', () => { INST.ev = null; toast('Slokkie staat op je telefoon'); });
+if(params.has('app')) setTimeout(() => { ui.inst = isIOS() ? 'ios' : 'and'; ui.instS = 0; render(); }, 600);
+const INST_STAP = {
+  ios: [
+    ['Open Safari', 'Ga in Safari naar slokkiespel.nl. In WhatsApp, Instagram of een andere app lukt het niet.', 'ios1'],
+    ['Tik op Delen', 'Onderaan, het vierkantje met het pijltje omhoog. Zie je drie puntjes, tik daar dan eerst op.', 'ios2'],
+    ['Zet op beginscherm', 'Scroll een stukje naar beneden en tik op Zet op beginscherm.', 'ios3'],
+    ['Tik op Voeg toe', 'Rechtsboven. Slokkie staat nu als app tussen je andere apps.', 'ios4'],
+    ['Meldingen aan', 'Open Slokkie vanaf je beginscherm. Tik in het spel op Zet meldingen aan en kies Sta toe.', 'ios5']
+  ],
+  and: [
+    ['Open Chrome', 'Ga in Chrome naar slokkiespel.nl. In WhatsApp, Instagram of een andere app lukt het niet.', 'and1'],
+    ['Tik op de drie puntjes', 'Rechtsboven in Chrome.', 'and2'],
+    ['Installeer de app', 'Tik op App installeren of Toevoegen aan startscherm, en daarna op Installeren.', 'and3'],
+    ['Meldingen aan', 'Open Slokkie vanaf je startscherm. Tik in het spel op Zet meldingen aan en kies Toestaan.', 'and4']
+  ]
+};
+const IF = (x, y, c) => `<i class="ifin ${c || ''}" style="--x:${x}%;--y:${y}%"></i>`;
+const I_SHARE = '<svg viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg>';
+const I_PLUS = '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+const iPage = () => `<div class="ipage"><img src="logo.webp?v=4" alt=""><i></i><i class="s"></i><b class="k"></b><i></i><i class="s"></i></div>`;
+const iSaf = hl => `<div class="isaf"><span>‹</span><span class="url ${hl==='url' ? 'ihl' : ''}">slokkiespel.nl</span><span class="ish">${I_SHARE}${hl==='share' ? IF(50, 50) : ''}</span></div>`;
+const iChr = hl => `<div class="ichr"><span class="url ${hl==='url' ? 'ihl' : ''}">slokkiespel.nl</span><span class="dots">⋮${hl==='dots' ? IF(50, 50, 'a') : ''}</span></div>`;
+const iHome = (perm, ja, nee) => `<div class="ihome">${'<i></i>'.repeat(7)}<span class="iapp"><img src="apple-touch-icon.png" alt="">${IF(50, 45, 'a')}<small>Slokkie</small></span>${'<i></i>'.repeat(4)}</div>
+  <div class="idlg later"><b>${perm}</b><div class="ibtn"><span>${nee}</span><span class="ja">${ja}${IF(50, 50, 'b')}</span></div></div>`;
+function instScene(id){
+  if(id==='ios1') return iPage() + iSaf('url');
+  if(id==='ios2') return iPage() + iSaf('share');
+  if(id==='ios3') return iPage() + `<div class="isheet"><div class="ihead"><img src="apple-touch-icon.png" alt=""><span><b>Slokkie</b><small>slokkiespel.nl</small></span></div>
+    <div class="irow">Kopieer<svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5H4v12h4"/></svg></div><div class="irow">Voeg bladwijzer toe<svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div>
+    <div class="irow on">Zet op beginscherm${I_PLUS}${IF(40, 50)}</div></div>`;
+  if(id==='ios4') return `<div class="iadd"><div class="itop"><span>Annuleer</span><b>Zet op beginscherm</b><span class="ja">Voeg toe${IF(50, 50)}</span></div>
+    <div class="ihead"><img src="apple-touch-icon.png" alt=""><span><b>Slokkie</b><small>slokkiespel.nl</small></span></div><div class="irow">Open als webapp<i class="itog"></i></div></div>`;
+  if(id==='ios5') return iHome('“Slokkie” wil je meldingen sturen', 'Sta toe', 'Sta niet toe');
+  if(id==='and1') return iChr('url') + iPage();
+  if(id==='and2') return iChr('dots') + iPage() + `<div class="imenu later2"><span>Nieuw tabblad</span><span>Geschiedenis</span><span>Downloads</span><span class="on">App installeren</span></div>`;
+  if(id==='and3') return iChr() + iPage() + `<div class="imenu"><span>Nieuw tabblad</span><span>Geschiedenis</span><span>Downloads</span><span class="on">App installeren${IF(45, 50, 'a')}</span></div>
+    <div class="idlg later"><div class="ihead"><img src="apple-touch-icon.png" alt=""><span><b>App installeren</b><small>Slokkie, slokkiespel.nl</small></span></div><div class="ibtn"><span>Annuleren</span><span class="ja">Installeren${IF(50, 50, 'b')}</span></div></div>`;
+  if(id==='and4') return iHome('Slokkie toestaan je meldingen te sturen?', 'Toestaan', 'Niet toestaan');
+  return '';
+}
+function viewInstall(){
+  const os = ui.inst==='ios' ? 'ios' : 'and', L = INST_STAP[os], i = Math.min(ui.instS || 0, L.length - 1), [t, tx, sc] = L[i];
+  const x = `<button class="sheetx" data-a="instClose" aria-label="Sluiten"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>`;
+  if(isApp()) return `<div class="sheetbg"><div class="sheet prem inst" role="dialog" aria-label="Slokkie als app">${x}
+    <small class="premk">Slokkie als app</small><h2>Slokkie staat al op je telefoon</h2><p class="sub">Zet nu je meldingen aan, dan kan de Koning je bellen.</p>
+    ${pushAanStaat() ? `<div class="bvmeld aan">${ic('check')}<span><b>Meldingen staan aan</b><small>Alles klaar</small></span></div>` : `<button class="btn cream" data-a="bevelAan">Meldingen aanzetten</button>`}
+    <button class="btn ghost" data-a="instClose">Sluiten</button></div></div>`;
+  return `<div class="sheetbg"><div class="sheet prem inst" role="dialog" aria-label="Slokkie als app">${x}
+    <small class="premk">Slokkie als app</small><h2>Zet Slokkie op je telefoon</h2>
+    <div class="seg isegs"><button class="${os==='ios' ? 'on' : ''}" data-a="instTab" data-v="ios">iPhone</button><button class="${os==='and' ? 'on' : ''}" data-a="instTab" data-v="and">Android</button></div>
+    ${os==='and' && INST.ev ? `<button class="btn cream" data-a="instNu">${ic('down')} Installeer Slokkie in één tik</button><p class="hint icent">Of doe het zelf, zo gaat het:</p>` : ''}
+    <div class="iph"><div class="iscr" data-anim="inst-${sc}">${instScene(sc)}</div></div>
+    <div class="istap"><b><i>${i + 1}</i>${t}</b><p>${tx}</p></div>
+    <div class="idots">${L.map((_, j) => `<button class="${j===i ? 'on' : ''}" data-a="instGa" data-v="${j}" aria-label="Stap ${j + 1}"></button>`).join('')}</div>
+    <div class="inav"><button class="btn ghost" data-a="instStap" data-v="-1" ${i ? '' : 'disabled'}>Vorige</button>${i < L.length - 1 ? `<button class="btn cream" data-a="instStap" data-v="1">Volgende</button>` : `<button class="btn cream" data-a="instClose">Klaar</button>`}</div>
+    <button class="link" data-a="instDeel">Stuur deze uitleg naar je vrienden</button>
+  </div></div>`;
+}
+
 function hostCreate(){
   S = { code:genCode(), mode:'classic', phase:'lobby',
-        set:{ rounds:15, intensity:'normal', types:{quiz:1,likely:1,never:1,tot:1,tap:1,wheel:1,bom:1,kent:1,hl:1,duel:1}, rad:{flirt:1,drama:1}, mini:allMini(), dow:'normaal', boer:{n:'auto', inzet:'slokken', tijd:15}, bevel:'soms' },
+        set:{ rounds:15, intensity:'normal', types:{quiz:1,likely:1,never:1,tot:1,tap:1,wheel:1,bom:1,kent:1,hl:1,duel:1}, rad:{flirt:1,drama:1}, mini:allMini(), dow:'normaal', boer:{n:'auto', inzet:'slokken', tijd:15}, bevel:'soms', kbu:2, kbv:'soms' },
         players:[], n:0, total:15, r:null, res:null, bus:null, seq:0 };
   H.tokens = {}; H.decks = {}; H.seen = {}; H.fresh = true; AVS = {};
   role = 'host'; offset = 0;
@@ -4211,7 +4432,7 @@ function hostCreate(){
   hostNet(); hostRelay(); hostLoopStart(); push();
 }
 function hostResume(saved){
-  S = saved.S; if(S.set && !S.set.mini) S.set.mini = allMini(); if(S.set && !S.set.dow) S.set.dow = 'normaal'; if(S.set && !S.set.boer) S.set.boer = {n:'auto', inzet:'slokken', tijd:15}; if(S.set && !S.set.bevel) S.set.bevel = 'soms'; H.tokens = saved.tokens || {}; H.decks = saved.decks || {}; H.seen = {}; H.fresh = false;
+  S = saved.S; if(S.set && !S.set.kbu){ S.set.kbu = 2; S.set.kbv = 'soms'; } if(S.set && !S.set.mini) S.set.mini = allMini(); if(S.set && !S.set.dow) S.set.dow = 'normaal'; if(S.set && !S.set.boer) S.set.boer = {n:'auto', inzet:'slokken', tijd:15}; if(S.set && !S.set.bevel) S.set.bevel = 'soms'; H.tokens = saved.tokens || {}; H.decks = saved.decks || {}; H.seen = {}; H.fresh = false;
   AVS = saved.avs || {};
   role = 'host'; offset = 0;
   myId = H.tokens[TOKEN] || addPlayer(TOKEN, me.name, me.drive, me.gender);
@@ -4286,6 +4507,7 @@ function hostStart(){
   else if(S.mode==='ub') ubStart();
   else if(S.mode==='bord') bdStart();
   else if(S.mode==='rt') rtStart();
+  else if(S.mode==='kb') kbStart();
   else if(NEWG[S.mode]) NEWG[S.mode].start();
   else { S.total = S.mode==='wof' ? Math.min(S.set.rounds, MV.welOfNiet.length || 20) : S.set.rounds; nextRound(); }
 }
@@ -7599,7 +7821,7 @@ function ownSync(){
   }catch(e){}
   render();
 }
-function joinMsg(){ return {t:'join', name:me.name, g:me.gender || '', drive:me.drive, av:me.avatar || '', vip:isVip(), own:isOwn()}; }
+function joinMsg(){ return {t:'join', name:me.name, g:me.gender || '', drive:me.drive, av:me.avatar || '', vip:isVip(), own:isOwn(), pu:pushAanStaat() ? 1 : 0}; }
 function clientNet(){
   if(role!=='player') return;
   if(LOCAL){
@@ -7735,7 +7957,7 @@ document.addEventListener('visibilitychange', () => {
 });
 /* na elke nieuwe stand: trillen bij slokken en profielstatistieken bijwerken na een potje */
 function onState(){
-  checkVib(); fxState(); bevelCheck();
+  checkVib(); fxState(); bevelCheck(); kbZet();
   const p = P(myId);
   if(S && S.phase==='end' && S.gid && p && PROF && !(PROF.counted||[]).includes(S.gid)){
     updateProfile(q => {
@@ -7985,6 +8207,7 @@ function viewTop(){
   const p = P(myId);
   let rd = '';
   if(S.phase==='lobby') rd = 'Lobby';
+  else if(S.phase==='kb') rd = 'Koningsbel';
   else if(S.phase==='end') rd = 'Eindstand';
   else if(S.mode==='bus'){ const st = S.bus && S.bus.stage; rd = st==='guess' ? `Ronde ${S.n}/4` : st==='pyr' ? 'Piramide' : 'De bus'; }
   else if(S.mode==='vier') rd = `Kaart ${S.n}/${S.total}`;
@@ -8014,6 +8237,7 @@ function viewApp(){
   else if(S.phase==='result') h += viewResult();
   else if(S.phase==='sum') h += viewSum();
   else if(S.phase==='end') h += viewEnd();
+  else if(S.phase==='kb') h += viewKb();
   return h;
 }
 
@@ -8328,7 +8552,8 @@ function viewHome(){
   if(!PROF) return viewAuth();
   const t = ui.tab || 'home';
   const nudge = t==='home' ? premNudge() : '';
-  const body = t==='vrienden' ? homeVrienden() : t==='uitleg' ? homeUitleg() : t==='shop' ? homeShop() : t==='updates' ? homeUpdates() : t==='meer' ? homeMeer() : homeMain();
+  if(ui.kbOpen && kbInfo()) return `<section class="home">${viewKb()}</section>`;
+  const body = (t==='home' ? kbBanner() : '') + (t==='vrienden' ? homeVrienden() : t==='uitleg' ? homeUitleg() : t==='shop' ? homeShop() : t==='updates' ? homeUpdates() : t==='meer' ? homeMeer() : homeMain());
   return `<section class="home">${body}${nudge && !ui.nudgeX ? '<div class="pn-space"></div>' : ''}</section>${nudge}`;
 }
 // kleine Premium-melding op het homescherm, alleen voor gratis accounts. Kruisje: klein, alleen de ridder links onder. Tik op de ridder: weer groot
@@ -8431,6 +8656,7 @@ function homeMeer(){
     ${weekendBox()}
     ${mailBox()}
     <h3 class="langh">Taal</h3>${langPick()}
+    <button class="hlink" data-a="instOpen">${ic('crown')}<span><b>Slokkie als app</b><small>Zet Slokkie op je telefoon, voor iPhone en Android</small></span><i>${ic('right')}</i></button>
     <button class="hlink" data-a="ckOpen">${ic('lock')}<span><b>Privacy en cookies</b><small>Wat Slokkie bewaart en waarom</small></span><i>${ic('right')}</i></button>
     <div class="mlist">
       <button class="hlink" data-a="tab" data-v="shop">${ic('bag')}<span><b>Shop</b><small>Premium en VIP, één keer betalen</small></span><i>${ic('right')}</i></button>
@@ -8483,12 +8709,14 @@ function viewLobby(){
   <div style="height:12px"></div>
   <button class="tog ${p && p.drive ? 'on' : ''}" data-a="drive"><span>${DRV} Ik moet nog rijden<small>Rustig aan: max 4 slokken per ronde, in de piramide van Bussen max 10. Moet je echt nog rijden? Drink dan fris.</small></span><i class="sw"></i></button>`;
   // Koninklijk Bevel hoog in de lobby: de host kiest, iedereen kan meldingen aanzetten
-  if(host) h += `<h3>Koninklijk Bevel</h3><div class="seg">${[['uit','Uit'],['soms','Soms'],['vaak','Vaak']].map(([k,l]) => `<button class="${bevelSet()===k?'on':''}" data-a="set" data-k="bevel" data-v="${k}">${l}</button>`).join('')}</div><p class="hint">${bevelSet()==='uit' ? 'Geen bevelen van het Hof.' : `Ongeveer elke ${bevelSet()==='vaak' ? '4 tot 8' : '9 tot 16'} minuten roept het Hof iemand. De heraut blaast op zijn trompet en de Koning vertelt wat er moet gebeuren. Alleen de Koning geeft bevelen: een atje, of bij Rustig een paar slokken. Wie nog moet rijden, wordt nooit geroepen.`}</p>${bevelMeld()}`;
+  if(S.mode==='kb') h += kbMeld();
+  else if(host) h += `<h3>Koninklijk Bevel</h3><div class="seg">${[['uit','Uit'],['soms','Soms'],['vaak','Vaak']].map(([k,l]) => `<button class="${bevelSet()===k?'on':''}" data-a="set" data-k="bevel" data-v="${k}">${l}</button>`).join('')}</div><p class="hint">${bevelSet()==='uit' ? 'Geen bevelen van het Hof.' : `Ongeveer elke ${bevelSet()==='vaak' ? '4 tot 8' : '9 tot 16'} minuten roept het Hof iemand. De heraut blaast op zijn trompet en de Koning vertelt wat er moet gebeuren. Alleen de Koning geeft bevelen: een atje, of bij Rustig een paar slokken. Wie nog moet rijden, wordt nooit geroepen.`}</p>${bevelMeld()}`;
   else if(bevelSet()!=='uit') h += `<h3>Koninklijk Bevel</h3><p class="hint">${bevelSet()==='vaak' ? 'Vaak' : 'Af en toe'} roept de Koning iemand voor een atje.</p>${bevelMeld()}`;
   if(host){
     h += `<h3>Spelvorm</h3>` + catalog(S.mode) + `<h3>${MODES[S.mode].l}: instellingen</h3>` + (RULES[S.mode] ? `<button class="rulesbtn" data-a="rules" data-v="${S.mode}">${ic('info')} Hoe werkt ${MODES[S.mode].l}?</button>` : '');
     if(S.mode==='boer') h += boerLobby();
     if(S.mode==='snap') h += snapLobby();
+    if(S.mode==='kb') h += kbLobby();
     if(NEWG[S.mode]) h += `<p class="hint">${NEWG[S.mode].hint}</p>${vipEarly(S.mode) ? `<p class="vipnote">Vroege toegang: ${vipStage(S.mode).replace(/^Nu/, 'nu')}</p>` : ''}`;
     if(S.mode==='rt') h += `<p class="hint">Iedereen speelt mee in een toernooischema. Per duel omschrijven twee ridders om de beurt 5 woorden in 40 seconden, de rest van de tafel raadt. Wie de meeste woorden haalt, gaat door. Minimaal 3 spelers.</p>${vipEarly('rt') ? `<p class="vipnote">Vroege toegang: nu alleen voor VIP's, officieel uit op ${vipDate(MODES.rt.vip)}</p>` : ''}`;
     if(S.mode==='dow') h += dowLobby(true) + `<p class="hint">Wie twee keer achter elkaar waarheid kiest, moet daarna doen. Overslaan kost 1 tot 12 slokken, afhankelijk van hoe pittig de vraag is, plus een strafpunt.</p>`;
@@ -8502,8 +8730,8 @@ function viewLobby(){
     if(S.mode==='ub') h += `<h3>Aantal U-boten</h3><div class="seg">${[3,5,8].map(n => `<button class="${ubSet()===n?'on':''}" data-a="set" data-k="ub" data-v="${n}">${n}</button>`).join('')}</div><p class="hint">Iedereen schenkt om en om bij in het drijvende shotje, gewoon aan tafel. Zinkt hij of schenkt iemand ernaast, dan meld je dat in de app. Die persoon drinkt de U-boot leeg en er komt een nieuwe.</p>`;
     if(S.mode==='br') h += `<p class="hint">Zet zes glazen op een rij, genummerd 1 tot en met 6. Leeg glas gegooid: vullen. Vol glas gegooid: leegdrinken.</p>`;
     if(S.mode==='vier') h += `<h3>Aantal vierkanten</h3><div class="seg">${[1,2,3].map(n => `<button class="${vkSquares()===n?'on':''}" data-a="set" data-k="vk" data-v="${n}">${n}</button>`).join('')}</div><p class="hint">Elk vierkant heeft 12 kaarten om te raden. Naast een hoek raad je hoger of lager, de middelste kaart van een zijde is binnen of buiten. Je blijft aan de beurt tot je er twee achter elkaar goed hebt. Fout: ${sip(1)===1 ? 'één slok' : sip(1)+' slokken'} per open kaart.</p>`;
-    if(S.mode!=='bus' && S.mode!=='vier' && S.mode!=='ub' && S.mode!=='bord') h += `<h3>${S.mode==='br' ? 'Aantal worpen' : S.mode==='wof' ? 'Aantal vragen' : S.mode==='dow' ? 'Aantal beurten' : 'Aantal rondes'}</h3><div class="seg">${[10,15,20,30].map(n => `<button class="${s.rounds===n?'on':''}" data-a="set" data-k="rounds" data-v="${n}">${n}</button>`).join('')}</div>`;
-    h += `<h3>Intensiteit</h3><div class="seg">${[['rustig','Rustig'],['normal','Normaal'],['pittig','Extreem']].map(([k,l]) => `<button class="${(intLocked(s.intensity) ? 'normal' : s.intensity)===k?'on':''} ${intLocked(k) ? 'locked' : ''}" data-a="set" data-k="intensity" data-v="${k}">${intLocked(k) ? ic('lock') : ''}${l}</button>`).join('')}</div>
+    if(S.mode!=='bus' && S.mode!=='vier' && S.mode!=='ub' && S.mode!=='bord' && S.mode!=='kb') h += `<h3>${S.mode==='br' ? 'Aantal worpen' : S.mode==='wof' ? 'Aantal vragen' : S.mode==='dow' ? 'Aantal beurten' : 'Aantal rondes'}</h3><div class="seg">${[10,15,20,30].map(n => `<button class="${s.rounds===n?'on':''}" data-a="set" data-k="rounds" data-v="${n}">${n}</button>`).join('')}</div>`;
+    if(S.mode!=='kb') h += `<h3>Intensiteit</h3><div class="seg">${[['rustig','Rustig'],['normal','Normaal'],['pittig','Extreem']].map(([k,l]) => `<button class="${(intLocked(s.intensity) ? 'normal' : s.intensity)===k?'on':''} ${intLocked(k) ? 'locked' : ''}" data-a="set" data-k="intensity" data-v="${k}">${intLocked(k) ? ic('lock') : ''}${l}</button>`).join('')}</div>
       <p class="hint">${s.intensity==='rustig' ? 'Alle slokken gehalveerd, minimaal 1.' : s.intensity==='pittig' ? 'Overal 1 slok extra.' : 'De standaard slokken.'}${freeLim() ? ' Rustig en Extreem zitten in Premium.' : ''}</p>`;
     if(S.mode==='mini') h += `<h3>Minigames</h3>${Object.keys(MINI).map(k => `<button class="tog ${(s.mini||{})[k]?'on':''}" data-a="set" data-k="mini" data-v="${k}"><span>${MINI[k].e} ${MINI[k].l}<small>${MINI[k].d}</small></span><i class="sw"></i></button>`).join('')}<p class="hint">Bij elke minigame drinkt de verliezer. Bij een gelijke uitslag drinken alle verliezers.</p>`;
     if(S.mode==='wof') h += `<p class="hint">${MV.welOfNiet.length} spannende stellingen over relaties, geheimen en vriendschap. Iedereen kiest stiekem JA of NEE. De minderheid krijgt een strafpunt (${sip(1)} ${sl(sip(1))}). Bij gelijke verdeling niemand. Geen vraag komt twee keer.</p>`;
@@ -9349,6 +9577,13 @@ function boerResView(res){
 
 /* ---------- speluitleg per spelvorm: doel, nodig, hoe, verliezen, kort ---------- */
 const RULES = {
+  kb: {
+    doel: 'Een hele avond lang kan de Koning bellen. Wie hij roept, doet een atje tot zijn eer.',
+    nodig: ['2 of meer spelers, ieder met een eigen telefoon', 'Slokkie als app op je telefoon, met meldingen aan', 'Een drankje per speler'],
+    hoe: ['De host kiest hoe lang het Hof open is (1, 2 of 4 uur) en hoe vaak de Koning belt.', 'Iedereen zet in de lobby meldingen aan. Op een iPhone moet Slokkie dan eerst als app op je beginscherm staan.', 'Start het spel en stop je telefoon gewoon weg. Je hoeft Slokkie niet open te houden.', 'Op een willekeurig moment krijgt één speler een melding: bij bevel van de Koning.'],
+    verlies: ['Open de melding, kijk naar de Koning en doe je atje.', 'Tik daarna op Bevel uitgevoerd, dan ziet iedereen dat het gebeurd is.', 'Wie nog moet rijden, wordt nooit gebeld.'],
+    kort: ['De host opent het Hof voor een paar uur', 'Meldingen aan, telefoon op zak', 'De Koning belt iemand', 'Melding open: atje']
+  },
   vals: {
     doel: 'Gooi de hoogste worp. Eerlijk of vals, zolang je maar niet betrapt wordt.',
     nodig: ['Minimaal 3 spelers, ieder met een eigen telefoon', 'Een drankje per speler, alcoholvrij mag ook', 'Nu alleen voor VIP\'s. Vanaf 28 december ook Premium, vanaf 4 januari iedereen'],
@@ -9488,6 +9723,14 @@ const tPh = (i, inner, d) => `<div class="tph pi" style="--d:${d}s">${tA(i)}${in
 const tWheel = (end, letters) => `<div class="twrap"><i class="tptr"></i><div class="twh" style="--end:${end}deg">${letters.map((l,k) => `<span style="--r:${k*45+22.5}deg"><b style="--c:${TPL['ABCD'.indexOf(l)][1]}">${l}</b></span>`).join('')}</div></div>`;
 
 const TUTS = {
+  kb: [
+    ['Telefoons op zak', 'De host opent het Hof voor 1, 2 of 4 uur. Daarna gaan alle telefoons gewoon in je zak.',
+      `<div class="trow wide">${tA(0,'pi',.2)}${tA(1,'pi',.4)}${tA(2,'pi',.6)}</div>${tChip(ic('crown')+' Het Hof is open','',1)}`],
+    ['De Koning belt', 'Op een willekeurig moment gaat de telefoon van één speler.',
+      `${tPh(1, '', .2)}${tChip(ic('crown')+' Bij bevel van de Koning','red',1)}`],
+    ['Atje', 'Open de melding, kijk naar de Koning en doe je atje. Tik daarna op Bevel uitgevoerd.',
+      `${tChip(ic('beer')+' B doet een atje','red',.4)}${tChip(ic('check')+' Bevel uitgevoerd','',1.4)}`]
+  ],
   hof: [
     ['Geschenken voor de koning', 'Kies een geheim geschenk en zeg wat het is. Liegen mag.',
       `<div class="tg4"><b class="pi" style="--d:.2s">Goud</b><b class="pi" style="--d:.4s">Bier</b><b class="pi" style="--d:.6s">Kip</b><b class="pi tok" style="--d:.8s;--k:2s">Gif${tTap(1.6)}</b></div>${tChip('Ik breng u goud','',2.2)}`],
@@ -9760,6 +10003,7 @@ function viewMenu(){
   if(ui.welkom && welkomOn()) return viewWelkom();
   if(ui.soon!=null) return viewSoon();
   if(ui.vipOnly) return viewVipOnly();
+  if(ui.inst) return viewInstall();
   if(ui.bvUitleg) return viewBevelUitleg();
   if(ui.buy) return viewBuy();
   if(ui.prem) return viewPremium();
@@ -10133,7 +10377,19 @@ const A = {
   gjump(d){ const el = document.getElementById('gs-' + d.v); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); },
   soonShop(){ ui.soon = null; ui.vipOnly = null; ui.prem = true; render(); },
   vipOnlyClose(){ ui.vipOnly = null; render(); },
-  bevelMeld(){ if(pushKan() && !(isIOS() && !isApp())){ pushAan(); return; } ui.bvUitleg = 1; render(); },
+  bevelMeld(){ if(pushKan() && !(isIOS() && !isApp())){ pushAan(); return; } if(isIOS()){ ui.inst = 'ios'; ui.instS = 0; } else ui.bvUitleg = 1; render(); },
+  instOpen(d){ ui.inst = (d && d.v) || (isIOS() ? 'ios' : 'and'); ui.instS = 0; render(); },
+  instTab(d){ ui.inst = d.v==='ios' ? 'ios' : 'and'; ui.instS = 0; render(); },
+  instStap(d){ const n = INST_STAP[ui.inst].length; ui.instS = Math.max(0, Math.min(n - 1, (ui.instS || 0) + (+d.v))); render(); },
+  instGa(d){ ui.instS = +d.v || 0; render(); },
+  instClose(){ ui.inst = 0; render(); },
+  instNu(){ const e = INST.ev; if(!e) return; e.prompt(); e.userChoice.then(c => { if(c && c.outcome==='accepted'){ INST.ev = null; ui.instS = INST_STAP.and.length - 1; render(); } }).catch(() => {}); },
+  instDeel(){ const url = location.origin + '/?app'; if(navigator.share) navigator.share({title:'Slokkie als app', url}).catch(() => {}); else { try{ navigator.clipboard.writeText(url); toast('Link gekopieerd'); }catch(e){} } },
+  kbOpen(){ ui.kbOpen = 1; kbPoll(); render(); },
+  kbDicht(){ ui.kbOpen = 0; render(); },
+  kbNu(){ kbOp('nu').then(d => { if(d && d.wacht) toast('De Koning belde net al. Wacht een minuut'); else if(d && d.ok) toast('De Koning belt'); }); },
+  kbStop(){ if(confirm('Het Hof sluiten? De Koning belt daarna niemand meer.')) kbOp('stop'); },
+  kbZie(d){ const D = KB.d; if(!D) return; const b = D.bev.find(x => x.at===+d.v); if(b) bevelShow({at:b.at, k:'atje', x:5, nm:D.leden[b.i].nm, mij:b.i===D.ik, kb:1}); },
   bevelAan(){ pushAan(); },
   bevelUitlegClose(){ ui.bvUitleg = 0; render(); },
   pickName(d){ if(ui.form && ui.auth==='new'){ ui.form.name = d.v; ui.err = ''; ui.nameFree = null; render(); const i = $('#ppass'); if(i) i.focus(); return; } ui.val.rnname = d.v; ui.rnErr = ''; ui.rnFree = null; render(); const i = $('#rnpass'); if(i) i.focus(); },
@@ -10306,6 +10562,8 @@ const A = {
     else if(d.k==='vk') s.vk = Math.max(1, Math.min(3, +d.v || 1));
     else if(d.k==='intensity') s.intensity = d.v;
     else if(d.k==='bevel') s.bevel = d.v in BEVEL_FREQ ? d.v : 'soms';
+    else if(d.k==='kbu') s.kbu = [1, 2, 4].includes(+d.v) ? +d.v : 2;
+    else if(d.k==='kbv') s.kbv = d.v==='vaak' ? 'vaak' : 'soms';
     else if(d.k==='type'){ s.types[d.v] = s.types[d.v] ? 0 : 1; if(!Object.values(s.types).some(Boolean)){ s.types[d.v] = 1; toast('Kies minstens één rondetype'); } }
     else if(d.k==='mini'){ s.mini = s.mini || allMini(); s.mini[d.v] = s.mini[d.v] ? 0 : 1; if(!Object.values(s.mini).some(Boolean)){ s.mini[d.v] = 1; toast('Kies minstens één minigame'); } }
     else if(d.k==='boer'){ s.boer = Object.assign(boerCfg(), {[d.f]: d.v}); }
@@ -10324,6 +10582,7 @@ const A = {
     if(!isHost() || S.phase!=='lobby') return;
     if(anyLocked(S.mode) || (S.mode==='dow' && (S.set.dow==='extreem' || S.set.dow==='spicy') && dowxLocked())){ ui.prem = true; render(); return; }
     if(NEWG[S.mode] && S.players.filter(p => p.on).length < NEWG[S.mode].min){ toast(NEWG[S.mode].l + ' speel je met minimaal ' + NEWG[S.mode].min + ' spelers'); return; }
+    if(S.mode==='kb' && S.players.filter(p => p.on).length < 2){ toast('Koningsbel speel je met minimaal 2 spelers'); return; }
     if(S.mode==='rt' && S.players.filter(p => p.on).length < 3){ toast('Riddertoernooi speel je met minimaal 3 spelers'); return; }
     if(S.mode==='snap'){ const n = S.players.filter(p => p.on).length; if(n<3){ toast('Imposteren speel je met minimaal 3 spelers'); return; } if(snapVar()==='beide' && n<4){ toast('Allebei speel je met minimaal 4 spelers'); return; } }
     if(S.mode==='boer' && S.players.filter(p => p.on).length < 4){ toast('Boer en Boerinnen speel je met minimaal 4 spelers'); return; }

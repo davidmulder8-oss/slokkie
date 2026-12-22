@@ -197,6 +197,25 @@ export default {
       return json({ok:st >= 200 && st < 300, st}, 200, cors);
     }
 
+    // Koningsbel: de host opent het Hof voor een paar uur. De server belt daarna zelf, ook als alle telefoons op zak zitten
+    if(path === '/hof-start'){
+      const tk = String(b.tk || ''), uur = Number(b.uur), leden = Array.isArray(b.leden) ? b.leden : [];
+      if(!okTk(tk) || ![1, 2, 4].includes(uur) || leden.length < 2 || leden.length > 24) return json({err:'bad'}, 400, cors);
+      const L = leden.map(l => ({tk:String(l.tk || ''), nm:String(l.nm || '').trim().slice(0, 16) || 'Speler', rij:l.rij ? 1 : 0, n:0, seen:0}));
+      if(L.some(l => !okTk(l.tk)) || !L.some(l => l.tk === tk)) return json({err:'bad'}, 400, cors);
+      if(await env.ACC.get('hr:' + tk)) return json({err:'wacht'}, 429, cors);
+      await env.ACC.put('hr:' + tk, '1', {expirationTtl:60});
+      const g = token().slice(0, 16);
+      const r = await env.HOF.get(env.HOF.idFromName(g)).fetch('https://hof/', {method:'POST', body:JSON.stringify({op:'start', g, host:tk, uur, vaak:b.vaak ? 1 : 0, leden:L})});
+      return json(await r.json(), 200, cors);
+    }
+    if(path === '/hof'){
+      const g = String(b.g || ''), tk = String(b.tk || ''), op = String(b.op || '');
+      if(!/^[0-9a-f]{16}$/.test(g) || !okTk(tk) || !['stand', 'ok', 'stop', 'nu'].includes(op)) return json({err:'bad'}, 400, cors);
+      const r = await env.HOF.get(env.HOF.idFromName(g)).fetch('https://hof/', {method:'POST', body:JSON.stringify({op, tk})});
+      return json(await r.json(), 200, cors);
+    }
+
     // naam vastleggen (uniek) en eventueel e-mailadres en vriendencode opslaan. Alleen wie de accountsleutel heeft, mag het record aanpassen
     if(path === '/register'){
       const n = low(b.name), m = low(b.email), ck = String(b.ck || ''), fc = String(b.fc || '');
@@ -585,5 +604,64 @@ export class Teller {
       return Response.json(out);
     }
     return Response.json({err:'bad'}, {status:400});
+  }
+}
+
+/* ---------- Koningsbel: het Hof belt de hele avond spelers op ----------
+   Per potje een eigen Durable Object met een wekker. Op een willekeurig moment kiest het Hof iemand die niet hoeft te rijden
+   en meldingen aan heeft (of de app net open had), stuurt een pushmelding en schrijft het bevel op. Na afloop ruimt het zichzelf op. */
+const HOF_WACHT = {0:[12, 25], 1:[5, 12]}; // minuten tussen twee bevelen: soms, vaak
+export class Hof {
+  constructor(ctx, env){ this.ctx = ctx; this.env = env; }
+  async alarm(){
+    const H = await this.ctx.storage.get('h'); if(!H) return;
+    const now = Date.now();
+    if(now >= H.tot + 12 * 3600e3){ await this.ctx.storage.deleteAll(); return; }
+    if(now >= H.tot){ await this.ctx.storage.setAlarm(H.tot + 12 * 3600e3 + 1000); return; }
+    await this.bel(H, now);
+    const [a, z] = HOF_WACHT[H.vaak]; const next = now + (a + Math.random() * (z - a)) * 60e3;
+    await this.ctx.storage.setAlarm(next < H.tot ? next : H.tot + 12 * 3600e3 + 1000);
+  }
+  async bel(H, now){
+    const subs = await Promise.all(H.leden.map(l => this.env.ACC.get('p:' + l.tk, 'json')));
+    let kand = H.leden.map((l, i) => i).filter(i => !H.leden[i].rij && (subs[i] || now - H.leden[i].seen < 90e3));
+    const vorige = H.bev.length ? H.bev[H.bev.length - 1].i : -1;
+    if(kand.length > 1) kand = kand.filter(i => i !== vorige);
+    if(!kand.length) return false;
+    const i = kand[Math.floor(Math.random() * kand.length)], l = H.leden[i];
+    l.n++; H.bev.push({at:now, i, ok:0}); if(H.bev.length > 60) H.bev = H.bev.slice(-60);
+    await this.ctx.storage.put('h', H);
+    if(subs[i] && this.env.VAPID_PUB && this.env.VAPID_KEY){
+      let st = 0; try{ st = await webPush(this.env, subs[i].endpoint); }catch(e){}
+      if(st === 404 || st === 410) await this.env.ACC.delete('p:' + l.tk);
+    }
+    return true;
+  }
+  stand(H, me){
+    return {ok:true, tot:H.tot, klaar:Date.now() >= H.tot ? 1 : 0, host:H.leden[me] && H.leden[me].tk === H.host ? 1 : 0, ik:me,
+      leden:H.leden.map(l => ({nm:l.nm, n:l.n, rij:l.rij})), bev:H.bev.slice(-30).map(b => ({at:b.at, i:b.i, ok:b.ok}))};
+  }
+  async fetch(req){
+    const b = await req.json(), now = Date.now();
+    if(b.op === 'start'){
+      if(await this.ctx.storage.get('h')) return Response.json({err:'bestaat'});
+      const H = {g:b.g, host:b.host, tot:now + b.uur * 3600e3, vaak:b.vaak, leden:b.leden, bev:[]};
+      await this.ctx.storage.put('h', H);
+      const [a, z] = HOF_WACHT[H.vaak]; await this.ctx.storage.setAlarm(now + (a + Math.random() * (z - a)) * 30e3);
+      return Response.json({ok:true, g:b.g, tot:H.tot});
+    }
+    const H = await this.ctx.storage.get('h'); if(!H) return Response.json({err:'weg'});
+    const me = H.leden.findIndex(l => l.tk === b.tk); if(me < 0) return Response.json({err:'nee'});
+    if(b.op === 'stand'){ H.leden[me].seen = now; await this.ctx.storage.put('h', H); return Response.json(this.stand(H, me)); }
+    if(b.op === 'ok'){ for(let j = H.bev.length - 1; j >= 0; j--) if(H.bev[j].i === me && !H.bev[j].ok){ H.bev[j].ok = 1; break; } await this.ctx.storage.put('h', H); return Response.json(this.stand(H, me)); }
+    if(H.leden[me].tk !== H.host) return Response.json({err:'nee'});
+    if(b.op === 'stop'){ if(now < H.tot){ H.tot = now; await this.ctx.storage.put('h', H); await this.ctx.storage.setAlarm(now + 12 * 3600e3 + 1000); } return Response.json(this.stand(H, me)); }
+    if(b.op === 'nu'){
+      if(now >= H.tot) return Response.json(this.stand(H, me));
+      if(now - (H.nu || 0) < 60e3) return Response.json(Object.assign(this.stand(H, me), {wacht:1}));
+      H.nu = now; await this.ctx.storage.put('h', H); await this.bel(H, now);
+      return Response.json(this.stand(await this.ctx.storage.get('h'), me));
+    }
+    return Response.json({err:'bad'});
   }
 }
