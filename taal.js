@@ -1,8 +1,8 @@
 /* Slokkie: talen. Nederlands is de bron. Engels komt uit taal-en.js (een woordenboek Nederlands → Engels),
-   Brabants wordt met regels uit het Nederlands gemaakt. De vertaling gebeurt op het scherm zelf, zodat elke
+   Brabants en Vlaams worden met regels uit het Nederlands gemaakt. De vertaling gebeurt op het scherm zelf, zodat elke
    telefoon in een groep zijn eigen taal kan hebben, ook als de host een andere taal heeft. */
 (function(){
-  const LANGS = ['nl', 'en', 'bra'];
+  const LANGS = ['nl', 'vl', 'en', 'bra'];
   let lang = 'nl';
   try{ const s = localStorage.getItem('slokkie-lang'); if(LANGS.includes(s)) lang = s; }catch(e){}
   let EN = null, enRe = null, enLoading = false;
@@ -74,6 +74,33 @@
     return r;
   }
 
+  /* ---------- Vlaams (tussentaal: ge en gij, uw, gsm, café, pintje, plezant) ---------- */
+  const VL_WW = ['kies','denk','zeg','krijg','speel','neem','geef','deel','raad','zit','tik','schrijf','stem','win','verlies','pak','hoor','lees','maak','gooi','drink','vind','durf','doe','zie','ga','sta','kom','wacht','kijk','zoek','koop','typ','druk','vertel','teken','schilder','betaal','begin','stop','draai','wil','kun','zou','mag'];
+  const VL_GEEN = /^["'“(]*(als|dan|daarna|nu|wat|wie|waar|waarom|hoe|zodra|terwijl|want|maar|en|of|dus|daar|hier|zo|toen|omdat|tot|totdat|voordat|nadat|wanneer|zolang|ook|straks|soms|meteen|hoeveel|welke|welk|nog|eerst|anders)$/i;
+  const VL_T = w => ({ga:'gaat', sta:'staat', doe:'doet', zie:'ziet', wil:'wilt', kun:'kunt', zou:'zoudt', mag:'moogt'})[w] || (/t$/.test(w) ? w : w + 't');
+  const VL = [
+    ['heb jij', 'hebt gij'], ['heb je', 'hebt ge'], ['ben jij', 'zijt gij'], ['ben je', 'zijt ge'], ['kan je', 'kunt ge'], ['moet jij', 'moet gij'], ['moet je', 'moet ge'], ['weet jij', 'weet gij'], ['weet je', 'weet ge'],
+    ...VL_WW.flatMap(w => [[w + ' jij', VL_T(w) + ' gij'], [w + ' je', VL_T(w) + ' ge']]),
+    ['met je', 'met uw'], ['op je', 'op uw'], ['in je', 'in uw'], ['van je', 'van uw'], ['aan je', 'aan uw'], ['voor je', 'voor uw'], ['bij je', 'bij uw'], ['naar je', 'naar uw'], ['uit je', 'uit uw'], ['je eigen', 'uw eigen'],
+    ['jij bent', 'gij zijt'], ['je bent', 'ge zijt'], ['jij hebt', 'gij hebt'], ['je hebt', 'ge hebt'], ['jij mag', 'gij moogt'], ['je mag', 'ge moogt'], ['jij wilt', 'gij wilt'], ['je wilt', 'ge wilt'],
+    ['zin in', 'goesting in'], ['zin om', 'goesting om'], ['heb je zin', 'hebt ge goesting'], ['ik moet nog rijden', 'ik ben de BOB'], ['moet nog rijden', 'is de BOB'], ['moeten nog rijden', 'zijn de BOB'],
+    ['een atje', 'een ad fundum'], ['atjes', 'ad fundums'], ['atje', 'ad fundum'], ['jezelf', 'uzelf'], ['jouw', 'uw'], ['jou', 'u'], ['jij', 'gij'], ['je', 'ge'],
+    ['telefoons', "gsm's"], ['telefoon', 'gsm'], ['mobieltje', 'gsm'], ['kroegen', 'cafés'], ['kroeg', 'café'], ['kroegentocht', 'cafétocht'], ['leuke', 'plezante'], ['leuk', 'plezant'], ['gaaf', 'tof'], ['gave', 'toffe'],
+    ['mooi', 'schoon'], ['mooie', 'schone'], ['snel', 'rap'], ['snelle', 'rappe'], ['praten', 'babbelen'], ['praat', 'babbel'], ['even', 'efkes'], ['jongens', 'gasten'], ['patat', 'frieten'], ['friet', 'frieten'], ['patatje', 'frietje'],
+    ['proost', 'schol'], ['hoi', 'hallo'], ['doei', 'salut'], ['wauw', 'amai'], ['wow', 'amai'], ['goh', 'allez'], ['hartstikke', 'echt'], ['vervelend', 'ambetant'], ['balen', 'ambetant'], ['lastig', 'moeilijk'],
+    ['bierke', 'pintje'], ['bierkes', 'pintjes']
+  ].map(([a, b]) => rule(a.replace(/ /g, '\\s+'), b));
+  const VL_EXACT = {Proost:'Schol', 'Proost!':'Schol!', Annuleren:'Laat maar zitten', 'Laat maar':'Laat maar zitten', 'Liever drinken':'Liever een pint', Uitloggen:'Afmelden', 'Ik moet nog rijden':'Ik ben de BOB', Kroegentocht:'Cafétocht', 'Welkom terug':'Welkom terug, maat'};
+  function toVl(t){
+    const core = t.trim(); if(VL_EXACT[core]) return t.replace(core, VL_EXACT[core]);
+    // gebiedende zin (geen vraag): 'Kies je woord' wordt 'Kies uw woord'
+    let r = t.split(/(?<=[.!:])\s+/).map(z => /\?\s*$/.test(z) ? z : z.replace(/^(["'“(]*\p{L}+)\s+(je|jouw)(?=\s+\p{L})/u, (all, w, j) => VL_GEEN.test(w) ? all : w + ' ' + (j[0]==='J' ? 'Uw' : 'uw'))).join(' ');
+    for(const [re, to] of DIM) r = r.replace(re, to);
+    for(const [re, to] of VL) r = r.replace(re, (all, pre, w) => pre + keep(w, to));
+    r = r.replace(/(^|[^\p{L}])(ge|gij) ge(?=\s+\p{L})/gu, '$1$2 uw');
+    return r;
+  }
+
   /* ---------- toepassen op het scherm ---------- */
   function tr(t){
     if(lang === 'nl' || !t || !/[A-Za-zÀ-ÿ]{2}/.test(t)) return t;
@@ -81,7 +108,7 @@
     const k = lang + '\u0001' + t; let r = cache.get(k);
     if(r == null){
       const lead = t.match(/^\s*/)[0], trail = t.match(/\s*$/)[0], core = t.trim();
-      r = lead + (lang === 'en' ? toEn(core) : toBra(core)) + trail;
+      r = lead + (lang === 'en' ? toEn(core) : lang === 'vl' ? toVl(core) : toBra(core)) + trail;
       if(cache.size > 20000) cache.clear();
       cache.set(k, r);
     }
@@ -137,7 +164,7 @@
   }
   function loadEn(){
     if(EN || enLoading) return; enLoading = true;
-    const s = document.createElement('script'); s.src = 'taal-en.js?v=39'; s.async = true;
+    const s = document.createElement('script'); s.src = 'taal-en.js?v=40'; s.async = true;
     s.onload = () => { EN = window.SLOKKIE_EN || {}; buildEn(); cache.clear(); if(lang === 'en') all(); };
     s.onerror = () => { enLoading = false; };
     document.head.appendChild(s);
@@ -146,7 +173,7 @@
     if(!LANGS.includes(l)) return;
     lang = l; cache.clear();
     try{ localStorage.setItem('slokkie-lang', l); }catch(e){}
-    document.documentElement.lang = l === 'en' ? 'en' : 'nl';
+    document.documentElement.lang = l === 'en' ? 'en' : l === 'vl' ? 'nl-BE' : 'nl';
     if(l === 'en') loadEn();
     all();
   }
@@ -156,7 +183,8 @@
   window.alert = m => oa(tr(String(m == null ? '' : m)));
   window.prompt = (m, d) => op(tr(String(m == null ? '' : m)), d);
 
-  window.SLK_I18N = {get lang(){ return lang; }, set, tr, LANGS, names:{nl:'Nederlands', en:'English', bra:'Brabants'}};
+  window.SLK_I18N = {get lang(){ return lang; }, set, tr, LANGS, names:{nl:'Nederlands', vl:'Vlaams', en:'English', bra:'Brabants'}};
   if(lang === 'en'){ document.documentElement.lang = 'en'; loadEn(); }
+  if(lang === 'vl') document.documentElement.lang = 'nl-BE';
   if(document.body) start(); else document.addEventListener('DOMContentLoaded', start);
 })();

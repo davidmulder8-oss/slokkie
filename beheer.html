@@ -105,7 +105,7 @@ document.addEventListener('visibilitychange', () => { if(!document.hidden && KEY
 const fmtD = t => t ? new Date(t).toLocaleString('nl-NL', {day:'numeric', month:'short', hour:'2-digit', minute:'2-digit'}) : '';
 const sum = (arr, f) => arr.reduce((a, x) => a + f(x), 0);
 const TL = {premium:'Premium', vip:'VIP'}, SL = {open:'Open', paid:'Betaald', unpaid:'Niet betaald', wacht:'Niet afgerond'};
-const LL = {nl:'Nederlands', en:'Engels', bra:'Brabants'};
+const LL = {nl:'Nederlands', vl:'Vlaams', en:'Engels', bra:'Brabants'};
 // party's: grootte, wie met wie, talen
 function partijen(days){
   const g = [], sizes = {}, pairs = {}, met = {}, langs = {};
