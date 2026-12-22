@@ -2,6 +2,7 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+<meta name="google-adsense-account" content="ca-pub-3265133065246565">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#efe2c4">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -3753,7 +3754,7 @@ const sip = n => { const i = S && S.set && !intLocked(S.set.intensity) ? S.set.i
 const SND = { on: store.get('sound', true), ctx: null };
 /* menumuziek: speelt buiten een spel (menu en lobby), zacht in- en uitfaden */
 const MUS = { on: store.get('music', true), el: null, vol: 0, t: null };
-function musWant(){ return MUS.on && !document.hidden && !(S && S.phase && S.phase!=='lobby' && S.phase!=='closed'); }
+function musWant(){ return MUS.on && !document.hidden && !(typeof GAD!=='undefined' && GAD.on) && !(S && S.phase && S.phase!=='lobby' && S.phase!=='closed'); }
 function musSync(){
   const want = musWant();
   if(want && !MUS.el){ MUS.el = new Audio('snd/taverne.mp3?v=1'); MUS.el.loop = true; MUS.el.volume = 0; MUS.el.preload = 'auto'; }
@@ -8249,7 +8250,7 @@ function csend(m){
 function clientMsg(m){
   if(!m || role!=='player') return;
   C.lastMsg = Date.now();
-  if(m.t==='you'){ myId = m.id; C.welcomed = true; C.wasIn = true; return; }
+  if(m.t==='you'){ myId = m.id; C.welcomed = true; C.wasIn = true; if(GAD.ok && !isPrem() && Date.now() - (ui.adAt || 0) > 600000) setTimeout(() => { if(role==='player' && S && S.phase==='lobby' && !ui.ad) gadBreak('meedoen', v => { if(v) ui.adAt = Date.now(); }); }, 1500); return; }
   if(m.t==='who'){ csend(joinMsg()); return; }
   if(m.t==='avs'){ if(m.a && typeof m.a==='object'){ AVS = {}; Object.keys(m.a).forEach(k => { if(okAvatar(m.a[k])) AVS[k] = m.a[k]; }); last.app = null; render(); } return; }
   if(m.t==='state'){
@@ -8365,6 +8366,7 @@ function checkVib(){
 const last = {top:null, app:null, bar:null, ov:null, menu:null};
 let tapT = null;
 function render(){
+  if(PROF && !GAD.init && GADS.client) gadInit();
   const top = viewTop(), app = viewApp(), bar = viewBar();
   if(top!==last.top){ $('#top').innerHTML = top; last.top = top; tweenMine(); }
   if(app!==last.app){
@@ -10374,6 +10376,34 @@ function boerLobby(){
     `<p class="hint">Minimaal 4 spelers. Elke ronde is iemand anders de Teller.</p>`;
 }
 const AD_SEC = 10;
+/* Google-reclame (AdSense voor webgames, de Ad Placement API). Zolang client leeg is, laadt er niks van Google
+   en blijven alleen onze eigen advertenties. client = 'ca-pub-...' uit AdSense. test = proefreclame van Google.
+   Google bepaalt zelf hoe vaak er echt reclame komt (minimaal 90 seconden ertussen). Komt er geen, dan tonen we onze eigen. */
+const GADS = {client:'ca-pub-3265133065246565', test:false};
+const GAD = {ok:false, on:false, init:false};
+function gadInit(){
+  if(GAD.init || !GADS.client || isPrem()) return; GAD.init = true;
+  window.adsbygoogle = window.adsbygoogle || [];
+  window.adBreak = window.adConfig = o => window.adsbygoogle.push(o);
+  const sc = document.createElement('script'); sc.async = true; sc.crossOrigin = 'anonymous';
+  sc.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + encodeURIComponent(GADS.client);
+  sc.setAttribute('data-ad-client', GADS.client); sc.setAttribute('data-ad-frequency-hint', '90s');
+  if(GADS.test) sc.setAttribute('data-adbreak-test', 'on');
+  document.head.appendChild(sc);
+  window.adConfig({preloadAdBreaks:'on', sound:'on', onReady:() => { GAD.ok = true; }});
+}
+// probeer een Google-reclame. klaar(true) als Google er een liet zien, klaar(false) als niet
+function gadBreak(name, klaar){
+  if(!GAD.ok || !window.adBreak || isPrem()){ klaar(false); return; }
+  let gezien = false, af = false; const einde = v => { if(af) return; af = true; GAD.on = false; musLast = null; klaar(v); };
+  try{
+    window.adBreak({type:'next', name,
+      beforeAd:() => { gezien = true; GAD.on = true; musLast = null; if(MUS.el) try{ MUS.el.pause(); }catch(e){} },
+      afterAd:() => { GAD.on = false; musLast = null; },
+      adBreakDone:info => einde(gezien && info && info.breakStatus==='viewed')});
+  }catch(e){ einde(false); }
+  setTimeout(() => { if(!gezien) einde(false); }, 4000);   // nooit langer dan 4 seconden wachten op Google
+}
 /* Adverteerders. Een nieuwe erbij? Zet hier een regel neer.
    Met video: vids = namen van filmpjes in img/ads (naam.mp4 en naam.jpg als voorplaatje), elke keer een andere.
    Zonder video: html. w = hoe vaak hij langskomt (1 is normaal) */
@@ -10396,7 +10426,12 @@ const adBtn = left => left > 0 ? 'Sluiten over ' + left + ' sec' : ui.ad && ui.a
 const SND_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 const SND_OFF = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="m22 9-6 6M16 9l6 6"/></svg>';
 // na: de reclame na een potje (sluiten start dan geen nieuw spel)
-function adShow(na){
+function adShow(na, gNaam){
+  if(GAD.ok && !adShow.g){ adShow.g = 1; gadBreak(gNaam || (na ? 'na-potje' : 'start'), v => { adShow.g = 0; if(v){ ui.adAt = Date.now(); if(!na){ ui.adSeen = true; A.start(); } } else adShowEigen(na); }); return; }
+  if(adShow.g) return;
+  adShowEigen(na);
+}
+function adShowEigen(na){
   const kind = adPick(), ad = ADS.find(a => a.id===kind);
   ui.ad = {end:Date.now() + AD_SEC * 1000, kind, na:!!na, v:ad && ad.vids ? ad.vids[Math.floor(Math.random() * ad.vids.length)] : ''}; render();
   clearInterval(adShow.t);
@@ -11186,7 +11221,8 @@ document.addEventListener('change', async e => {
 /* ---------- Privacy en cookies: uitleg onder Meer (geen melding, Slokkie gebruikt geen volgcookies) ---------- */
 const CK_KEY = 'slokkie-ck';
 const CK_PARTS = [
-  ['Geen volgcookies', 'Slokkie zet geen cookies van Google Analytics, Facebook of andere volgdiensten. We bouwen geen profiel van je op en verkopen niks door. De advertenties in Slokkie volgen je niet: het zijn gewone plaatjes met een link.'],
+  GADS.client ? ['Reclame van Google', 'Slokkie is gratis dankzij reclame. Een deel daarvan komt van Google AdSense. Google kan daarvoor cookies en je IP-adres gebruiken, en vraagt je eerst zelf of je toestemming geeft voor reclame op maat. Zeg je nee, dan zie je gewone reclame. Met Premium of VIP zie je helemaal geen reclame en laadt Slokkie niks van Google AdSense. Meer uitleg staat op policies.google.com/technologies/ads. We gebruiken geen Google Analytics of Facebook.']
+    : ['Geen volgcookies', 'Slokkie zet geen cookies van Google Analytics, Facebook of andere volgdiensten. We bouwen geen profiel van je op en verkopen niks door. De advertenties in Slokkie volgen je niet: het zijn gewone plaatjes met een link.'],
   ['Op je telefoon', 'In de opslag van je browser bewaren we wat nodig is om te spelen: je profiel (naam, foto, jongen of meisje en je statistieken), een versleutelde controle van je wachtwoord, dat je ingelogd blijft, je taal, geluid en muziek, je laatste spel zodat je terug kunt komen, en of je Premium of VIP hebt. Dit blijft op je telefoon. Wissen kan door uit te loggen of je browsergegevens te wissen.'],
   ['Op onze server', 'Op onze server (bij Cloudflare) staan je naam, je e-mailadres, een sleutel van je account (niet je wachtwoord), je vriendencode, munten, aankopen en naamwijzigingen. Per potje bewaren we wanneer het was, welk spel, de namen van de spelers en de taal. Dat gebruiken we voor statistieken, zoals welke spellen populair zijn.'],
   ['Je e-mailadres', 'We gebruiken je e-mailadres om je wachtwoord terug te zetten als je het vergeet (die mail gaat via Brevo) en om je persoonlijk te mailen als dat nodig is, bijvoorbeeld over je account, een bestelling of een belangrijke wijziging. Geen nieuwsbrief of reclame zonder dat je daar zelf om vraagt.'],
