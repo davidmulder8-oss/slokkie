@@ -2998,6 +2998,17 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .hsvan{text-align:center;margin:6px 0 4px}.hsvan span{display:block;color:var(--mute);font-size:13px}.hsvan b{font-size:18px}
 .hsres{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid rgba(42,31,20,.12);margin:8px 0}.hsres small{color:var(--mute)}.hsres p{margin:4px 0}.hsres p span{color:var(--mute);font-size:13px}
 .hsv{display:flex;align-items:center;gap:6px;color:#8e2a24;font-weight:600}.hsv svg{width:16px;height:16px}
+
+/* QR-code scannen bij Meedoen */
+.scanbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%}
+.scanbtn svg{width:24px;height:24px;flex:none}
+.scanof{text-align:center;color:var(--mute);font-size:14px;margin:10px 0 2px}
+.scanbox{position:relative;width:100%;aspect-ratio:1;max-height:52vh;border-radius:18px;overflow:hidden;background:#1a130c;margin:4px 0 8px}
+.scanbox video{display:block;width:100%;height:100%;object-fit:cover}
+.scanframe{position:absolute;inset:16%;border-radius:16px;border:3px solid #fbf3e0;box-shadow:0 0 0 999px rgba(20,14,8,.38)}
+.scanhint,.scanerr{position:absolute;left:14px;right:14px;margin:0;text-align:center;color:#fbf3e0;font-size:14px;line-height:1.35;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.scanhint{bottom:12px}.scanerr{top:50%;transform:translateY(-50%);font-size:15px}
+.scanstop{margin-top:0}
 </style>
 </head>
 <body>
@@ -3043,7 +3054,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=40"></script>
+<script src="taal.js?v=41"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -3355,6 +3366,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-22', t:'QR-code scannen in de app', items:['Bij Meedoen kun je nu de QR-code van de host scannen, zonder eerst naar je camera te gaan','Zodra de code in beeld is, doe je meteen mee. Code typen kan nog steeds']},
   {d:'2026-12-22', t:'Slokkie in het Vlaams', items:['Nieuwe taal: Vlaams, met de Vlaamse Leeuw erbij. Kies hem onder Meer of op het startscherm','Alles in het spel kan in het Vlaams: van uw gsm tot een pintje en een ad fundum','Moet ge nog rijden? In het Vlaams zijt ge gewoon de BOB']},
   {d:'2026-12-22', t:'De Hofschilder', items:['Nieuw spel aan het hof: schilder op je telefoon terwijl de rest live meekijkt','Schilderen en raden: kies een woord uit drie en schilder het. Wie als eerste raadt deelt uit, wie het mist drinkt','De Boodschapper: een zin gaat via tekeningen en beschrijvingen de kring rond. Aan het eind zie je hoe het misging en stem je wie het verpestte','De Hofschilder en Koningsbel zijn Premium-spellen']},
   {d:'2026-12-22', t:'Koningsbel', items:['Nieuw spel aan het hof: telefoons op zak, en de hele avond kan de Koning bellen. Wie hij roept, doet een atje','Nieuwe uitleg met animatie: zo zet je Slokkie als app op je iPhone of Android. Te vinden onder Meer','Het Koninklijk Bevel staat nu bovenin de lobby']},
@@ -8361,7 +8373,7 @@ function render(){
     if(keep){ const el = document.getElementById(keep[0]); if(el){ try{ el.focus({preventScroll:true}); el.setSelectionRange(keep[1], keep[2]); }catch(e){} } }
   }
   const tb = !role && PROF ? tabbar() : ''; if(tb!==last.tabs){ $('#tabs').innerHTML = tb; last.tabs = tb; }
-  const mh = viewMenu(); if(mh!==last.menu){ $('#menu').innerHTML = mh; last.menu = mh; tutInit(); }
+  const mh = viewMenu(); if(mh!==last.menu){ $('#menu').innerHTML = mh; last.menu = mh; tutInit(); } scanMount();
   document.body.classList.toggle('hastabs', !role && !!PROF);
   document.body.classList.toggle('spice', !!(role && S && S.mode==='wof' && S.phase!=='lobby'));
   document.body.classList.toggle('dowspicy', !!(role && S && S.mode==='dow' && S.set && (S.set.dow==='spicy' || S.set.dow==='extreem')));
@@ -8921,7 +8933,7 @@ function homeMain(){
     <div class="viering"><div id="vierslot" role="img" aria-label="Proost op 1000+ gebruikers"></div></div>
     <div class="hacts">
       <button class="hact main" data-a="pickGame"><span class="hact-t"><small>Jij bent de host</small><b>Spel starten</b><i>Kies een spel ${ic('right')}</i></span><img class="hact-art" src="img/koning.webp?v=1" alt="" width="140" height="126"></button>
-      <button class="hact" data-a="joinOpen"><span class="hact-t"><small>Start een vriend al?</small><b>Meedoen</b><i>Code invullen ${ic('right')}</i></span><img class="hact-art r" src="img/ridder.webp?v=1" alt="" width="96" height="128"></button>
+      <button class="hact" data-a="joinOpen"><span class="hact-t"><small>Start een vriend al?</small><b>Meedoen</b><i>Scan of typ de code ${ic('right')}</i></span><img class="hact-art r" src="img/ridder.webp?v=1" alt="" width="96" height="128"></button>
     </div>
     <div class="how ${howOpen ? 'open' : ''}"><button class="how-h" data-a="howToggle">${ic('info')}<b>Zo werkt Slokkie</b><i>${ic(howOpen ? 'chup' : 'chdn')}</i></button>
       ${howOpen ? `<ol><li><b>Eén iemand start een spel</b><span>Kies hieronder een spel. Jij bent dan de host.</span></li><li><b>De rest doet mee</b><span>Vrienden scannen de QR-code of tikken op Meedoen en vullen de code in.</span></li><li><b>Iedereen speelt op zijn eigen telefoon</b><span>Slokkie vertelt wie er moet drinken. Water mag altijd.</span></li></ol>` : ''}</div>
@@ -8931,12 +8943,80 @@ function homeMain(){
     <button class="hlink" data-a="tab" data-v="uitleg">${ic('info')}<span><b>Snap je een spel niet?</b><small>De koning legt elk spel stap voor stap uit</small></span><i>${ic('right')}</i></button>
     <p class="foot">Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · <a class="mdx" href="/adverteren.html" target="_blank" rel="noopener">Adverteren</a> · 18+ · Drink bewust</p>`;
 }
+const QRIC = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4" rx=".5"/><rect x="13" y="13" width="4" height="4" rx=".5"/><path d="M13 7h4v2M7 15v2h2"/></svg>';
 function viewJoin(){
-  return `<div class="sheetbg"><div class="sheet joinsheet" role="dialog" aria-label="Meedoen"><h2>Meedoen</h2><p class="sub">Vul de code in die op het scherm van de host staat.</p>
+  const scan = ui.scan
+    ? `<div class="scanbox" id="scanslot"><i class="scanframe"></i>${ui.scanErr ? `<p class="scanerr">${esc(ui.scanErr)}</p>` : '<p class="scanhint">Richt je camera op de QR-code van de host</p>'}</div><button class="btn ghost scanstop" data-a="scanClose">Stop met scannen</button><p class="scanof">of vul de code in</p>`
+    : `<button class="btn scanbtn" data-a="scanOpen">${QRIC}Scan de QR-code</button><p class="scanof">of vul de code in</p>`;
+  return `<div class="sheetbg"><div class="sheet joinsheet" role="dialog" aria-label="Meedoen"><h2>Meedoen</h2><p class="sub">Scan de QR-code op het scherm van de host, of vul de code in.</p>
+    ${scan}
     <input id="code" class="inp code" maxlength="4" inputmode="text" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ABCD" aria-label="Spelcode" value="${esc(ui.joinCode)}">
     ${ui.err ? `<p class="err">${esc(ui.err)}</p>` : ''}
     <button class="btn cream" data-a="join">${ic('cheers')} Meedoen</button><button class="btn ghost" data-a="joinClose">Annuleren</button></div></div>`;
 }
+/* QR-code scannen bij Meedoen. Android Chrome heeft een ingebouwde scanner (BarcodeDetector),
+   op de iPhone laden we jsQR pas als iemand op Scannen tikt. */
+const SCAN = {v:null, st:null, t:null, det:null, busy:0, cv:null, starting:0, warned:0};
+let jsqrP = null;
+const loadJsQR = () => jsqrP || (jsqrP = new Promise((ok, no) => { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js'; s.onload = ok; s.onerror = () => { jsqrP = null; no(new Error('jsqr')); }; document.head.appendChild(s); }));
+function scanMount(){
+  const slot = document.getElementById('scanslot');
+  if(!slot){ scanStop(); return; }
+  if(!SCAN.v){ const v = SCAN.v = document.createElement('video'); v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); v.muted = true; v.autoplay = true; }
+  if(SCAN.v.parentNode!==slot){ slot.prepend(SCAN.v); if(SCAN.st) SCAN.v.play().catch(() => {}); }
+  if(!SCAN.st && !SCAN.starting && !ui.scanErr) scanStart();
+}
+async function scanStart(){
+  SCAN.starting = 1;
+  try{
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error('geen');
+    const st = await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}, width:{ideal:1280}, height:{ideal:720}}, audio:false});
+    if(!ui.scan || !ui.join){ st.getTracks().forEach(t => t.stop()); return; }
+    SCAN.st = st; SCAN.v.srcObject = st; SCAN.v.play().catch(() => {});
+    if(!SCAN.det && 'BarcodeDetector' in window){ try{ const f = await BarcodeDetector.getSupportedFormats(); if(f.includes('qr_code')) SCAN.det = new BarcodeDetector({formats:['qr_code']}); }catch(e){} }
+    if(!SCAN.det) await loadJsQR();
+    clearInterval(SCAN.t); SCAN.t = setInterval(scanTick, 200);
+  }catch(e){
+    scanStop();
+    ui.scanErr = e && (e.name==='NotAllowedError' || e.name==='SecurityError') ? 'Slokkie mag je camera niet gebruiken. Sta de camera toe in je browser, of vul de code hieronder in.' : e && e.message==='jsqr' ? 'De scanner kon niet laden. Vul de code hieronder in.' : 'Je camera werkt hier niet. Vul de code hieronder in.';
+    render();
+  } finally { SCAN.starting = 0; }
+}
+async function scanTick(){
+  const v = SCAN.v; if(SCAN.busy || !v || v.readyState < 2 || !v.videoWidth) return;
+  SCAN.busy = 1;
+  try{
+    let txt = null;
+    if(SCAN.det){ const r = await SCAN.det.detect(v); if(r && r[0]) txt = r[0].rawValue; }
+    else if(window.jsQR){
+      const k = 640 / Math.max(v.videoWidth, v.videoHeight), w = Math.round(v.videoWidth * k), h = Math.round(v.videoHeight * k);
+      const cv = SCAN.cv || (SCAN.cv = document.createElement('canvas')); cv.width = w; cv.height = h;
+      const c = cv.getContext('2d', {willReadFrequently:true}); c.drawImage(v, 0, 0, w, h);
+      const r = window.jsQR(c.getImageData(0, 0, w, h).data, w, h, {inversionAttempts:'dontInvert'}); if(r) txt = r.data;
+    }
+    if(txt) scanGot(txt);
+  }catch(e){} finally { SCAN.busy = 0; }
+}
+// uit de QR-code van de host (een link met ?code=ABCD) of uit vier losse letters
+function scanCode(txt){
+  let c = String(txt || '').trim();
+  try{ const u = new URL(c); c = u.searchParams.get('code') || ''; }catch(e){}
+  c = c.toUpperCase().replace(/[^A-Z]/g, '');
+  return c.length===4 ? c : '';
+}
+function scanGot(txt){
+  const c = scanCode(txt);
+  if(!c){ if(!SCAN.warned){ SCAN.warned = 1; toast('Dit is geen Slokkie-code'); setTimeout(() => SCAN.warned = 0, 2500); } return; }
+  scanStop(); buzz(60); ui.scan = false; ui.joinCode = c; ui.err = '';
+  const ci = $('#code'); if(ci) ci.value = c;
+  A.join();
+}
+function scanStop(){
+  clearInterval(SCAN.t); SCAN.t = null;
+  if(SCAN.st){ SCAN.st.getTracks().forEach(t => t.stop()); SCAN.st = null; }
+  if(SCAN.v){ try{ SCAN.v.pause(); }catch(e){} SCAN.v.srcObject = null; }
+}
+document.addEventListener('visibilitychange', () => { if(document.hidden && ui.scan){ scanStop(); ui.scan = false; render(); } });
 function mailBox(){
   const p = PROF, edit = ui.mailEdit || !p.email || p.mailErr;
   const nw = p.email ? `<button class="tog ${p.news ? 'on' : ''}" data-a="newsTog"><span>Nieuws en acties per mail<small>Af en toe een mail over nieuwe spellen en acties</small></span><i class="sw"></i></button>` : '';
@@ -10726,7 +10806,9 @@ const A = {
   menuClose(){ ui.menu = false; ui.prem = null; render(); },
   prem(){ ui.prem = true; render(); },
   joinOpen(){ ui.join = true; ui.err = ''; render(); const i = $('#code'); if(i) i.focus(); },
-  joinClose(){ ui.join = false; ui.err = ''; render(); },
+  joinClose(){ scanStop(); ui.scan = false; ui.scanErr = ''; ui.join = false; ui.err = ''; render(); },
+  scanOpen(){ ui.scan = true; ui.scanErr = ''; ui.err = ''; render(); },
+  scanClose(){ scanStop(); ui.scan = false; ui.scanErr = ''; render(); },
   premClose(){ ui.prem = null; render(); },
   endPrem(){ ui.prem = true; render(); },
   nudgeX(){ ui.nudgeX = true; render(); },

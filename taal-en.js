@@ -1,5 +1,15 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
 window.SLOKKIE_EN = {
+"Scan de QR-code":"Scan the QR code",
+"of vul de code in":"or enter the code",
+"Scan de QR-code op het scherm van de host, of vul de code in.":"Scan the QR code on the host's screen, or enter the code.",
+"Richt je camera op de QR-code van de host":"Point your camera at the host's QR code",
+"Stop met scannen":"Stop scanning",
+"Scan of typ de code":"Scan or type the code",
+"Dit is geen Slokkie-code":"This is not a Slokkie code",
+"Slokkie mag je camera niet gebruiken. Sta de camera toe in je browser, of vul de code hieronder in.":"Slokkie is not allowed to use your camera. Allow the camera in your browser, or enter the code below.",
+"De scanner kon niet laden. Vul de code hieronder in.":"The scanner could not load. Enter the code below.",
+"Je camera werkt hier niet. Vul de code hieronder in.":"Your camera does not work here. Enter the code below.",
 "De Hofschilder":"The Court Painter",
 "Schilder op je telefoon. Raad wat de rest tekent, of kijk hoe een zin via tekeningen helemaal misgaat":"Paint on your phone. Guess what the others draw, or watch a sentence go completely wrong through drawings",
 "Schilderen en raden":"Paint and guess",
