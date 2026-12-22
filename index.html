@@ -4227,10 +4227,10 @@ function hostLoopStart(){
    Een bevel met vid speelt dat filmpje af: de naam verschijnt op txt seconden, de knop op knop seconden. */
 const VAPID_PUB = 'BDn7OQcw_p2h94MCG2rBWBtrKm-7qIWS3jKxPO7QWjga8OB0-K6F5fW9dlT4kVUNEeHssDz1XyO8zKNDesdCibU';                 // wordt ingevuld door tools/push-sleutels.mjs
 const BEVEL_FREQ = {uit:null, soms:[9, 16], vaak:[4, 8]};   // minuten tussen twee bevelen
-// alleen de Koning geeft bevelen. Bij Rustig geen atje maar slokken op zijn gezondheid
+// alleen de Koning geeft bevelen, altijd met zijn filmpje. Meestal een atje, soms slokken op zijn gezondheid (bij Rustig iets vaker)
 const BEVELEN = [
   {k:'atje', van:'de Koning', s:5, d:'wie', vid:'img/bevel-atje.mp4?v=1', poster:'img/bevel-atje.jpg?v=1', txt:2.6, knop:8, t:() => `doet een atje tot eer van de Koning`},
-  {k:'koning', van:'de Koning', s:3, d:'wie', rustig:1, t:(n, x) => `drinkt ${x} ${sl(x)} op de gezondheid van de Koning`}
+  {k:'koning', van:'de Koning', s:3, d:'wie', rustig:1, vid:'img/bevel-atje.mp4?v=1', poster:'img/bevel-atje.jpg?v=1', txt:2.6, knop:8, t:(n, x) => `drinkt ${x} ${sl(x)} op de gezondheid van de Koning`}
 ];
 const bevelSet = () => (S && S.set && S.set.bevel) || 'soms';
 const rndMin = ([a, b]) => (a + Math.random() * (b - a)) * 60000;
@@ -4243,7 +4243,7 @@ function bevelTick(now){
   // wie nog moet rijden, wordt nooit geroepen
   const kand = S.players.filter(q => !q.drive); if(!kand.length) return false;
   const p = kand[Math.floor(Math.random() * kand.length)];
-  const b = BEVELEN.find(o => !!o.rustig === (S.set.intensity==='rustig' && !intLocked('rustig'))), x = sip(b.s), m = null;
+  const rus = S.set.intensity==='rustig' && !intLocked('rustig'), b = BEVELEN.find(o => o.k===(Math.random() < (rus ? .4 : .15) ? 'koning' : 'atje')), x = sip(b.s), m = null;
   addSips(p.id, x);
   S.bevel = {at:now, to:p.id, k:b.k, x, m:m ? m.id : null};
   push();
