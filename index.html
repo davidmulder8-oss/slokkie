@@ -3321,7 +3321,7 @@ const TYPES = {
    link: de Stripe-betaallink. Na betaling stuurt Stripe de koper terug naar ?premium=CODE.
    In de code staat alleen de hash van CODE; de code zelf staat in Slokkie-premium-code.txt (buiten de repo). */
 const PREMIUM = {
-  modes: ['bord', 'boer', 'ub', 'vals', 'kroeg', 'hof', 'kist', 'veil', 'rt'],  // spelvormen die alleen met premium te spelen zijn
+  modes: ['bord', 'boer', 'ub', 'vals', 'kroeg', 'hof', 'kist', 'veil', 'rt', 'hs', 'kb'],  // spelvormen die alleen met premium te spelen zijn
   dowx: true,                     // de geheime modus bij Doen of Waarheid alleen met premium
   // link: de Tikkie-link (https://tikkie.me/pay/...). Een Tikkie verloopt: zet hier dan een nieuwe neer.
   // contact: waar de koper na het betalen zijn code haalt, bijvoorbeeld https://wa.me/316xxxxxxxx of een Instagram-link
@@ -3355,7 +3355,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
-  {d:'2026-12-22', t:'De Hofschilder', items:['Nieuw spel aan het hof: schilder op je telefoon terwijl de rest live meekijkt','Schilderen en raden: kies een woord uit drie en schilder het. Wie als eerste raadt deelt uit, wie het mist drinkt','De Boodschapper: een zin gaat via tekeningen en beschrijvingen de kring rond. Aan het eind zie je hoe het misging en stem je wie het verpestte']},
+  {d:'2026-12-22', t:'De Hofschilder', items:['Nieuw spel aan het hof: schilder op je telefoon terwijl de rest live meekijkt','Schilderen en raden: kies een woord uit drie en schilder het. Wie als eerste raadt deelt uit, wie het mist drinkt','De Boodschapper: een zin gaat via tekeningen en beschrijvingen de kring rond. Aan het eind zie je hoe het misging en stem je wie het verpestte','De Hofschilder en Koningsbel zijn Premium-spellen']},
   {d:'2026-12-22', t:'Koningsbel', items:['Nieuw spel aan het hof: telefoons op zak, en de hele avond kan de Koning bellen. Wie hij roept, doet een atje','Nieuwe uitleg met animatie: zo zet je Slokkie als app op je iPhone of Android. Te vinden onder Meer','Het Koninklijk Bevel staat nu bovenin de lobby']},
   {d:'2026-12-22', t:'Koninklijk Bevel', items:['Op een willekeurig moment roept de Koning iemand voor een atje. Het scherm wordt zwart en de heraut blaast op zijn trompet','Zet meldingen aan in de lobby, dan krijg je het bevel ook als Slokkie dicht is','De host kiest in de lobby hoe vaak: uit, soms of vaak']},
   {d:'2026-12-21', t:'1000+ gebruikers', items:['Duizend keer proost: Slokkie heeft nu meer dan 1000 gebruikers. Bekijk het nieuwe filmpje op de startpagina']},
