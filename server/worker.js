@@ -633,10 +633,14 @@ export class Hof {
   }
   async bel(H, now){
     const subs = await Promise.all(H.leden.map(l => this.env.ACC.get('p:' + l.tk, 'json')));
-    let kand = H.leden.map((l, i) => i).filter(i => !H.leden[i].rij && (subs[i] || now - H.leden[i].seen < 90e3));
+    // eerlijk: iedereen die niet rijdt kan gekozen worden, willekeurig uit wie het minst vaak geroepen is,
+    // nooit twee keer achter elkaar dezelfde. Bij gelijke stand gaat wie bereikbaar is (melding of app open) voor
+    let kand = H.leden.map((l, i) => i).filter(i => !H.leden[i].rij);
     const vorige = H.bev.length ? H.bev[H.bev.length - 1].i : -1;
     if(kand.length > 1) kand = kand.filter(i => i !== vorige);
     if(!kand.length) return false;
+    const min = Math.min(...kand.map(i => H.leden[i].n || 0)); kand = kand.filter(i => (H.leden[i].n || 0) === min);
+    const bereik = kand.filter(i => subs[i] || now - H.leden[i].seen < 90e3); if(bereik.length) kand = bereik;
     const i = kand[Math.floor(Math.random() * kand.length)], l = H.leden[i];
     l.n++; H.bev.push({at:now, i, ok:0}); if(H.bev.length > 60) H.bev = H.bev.slice(-60);
     await this.ctx.storage.put('h', H);

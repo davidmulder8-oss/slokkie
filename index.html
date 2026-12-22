@@ -4241,8 +4241,12 @@ function bevelTick(now){
   if(now < H.bevelAt) return false;
   H.bevelAt = now + rndMin(f);
   // wie nog moet rijden, wordt nooit geroepen
-  const kand = S.players.filter(q => !q.drive); if(!kand.length) return false;
-  const p = kand[Math.floor(Math.random() * kand.length)];
+  // eerlijk: willekeurig uit wie het minst vaak geroepen is, en nooit twee keer achter elkaar dezelfde
+  let kand = S.players.filter(q => !q.drive); if(!kand.length) return false;
+  const bn = S.bevN = S.bevN || {}, vorige = S.bevel && S.bevel.to;
+  if(kand.length > 1) kand = kand.filter(q => q.id !== vorige);
+  const min = Math.min(...kand.map(q => bn[q.id] || 0)); kand = kand.filter(q => (bn[q.id] || 0) === min);
+  const p = kand[Math.floor(Math.random() * kand.length)]; bn[p.id] = (bn[p.id] || 0) + 1;
   const rus = S.set.intensity==='rustig' && !intLocked('rustig'), b = BEVELEN.find(o => o.k===(Math.random() < (rus ? .4 : .15) ? 'koning' : 'atje')), x = sip(b.s), m = null;
   addSips(p.id, x);
   S.bevel = {at:now, to:p.id, k:b.k, x, m:m ? m.id : null};
