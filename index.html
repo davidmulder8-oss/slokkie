@@ -8649,7 +8649,7 @@ function bannerCard(k, on, act, top){
 function gameList(act, sel, top){
   const all = ALLG().filter(k => k!==top), nieuw = all.filter(k => vipEarly(k));
   const sec = (t, sub, ks) => ks.length ? `<h3 class="sbcat">${t}${sub ? `<small>${sub}</small>` : ''}</h3><div class="sblist">${ks.map(k => bannerCard(k, sel===k, act(k))).join('')}</div>` : '';
-  return (top ? `<h3 class="sbcat gold">${ic('crown')}Meest gespeeld</h3><div class="sblist">${bannerCard(top, sel===top, act(top), 1)}</div>` : '') + sec('Nieuw', 'VIP speelt ze nu al', nieuw) + CATS.map(([c, t]) => sec(t, '', all.filter(k => MODES[k].cat===c && !nieuw.includes(k)))).join('');
+  return (top ? `<h3 class="sbcat gold">${ic('crown')}Meest gespeeld</h3><div class="sblist">${bannerCard(top, sel===top, act(top), 1)}</div>` : '') + sec('Nieuw', 'VIP speelt ze nu al', nieuw) + sec('Gratis', 'Altijd te spelen', all.filter(k => !nieuw.includes(k) && !PREMIUM.modes.includes(k))) + sec('Premium', isPrem() ? 'Jij speelt ze allemaal' : 'Met Premium speel je ze allemaal', all.filter(k => !nieuw.includes(k) && PREMIUM.modes.includes(k)));
 }
 function catalog(sel){
   return gameList(k => `data-a="set" data-k="mode" data-v="${k}"`, sel);
