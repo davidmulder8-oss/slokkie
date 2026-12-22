@@ -1,5 +1,7 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
 window.SLOKKIE_EN = {
+"Af en toe roept de Koning iemand voor een atje.":"Now and then the King summons someone to down their drink.",
+"Vaak roept de Koning iemand voor een atje.":"The King often summons someone to down their drink.",
 "Koninklijk Bevel":"Royal Decree",
 "Op een willekeurig moment roept de Koning iemand voor een atje. Het scherm wordt zwart en de heraut blaast op zijn trompet":"At a random moment the King summons someone to down their drink. The screen goes black and the herald blows his trumpet",
 "Zet meldingen aan in de lobby, dan krijg je het bevel ook als Slokkie dicht is":"Turn on notifications in the lobby to get the decree even when Slokkie is closed",

@@ -2944,7 +2944,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=36"></script>
+<script src="taal.js?v=37"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -8482,6 +8482,9 @@ function viewLobby(){
   ${host && S.players.length>1 ? `<p class="hint">Tik op een speler om die uit het spel te halen.</p>` : ''}
   <div style="height:12px"></div>
   <button class="tog ${p && p.drive ? 'on' : ''}" data-a="drive"><span>${DRV} Ik moet nog rijden<small>Rustig aan: max 4 slokken per ronde, in de piramide van Bussen max 10. Moet je echt nog rijden? Drink dan fris.</small></span><i class="sw"></i></button>`;
+  // Koninklijk Bevel hoog in de lobby: de host kiest, iedereen kan meldingen aanzetten
+  if(host) h += `<h3>Koninklijk Bevel</h3><div class="seg">${[['uit','Uit'],['soms','Soms'],['vaak','Vaak']].map(([k,l]) => `<button class="${bevelSet()===k?'on':''}" data-a="set" data-k="bevel" data-v="${k}">${l}</button>`).join('')}</div><p class="hint">${bevelSet()==='uit' ? 'Geen bevelen van het Hof.' : `Ongeveer elke ${bevelSet()==='vaak' ? '4 tot 8' : '9 tot 16'} minuten roept het Hof iemand. De heraut blaast op zijn trompet en de Koning vertelt wat er moet gebeuren. Alleen de Koning geeft bevelen: een atje, of bij Rustig een paar slokken. Wie nog moet rijden, wordt nooit geroepen.`}</p>${bevelMeld()}`;
+  else if(bevelSet()!=='uit') h += `<h3>Koninklijk Bevel</h3><p class="hint">${bevelSet()==='vaak' ? 'Vaak' : 'Af en toe'} roept de Koning iemand voor een atje.</p>${bevelMeld()}`;
   if(host){
     h += `<h3>Spelvorm</h3>` + catalog(S.mode) + `<h3>${MODES[S.mode].l}: instellingen</h3>` + (RULES[S.mode] ? `<button class="rulesbtn" data-a="rules" data-v="${S.mode}">${ic('info')} Hoe werkt ${MODES[S.mode].l}?</button>` : '');
     if(S.mode==='boer') h += boerLobby();
@@ -8502,7 +8505,6 @@ function viewLobby(){
     if(S.mode!=='bus' && S.mode!=='vier' && S.mode!=='ub' && S.mode!=='bord') h += `<h3>${S.mode==='br' ? 'Aantal worpen' : S.mode==='wof' ? 'Aantal vragen' : S.mode==='dow' ? 'Aantal beurten' : 'Aantal rondes'}</h3><div class="seg">${[10,15,20,30].map(n => `<button class="${s.rounds===n?'on':''}" data-a="set" data-k="rounds" data-v="${n}">${n}</button>`).join('')}</div>`;
     h += `<h3>Intensiteit</h3><div class="seg">${[['rustig','Rustig'],['normal','Normaal'],['pittig','Extreem']].map(([k,l]) => `<button class="${(intLocked(s.intensity) ? 'normal' : s.intensity)===k?'on':''} ${intLocked(k) ? 'locked' : ''}" data-a="set" data-k="intensity" data-v="${k}">${intLocked(k) ? ic('lock') : ''}${l}</button>`).join('')}</div>
       <p class="hint">${s.intensity==='rustig' ? 'Alle slokken gehalveerd, minimaal 1.' : s.intensity==='pittig' ? 'Overal 1 slok extra.' : 'De standaard slokken.'}${freeLim() ? ' Rustig en Extreem zitten in Premium.' : ''}</p>`;
-    h += `<h3>Koninklijk Bevel</h3><div class="seg">${[['uit','Uit'],['soms','Soms'],['vaak','Vaak']].map(([k,l]) => `<button class="${bevelSet()===k?'on':''}" data-a="set" data-k="bevel" data-v="${k}">${l}</button>`).join('')}</div><p class="hint">${bevelSet()==='uit' ? 'Geen bevelen van het Hof.' : `Ongeveer elke ${bevelSet()==='vaak' ? '4 tot 8' : '9 tot 16'} minuten roept het Hof iemand. De heraut blaast op zijn trompet en de Koning vertelt wat er moet gebeuren. Alleen de Koning geeft bevelen: een atje, of bij Rustig een paar slokken. Wie nog moet rijden, wordt nooit geroepen.`}</p>${bevelMeld()}`;
     if(S.mode==='mini') h += `<h3>Minigames</h3>${Object.keys(MINI).map(k => `<button class="tog ${(s.mini||{})[k]?'on':''}" data-a="set" data-k="mini" data-v="${k}"><span>${MINI[k].e} ${MINI[k].l}<small>${MINI[k].d}</small></span><i class="sw"></i></button>`).join('')}<p class="hint">Bij elke minigame drinkt de verliezer. Bij een gelijke uitslag drinken alle verliezers.</p>`;
     if(S.mode==='wof') h += `<p class="hint">${MV.welOfNiet.length} spannende stellingen over relaties, geheimen en vriendschap. Iedereen kiest stiekem JA of NEE. De minderheid krijgt een strafpunt (${sip(1)} ${sl(sip(1))}). Bij gelijke verdeling niemand. Geen vraag komt twee keer.</p>`;
     if(S.mode==='classic') h += `<h3>Rondetypes</h3>${Object.keys(TYPES).map(k => `<button class="tog ${s.types[k]?'on':''}" data-a="set" data-k="type" data-v="${k}"><span>${TYPES[k].e} ${TYPES[k].l}</span><i class="sw"></i></button>`).join('')}`;
@@ -8521,7 +8523,6 @@ function viewLobby(){
       ${S.mode==='bord' ? `Maximaal: <b>${bdCfg().rounds} rondes</b><br>Drank: <b>${bdStock().map(x => BD_DR[x.k].l).join(', ')}</b><br>Slokken: <b>${BD_SLOKSET[bdCfg().slok].l}</b><br>` : S.mode==='vier' ? `Vierkanten: <b>${vkSquares()}</b><br>` : S.mode==='ub' ? `U-boten: <b>${ubSet()}</b><br>` : S.mode==='br' ? `Worpen: <b>${s.rounds}</b><br>` : S.mode!=='bus' ? `Rondes: <b>${s.rounds}</b><br>` : ''}
       Intensiteit: <b>${{rustig:'Rustig',normal:'Normaal',pittig:'Extreem'}[intLocked(s.intensity) ? 'normal' : s.intensity]}</b>
     </div>
-    ${bevelMeld()}
     <div class="waitbox"><div class="spinner"></div><b>Wachten op de host</b><span>Het spel begint zodra de host op Start tikt.</span></div>
     <button class="link" data-a="leave">Spel verlaten</button>`;
   }
