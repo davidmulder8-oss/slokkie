@@ -2846,8 +2846,6 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .viering{position:relative;margin:4px 0 16px;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#1f2e4a url(img/viering-1000.jpg?v=1) center/cover;box-shadow:inset 0 0 0 2px #b8862a,0 4px 12px rgba(40,24,8,.3)}
 .viering #vierslot,.viering video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .viering:after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 2px #b8862a;pointer-events:none}
-.vsnd{position:absolute;right:10px;bottom:10px;z-index:1;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(31,46,74,.88);border:1.5px solid #b8862a;color:#f3e3c0;padding:0}
-.vsnd svg{width:18px;height:18px}
 /* tekst op de houten tafel leesbaar houden */
 .vk .vmid,.table small,.pyr small,.ridebox,.vk small{text-shadow:0 1px 2px rgba(30,15,3,.9),0 0 8px rgba(30,15,3,.55)}
 /* Zo werkt Slokkie: navy met goud */
@@ -7855,16 +7853,9 @@ function postApp(){
   const vs = document.getElementById('vierslot');
   if(vs){
     let v = ui.vierVid;
-    if(!v){ v = ui.vierVid = document.createElement('video'); v.src = 'img/viering-1000.mp4?v=1'; v.poster = 'img/viering-1000.jpg?v=1'; v.loop = true; v.autoplay = true; v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); }
+    if(!v){ v = ui.vierVid = document.createElement('video'); v.src = 'img/viering-1000.mp4?v=2'; v.poster = 'img/viering-1000.jpg?v=1'; v.loop = true; v.autoplay = true; v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); }
     if(v.parentNode!==vs) vs.appendChild(v);
-    const snd = ui.vierSnd!==false;
-    if(!snd) v.muted = true;
-    else if(!ui.vierTried){ ui.vierTried = true; v.muted = false; v.play().catch(() => {
-      ui.vierBlok = true; v.muted = true; v.play().catch(() => {});
-      const aan = () => { document.removeEventListener('pointerdown', aan, true); ui.vierBlok = false; if(ui.vierSnd!==false && ui.vierVid && ui.vierVid.isConnected){ ui.vierVid.muted = false; ui.vierVid.currentTime = 0; ui.vierVid.play().catch(() => {}); } };
-      document.addEventListener('pointerdown', aan, true);
-    }); }
-    else v.muted = !!ui.vierBlok;
+    v.muted = true;   // altijd zonder geluid, er zit ook geen geluid meer in het filmpje
     if(v.paused) v.play().catch(() => {});
   } else if(ui.vierVid && !ui.vierVid.paused) ui.vierVid.pause();
   document.querySelectorAll('#app video[data-t0]').forEach(v => { const t = (hnow() - +v.dataset.t0) / 1000; const go = () => { if(t > .4 && Math.abs(v.currentTime - t) > .4) try{ v.currentTime = t; }catch(e){} v.play().catch(() => {}); }; v.readyState ? go() : v.addEventListener('loadedmetadata', go, {once:true}); });
@@ -8358,7 +8349,7 @@ function homeMain(){
       <label class="avpick small">${profAv(PROF,'lg')}<input type="file" accept="image/*" data-file="me" hidden></label></div>
     ${ui.err && !ui.join ? `<p class="err">${esc(ui.err)}</p>` : ''}
     ${frInvites()}
-    <div class="viering"><div id="vierslot" role="img" aria-label="Proost op 1000+ gebruikers"></div><button class="vsnd" data-a="vierSnd" aria-label="${ui.vierSnd!==false ? 'Geluid uit' : 'Geluid aan'}">${ic(ui.vierSnd!==false ? 'music' : 'mute')}</button></div>
+    <div class="viering"><div id="vierslot" role="img" aria-label="Proost op 1000+ gebruikers"></div></div>
     <div class="hacts">
       <button class="hact main" data-a="pickGame"><span class="hact-t"><small>Jij bent de host</small><b>Spel starten</b><i>Kies een spel ${ic('right')}</i></span><img class="hact-art" src="img/koning.webp?v=1" alt="" width="140" height="126"></button>
       <button class="hact" data-a="joinOpen"><span class="hact-t"><small>Start een vriend al?</small><b>Meedoen</b><i>Code invullen ${ic('right')}</i></span><img class="hact-art r" src="img/ridder.webp?v=1" alt="" width="96" height="128"></button>
@@ -10284,7 +10275,6 @@ const A = {
   tab(d){ ui.tab = d.v; ui.prem = null; if(d.v==='uitleg') ui.ul = null; render(); scrollTo(0,0); },
   pickGame(){ const el = document.getElementById('spellen'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); },
   howToggle(){ const st = (PROF && PROF.stats) || {}; ui.howOpen = !(ui.howOpen ?? !st.games); render(); },
-  vierSnd(){ ui.vierSnd = ui.vierSnd===false; ui.vierBlok = false; const v = ui.vierVid; if(v){ v.muted = !ui.vierSnd; if(ui.vierSnd){ v.currentTime = 0; } v.play().catch(() => {}); } render(); },
   music(){ MUS.on = !MUS.on; store.set('music', MUS.on); musLast = null; musSync(); render(); },
   lang(d){ if(window.SLK_I18N){ SLK_I18N.set(d.v); last.app = null; last.menu = null; last.tabs = null; last.top = null; render(); } },
   sound(){ SND.on = !SND.on; store.set('sound', SND.on); if(SND.on){ ac(); setTimeout(() => sfx('join'), 30); } render(); },
