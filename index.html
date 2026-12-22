@@ -4413,7 +4413,7 @@ function viewKb(){
 const INST = {ev:null};
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); INST.ev = e; if(ui.inst) render(); });
 addEventListener('appinstalled', () => { INST.ev = null; toast('Slokkie staat op je telefoon'); });
-if(params.has('app')) setTimeout(() => { ui.inst = isIOS() ? 'ios' : 'and'; ui.instS = 0; render(); }, 600);
+if(params.has('app') && !NATIVE) setTimeout(() => { ui.inst = isIOS() ? 'ios' : 'and'; ui.instS = 0; render(); }, 600);
 const INST_STAP = {
   ios: [
     ['Open Safari', 'Ga in Safari naar slokkiespel.nl. In WhatsApp, Instagram of een andere app lukt het niet.', 'ios1'],
