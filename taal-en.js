@@ -1,5 +1,6 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
 window.SLOKKIE_EN = {
+"Jouw kroeg, club of merk in beeld bij groepen die samen een avond uit gaan":"Put your bar, club or brand in front of groups on a night out",
 "Koningsbel":"King's Bell",
 "Telefoons op zak. De hele avond kan de Koning bellen, en wie hij roept, doet een atje":"Phones in your pocket. All night long the King can call, and whoever he summons downs their drink",
 "Nieuw spel aan het hof: telefoons op zak, en de hele avond kan de Koning bellen. Wie hij roept, doet een atje":"New court game: phones in your pocket, and all night long the King can call. Whoever he summons downs their drink",

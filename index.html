@@ -2968,6 +2968,8 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .idots{display:flex;justify-content:center;gap:8px;margin:10px 0 14px}.idots button{width:8px;height:8px;padding:0;border-radius:50%;border:0;background:rgba(42,31,20,.2)}.idots button.on{background:#e8be6e;width:22px;border-radius:4px}
 .inav{display:flex;gap:10px}.inav .btn{flex:1;margin:0}.inav .btn[disabled]{opacity:.35}
 @media (prefers-reduced-motion:reduce){.ifin,.isheet,.later,.later2,.iapp img,.ihl,.irow.on,.imenu span.on{animation:none}.ifin{opacity:1}}
+.advban{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:16px;border-radius:16px;background:#3a2414;border:1px solid rgba(232,190,110,.35);color:#f6ead2;text-decoration:none}
+.advban>svg{width:24px;height:24px;flex:none;color:#e8be6e}.advban span{flex:1}.advban b{display:block;font-size:17px}.advban small{display:block;opacity:.78;font-size:13px;line-height:1.4;margin-top:2px}.advban i svg{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -8652,6 +8654,7 @@ function langPick(){
 function homeMeer(){
   const st = PROF.stats || {games:0, drunk:0, given:0};
   return `<div class="hhead"><img src="logo.webp?v=4" alt="" width="44" height="40"><b>Meer</b></div>
+    <a class="advban" href="/adverteren.html" target="_blank" rel="noopener">${ic('target')}<span><b>Adverteren op Slokkie</b><small>Jouw kroeg, club of merk in beeld bij groepen die samen een avond uit gaan</small></span><i>${ic('right')}</i></a>
     ${accountBox()}
     ${weekendBox()}
     ${mailBox()}
