@@ -10403,7 +10403,7 @@ const GADS = {client:'ca-pub-3265133065246565', test:false};
 const GAD = {ok:false, on:false, init:false};
 /* In de app: AdMob in plaats van AdSense (AdSense mag niet in apps). ios/and = advertentie-ID's uit AdMob.
    Leeg = proefreclame van Google zelf, zodat de keuring bij Apple met echte werking kan testen */
-const AMOB = {ios:'', and:'', test:{ios:'ca-app-pub-3940256099942544/4411468910', and:'ca-app-pub-3940256099942544/1033173712'}};
+const AMOB = {ios:'ca-app-pub-3265133065246565/8573882055', and:'', test:{ios:'ca-app-pub-3940256099942544/4411468910', and:'ca-app-pub-3940256099942544/1033173712'}};
 async function amobInit(){
   const M = NPLUG('AdMob'); if(!M) return;
   try{
@@ -10411,12 +10411,12 @@ async function amobInit(){
     try{ const st = await M.trackingAuthorizationStatus(); if(st && st.status==='notDetermined') await M.requestTrackingAuthorization(); }catch(e){}
     GAD.am = M; GAD.ok = true;
     const plat = window.Capacitor.getPlatform && window.Capacitor.getPlatform()==='android' ? 'and' : 'ios';
-    GAD.amId = AMOB[plat] || AMOB.test[plat];
+    GAD.amPlat = plat; GAD.amId = AMOB[plat] || AMOB.test[plat];
     amobLaad();
   }catch(e){}
 }
 function amobLaad(){ if(!GAD.am || GAD.amKlaar || GAD.amLaadt) return; GAD.amLaadt = 1;
-  GAD.am.prepareInterstitial({adId:GAD.amId, isTesting:!(AMOB.ios || AMOB.and)}).then(() => { GAD.amKlaar = 1; }).catch(() => {}).finally(() => { GAD.amLaadt = 0; }); }
+  GAD.am.prepareInterstitial({adId:GAD.amId, isTesting:!AMOB[GAD.amPlat]}).then(() => { GAD.amKlaar = 1; }).catch(() => {}).finally(() => { GAD.amLaadt = 0; }); }
 function gadInit(){
   if(NATIVE){ if(!GAD.init && !isPrem()){ GAD.init = true; amobInit(); } return; }
   if(GAD.init || !GADS.client || isPrem()) return; GAD.init = true;
