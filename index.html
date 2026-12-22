@@ -2970,6 +2970,34 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 @media (prefers-reduced-motion:reduce){.ifin,.isheet,.later,.later2,.iapp img,.ihl,.irow.on,.imenu span.on{animation:none}.ifin{opacity:1}}
 .advban{display:flex;align-items:center;gap:12px;margin:0 0 16px;padding:16px;border-radius:16px;background:#3a2414;border:1px solid rgba(232,190,110,.35);color:#f6ead2;text-decoration:none}
 .advban>svg{width:24px;height:24px;flex:none;color:#e8be6e}.advban span{flex:1}.advban b{display:block;font-size:17px}.advban small{display:block;opacity:.78;font-size:13px;line-height:1.4;margin-top:2px}.advban i svg{width:16px;height:16px}
+
+/* De Hofschilder */
+.hsq{font:800 26px/1.1 Grenze,Georgia,serif;margin:6px 0 10px;text-align:center}
+.hskies{display:grid;gap:10px;margin:8px 0}.hskies .btn{margin:0;font-size:18px;text-transform:capitalize}
+.hswoord{text-align:center;margin:4px 0 10px}.hswoord small{display:block;color:var(--mute);font-size:13px}.hswoord>b{display:block;font:800 28px/1.1 Grenze,Georgia,serif;text-transform:capitalize}
+.hspat{display:flex;justify-content:center;flex-wrap:wrap;gap:5px;margin-top:6px}.hspat b{width:20px;height:28px;border-bottom:3px solid #2a1f14;font:800 22px/28px Grenze,Georgia,serif;text-align:center}.hspat i{width:12px}
+.hsbord{position:relative;width:100%;aspect-ratio:1;border-radius:16px;overflow:hidden;background:#fbf4e3;border:2px solid #3a2a18;box-shadow:0 4px 0 #3a2a18}
+.hsbord.mijn{border-color:#8e2a24;box-shadow:0 4px 0 #5e1b17}
+.hscv{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+.hstools{display:grid;gap:10px;margin:12px 0 4px}
+.hskl,.hsdk{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.hskl button{width:34px;height:34px;padding:0;border-radius:50%;background:var(--k);border:2px solid rgba(42,31,20,.25)}
+.hskl button.on{border:3px solid #2a1f14;transform:scale(1.12)}
+.hskl button.gum{display:grid;place-items:center;color:#2a1f14}.hskl svg,.hsdk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hsdk button{width:42px;height:38px;padding:0;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.6);border:1.5px solid rgba(42,31,20,.18);color:#2a1f14}
+.hsdk button.on{border-color:#2a1f14;background:#fff}.hsdk i{display:block;border-radius:50%;background:#2a1f14}
+.hschat{display:flex;flex-direction:column;gap:4px;margin-top:10px}.hschat p{margin:0;padding:7px 12px;border-radius:10px;background:rgba(255,255,255,.55);font-size:15px}
+.hschat p b{margin-right:4px}.hschat .goed{background:rgba(63,107,53,.14);color:#2f5a26;display:flex;align-items:center;gap:6px}.hschat .goed svg{width:16px;height:16px}.hschat .bijna{background:rgba(217,161,58,.2)}
+.hsframe{border-radius:14px;overflow:hidden;border:2px solid #3a2a18;background:#fbf4e3;margin:8px 0}.hsframe.sm{max-width:220px}
+.hsimg{display:block;width:100%;aspect-ratio:1}
+.hsverhaal{display:flex;flex-direction:column;gap:10px}.hsit.tek .hsframe{max-width:240px}
+.hsit{display:flex;gap:10px;align-items:flex-start;padding:12px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid rgba(42,31,20,.12);animation:hsin .5s var(--ease)}
+.hsit>span{flex:1;min-width:0}.hsit small{display:block;color:var(--mute);font-size:13px}.hsit b{font-size:18px}
+@keyframes hsin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.hsstem{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hsvan{text-align:center;margin:6px 0 4px}.hsvan span{display:block;color:var(--mute);font-size:13px}.hsvan b{font-size:18px}
+.hsres{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.6);border:1px solid rgba(42,31,20,.12);margin:8px 0}.hsres small{color:var(--mute)}.hsres p{margin:4px 0}.hsres p span{color:var(--mute);font-size:13px}
+.hsv{display:flex;align-items:center;gap:6px;color:#8e2a24;font-weight:600}.hsv svg{width:16px;height:16px}
 </style>
 </head>
 <body>
@@ -3015,7 +3043,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=38"></script>
+<script src="taal.js?v=39"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -3327,6 +3355,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-22', t:'De Hofschilder', items:['Nieuw spel aan het hof: schilder op je telefoon terwijl de rest live meekijkt','Schilderen en raden: kies een woord uit drie en schilder het. Wie als eerste raadt deelt uit, wie het mist drinkt','De Boodschapper: een zin gaat via tekeningen en beschrijvingen de kring rond. Aan het eind zie je hoe het misging en stem je wie het verpestte']},
   {d:'2026-12-22', t:'Koningsbel', items:['Nieuw spel aan het hof: telefoons op zak, en de hele avond kan de Koning bellen. Wie hij roept, doet een atje','Nieuwe uitleg met animatie: zo zet je Slokkie als app op je iPhone of Android. Te vinden onder Meer','Het Koninklijk Bevel staat nu bovenin de lobby']},
   {d:'2026-12-22', t:'Koninklijk Bevel', items:['Op een willekeurig moment roept de Koning iemand voor een atje. Het scherm wordt zwart en de heraut blaast op zijn trompet','Zet meldingen aan in de lobby, dan krijg je het bevel ook als Slokkie dicht is','De host kiest in de lobby hoe vaak: uit, soms of vaak']},
   {d:'2026-12-21', t:'1000+ gebruikers', items:['Duizend keer proost: Slokkie heeft nu meer dan 1000 gebruikers. Bekijk het nieuwe filmpje op de startpagina']},
@@ -3643,12 +3672,13 @@ const MODES = {
   kist:   {l:'De Schatkist', d:'Roof goud uit de schatkist. Pak je te veel, dan pakt de wachter jou', e:ic('star'), cat:'hof', art:'star', tone:'#2e2410'},
   veil:   {l:'De Veiling', d:'De koning veilt gunsten. Je betaalt met slokken, en wie de meeste gunsten heeft, wint', e:ic('trophy'), cat:'hof', art:'bell', tone:'#2a1a22'},
   rt:     {l:'Riddertoernooi', d:'Duels van 40 seconden: omschrijf 5 woorden, de tafel raadt. Wie verliest, drinkt en ligt eruit', e:ic('trophy'), cat:'hof', art:'cheers', tone:'#3a2a18', tag:'Toernooi'},
+  hs:     {l:'De Hofschilder', d:'Schilder op je telefoon. Raad wat de rest tekent, of kijk hoe een zin via tekeningen helemaal misgaat', e:ic('star'), cat:'hof', art:'star', tone:'#2a2214', tag:'Nieuw'},
   kb:     {l:'Koningsbel', d:'Telefoons op zak. De hele avond kan de Koning bellen, en wie hij roept, doet een atje', e:ic('crown'), cat:'hof', art:'bell', tone:'#2e1c10', tag:'Nieuw'},
   snap:   {l:'Imposteren', d:'Iedereen krijgt hetzelfde woord, op één na. Wie snapt er geen bal van?', e:ic('question'), cat:'party', art:'cheers', tone:'#5f8f1f'},
   classic:{l:'Slokkie', d:'Kahoot-rondes: quiz, stemmen, tik-race en meer', e:ic('cheers'), cat:'party', art:'cheers', tone:'#33250f', cover:1}
 };
 // spelers (van, tot) en ongeveer hoe lang een potje duurt, in minuten
-const GMETA = {kb:[2,20,120], vals:[3,10,20], kroeg:[3,12,30], bord:[2,6,60], vier:[2,10,15], boer:[4,12,20], bus:[2,20,20], br:[2,10,10], ub:[2,10,10], rad:[2,20,15], wof:[2,20,15], dow:[2,15,20], mini:[2,20,20], hof:[3,10,20], kist:[2,10,15], veil:[2,10,20], rt:[3,16,25], snap:[3,15,15], classic:[2,30,20]};
+const GMETA = {hs:[3,12,25], kb:[2,20,120], vals:[3,10,20], kroeg:[3,12,30], bord:[2,6,60], vier:[2,10,15], boer:[4,12,20], bus:[2,20,20], br:[2,10,10], ub:[2,10,10], rad:[2,20,15], wof:[2,20,15], dow:[2,15,20], mini:[2,20,20], hof:[3,10,20], kist:[2,10,15], veil:[2,10,20], rt:[3,16,25], snap:[3,15,15], classic:[2,30,20]};
 // eigen middeleeuwse tekentjes: een schild voor de spelers, een zandloper voor de tijd
 const SHIELD = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.3 13.6 3.2v4.1c0 3.4-2.3 6.1-5.6 7.4C4.7 13.4 2.4 10.7 2.4 7.3V3.2Z" fill="currentColor" opacity=".22"/><path d="M8 1.3 13.6 3.2v4.1c0 3.4-2.3 6.1-5.6 7.4C4.7 13.4 2.4 10.7 2.4 7.3V3.2Z M8 1.6v12.8 M2.6 6.6h10.8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>';
 const GLASS = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 1.8h9 M3.5 14.2h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4.6 2v2.2c0 1.7 3.4 2.7 3.4 3.8S4.6 10.1 4.6 11.8V14 M11.4 2v2.2c0 1.7-3.4 2.7-3.4 3.8s3.4 2.1 3.4 3.8V14" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 13.6c.4-1.3 1.2-1.9 2-1.9s1.6.6 2 1.9Z M6.3 4.6h3.4L8 6.2Z" fill="currentColor"/></svg>';
@@ -4424,7 +4454,7 @@ function viewInstall(){
 
 function hostCreate(){
   S = { code:genCode(), mode:'classic', phase:'lobby',
-        set:{ rounds:15, intensity:'normal', types:{quiz:1,likely:1,never:1,tot:1,tap:1,wheel:1,bom:1,kent:1,hl:1,duel:1}, rad:{flirt:1,drama:1}, mini:allMini(), dow:'normaal', boer:{n:'auto', inzet:'slokken', tijd:15}, bevel:'soms', kbu:2, kbv:'soms' },
+        set:{ rounds:15, intensity:'normal', types:{quiz:1,likely:1,never:1,tot:1,tap:1,wheel:1,bom:1,kent:1,hl:1,duel:1}, rad:{flirt:1,drama:1}, mini:allMini(), dow:'normaal', boer:{n:'auto', inzet:'slokken', tijd:15}, bevel:'soms', kbu:2, kbv:'soms', hs:'raad', hsr:1 },
         players:[], n:0, total:15, r:null, res:null, bus:null, seq:0 };
   H.tokens = {}; H.decks = {}; H.seen = {}; H.fresh = true; AVS = {};
   role = 'host'; offset = 0;
@@ -4434,7 +4464,7 @@ function hostCreate(){
   hostNet(); hostRelay(); hostLoopStart(); push();
 }
 function hostResume(saved){
-  S = saved.S; if(S.set && !S.set.kbu){ S.set.kbu = 2; S.set.kbv = 'soms'; } if(S.set && !S.set.mini) S.set.mini = allMini(); if(S.set && !S.set.dow) S.set.dow = 'normaal'; if(S.set && !S.set.boer) S.set.boer = {n:'auto', inzet:'slokken', tijd:15}; if(S.set && !S.set.bevel) S.set.bevel = 'soms'; H.tokens = saved.tokens || {}; H.decks = saved.decks || {}; H.seen = {}; H.fresh = false;
+  S = saved.S; if(S.set && !S.set.kbu){ S.set.kbu = 2; S.set.kbv = 'soms'; } if(S.set && !S.set.hs){ S.set.hs = 'raad'; S.set.hsr = 1; } if(S.set && !S.set.mini) S.set.mini = allMini(); if(S.set && !S.set.dow) S.set.dow = 'normaal'; if(S.set && !S.set.boer) S.set.boer = {n:'auto', inzet:'slokken', tijd:15}; if(S.set && !S.set.bevel) S.set.bevel = 'soms'; H.tokens = saved.tokens || {}; H.decks = saved.decks || {}; H.seen = {}; H.fresh = false;
   AVS = saved.avs || {};
   role = 'host'; offset = 0;
   myId = H.tokens[TOKEN] || addPlayer(TOKEN, me.name, me.drive, me.gender);
@@ -5474,6 +5504,316 @@ Object.assign(NEWG, {
   veil:{l:'De Veiling', e:ic('trophy'), min:2, start:veilStart, make:makeVeil, tick:veilTick, ans:veilAnswer, res:veilResult, view:r => viewVeil(r), rv:res => veilResView(res),
     prim:() => ['stopTime', 'Veiling sluiten'],
     hint:'De koning veilt elke ronde een gunst met een eigen kracht. Iedereen biedt in het geheim 0 tot 5 slokken. Het hoogste bod wint en drinkt. Meeste gunsten aan het eind wint. Minimaal 2 spelers.'}
+});
+
+
+/* ---------- De Hofschilder: schilderen op je telefoon ----------
+   Twee modussen in één spel (S.set.hs):
+   raad: om de beurt schildert iemand een woord, de rest raadt door te typen.
+   bood: De Boodschapper. Iedereen schrijft een zin, daarna wisselen de telefoons: schilderen, beschrijven, schilderen, en zo verder.
+         Aan het eind komen alle verhalen stap voor stap voorbij.
+   Lijnen: {k, c, w, p}. p = punten op een bord van 1000 bij 1000, elk getal als twee tekens in base 36.
+   De schilder stuurt elke 120 ms een stukje lijn. De host bewaart ze in r.ink (raad) of r.cur[id].ink (bood). */
+const HS_KLEUR = ['#2a1f14', '#8e2a24', '#d9a13a', '#3f6b35', '#2b5d8a', '#e07a3a', '#7a4a8c', '#fbf4e3'];
+const HS_DIK = [6, 14, 30];
+const HS_TIJD = {kies:15000, teken:80000, schrijf:45000, bteken:75000, zeg:40000, stem:25000};
+const HS_WOORD = ['kroon','koning','koningin','ridder','paard','kasteel','draak','zwaard','schild','nar','troon','prinses','toren','brug','gracht','harnas','pijl en boog','kanon','schatkist','sleutel',
+  'bier','wijn','glas','fles','kroeg','barkruk','bierviltje','kater','dartbord','biljart','tap','cocktail','ijsblokje','citroen','kurk','shotje','proost','dronken','dansvloer','discobal',
+  'kip','koe','varken','schaap','hond','kat','muis','olifant','giraf','pinguin','vis','haai','krab','slak','vlinder','spin','uil','eend','zwaan','kikker',
+  'fiets','auto','trein','vliegtuig','boot','raket','tractor','bus','helikopter','skateboard','step','ballon','parachute','onderzeeer','taxi','ambulance','brandweerauto','vrachtwagen','kano','zeilboot',
+  'huis','kerk','molen','vuurtoren','tent','iglo','piramide','brug','fontein','tuin','boom','bloem','cactus','paddenstoel','palmboom','berg','vulkaan','eiland','strand','waterval',
+  'zon','maan','ster','regenboog','wolk','bliksem','sneeuwpop','regen','tornado','komeet','appel','banaan','peer','druif','aardbei','ananas','wortel','pizza','friet','hamburger',
+  'taart','ijsje','donut','kaas','brood','ei','soep','worst','stroopwafel','pannenkoek','telefoon','computer','televisie','gitaar','trommel','trompet','piano','microfoon','camera','koptelefoon',
+  'bril','hoed','sok','schoen','paraplu','tas','horloge','ring','ketting','tandenborstel','kam','schaar','hamer','zaag','ladder','emmer','bezem','stoel','tafel','bed',
+  'lamp','kaars','klok','spiegel','deur','raam','trap','lift','badkuip','wc','spook','vampier','heks','zombie','robot','alien','zeemeermin','piraat','cowboy','astronaut',
+  'voetbal','tennis','zwemmen','skien','boksen','dansen','slapen','huilen','lachen','niezen','snurken','vissen','koken','zingen','vliegeren','jongleren','kussen','knipogen','zwaaien','springen'];
+const hsNorm = x => String(x || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/g, '');
+function hsAfst(a, b){
+  if(Math.abs(a.length - b.length) > 2) return 9;
+  let prev = Array.from({length:b.length + 1}, (_, j) => j);
+  for(let i = 1; i <= a.length; i++){ const cur = [i]; for(let j = 1; j <= b.length; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1]===b[j - 1] ? 0 : 1)); prev = cur; }
+  return prev[b.length];
+}
+const hsMode = () => S.set && S.set.hs==='bood' ? 'bood' : 'raad';
+const hsLeeg = () => ({v:0, n:0, s:[]});
+function hsStart(){
+  const ids = shuffle(active().map(p => p.id));
+  S.hs = {order:ids, i:0};
+  S.total = hsMode()==='bood' ? 1 : Math.min(16, ids.length * (S.set.hsr===2 ? 2 : 1));
+  nextRound();
+}
+function makeHs(ids, t0){
+  if(hsMode()==='bood') return {type:'hs', m:'bood', ids, ans:{}, t0, n:ids.length, s:0, stage:'schrijf', t1:t0, dl:t0 + HS_TIJD.schrijf, ch:ids.map(() => []), cur:{}, show:null, stem:{}, verpest:[], best:{}, log:'De Boodschapper begint'};
+  const T = S.hs; ids.forEach(id => { if(!T.order.includes(id)) T.order.push(id); });
+  const ord = T.order.filter(id => ids.includes(id)), who = ord[T.i++ % ord.length];
+  const opts = []; for(let g = 0; opts.length < 3 && g < 30; g++){ const w = draw('hs', HS_WOORD); if(!opts.includes(w)) opts.push(w); }
+  return {type:'hs', m:'raad', ids, ans:{}, t0, who, stage:'kies', opts, w:'', t1:t0, dl:t0 + HS_TIJD.kies, ink:hsLeeg(), got:{}, chat:[], hint:[], log:nm(who) + ' pakt het penseel'};
+}
+function hsKiesW(r, i, now){ r.w = r.opts[i] || r.opts[0]; r.stage = 'teken'; r.t1 = now; r.dl = now + HS_TIJD.teken; }
+// een lijnstukje, ongedaan maken of alles wissen op een tekening
+function hsInk(ink, m){
+  if(m.v==='ink'){
+    const p = String(m.p || '').replace(/[^0-9a-z]/g, ''); if(!p || p.length % 4 || ink.n + p.length > 24000) return false;
+    const L = ink.s[ink.s.length - 1], k = String(m.k || '').slice(0, 12);
+    if(L && L.k===k) L.p += p;
+    else { if(ink.s.length >= 400) return false; ink.s.push({k, c:Math.max(0, Math.min(HS_KLEUR.length - 1, m.c | 0)), w:Math.max(0, Math.min(HS_DIK.length - 1, m.w | 0)), p}); }
+    ink.n += p.length; return true;
+  }
+  if(m.v==='undo'){ if(!ink.s.length) return false; ink.s.pop(); ink.v++; ink.n = ink.s.reduce((t, x) => t + x.p.length, 0); return true; }
+  if(m.v==='wis'){ if(!ink.s.length) return false; ink.s = []; ink.v++; ink.n = 0; return true; }
+  return false;
+}
+function hsAnswer(id, m, r){
+  if(r.m==='bood') return boodAnswer(id, m, r);
+  const now = Date.now();
+  if(m.v==='kies'){ if(r.stage!=='kies' || id!==r.who) return; hsKiesW(r, m.i | 0, now); push(); return; }
+  if(['ink', 'undo', 'wis'].includes(m.v)){ if(r.stage!=='teken' || id!==r.who) return; if(hsInk(r.ink, m)) H.hsDirty = 1; return; }
+  if(m.v==='gok'){
+    if(r.stage!=='teken' || id===r.who || r.got[id]!=null || !r.ids.includes(id)) return;
+    const t = String(m.t2 || '').trim().slice(0, 40), a = hsNorm(t), b = hsNorm(r.w); if(!a) return;
+    if(a===b){ r.got[id] = now - r.t1; r.ans[id] = 1; r.chat.push({id, k:'goed'}); }
+    else if(b.length >= 4 && hsAfst(a, b) <= (b.length >= 8 ? 2 : 1)) r.chat.push({id, k:'bijna'});
+    else r.chat.push({id, k:'fout', t});
+    if(r.chat.length > 30) r.chat = r.chat.slice(-30);
+    push();
+  }
+}
+function hsTick(r, now){
+  if(r.m==='bood') return boodTick(r, now);
+  if(r.stage==='kies'){ if(now >= r.dl){ hsKiesW(r, 0, now); push(); return 1; } return 2; }
+  const rest = r.ids.filter(id => id!==r.who && (P(id) || {}).on);
+  if(now >= r.dl || (rest.length && rest.every(id => r.got[id]!=null))){ endRound(); return 1; }
+  const tot = r.dl - r.t1, el = now - r.t1, len = r.w.replace(/ /g, '').length;
+  const want = len < 4 ? 0 : el > tot * .75 ? 2 : el > tot * .5 ? 1 : 0;
+  if(r.hint.length < want){ const vrij = [...r.w].map((c, i) => i).filter(i => r.w[i]!==' ' && !r.hint.includes(i)); if(vrij.length){ r.hint.push(vrij[Math.floor(Math.random() * vrij.length)]); push(); return 1; } }
+  if(H.hsDirty && now - H.lastPush > 150){ H.hsDirty = 0; push(); return 1; }
+  return 2;
+}
+function hsResult(r, res, D, G){
+  if(r.m==='bood') return boodResult(r, res, D, G);
+  const rest = r.ids.filter(id => id!==r.who), got = rest.filter(id => r.got[id]!=null).sort((a, b) => r.got[a] - r.got[b]), mis = rest.filter(id => r.got[id]==null);
+  let note;
+  if(!got.length){ D(r.who, 3, 'Niemand raadde je schilderij'); note = 'Niemand raadde het. ' + nm(r.who) + ' drinkt 3.'; }
+  else { G(got[0], 2, 'Als eerste geraden'); note = nm(got[0]) + ' raadde het als eerste en deelt 2 slokken uit.'; }
+  mis.forEach(id => D(id, 2, 'Niet geraden'));
+  Object.assign(res, {mini:true, m:'raad', who:r.who, w:r.w, got, mis, ink:r.ink, note});
+}
+function hsStop(r){
+  if(r.m!=='bood') return false;
+  const now = Date.now();
+  if(['schrijf', 'teken', 'zeg'].includes(r.stage)) hsStap(r, now);
+  else if(r.stage==='toon') boodVerder(r, now);
+  else if(r.stage==='stem') boodTel(r, now);
+  else endRound();
+  return true;
+}
+
+/* De Boodschapper: in stap s werkt speler j aan verhaal (j - s). Zo schuift elk verhaal steeds één telefoon door. */
+const boodKind = s => s===0 ? 'schrijf' : s % 2 ? 'teken' : 'zeg';
+const boodChain = (r, id) => { const j = r.ids.indexOf(id); return j < 0 ? -1 : ((j - r.s) % r.n + r.n) % r.n; };
+function boodAnswer(id, m, r){
+  if(!r.ids.includes(id)) return;
+  const u = r.cur[id] = r.cur[id] || {};
+  if(m.v==='zin'){ if(!['schrijf', 'zeg'].includes(r.stage) || u.klaar) return; u.t = String(m.t2 || '').trim().slice(0, 120); u.klaar = 1; r.ans[id] = 1; push(); return; }
+  if(['ink', 'undo', 'wis'].includes(m.v)){ if(r.stage!=='teken' || u.klaar) return; u.ink = u.ink || hsLeeg(); if(hsInk(u.ink, m) && m.v!=='ink') H.hsDirty = 1; return; }
+  if(m.v==='klaar'){ if(r.stage!=='teken' || u.klaar) return; u.ink = u.ink || hsLeeg(); u.klaar = 1; r.ans[id] = 1; push(); return; }
+  if(m.v==='stem'){ if(r.stage!=='stem' || r.stem[id] || !r.ids.includes(m.who) || m.who===id) return; r.stem[id] = m.who; r.ans[id] = 1; push(); return; }
+  if(m.v==='best'){ if(r.stage!=='best' || r.best[id] || !r.ids.includes(m.who) || m.who===id) return; r.best[id] = m.who; r.ans[id] = 1; push(); }
+}
+function hsStap(r, now){
+  const k = boodKind(r.s);
+  r.ids.forEach(id => { const c = boodChain(r, id), u = r.cur[id] || {};
+    r.ch[c].push(k==='teken' ? {id, k:'tek', ink:u.ink || hsLeeg()} : {id, k:'zin', t:(u.t || '').trim() || '...'}); });
+  r.s++; r.cur = {}; r.ans = {};
+  if(r.s < r.n){ const nk = boodKind(r.s); r.stage = nk; r.t1 = now; r.dl = now + (nk==='teken' ? HS_TIJD.bteken : HS_TIJD.zeg); }
+  else { r.stage = 'toon'; r.show = {k:0, s:0}; r.dl = 0; }
+  push();
+}
+function boodVerder(r, now){
+  if(r.stage!=='toon') return;
+  if(r.show.s < r.n - 1){ r.show.s++; push(); return; }
+  r.stage = 'stem'; r.stem = {}; r.ans = {}; r.t1 = now; r.dl = now + HS_TIJD.stem; push();
+}
+function boodTel(r, now){
+  const tel = {}; Object.values(r.stem).forEach(w => tel[w] = (tel[w] || 0) + 1);
+  const max = Math.max(0, ...Object.values(tel));
+  r.verpest[r.show.k] = max ? Object.keys(tel).filter(w => tel[w]===max) : [];
+  if(r.show.k < r.n - 1){ r.show = {k:r.show.k + 1, s:0}; r.stage = 'toon'; r.dl = 0; }
+  else { r.stage = 'best'; r.best = {}; r.ans = {}; r.t1 = now; r.dl = now + HS_TIJD.stem; }
+  push();
+}
+function boodTick(r, now){
+  const on = r.ids.filter(id => (P(id) || {}).on);
+  if(['schrijf', 'teken', 'zeg'].includes(r.stage)){
+    if(now >= r.dl || (on.length && on.every(id => r.cur[id] && r.cur[id].klaar))){ hsStap(r, now); return 1; }
+    if(H.hsDirty && now - H.lastPush > 300){ H.hsDirty = 0; push(); return 1; }
+    return 2;
+  }
+  if(r.stage==='stem'){ if(now >= r.dl || (on.length && on.every(id => r.stem[id]))){ boodTel(r, now); return 1; } return 2; }
+  if(r.stage==='best'){ if(now >= r.dl || (on.length && on.every(id => r.best[id]))){ endRound(); return 1; } return 2; }
+  return 2;
+}
+function boodResult(r, res, D, G){
+  const vp = {}; r.verpest.forEach(ids => (ids || []).forEach(id => vp[id] = (vp[id] || 0) + 1));
+  Object.keys(vp).forEach(id => D(id, 3 * vp[id], vp[id] > 1 ? `Verpestte ${vp[id]} verhalen` : 'Verpestte het verhaal'));
+  const tel = {}; Object.values(r.best).forEach(w => tel[w] = (tel[w] || 0) + 1);
+  const max = Math.max(0, ...Object.values(tel)), best = max ? Object.keys(tel).filter(w => tel[w]===max) : [];
+  best.forEach(id => G(id, 2, 'Mooiste tekeningen'));
+  const note = best.length ? best.map(nm).join(' en ') + (best.length > 1 ? ' maakten' : ' maakte') + ' de mooiste tekeningen en ' + (best.length > 1 ? 'delen' : 'deelt') + ' 2 slokken uit.' : 'Niemand koos een mooiste tekenaar.';
+  Object.assign(res, {mini:true, m:'bood', ch:r.ch, verpest:r.verpest, best, note});
+}
+
+/* tekenen en tonen */
+const HS = {cv:null, ctx:null, key:'', v:-1, si:0, pi:0, cur:null, last:null, buf:'', t:null, anim:new Set(), tm:null};
+const hsEnc = n => Math.max(0, Math.min(1000, Math.round(n))).toString(36).padStart(2, '0');
+const hsPts = p => { const a = []; for(let i = 0; i + 3 < p.length; i += 4) a.push([parseInt(p.slice(i, i + 2), 36), parseInt(p.slice(i + 2, i + 4), 36)]); return a; };
+// wat er nu op het grote bord hoort: de tekening van de schilder (raad) of je eigen tekening (bood)
+function hsSrc(){
+  const r = S && S.phase==='play' && S.r; if(!r || r.type!=='hs' || r.stage!=='teken') return null;
+  if(r.m==='raad') return {ink:r.ink, key:'r' + r.t0, mine:r.who===myId};
+  const u = r.cur[myId] || {};
+  return {ink:u.ink || hsLeeg(), key:'b' + r.t0 + '-' + r.s, mine:!u.klaar};
+}
+function hsLine(ctx, st, from, W){
+  const pts = hsPts(st.p), j = from / 4; if(!pts.length || j >= pts.length) return;
+  const f = W / 1000;
+  ctx.strokeStyle = HS_KLEUR[st.c] || HS_KLEUR[0]; ctx.lineWidth = (HS_DIK[st.w] || HS_DIK[1]) * f; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); const a = pts[Math.max(0, j - 1)]; ctx.moveTo(a[0] * f, a[1] * f);
+  if(pts.length===1) ctx.lineTo(a[0] * f + .01, a[1] * f);
+  for(let i = Math.max(1, j); i < pts.length; i++) ctx.lineTo(pts[i][0] * f, pts[i][1] * f);
+  ctx.stroke();
+}
+function hsClear(ctx, W){ ctx.fillStyle = HS_KLEUR[7]; ctx.fillRect(0, 0, W, W); }
+function hsSync(){
+  const src = hsSrc(); if(!src || !HS.cv) return;
+  const W = HS.cv.width, ink = src.ink;
+  if(src.key!==HS.key || ink.v!==HS.v){ HS.key = src.key; HS.v = ink.v; HS.si = 0; HS.pi = 0; hsClear(HS.ctx, W); }
+  for(let i = HS.si; i < ink.s.length; i++) hsLine(HS.ctx, ink.s[i], i===HS.si ? HS.pi : 0, W);
+  if(ink.s.length){ HS.si = ink.s.length - 1; HS.pi = ink.s[HS.si].p.length; }
+}
+function hsMount(){
+  const slot = document.getElementById('hsbord');
+  if(!slot){ if(HS.tm){ clearInterval(HS.tm); HS.tm = null; } return; }
+  if(!HS.cv){
+    const cv = HS.cv = document.createElement('canvas'); cv.className = 'hscv'; HS.ctx = cv.getContext('2d');
+    const pos = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * 1000, (e.clientY - b.top) / b.height * 1000]; };
+    const plek = (x, y) => { const W = cv.width, f = W / 1000, c = HS.cur, L = HS.last;
+      HS.ctx.strokeStyle = HS_KLEUR[c.c]; HS.ctx.lineWidth = HS_DIK[c.w] * f; HS.ctx.lineCap = 'round'; HS.ctx.lineJoin = 'round';
+      HS.ctx.beginPath(); HS.ctx.moveTo((L ? L[0] : x) * f, (L ? L[1] : y) * f); HS.ctx.lineTo(x * f + (L ? 0 : .01), y * f); HS.ctx.stroke();
+      HS.last = [x, y]; HS.buf += hsEnc(x) + hsEnc(y); };
+    cv.addEventListener('pointerdown', e => { const src = hsSrc(); if(!src || !src.mine) return; e.preventDefault(); try{ cv.setPointerCapture(e.pointerId); }catch(x){}
+      HS.cur = {k:rid(3), c:ui.hsC | 0, w:ui.hsW==null ? 1 : ui.hsW}; HS.last = null; const [x, y] = pos(e); plek(x, y);
+      clearInterval(HS.t); HS.t = setInterval(hsFlush, 120); });
+    cv.addEventListener('pointermove', e => { if(!HS.cur) return; e.preventDefault();
+      (e.getCoalescedEvents ? e.getCoalescedEvents() : [e]).forEach(ev => { const [x, y] = pos(ev), L = HS.last; if(!L || Math.hypot(x - L[0], y - L[1]) > 4) plek(x, y); }); });
+    const op = () => { if(!HS.cur) return; hsFlush(); clearInterval(HS.t); HS.cur = null; HS.last = null; };
+    cv.addEventListener('pointerup', op); cv.addEventListener('pointercancel', op);
+  }
+  const W = Math.round((slot.clientWidth || 320) * Math.min(2, devicePixelRatio || 1));
+  if(HS.cv.width!==W){ HS.cv.width = W; HS.cv.height = W; HS.key = ''; }
+  if(HS.cv.parentNode!==slot) slot.appendChild(HS.cv);
+  slot.classList.toggle('mijn', !!(hsSrc() || {}).mine);
+  hsSync();
+  // De Boodschapper: een half afgemaakte zin gaat vlak voor de tijd om toch mee
+  if(!HS.tm) HS.tm = setInterval(() => { const r = S && S.r; if(!r || r.type!=='hs' || r.m!=='bood' || !['schrijf', 'zeg'].includes(r.stage) || (r.cur[myId] || {}).klaar) return;
+    const inp = document.getElementById('hszin'); if(inp && inp.value.trim() && r.dl - hnow() < 1800 && HS.auto!==rkey()){ HS.auto = rkey(); A.hsZin({in:'hszin'}); } }, 400);
+}
+function hsFlush(){ if(!HS.cur || !HS.buf) return; const c = HS.cur; act({t:'answer', v:'ink', k:c.k, c:c.c, w:c.w, p:HS.buf}); HS.buf = ''; }
+// losse tekeningen in uitslagen en De Boodschapper. Bij het onthullen tekenen ze zichzelf in anderhalve seconde op
+function hsInkOf(key){
+  const [a, k, st] = key.split(':'), r = S && S.r, res = S && S.res;
+  if(a==='in' && r && r.m==='bood'){ const c = boodChain(r, myId), e = r.ch[c] && r.ch[c][r.s - 1]; return e && e.ink; }
+  if(a==='c' && r && r.ch) return (r.ch[+k] || [])[+st] && r.ch[+k][+st].ink;
+  if(a==='res' && res) return res.ink;
+  if(a==='rc' && res && res.ch) return (res.ch[+k] || [])[+st] && res.ch[+k][+st].ink;
+  return null;
+}
+function hsPaintAll(){
+  document.querySelectorAll('#app canvas.hsimg:not([data-done])').forEach(cv => {
+    const ink = hsInkOf(cv.dataset.hs); if(!ink) return;
+    cv.dataset.done = 1; const W = cv.width = cv.height = Math.round((cv.clientWidth || 280) * Math.min(2, devicePixelRatio || 1)), ctx = cv.getContext('2d');
+    hsClear(ctx, W);
+    const anim = cv.dataset.anim2 && !HS.anim.has(cv.dataset.anim2) && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(!anim){ ink.s.forEach(st => hsLine(ctx, st, 0, W)); return; }
+    HS.anim.add(cv.dataset.anim2);
+    const tot = ink.s.reduce((t, x) => t + x.p.length / 4, 0) || 1, t0 = performance.now();
+    const stap = () => { const want = Math.min(tot, (performance.now() - t0) / 1600 * tot); hsClear(ctx, W); let left = want;
+      for(const st of ink.s){ const n = st.p.length / 4; if(left <= 0) break; hsLine(ctx, {c:st.c, w:st.w, p:st.p.slice(0, Math.max(1, Math.ceil(Math.min(n, left))) * 4)}, 0, W); left -= n; }
+      if(want < tot && cv.isConnected) requestAnimationFrame(stap); };
+    requestAnimationFrame(stap);
+  });
+}
+const hsImg = (key, anim) => `<canvas class="hsimg" data-hs="${key}" ${anim ? `data-anim2="${anim}"` : ''}></canvas>`;
+function hsTools(){
+  const c = ui.hsC | 0, w = ui.hsW==null ? 1 : ui.hsW;
+  return `<div class="hstools"><div class="hskl">${HS_KLEUR.map((k, i) => `<button class="${c===i ? 'on' : ''} ${i===7 ? 'gum' : ''}" style="--k:${k}" data-a="hsKleur" data-v="${i}" aria-label="${i===7 ? 'Gum' : 'Kleur ' + (i + 1)}">${i===7 ? '<svg viewBox="0 0 24 24"><path d="m7 21-4-4L14 6l4 4L7 21z"/><path d="M11 21h10"/></svg>' : ''}</button>`).join('')}</div>
+    <div class="hsdk">${HS_DIK.map((d, i) => `<button class="${w===i ? 'on' : ''}" data-a="hsDik" data-v="${i}" aria-label="Dikte ${i + 1}"><i style="width:${6 + i * 6}px;height:${6 + i * 6}px"></i></button>`).join('')}
+      <button data-a="hsUndo" aria-label="Ongedaan maken"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></button>
+      <button data-a="hsWis" aria-label="Alles wissen">${ic('cross')}</button></div></div>`;
+}
+function hsLobby(){
+  const m = S.set.hs==='bood' ? 'bood' : 'raad';
+  return `<h3>Modus</h3><div class="seg">${[['raad', 'Schilderen en raden'], ['bood', 'De Boodschapper']].map(([k, l]) => `<button class="${m===k ? 'on' : ''}" data-a="set" data-k="hs" data-v="${k}">${l}</button>`).join('')}</div>
+    <p class="hint">${m==='raad' ? 'Om de beurt schildert iemand een woord, de rest raadt. Niet geraden: 2 slokken. Als eerste geraden: 2 uitdelen. Raadt niemand het, dan drinkt de schilder 3. Minimaal 3 spelers.' : 'Iedereen schrijft een zin. Daarna schuift alles door: schilderen, beschrijven, schilderen. Na elk verhaal stem je wie het verpestte, die drinkt 3. Minimaal 4 spelers.'}</p>
+    ${m==='raad' ? `<h3>Hoe vaak schildert iedereen</h3><div class="seg">${[1, 2].map(n => `<button class="${(S.set.hsr || 1)===n ? 'on' : ''}" data-a="set" data-k="hsr" data-v="${n}">${n} keer</button>`).join('')}</div>` : ''}`;
+}
+const hsNaam = (id, kort) => id===myId ? (kort ? 'Jij' : 'Jij') : esc(nm(id));
+function viewHs(r){
+  if(r.m==='bood') return viewBood(r);
+  const me = r.who===myId;
+  let h = head(`${ic('star')} De Hofschilder · ronde ${S.n}/${S.total}`, r, r.t1);
+  if(r.stage==='kies'){
+    if(me) return h + `<h2 class="hsq">Kies wat je gaat schilderen</h2><div class="hskies">${r.opts.map((w, i) => `<button class="btn" data-a="hsKies" data-v="${i}">${esc(w)}</button>`).join('')}</div><p class="hint center">Niet hardop zeggen</p>`;
+    return h + `<div class="kwho">${av(r.who, 'lg')}<span><small>De hofschilder</small><b>${esc(nm(r.who))}</b></span></div>` + waitBox('Even geduld', esc(nm(r.who)) + ' kiest een woord');
+  }
+  const ik = r.got[myId]!=null;
+  h += me ? `<div class="hswoord"><small>Jij schildert</small><b>${esc(r.w)}</b></div>`
+    : `<div class="hswoord"><small>${ik ? 'Geraden' : esc(nm(r.who)) + ' schildert'}</small>${ik ? `<b>${esc(r.w)}</b>` : `<div class="hspat">${[...r.w].map((c, i) => c===' ' ? '<i></i>' : `<b>${r.hint.includes(i) ? esc(c.toUpperCase()) : ''}</b>`).join('')}</div>`}</div>`;
+  h += `<div class="hsbord" id="hsbord"></div>`;
+  if(me) h += hsTools();
+  else if(!ik) h += inBox('hsgok', 'Typ je gok', 'hsGok', 40);
+  const chat = r.chat.slice(-5).reverse();
+  if(chat.length) h += `<div class="hschat">${chat.map(c => c.k==='goed' ? `<p class="goed">${ic('check')}<b>${hsNaam(c.id)}</b> ${c.id===myId ? 'hebt' : 'heeft'} het</p>` : c.k==='bijna' ? `<p class="bijna"><b>${hsNaam(c.id)}</b> ${c.id===myId ? 'zit' : 'zit'} er dichtbij</p>` : `<p><b>${hsNaam(c.id)}</b> ${esc(c.t)}</p>`).join('')}</div>`;
+  return h;
+}
+function viewBood(r){
+  const u = r.cur[myId] || {}, c = boodChain(r, myId), vorig = c >= 0 && r.s ? r.ch[c][r.s - 1] : null;
+  const klaar = r.ids.filter(id => (r.cur[id] || {}).klaar).length, on = r.ids.filter(id => (P(id) || {}).on).length;
+  const kop = t => head(`${ic('star')} De Boodschapper · ${t}`, r, r.t1);
+  if(['schrijf', 'teken', 'zeg'].includes(r.stage)){
+    const stap = `stap ${r.s + 1}/${r.n}`;
+    if(c < 0) return kop(stap) + waitBox('Je kijkt mee', 'De anderen zijn bezig');
+    if(u.klaar) return kop(stap) + waitBox('Klaar', `${klaar}/${on} klaar. Wachten op de rest`);
+    if(r.stage==='schrijf') return kop(stap) + `<h2 class="hsq">Schrijf een zin</h2><p class="hint">Iets wat je kunt schilderen. Bijvoorbeeld: de Koning valt van zijn paard</p>` + inBox('hszin', 'Jouw zin', 'hsZin', 120);
+    if(r.stage==='teken') return kop(stap) + `<div class="hswoord"><small>Schilder dit</small><b>${esc(vorig ? vorig.t : '')}</b></div><div class="hsbord" id="hsbord"></div>${hsTools()}<button class="btn cream" data-a="hsKlaar">${ic('check')} Klaar</button>`;
+    return kop(stap) + `<h2 class="hsq">Wat zie je?</h2><div class="hsframe">${hsImg('in:0:0')}</div>` + inBox('hszin', 'Beschrijf de tekening', 'hsZin', 120);
+  }
+  const ch = r.show ? r.ch[r.show.k] : [];
+  const item = (e, i, k) => e.k==='zin' ? `<div class="hsit">${av(e.id)}<span><small>${esc(nm(e.id))} ${i ? 'zag' : 'schreef'}</small><b>${esc(e.t)}</b></span></div>`
+    : `<div class="hsit tek">${av(e.id)}<span><small>${esc(nm(e.id))} schilderde</small><div class="hsframe">${hsImg('c:' + k + ':' + i, 'hsb' + r.t0 + '-' + k + '-' + i)}</div></span></div>`;
+  if(r.stage==='toon') return kop(`verhaal ${r.show.k + 1}/${r.n}`) + `<div class="hsverhaal">${ch.slice(0, r.show.s + 1).map((e, i) => item(e, i, r.show.k)).reverse().join('')}</div>` + (isHost() ? '' : '<p class="hint center">De host laat de volgende stap zien</p>');
+  const kies = (actie, vraag, al) => al ? waitBox('Gestemd', `${Object.keys(r.stage==='stem' ? r.stem : r.best).length}/${on} gestemd`)
+    : `<h2 class="hsq">${vraag}</h2><div class="hsstem">${r.ids.filter(id => id!==myId).map(id => `<button class="chip" data-a="${actie}" data-id="${id}">${av(id)}${esc(nm(id))}</button>`).join('')}</div>`;
+  if(r.stage==='stem') return kop(`verhaal ${r.show.k + 1}/${r.n}`) + `<div class="hsvan"><span>Begon als</span><b>${esc((ch[0] || {}).t || '')}</b></div>` + kies('hsStem', 'Wie verpestte dit verhaal?', r.stem[myId]);
+  return kop('de mooiste') + kies('hsBest', 'Wie maakte de mooiste tekeningen?', r.best[myId]);
+}
+function hsResView(res){
+  if(res.m==='raad'){
+    let h = `<div class="verdict ${res.got.length ? 't' : 'f'}">${esc(res.w || '')}</div><div class="hsframe">${hsImg('res')}</div>`;
+    if(res.got.length) h += `<h3>Geraden</h3><div class="dl">${res.got.map((id, i) => `<div class="row">${av(id)}<div class="nm">${esc(nm(id))}</div><div class="n">${i ? '' : 'Eerste'}</div></div>`).join('')}</div>`;
+    if(res.mis.length) h += `<h3>Niet geraden</h3><div class="dl">${res.mis.map(id => `<div class="row">${av(id)}<div class="nm">${esc(nm(id))}</div><div class="n">2 slokken</div></div>`).join('')}</div>`;
+    return h;
+  }
+  let h = `<div class="verdict t">De verhalen</div>`;
+  h += res.ch.map((c, k) => { const eind = c[c.length - 1] || {}, ver = res.verpest[k] || [];
+    return `<div class="hsres"><small>Verhaal ${k + 1}</small><p><span>Begon als</span> <b>${esc((c[0] || {}).t || '')}</b></p>${eind.k==='zin' ? `<p><span>Eindigde als</span> <b>${esc(eind.t)}</b></p>` : `<div class="hsframe sm">${hsImg('rc:' + k + ':' + (c.length - 1))}</div>`}${ver.length ? `<p class="hsv">${ic('beer')} Verpest door ${ver.map(id => esc(nm(id))).join(' en ')}: 3 slokken</p>` : ''}</div>`; }).join('');
+  return h;
+}
+
+Object.assign(NEWG, {
+  hs:{l:'De Hofschilder', e:ic('star'), min:3, start:hsStart, make:makeHs, tick:hsTick, ans:hsAnswer, res:hsResult, stop:hsStop, view:r => viewHs(r), rv:res => hsResView(res),
+    prim:r => r.m!=='bood' ? (r.stage==='kies' ? null : ['stopTime', 'Tijd stoppen']) : r.stage==='toon' ? ['hsVerder', r.show.s < r.n - 1 ? 'Volgende' : 'Naar het stemmen'] : ['stem', 'best'].includes(r.stage) ? ['stopTime', 'Stemmen sluiten'] : ['stopTime', 'Door naar de volgende stap'],
+    hint:'Schilder op je telefoon. Kies Schilderen en raden of De Boodschapper.'}
 });
 
 /* ---------- Kroegentocht: acht kroegen, elk met drie eigen huisregels ----------
@@ -7959,7 +8299,7 @@ document.addEventListener('visibilitychange', () => {
 });
 /* na elke nieuwe stand: trillen bij slokken en profielstatistieken bijwerken na een potje */
 function onState(){
-  checkVib(); fxState(); bevelCheck(); kbZet();
+  checkVib(); fxState(); bevelCheck(); kbZet(); hsSync();
   const p = P(myId);
   if(S && S.phase==='end' && S.gid && p && PROF && !(PROF.counted||[]).includes(S.gid)){
     updateProfile(q => {
@@ -8090,6 +8430,7 @@ function postApp(){
   cardFx(a);
   sayFx(a);
   brFx(a);
+  hsMount(); hsPaintAll();
   bdFx(a);
 }
 /* kaarten: van de pot pakken, omdraaien en op hun plek leggen */
@@ -8720,6 +9061,7 @@ function viewLobby(){
     if(S.mode==='boer') h += boerLobby();
     if(S.mode==='snap') h += snapLobby();
     if(S.mode==='kb') h += kbLobby();
+    if(S.mode==='hs') h += hsLobby();
     if(NEWG[S.mode]) h += `<p class="hint">${NEWG[S.mode].hint}</p>${vipEarly(S.mode) ? `<p class="vipnote">Vroege toegang: ${vipStage(S.mode).replace(/^Nu/, 'nu')}</p>` : ''}`;
     if(S.mode==='rt') h += `<p class="hint">Iedereen speelt mee in een toernooischema. Per duel omschrijven twee ridders om de beurt 5 woorden in 40 seconden, de rest van de tafel raadt. Wie de meeste woorden haalt, gaat door. Minimaal 3 spelers.</p>${vipEarly('rt') ? `<p class="vipnote">Vroege toegang: nu alleen voor VIP's, officieel uit op ${vipDate(MODES.rt.vip)}</p>` : ''}`;
     if(S.mode==='dow') h += dowLobby(true) + `<p class="hint">Wie twee keer achter elkaar waarheid kiest, moet daarna doen. Overslaan kost 1 tot 12 slokken, afhankelijk van hoe pittig de vraag is, plus een strafpunt.</p>`;
@@ -8733,7 +9075,7 @@ function viewLobby(){
     if(S.mode==='ub') h += `<h3>Aantal U-boten</h3><div class="seg">${[3,5,8].map(n => `<button class="${ubSet()===n?'on':''}" data-a="set" data-k="ub" data-v="${n}">${n}</button>`).join('')}</div><p class="hint">Iedereen schenkt om en om bij in het drijvende shotje, gewoon aan tafel. Zinkt hij of schenkt iemand ernaast, dan meld je dat in de app. Die persoon drinkt de U-boot leeg en er komt een nieuwe.</p>`;
     if(S.mode==='br') h += `<p class="hint">Zet zes glazen op een rij, genummerd 1 tot en met 6. Leeg glas gegooid: vullen. Vol glas gegooid: leegdrinken.</p>`;
     if(S.mode==='vier') h += `<h3>Aantal vierkanten</h3><div class="seg">${[1,2,3].map(n => `<button class="${vkSquares()===n?'on':''}" data-a="set" data-k="vk" data-v="${n}">${n}</button>`).join('')}</div><p class="hint">Elk vierkant heeft 12 kaarten om te raden. Naast een hoek raad je hoger of lager, de middelste kaart van een zijde is binnen of buiten. Je blijft aan de beurt tot je er twee achter elkaar goed hebt. Fout: ${sip(1)===1 ? 'één slok' : sip(1)+' slokken'} per open kaart.</p>`;
-    if(S.mode!=='bus' && S.mode!=='vier' && S.mode!=='ub' && S.mode!=='bord' && S.mode!=='kb') h += `<h3>${S.mode==='br' ? 'Aantal worpen' : S.mode==='wof' ? 'Aantal vragen' : S.mode==='dow' ? 'Aantal beurten' : 'Aantal rondes'}</h3><div class="seg">${[10,15,20,30].map(n => `<button class="${s.rounds===n?'on':''}" data-a="set" data-k="rounds" data-v="${n}">${n}</button>`).join('')}</div>`;
+    if(S.mode!=='bus' && S.mode!=='vier' && S.mode!=='ub' && S.mode!=='bord' && S.mode!=='kb' && S.mode!=='hs') h += `<h3>${S.mode==='br' ? 'Aantal worpen' : S.mode==='wof' ? 'Aantal vragen' : S.mode==='dow' ? 'Aantal beurten' : 'Aantal rondes'}</h3><div class="seg">${[10,15,20,30].map(n => `<button class="${s.rounds===n?'on':''}" data-a="set" data-k="rounds" data-v="${n}">${n}</button>`).join('')}</div>`;
     if(S.mode!=='kb') h += `<h3>Intensiteit</h3><div class="seg">${[['rustig','Rustig'],['normal','Normaal'],['pittig','Extreem']].map(([k,l]) => `<button class="${(intLocked(s.intensity) ? 'normal' : s.intensity)===k?'on':''} ${intLocked(k) ? 'locked' : ''}" data-a="set" data-k="intensity" data-v="${k}">${intLocked(k) ? ic('lock') : ''}${l}</button>`).join('')}</div>
       <p class="hint">${s.intensity==='rustig' ? 'Alle slokken gehalveerd, minimaal 1.' : s.intensity==='pittig' ? 'Overal 1 slok extra.' : 'De standaard slokken.'}${freeLim() ? ' Rustig en Extreem zitten in Premium.' : ''}</p>`;
     if(S.mode==='mini') h += `<h3>Minigames</h3>${Object.keys(MINI).map(k => `<button class="tog ${(s.mini||{})[k]?'on':''}" data-a="set" data-k="mini" data-v="${k}"><span>${MINI[k].e} ${MINI[k].l}<small>${MINI[k].d}</small></span><i class="sw"></i></button>`).join('')}<p class="hint">Bij elke minigame drinkt de verliezer. Bij een gelijke uitslag drinken alle verliezers.</p>`;
@@ -9255,7 +9597,7 @@ function miniResView(res){
     case 'boer': return boerResView(res);
     case 'snap': return snapResView(res);
     case 'rt': return rtResView(res);
-    case 'hof': case 'kist': case 'veil': case 'kroeg': case 'vals': return NEWG[res.type].rv(res);
+    case 'hs': case 'hof': case 'kist': case 'veil': case 'kroeg': case 'vals': return NEWG[res.type].rv(res);
     case 'reken': case 'stroop': case 'vlag': return (res.flag ? `<div class="flag">${res.flag}</div>` : res.q ? `<div class="qbig">${esc(res.q)}</div>` : `<div class="stroop" style="color:${KLEUREN[res.ink][1]}">${KLEUREN[res.word][0].toUpperCase()}</div>`) + `<div class="verdict t">${esc(res.answer)}</div>` +
       (res.rows.length ? `<h3>Antwoorden</h3>` + rows(res.rows, x => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}<small>${esc(x.v)} · ${secs(x.t)}</small></div><span class="${x.ok ? 'ok' : 'ko'}">${x.ok ? '✓' : '✗'}</span></div>`) : '');
     case 'schat': return `<div class="q center" style="margin-top:12px">${esc(res.q)}</div><div class="bigreveal"><small>Het antwoord</small><div class="n disp">${fmtNum(res.a)}</div><small>${esc(res.u)}</small></div>` +
@@ -9580,6 +9922,13 @@ function boerResView(res){
 
 /* ---------- speluitleg per spelvorm: doel, nodig, hoe, verliezen, kort ---------- */
 const RULES = {
+  hs: {
+    doel: 'Schilder zo goed als je kunt op je telefoon. Twee manieren om te spelen: Schilderen en raden, of De Boodschapper.',
+    nodig: ['Minimaal 3 spelers voor Schilderen en raden, minimaal 4 voor De Boodschapper', 'Ieder een eigen telefoon', 'Een drankje per speler'],
+    hoe: ['Schilderen en raden: om de beurt kiest iemand uit drie woorden en schildert dat. De rest ziet de tekening live en typt wat het is. Halverwege komen er letters als hint.', 'De Boodschapper: iedereen schrijft een zin. Daarna wisselen de telefoons: je schildert de zin van een ander, de volgende beschrijft jouw tekening, de volgende schildert die weer, en zo verder.', 'Aan het eind van De Boodschapper komen alle verhalen stap voor stap voorbij. Daar zit de lol.'],
+    verlies: ['Schilderen en raden: niet geraden is 2 slokken. Wie als eerste raadt, deelt 2 uit. Raadt niemand het, dan drinkt de schilder 3.', 'De Boodschapper: na elk verhaal stemt iedereen wie het verpestte. Die drinkt 3. Aan het eind kies je de mooiste tekenaar, die deelt 2 uit.'],
+    kort: ['Schilderen en raden of De Boodschapper', 'Schilder op je telefoon', 'Raad of beschrijf', 'Fout of verpest: drinken']
+  },
   kb: {
     doel: 'Een hele avond lang kan de Koning bellen. Wie hij roept, doet een atje tot zijn eer.',
     nodig: ['2 of meer spelers, ieder met een eigen telefoon', 'Slokkie als app op je telefoon, met meldingen aan', 'Een drankje per speler'],
@@ -9726,6 +10075,14 @@ const tPh = (i, inner, d) => `<div class="tph pi" style="--d:${d}s">${tA(i)}${in
 const tWheel = (end, letters) => `<div class="twrap"><i class="tptr"></i><div class="twh" style="--end:${end}deg">${letters.map((l,k) => `<span style="--r:${k*45+22.5}deg"><b style="--c:${TPL['ABCD'.indexOf(l)][1]}">${l}</b></span>`).join('')}</div></div>`;
 
 const TUTS = {
+  hs: [
+    ['Schilder op je telefoon', 'Kies een woord uit drie en schilder het. De rest ziet het live meegroeien.',
+      `${tPh(0, '', .2)}${tChip(ic('star')+' A schildert','',1)}`],
+    ['Raad het woord', 'Typ wat je ziet. Wie als eerste raadt, deelt 2 slokken uit. Niet geraden: 2 slokken.',
+      `<div class="trow wide">${tA(1,'pi',.2)}${tA(2,'pi',.4)}</div>${tChip(ic('check')+' B heeft het','',1)}${tChip(ic('beer')+' C drinkt 2','red',1.6)}`],
+    ['De Boodschapper', 'Schrijf een zin, schilder die van een ander, beschrijf een tekening. Aan het eind zie je hoe het misging.',
+      `${tChip('De Koning valt van zijn paard','',.3)}${tChip(ic('star')+' tekening','',1)}${tChip('Een kip op een fiets','red',1.7)}`]
+  ],
   kb: [
     ['Telefoons op zak', 'De host opent het Hof voor 1, 2 of 4 uur. Daarna gaan alle telefoons gewoon in je zak.',
       `<div class="trow wide">${tA(0,'pi',.2)}${tA(1,'pi',.4)}${tA(2,'pi',.6)}</div>${tChip(ic('crown')+' Het Hof is open','',1)}`],
@@ -10388,6 +10745,17 @@ const A = {
   instClose(){ ui.inst = 0; render(); },
   instNu(){ const e = INST.ev; if(!e) return; e.prompt(); e.userChoice.then(c => { if(c && c.outcome==='accepted'){ INST.ev = null; ui.instS = INST_STAP.and.length - 1; render(); } }).catch(() => {}); },
   instDeel(){ const url = location.origin + '/?app'; if(navigator.share) navigator.share({title:'Slokkie als app', url}).catch(() => {}); else { try{ navigator.clipboard.writeText(url); toast('Link gekopieerd'); }catch(e){} } },
+  hsKies(d){ act({t:'answer', v:'kies', i:+d.v}); },
+  hsKleur(d){ ui.hsC = +d.v; render(); },
+  hsDik(d){ ui.hsW = +d.v; render(); },
+  hsUndo(){ hsFlush(); act({t:'answer', v:'undo'}); },
+  hsWis(){ hsFlush(); act({t:'answer', v:'wis'}); },
+  hsGok(d, el){ const inp = document.getElementById(d.in || 'hsgok'); if(!inp) return; const v = inp.value.trim(); if(!v) return; ui.val[inp.dataset.keep] = ''; inp.value = ''; act({t:'answer', v:'gok', t2:v}); },
+  hsZin(d, el){ const inp = document.getElementById(d.in || 'hszin'); if(!inp) return; const v = inp.value.trim(); if(!v) return; ui.val[inp.dataset.keep] = ''; inp.value = ''; act({t:'answer', v:'zin', t2:v}); },
+  hsKlaar(){ hsFlush(); act({t:'answer', v:'klaar'}); },
+  hsStem(d){ act({t:'answer', v:'stem', who:d.id}); },
+  hsBest(d){ act({t:'answer', v:'best', who:d.id}); },
+  hsVerder(){ if(isHost() && S.r && S.r.type==='hs') boodVerder(S.r, Date.now()); },
   kbOpen(){ ui.kbOpen = 1; kbPoll(); render(); },
   kbDicht(){ ui.kbOpen = 0; render(); },
   kbNu(){ kbOp('nu').then(d => { if(d && d.wacht) toast('De Koning belde net al. Wacht een minuut'); else if(d && d.ok) toast('De Koning belt'); }); },
@@ -10565,6 +10933,8 @@ const A = {
     else if(d.k==='vk') s.vk = Math.max(1, Math.min(3, +d.v || 1));
     else if(d.k==='intensity') s.intensity = d.v;
     else if(d.k==='bevel') s.bevel = d.v in BEVEL_FREQ ? d.v : 'soms';
+    else if(d.k==='hs') s.hs = d.v==='bood' ? 'bood' : 'raad';
+    else if(d.k==='hsr') s.hsr = d.v==='2' ? 2 : 1;
     else if(d.k==='kbu') s.kbu = [1, 2, 4].includes(+d.v) ? +d.v : 2;
     else if(d.k==='kbv') s.kbv = d.v==='vaak' ? 'vaak' : 'soms';
     else if(d.k==='type'){ s.types[d.v] = s.types[d.v] ? 0 : 1; if(!Object.values(s.types).some(Boolean)){ s.types[d.v] = 1; toast('Kies minstens één rondetype'); } }
@@ -10585,6 +10955,7 @@ const A = {
     if(!isHost() || S.phase!=='lobby') return;
     if(anyLocked(S.mode) || (S.mode==='dow' && (S.set.dow==='extreem' || S.set.dow==='spicy') && dowxLocked())){ ui.prem = true; render(); return; }
     if(NEWG[S.mode] && S.players.filter(p => p.on).length < NEWG[S.mode].min){ toast(NEWG[S.mode].l + ' speel je met minimaal ' + NEWG[S.mode].min + ' spelers'); return; }
+    if(S.mode==='hs' && S.set.hs==='bood' && S.players.filter(p => p.on).length < 4){ toast('De Boodschapper speel je met minimaal 4 spelers'); return; }
     if(S.mode==='kb' && S.players.filter(p => p.on).length < 2){ toast('Koningsbel speel je met minimaal 2 spelers'); return; }
     if(S.mode==='rt' && S.players.filter(p => p.on).length < 3){ toast('Riddertoernooi speel je met minimaal 3 spelers'); return; }
     if(S.mode==='snap'){ const n = S.players.filter(p => p.on).length; if(n<3){ toast('Imposteren speel je met minimaal 3 spelers'); return; } if(snapVar()==='beide' && n<4){ toast('Allebei speel je met minimaal 4 spelers'); return; } }

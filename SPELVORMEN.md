@@ -118,3 +118,11 @@ deep almost black background with a faint <kleur> tint, softly vignetted. Subjec
 - Varianten: Imposter (geen woord, wel de categorie), Mr. Snap er geen bal van (krijgt het lijkende woord en weet het niet), Allebei (vanaf 4 spelers), Chaos (elke ronde willekeurig).
 - Om de beurt één woord hardop, de app kiest wie begint (nooit de imposter). Daarna stemt iedereen.
 - Meeste stemmen op een nep-speler: die drinkt 3. Anders drinkt iedereen die verkeerd stemde 2 en delen de nep-spelers elk 2 uit. Gelijke stemmen: niemand gepakt.
+
+## De Hofschilder (hs)
+
+NEWG-spel in cat hof, instelling S.set.hs (raad of bood) en S.set.hsr (1 of 2 keer schilderen).
+Lijnen gaan als {k,c,w,p} naar de host, p = punten op een bord van 1000, per getal 2 tekens base 36. De host pusht hooguit elke 150 ms (raad) of 300 ms (bood).
+De Boodschapper: in stap s werkt speler j aan verhaal (j - s) mod n, dus niemand krijgt hetzelfde verhaal twee keer. Stap 0 schrijven, oneven stappen schilderen, even stappen beschrijven.
+Slokken: raad: gemist 2, eerste goed deelt 2 uit, niemand goed dan schilder 3. Bood: per verhaal drinkt de meest gekozen verpester 3, mooiste tekenaar deelt 2 uit.
+Kaartplaatje img/b-hs.webp is tijdelijk, mag vervangen worden door een eigen ontwerp (900x240).
