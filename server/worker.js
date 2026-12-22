@@ -9,6 +9,9 @@
      w:<naam>                     wachttijd tussen twee resetmails
      o:<tijd>-<rnd>               bestelling Premium/VIP {nm, n, tier, bn, email, addr, at, st:'open'|'paid'|'unpaid'}
      d:<datum>                    potjes die dag {t, m:{spel:aantal}, u:{naam:aantal}, l:{taal:aantal}, g:[{at, m, h, n, ps:[namen], l}]}
+     p:<token>                    pushabonnement voor het Koninklijk Bevel {endpoint} (60 dagen)
+     pr:<token>                   wachttijd tussen twee bevel-meldingen (2 minuten)
+   Pushmeldingen gebruiken de geheimen VAPID_PUB en VAPID_KEY (aanmaken met tools/push-sleutels.mjs).
    Beheer (/admin) werkt alleen met het geheim ADMIN_KEY. Niet betaald = account geblokkeerd (blk) tot het wel betaald is. */
 const SITE = 'https://slokkiespel.nl';
 const FROM = {name:'Slokkie', email:'noreply@slokkiespel.nl'};
@@ -30,6 +33,22 @@ function nlDay(){
   const date = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Amsterdam', year:'numeric', month:'2-digit', day:'2-digit'}).format(d);
   const wd = new Intl.DateTimeFormat('en-US', {timeZone:'Europe/Amsterdam', weekday:'short'}).format(d);
   return {date, wd};
+}
+
+// ---------- pushmeldingen (Koninklijk Bevel) ----------
+// Een melding zonder inhoud: de service worker op de telefoon toont zelf de tekst. Zo is er geen versleuteling nodig, alleen een VAPID-handtekening
+const b64u = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const ub64 = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+const PUSH_HOSTS = /^https:\/\/(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|web\.push\.apple\.com|[a-z0-9.-]+\.notify\.windows\.com|[a-z0-9.-]+\.push\.apple\.com)\//;
+const okTk = t => /^[A-Za-z0-9_-]{6,80}$/.test(t);
+async function webPush(env, endpoint){
+  const pubB = ub64(env.VAPID_PUB);
+  const key = await crypto.subtle.importKey('jwk', {kty:'EC', crv:'P-256', x:b64u(pubB.slice(1, 33)), y:b64u(pubB.slice(33, 65)), d:env.VAPID_KEY, ext:true}, {name:'ECDSA', namedCurve:'P-256'}, false, ['sign']);
+  const enc = o => b64u(new TextEncoder().encode(JSON.stringify(o)));
+  const un = enc({typ:'JWT', alg:'ES256'}) + '.' + enc({aud:new URL(endpoint).origin, exp:Math.floor(Date.now() / 1000) + 12 * 3600, sub:SITE});
+  const sig = await crypto.subtle.sign({name:'ECDSA', hash:'SHA-256'}, key, new TextEncoder().encode(un));
+  const r = await fetch(endpoint, {method:'POST', headers:{TTL:'600', Urgency:'high', Authorization:`vapid t=${un}.${b64u(sig)}, k=${env.VAPID_PUB}`, 'content-length':'0'}});
+  return r.status;
 }
 const pub = cur => ({nm:cur.nm, coins:cur.coins || 0, owned:cur.owned || [], rw:cur.rw || {}, ren:cur.ren || 0, email:cur.email || '', tier:cur.tier || '', blk:cur.blk || null});
 const rid = () => Date.now().toString(36) + '-' + Array.from(crypto.getRandomValues(new Uint8Array(3)), b => b.toString(16).padStart(2, '0')).join('');
@@ -154,6 +173,29 @@ export default {
     if(req.method !== 'POST') return json({ok:true, app:'slokkie-acc'}, 200, cors);
     let b; try{ b = await req.json(); }catch(e){ return json({err:'bad'}, 400, cors); }
     const path = new URL(req.url).pathname;
+
+    // Koninklijk Bevel: een telefoon meldt zich aan (of af) voor pushmeldingen
+    if(path === '/push-sub'){
+      const tk = String(b.tk || '');
+      if(!okTk(tk)) return json({err:'bad'}, 400, cors);
+      if(b.off){ await env.ACC.delete('p:' + tk); return json({ok:true}, 200, cors); }
+      const ep = b.sub && String(b.sub.endpoint || '');
+      if(!ep || ep.length > 1000 || !PUSH_HOSTS.test(ep)) return json({err:'bad'}, 400, cors);
+      await env.ACC.put('p:' + tk, JSON.stringify({endpoint:ep}), {expirationTtl:60 * 86400});
+      return json({ok:true}, 200, cors);
+    }
+    // Koninklijk Bevel: de host roept een speler die Slokkie dicht heeft. Alleen de host kent de tokens van de spelers
+    if(path === '/push-bevel'){
+      const tk = String(b.tk || '');
+      if(!okTk(tk) || !env.VAPID_PUB || !env.VAPID_KEY) return json({ok:false}, 200, cors);
+      const sub = await env.ACC.get('p:' + tk, 'json');
+      if(!sub) return json({ok:false, geen:1}, 200, cors);
+      if(await env.ACC.get('pr:' + tk)) return json({ok:false, wacht:1}, 200, cors);
+      await env.ACC.put('pr:' + tk, '1', {expirationTtl:120});
+      let st = 0; try{ st = await webPush(env, sub.endpoint); }catch(e){}
+      if(st === 404 || st === 410) await env.ACC.delete('p:' + tk);
+      return json({ok:st >= 200 && st < 300, st}, 200, cors);
+    }
 
     // naam vastleggen (uniek) en eventueel e-mailadres en vriendencode opslaan. Alleen wie de accountsleutel heeft, mag het record aanpassen
     if(path === '/register'){

@@ -2859,6 +2859,41 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .how li::before{background:linear-gradient(#f3d68a,#c9973e)!important;color:#1f2e4a!important;border:1.5px solid #8e5f16;box-shadow:0 2px 0 #0f1828}
 .how li b{color:#f3d68a!important}
 .how li span{color:#e9dcc0!important}
+/* Koninklijk Bevel */
+#bevel{position:fixed;inset:0;z-index:9000;background:#060406;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;opacity:0;pointer-events:none;transition:opacity .45s var(--ease)}
+#bevel:empty{display:none}
+#bevel.on{opacity:1;pointer-events:auto}
+#bevel .bvvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#bevel.vid .bvrol{position:relative;z-index:1;opacity:0;transition:opacity .5s var(--ease)}
+#bevel.vid.tekst .bvrol{opacity:1}
+.bvrol{width:min(86vw,380px);display:flex;flex-direction:column;align-items:center}
+.bvstok{width:calc(100% + 28px);height:22px;border-radius:11px;background:linear-gradient(#7a4a22,#4a2a12 60%,#2e1a0a);box-shadow:0 4px 10px rgba(0,0,0,.6);position:relative;z-index:2}
+.bvstok:before,.bvstok:after{content:"";position:absolute;top:-4px;width:18px;height:30px;border-radius:9px;background:#b8862a;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.bvstok:before{left:-10px}.bvstok:after{right:-10px}
+.bvperk{width:100%;max-height:0;overflow:hidden;background:#ecd9ac;background-image:radial-gradient(120% 90% at 50% 50%,rgba(255,255,255,.25),rgba(120,80,30,.22));box-shadow:inset 0 10px 14px -8px rgba(60,30,10,.55),inset 0 -10px 14px -8px rgba(60,30,10,.55);transition:max-height 1.2s var(--ease) .45s}
+#bevel.on .bvperk{max-height:70vh}
+.bvin{padding:30px 26px 28px;text-align:center;color:#3a2414;opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+#bevel.tekst .bvin{opacity:1;transform:none}
+#bevel .bvin small{display:block;font:700 14px/1.2 Figtree,system-ui,sans-serif;letter-spacing:.02em;color:#7c1f1f;margin-bottom:10px}
+#bevel .bvin h2{font:800 54px/1 Grenze,Georgia,serif!important;margin:0 0 10px;color:#2a160a;letter-spacing:0}
+#bevel .bvin p{font:600 21px/1.35 Figtree,system-ui,sans-serif;margin:0}
+.bvzegel{width:58px;height:58px;margin:22px auto 0;border-radius:50%;background:#9a1f1a;color:#f3d48a;display:grid;place-items:center;box-shadow:inset 0 -5px 0 rgba(0,0,0,.25),0 3px 8px rgba(0,0,0,.35)}
+.bvzegel svg{width:28px;height:28px}
+#bevel .bvok{position:relative;z-index:1;max-width:300px;opacity:0;transition:opacity .4s var(--ease) .3s}
+#bevel.tekst .bvok{opacity:1}
+.bvmeld{display:flex;align-items:center;gap:12px;width:100%;margin:14px 0 4px;padding:14px 16px;border-radius:14px;border:0;background:rgba(184,134,42,.14);color:inherit;text-align:left;font:inherit;cursor:pointer}
+.bvmeld svg{width:22px;height:22px;flex:none;color:#b8862a}
+.bvmeld span{display:flex;flex-direction:column}
+.bvmeld b{font-size:15px}
+.bvmeld small{font-size:13px;opacity:.75}
+.bvmeld.aan{cursor:default;background:rgba(47,122,74,.12)}
+.bvmeld.aan svg{color:#2f7a4a}
+.bvstap{list-style:none;padding:0;margin:18px 0 10px;display:flex;flex-direction:column;gap:12px;text-align:left}
+.bvstap li{display:flex;gap:12px;align-items:flex-start}
+.bvstap i{flex:none;width:30px;height:30px;border-radius:50%;background:#8e2a24;color:#fff;font:800 15px/30px Figtree,system-ui,sans-serif;text-align:center;font-style:normal}
+.bvstap span{display:flex;flex-direction:column}
+.bvstap small{opacity:.75;font-size:13px}
+@media (prefers-reduced-motion:reduce){.bvperk,.bvin,#bevel{transition:none}}
 </style>
 </head>
 <body>
@@ -2945,7 +2980,7 @@ function setProfile(p){
   TOKEN = p ? p.token : null;
   me.name = p ? p.name : ''; me.gender = p ? (p.gender || '') : ''; me.drive = p ? !!p.drive : false; me.avatar = p ? (p.avatar || '') : '';
   if(p) store.set('session', p.id); else store.del('session');
-  setTimeout(() => { if(PROF){ frConnect(); accMailSync(); } else frClose(); }, 0);
+  setTimeout(() => { if(PROF){ frConnect(); accMailSync(); pushSync(); } else frClose(); }, 0);
   if(p){ premMigrate(p); premRevoke(); if(typeof vipCredits==="function") vipCredits(); }
 }
 function updateProfile(fn){
@@ -3626,6 +3661,7 @@ function tone(f, at, d, type, v, f2){
   o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + .05);
 }
 const SFX = {
+  fanfare(){ [[523,0,.16],[523,.17,.16],[523,.34,.16],[659,.52,.5],[523,1.06,.2],[784,1.3,.9]].forEach(([f,a,d]) => { tone(f, a, d, 'sawtooth', .06); tone(f*2, a, d, 'square', .015); }); },
   whistle(){ for(let i=0;i<3;i++){ tone(2900, i*.22, .16, 'sine', .08, 3100); tone(3300, i*.22+.02, .12, 'square', .015); } tone(2900, .7, .55, 'sine', .09, 3200); },
   reveal(){ [392,494,587,784].forEach((f,i) => tone(f, i*.06, .5, 'sawtooth', .07)); tone(1568, .2, .5, 'sine', .1); },
   tap(){ tone(1700, 0, .035, 'sine', .03, 1100); },
@@ -4035,6 +4071,7 @@ function hostLoopStart(){
       const on = now - (H.seen[p.id]||0) < 15000;
       if(p.on!==on){ p.on = on; ch = true; }
     });
+    if(bevelTick(now)) return;
     if(S.phase==='play' && S.r){
       const r = S.r;
       if(r.type==='rad' && r.stage==='spin' && now>=r.dl){ r.stage='dare'; r.ts=now; r.dl=now+60000; push(); return; }
@@ -4050,9 +4087,117 @@ function hostLoopStart(){
   }, 250);
 }
 
+/* ---------- Koninklijk Bevel ----------
+   Op een willekeurig moment roept het Hof iemand. Op alle telefoons wordt het scherm zwart en rolt een perkamentrol uit.
+   Wie Slokkie dicht heeft, krijgt een pushmelding (sw.js, server /push-sub en /push-bevel).
+   Eigen filmpje voor de rol? Zet het pad in BEVEL_VIDEO, de tekst verschijnt dan als het filmpje klaar is. */
+const VAPID_PUB = '';                 // wordt ingevuld door tools/push-sleutels.mjs
+const BEVEL_VIDEO = '';               // bijvoorbeeld 'img/bevel.mp4?v=1'
+const BEVEL_FREQ = {uit:null, soms:[9, 16], vaak:[4, 8]};   // minuten tussen twee bevelen
+const BEVELEN = [
+  {k:'koning', van:'de Koning', s:3, d:'wie', t:(n, x) => `drinkt ${x} ${sl(x)} op de gezondheid van de Koning`},
+  {k:'proost', van:'de Koning', s:2, d:'alle', t:(n, x) => `Het hele Hof heft het glas op ${n}. Iedereen drinkt ${x} ${sl(x)}`},
+  {k:'ridder', van:'de Ridder', s:2, d:'duo', t:(n, x, m) => `en ${m} drinken samen ${x} ${sl(x)}. Trouw tot de bodem`},
+  {k:'joker', van:'de Joker', s:3, d:'geen', t:(n, x) => `wijst iemand aan die ${x} ${sl(x)} drinkt`},
+  {k:'leeg', van:'de Koning', s:5, d:'wie', pittig:1, t:n => `drinkt het glas leeg. Op het Hof`}
+];
+const bevelSet = () => (S && S.set && S.set.bevel) || 'soms';
+const rndMin = ([a, b]) => (a + Math.random() * (b - a)) * 60000;
+function bevelTick(now){
+  const f = BEVEL_FREQ[bevelSet()];
+  if(!f || !['play', 'result', 'sum'].includes(S.phase) || S.players.length < 2){ if(S.phase==='lobby') H.bevelAt = 0; return false; }
+  if(!H.bevelAt){ H.bevelAt = now + rndMin(f) * .6; return false; }
+  if(now < H.bevelAt) return false;
+  H.bevelAt = now + rndMin(f);
+  const p = S.players[Math.floor(Math.random() * S.players.length)];
+  const opts = BEVELEN.filter(b => (!b.pittig || S.set.intensity==='pittig') && !(p.drive && (b.d==='wie' || b.d==='duo')));
+  const b = opts[Math.floor(Math.random() * opts.length)], x = sip(b.s);
+  const rest = S.players.filter(q => q.id!==p.id), m = b.d==='duo' ? rest[Math.floor(Math.random() * rest.length)] : null;
+  if(b.d==='wie') addSips(p.id, x);
+  if(b.d==='duo'){ addSips(p.id, x); if(m) addSips(m.id, x); }
+  if(b.d==='alle') S.players.forEach(q => addSips(q.id, x));
+  S.bevel = {at:now, to:p.id, k:b.k, x, m:m ? m.id : null};
+  push();
+  if(p.id!==myId && !p.on) bevelPush(p.id);
+  return true;
+}
+function bevelPush(id){
+  const tk = Object.keys(H.tokens).find(t => H.tokens[t]===id); if(!tk) return;
+  fetch(ACC_API + '/push-bevel', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({tk})}).catch(() => {});
+}
+const BV = {seen:0, t:null};
+function bevelCheck(){
+  const b = S && S.bevel; if(!b || b.at===BV.seen) return;
+  const age = hnow() - b.at, mij = b.to===myId;
+  // wie via de melding binnenkomt, ziet het eigen bevel nog tot 10 minuten later. De rest alleen als het net gebeurt
+  if(age > (mij ? 600000 : 30000) || (mij && store.get('bvSeen')===b.at)){ BV.seen = b.at; return; }
+  BV.seen = b.at; bevelShow(b);
+}
+function bevelShow(b){
+  const B = BEVELEN.find(x => x.k===b.k); if(!B) return;
+  const mij = b.to===myId, n = nm(b.to);
+  let el = document.getElementById('bevel');
+  if(!el){ el = document.createElement('div'); el.id = 'bevel'; document.body.appendChild(el);
+    el.addEventListener('click', e => { if(e.target.closest('[data-bv]')) bevelClose(); }); }
+  const vid = BEVEL_VIDEO ? `<video class="bvvid" src="${BEVEL_VIDEO}" playsinline preload="auto"></video>` : '';
+  el.className = (BEVEL_VIDEO ? 'vid ' : '') + (mij ? 'mij' : '');
+  el.innerHTML = `${vid}<div class="bvrol" role="dialog" aria-label="Koninklijk Bevel"><div class="bvstok"></div><div class="bvperk"><div class="bvin">
+      <small>Bij bevel van ${esc(B.van)}</small><h2>${esc(n)}</h2><p>${esc(B.t(n, b.x, b.m ? nm(b.m) : ''))}</p>
+      <div class="bvzegel">${ic('crown')}</div></div></div><div class="bvstok"></div></div>
+    <button class="btn cream bvok" data-bv="ok">${mij ? 'Bevel uitgevoerd' : 'Proost'}</button>`;
+  requestAnimationFrame(() => el.classList.add('on'));
+  sfx('fanfare');
+  if(mij && navigator.vibrate) try{ navigator.vibrate([300, 120, 300, 120, 700]); }catch(e){}
+  const toon = () => el.classList.add('tekst');
+  if(BEVEL_VIDEO){ const v = el.querySelector('video'); v.addEventListener('ended', toon); v.addEventListener('error', () => { el.classList.remove('vid'); toon(); }); v.play().catch(() => { v.muted = true; v.play().catch(toon); }); }
+  else setTimeout(toon, 1500);
+  clearTimeout(BV.t); if(!mij) BV.t = setTimeout(bevelClose, BEVEL_VIDEO ? 20000 : 11000);
+  if(mij) store.set('bvSeen', b.at);
+}
+function bevelClose(){ clearTimeout(BV.t); const el = document.getElementById('bevel'); if(!el) return; el.classList.remove('on'); const v = el.querySelector('video'); if(v) v.pause(); setTimeout(() => { if(!el.classList.contains('on')) el.innerHTML = ''; }, 500); }
+// meldingen
+const pushKan = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
+const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints > 1);
+const isApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+const pushAanStaat = () => pushKan() && Notification.permission==='granted' && !!store.get('push');
+const urlKey = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
+async function pushAbo(){
+  const reg = await navigator.serviceWorker.register('/sw.js'); await navigator.serviceWorker.ready;
+  let sub = await reg.pushManager.getSubscription();
+  if(!sub) sub = await reg.pushManager.subscribe({userVisibleOnly:true, applicationServerKey:urlKey(VAPID_PUB)});
+  const r = await fetch(ACC_API + '/push-sub', {method:'POST', headers:{'content-type':'application/json'}, body:JSON.stringify({tk:TOKEN, sub:sub.toJSON()})});
+  if(!r.ok) throw new Error('server');
+}
+async function pushAan(){
+  if(!VAPID_PUB || !TOKEN){ toast('Meldingen zijn er bijna. Probeer het later nog eens'); return; }
+  let perm = 'default'; try{ perm = await Notification.requestPermission(); }catch(e){}
+  if(perm!=='granted'){ toast('Meldingen staan uit in je instellingen'); return; }
+  try{ await pushAbo(); store.set('push', 1); ui.bvUitleg = 0; toast('Meldingen staan aan'); render(); }
+  catch(e){ toast('Aanzetten lukte niet. Probeer het zo nog eens'); }
+}
+// bij het openen van de app het abonnement opnieuw doorgeven, voor het geval het token of het abonnement is veranderd
+function pushSync(){ if(VAPID_PUB && TOKEN && pushAanStaat()) pushAbo().catch(() => {}); }
+function bevelMeld(){
+  if(!S || bevelSet()==='uit') return '';
+  if(pushAanStaat()) return `<div class="bvmeld aan">${ic('check')}<span><b>Meldingen staan aan</b><small>Het Hof kan je bereiken, ook als Slokkie dicht is</small></span></div>`;
+  return `<button class="bvmeld" data-a="bevelMeld">${ic('crown')}<span><b>Zet meldingen aan</b><small>Dan krijg je het Koninklijk Bevel ook als Slokkie dicht is</small></span></button>`;
+}
+function viewBevelUitleg(){
+  const stap = (n, t, s) => `<li><i>${n}</i><span><b>${t}</b><small>${s}</small></span></li>`;
+  const ios = isIOS() && !isApp();
+  return `<div class="sheetbg"><div class="sheet prem bvsheet" role="dialog" aria-label="Meldingen aanzetten"><button class="sheetx" data-a="bevelUitlegClose" aria-label="Sluiten"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <small class="premk">Koninklijk Bevel</small><h2>Het Hof roept je</h2>
+    <p class="sub">Op een willekeurig moment krijgt iemand een bevel van de Koning. Zet meldingen aan, dan hoor je het ook als Slokkie dicht is.</p>
+    ${ios ? `<ol class="bvstap">${stap(1, 'Tik op Delen', 'Het vierkantje met het pijltje onderaan in Safari')}${stap(2, 'Kies Zet op beginscherm', 'Slokkie staat dan als app op je telefoon')}${stap(3, 'Open Slokkie vanaf je beginscherm', 'Log in, speel mee en tik daar op Zet meldingen aan')}</ol>
+      <p class="hint">Op een iPhone kunnen alleen apps op het beginscherm meldingen krijgen. Zo werkt Apple.</p><button class="btn cream" data-a="bevelUitlegClose">Begrepen</button>`
+    : pushKan() ? `<button class="btn cream" data-a="bevelAan">Meldingen aanzetten</button><button class="btn ghost" data-a="bevelUitlegClose">Niet nu</button>`
+    : `<p class="hint">Deze browser kan geen meldingen ontvangen. Speel je mee in Chrome of Safari, dan kan het wel.</p><button class="btn cream" data-a="bevelUitlegClose">Sluiten</button>`}
+  </div></div>`;
+}
+
 function hostCreate(){
   S = { code:genCode(), mode:'classic', phase:'lobby',
-        set:{ rounds:15, intensity:'normal', types:{quiz:1,likely:1,never:1,tot:1,tap:1,wheel:1,bom:1,kent:1,hl:1,duel:1}, rad:{flirt:1,drama:1}, mini:allMini(), dow:'normaal', boer:{n:'auto', inzet:'slokken', tijd:15} },
+        set:{ rounds:15, intensity:'normal', types:{quiz:1,likely:1,never:1,tot:1,tap:1,wheel:1,bom:1,kent:1,hl:1,duel:1}, rad:{flirt:1,drama:1}, mini:allMini(), dow:'normaal', boer:{n:'auto', inzet:'slokken', tijd:15}, bevel:'soms' },
         players:[], n:0, total:15, r:null, res:null, bus:null, seq:0 };
   H.tokens = {}; H.decks = {}; H.seen = {}; H.fresh = true; AVS = {};
   role = 'host'; offset = 0;
@@ -4062,7 +4207,7 @@ function hostCreate(){
   hostNet(); hostRelay(); hostLoopStart(); push();
 }
 function hostResume(saved){
-  S = saved.S; if(S.set && !S.set.mini) S.set.mini = allMini(); if(S.set && !S.set.dow) S.set.dow = 'normaal'; if(S.set && !S.set.boer) S.set.boer = {n:'auto', inzet:'slokken', tijd:15}; H.tokens = saved.tokens || {}; H.decks = saved.decks || {}; H.seen = {}; H.fresh = false;
+  S = saved.S; if(S.set && !S.set.mini) S.set.mini = allMini(); if(S.set && !S.set.dow) S.set.dow = 'normaal'; if(S.set && !S.set.boer) S.set.boer = {n:'auto', inzet:'slokken', tijd:15}; if(S.set && !S.set.bevel) S.set.bevel = 'soms'; H.tokens = saved.tokens || {}; H.decks = saved.decks || {}; H.seen = {}; H.fresh = false;
   AVS = saved.avs || {};
   role = 'host'; offset = 0;
   myId = H.tokens[TOKEN] || addPlayer(TOKEN, me.name, me.drive, me.gender);
@@ -7586,7 +7731,7 @@ document.addEventListener('visibilitychange', () => {
 });
 /* na elke nieuwe stand: trillen bij slokken en profielstatistieken bijwerken na een potje */
 function onState(){
-  checkVib(); fxState();
+  checkVib(); fxState(); bevelCheck();
   const p = P(myId);
   if(S && S.phase==='end' && S.gid && p && PROF && !(PROF.counted||[]).includes(S.gid)){
     updateProfile(q => {
@@ -8360,6 +8505,7 @@ function viewLobby(){
     if(S.mode!=='bus' && S.mode!=='vier' && S.mode!=='ub' && S.mode!=='bord') h += `<h3>${S.mode==='br' ? 'Aantal worpen' : S.mode==='wof' ? 'Aantal vragen' : S.mode==='dow' ? 'Aantal beurten' : 'Aantal rondes'}</h3><div class="seg">${[10,15,20,30].map(n => `<button class="${s.rounds===n?'on':''}" data-a="set" data-k="rounds" data-v="${n}">${n}</button>`).join('')}</div>`;
     h += `<h3>Intensiteit</h3><div class="seg">${[['rustig','Rustig'],['normal','Normaal'],['pittig','Extreem']].map(([k,l]) => `<button class="${(intLocked(s.intensity) ? 'normal' : s.intensity)===k?'on':''} ${intLocked(k) ? 'locked' : ''}" data-a="set" data-k="intensity" data-v="${k}">${intLocked(k) ? ic('lock') : ''}${l}</button>`).join('')}</div>
       <p class="hint">${s.intensity==='rustig' ? 'Alle slokken gehalveerd, minimaal 1.' : s.intensity==='pittig' ? 'Overal 1 slok extra.' : 'De standaard slokken.'}${freeLim() ? ' Rustig en Extreem zitten in Premium.' : ''}</p>`;
+    h += `<h3>Koninklijk Bevel</h3><div class="seg">${[['uit','Uit'],['soms','Soms'],['vaak','Vaak']].map(([k,l]) => `<button class="${bevelSet()===k?'on':''}" data-a="set" data-k="bevel" data-v="${k}">${l}</button>`).join('')}</div><p class="hint">${bevelSet()==='uit' ? 'Geen bevelen van het Hof.' : `Ongeveer elke ${bevelSet()==='vaak' ? '4 tot 8' : '9 tot 16'} minuten roept het Hof iemand. Het scherm wordt zwart en een perkamentrol vertelt wat er moet gebeuren.`}</p>${bevelMeld()}`;
     if(S.mode==='mini') h += `<h3>Minigames</h3>${Object.keys(MINI).map(k => `<button class="tog ${(s.mini||{})[k]?'on':''}" data-a="set" data-k="mini" data-v="${k}"><span>${MINI[k].e} ${MINI[k].l}<small>${MINI[k].d}</small></span><i class="sw"></i></button>`).join('')}<p class="hint">Bij elke minigame drinkt de verliezer. Bij een gelijke uitslag drinken alle verliezers.</p>`;
     if(S.mode==='wof') h += `<p class="hint">${MV.welOfNiet.length} spannende stellingen over relaties, geheimen en vriendschap. Iedereen kiest stiekem JA of NEE. De minderheid krijgt een strafpunt (${sip(1)} ${sl(sip(1))}). Bij gelijke verdeling niemand. Geen vraag komt twee keer.</p>`;
     if(S.mode==='classic') h += `<h3>Rondetypes</h3>${Object.keys(TYPES).map(k => `<button class="tog ${s.types[k]?'on':''}" data-a="set" data-k="type" data-v="${k}"><span>${TYPES[k].e} ${TYPES[k].l}</span><i class="sw"></i></button>`).join('')}`;
@@ -8378,6 +8524,7 @@ function viewLobby(){
       ${S.mode==='bord' ? `Maximaal: <b>${bdCfg().rounds} rondes</b><br>Drank: <b>${bdStock().map(x => BD_DR[x.k].l).join(', ')}</b><br>Slokken: <b>${BD_SLOKSET[bdCfg().slok].l}</b><br>` : S.mode==='vier' ? `Vierkanten: <b>${vkSquares()}</b><br>` : S.mode==='ub' ? `U-boten: <b>${ubSet()}</b><br>` : S.mode==='br' ? `Worpen: <b>${s.rounds}</b><br>` : S.mode!=='bus' ? `Rondes: <b>${s.rounds}</b><br>` : ''}
       Intensiteit: <b>${{rustig:'Rustig',normal:'Normaal',pittig:'Extreem'}[intLocked(s.intensity) ? 'normal' : s.intensity]}</b>
     </div>
+    ${bevelMeld()}
     <div class="waitbox"><div class="spinner"></div><b>Wachten op de host</b><span>Het spel begint zodra de host op Start tikt.</span></div>
     <button class="link" data-a="leave">Spel verlaten</button>`;
   }
@@ -9615,6 +9762,7 @@ function viewMenu(){
   if(ui.welkom && welkomOn()) return viewWelkom();
   if(ui.soon!=null) return viewSoon();
   if(ui.vipOnly) return viewVipOnly();
+  if(ui.bvUitleg) return viewBevelUitleg();
   if(ui.buy) return viewBuy();
   if(ui.prem) return viewPremium();
   if(ui.join && !role && PROF) return viewJoin();
@@ -9987,6 +10135,9 @@ const A = {
   gjump(d){ const el = document.getElementById('gs-' + d.v); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); },
   soonShop(){ ui.soon = null; ui.vipOnly = null; ui.prem = true; render(); },
   vipOnlyClose(){ ui.vipOnly = null; render(); },
+  bevelMeld(){ if(pushKan() && !(isIOS() && !isApp())){ pushAan(); return; } ui.bvUitleg = 1; render(); },
+  bevelAan(){ pushAan(); },
+  bevelUitlegClose(){ ui.bvUitleg = 0; render(); },
   pickName(d){ if(ui.form && ui.auth==='new'){ ui.form.name = d.v; ui.err = ''; ui.nameFree = null; render(); const i = $('#ppass'); if(i) i.focus(); return; } ui.val.rnname = d.v; ui.rnErr = ''; ui.rnFree = null; render(); const i = $('#rnpass'); if(i) i.focus(); },
   renameOpen(){ ui.rename = true; ui.rnErr = ''; ui.rnFree = null; ui.val.rnname = ''; ui.val.rnpass = ''; render(); const i = $('#rnname'); if(i) i.focus(); },
   renameClose(){ ui.rename = false; ui.rnErr = ''; ui.rnFree = null; ui.val.rnname = ''; ui.val.rnpass = ''; render(); },
@@ -10157,6 +10308,7 @@ const A = {
     else if(d.k==='ub') s.ub = [3,5,8].includes(+d.v) ? +d.v : 5;
     else if(d.k==='vk') s.vk = Math.max(1, Math.min(3, +d.v || 1));
     else if(d.k==='intensity') s.intensity = d.v;
+    else if(d.k==='bevel') s.bevel = d.v in BEVEL_FREQ ? d.v : 'soms';
     else if(d.k==='type'){ s.types[d.v] = s.types[d.v] ? 0 : 1; if(!Object.values(s.types).some(Boolean)){ s.types[d.v] = 1; toast('Kies minstens één rondetype'); } }
     else if(d.k==='mini'){ s.mini = s.mini || allMini(); s.mini[d.v] = s.mini[d.v] ? 0 : 1; if(!Object.values(s.mini).some(Boolean)){ s.mini[d.v] = 1; toast('Kies minstens één minigame'); } }
     else if(d.k==='boer'){ s.boer = Object.assign(boerCfg(), {[d.f]: d.v}); }
