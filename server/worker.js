@@ -438,6 +438,15 @@ export default {
     }
 
     // naam wijzigen: de eerste keer gratis, daarna met Premium
+    // account verwijderen (Apple eist dat dit in de app kan). Bestellingen blijven voor de boekhouding bewaard
+    if(path === '/delete'){
+      const cur = await auth(env, b.name, b.ck); if(!cur) return json({err:'Log opnieuw in en probeer het nog eens.'}, 401, cors);
+      if(b.zeker !== 1) return json({err:'Bevestig eerst dat je je account wilt verwijderen.'}, 400, cors);
+      await env.ACC.delete('u:' + cur._n);
+      if(cur.email && (await env.ACC.get('m:' + cur.email)) === cur._n) await env.ACC.delete('m:' + cur.email);
+      return json({ok:true}, 200, cors);
+    }
+
     if(path === '/rename'){
       const cur = await auth(env, b.name, b.ck); if(!cur) return json({err:'Log opnieuw in en probeer het nog eens.'}, 401, cors);
       const nn = String(b.newName || '').trim().replace(/\s+/g, ' ').slice(0, 16), nl = low(nn), nck = String(b.newck || '');

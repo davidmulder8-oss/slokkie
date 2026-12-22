@@ -2287,6 +2287,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .accbtn{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px;border-radius:14px;border:1px solid var(--line);background:transparent;color:var(--txt);text-align:left}
 .accbtn>svg.ic{width:20px!important;height:20px!important;color:var(--acc)}
 .accbtn span{flex:1;display:grid;gap:2px}
+.accbtn:disabled{opacity:1;color:inherit;cursor:default}.accbtn:disabled>i{display:none}
 .accbtn span b{font-size:15px}
 .accbtn span small{font-size:13px;color:var(--mute)}
 .accbtn>i{display:flex;color:var(--mute)}
@@ -3466,7 +3467,7 @@ const datum = d => { const x = typeof d==='string' ? new Date(d+'T12:00:00') : d
 // zolang er geen betaallink is, is alles gratis te spelen
 const shopOpen = () => !!PREMIUM.premium.link;
 // welkomstkorting: geldig de eerste dagen na het maken van je account, zolang je nog geen Premium of VIP hebt
-const welkomOn = () => !!(PROF && PROF.wk && !isPrem() && Date.now() - PROF.wk < PREMIUM.welkom.dagen * 864e5);
+const welkomOn = () => !NATIVE && !!(PROF && PROF.wk && !isPrem() && Date.now() - PROF.wk < PREMIUM.welkom.dagen * 864e5);
 const welkomDagen = () => PROF && PROF.wk ? Math.max(1, Math.ceil((PROF.wk + PREMIUM.welkom.dagen * 864e5 - Date.now()) / 864e5)) : 0;
 const actieOn = () => !!(PREMIUM.actie && Date.now() < PREMIUM.actie.tot && !isPrem());
 const actieUur = () => Math.max(1, Math.ceil((PREMIUM.actie.tot - Date.now()) / 36e5));
@@ -3633,6 +3634,7 @@ function shopHtml(){
 // bestellen: eerst gegevens, dan betalen bij de bank, dan 'Ik heb betaald' (mailt de bestelling en zet het aan)
 const BUYF = [['bn', 'Naam op je bankrekening', 'Zoals die bij je betaling staat', 'name'], ['em', 'E-mailadres', 'naam@voorbeeld.nl', 'email'], ['st', 'Straat en huisnummer', 'Kerkstraat 12', 'street-address'], ['pc', 'Postcode en plaats', '1234 AB Utrecht', 'address-level2']];
 function viewBuy(){
+  if(NATIVE) return '';
   const t = ui.buy, cad = !!ui.buyGift, o = cad ? PREMIUM[t] : offer(t), L = (t==='vip' ? 'Slokkie VIP' : 'Slokkie Premium') + (cad ? ' als cadeau' : ''), v = ui.val || {};
   if(!o) return '';
   if(ui.cadOk) return viewCadOk();
@@ -3665,6 +3667,7 @@ function viewCadOk(){
 }
 const cadText = c => `Ik geef je Slokkie ${c.tier==='vip' ? 'VIP' : 'Premium'} cadeau! Ga naar slokkiespel.nl, open de Shop en vul bij Al betaald? deze code in: ${c.code}`;
 function viewPremium(){
+  if(NATIVE && ui.prem!=='ok') return `<div class="sheetbg"><div class="sheet prem" role="dialog" aria-label="Premium"><small class="premk">Premium</small><h2>Dit hoort bij Premium</h2><p class="sub">Heb je Premium of VIP op je Slokkie-account? Log dan in met dat account, dan staat alles meteen aan.</p><button class="btn cream" data-a="premClose">Oké</button></div></div>`;
   const what = PREMIUM.modes.map(k => MODES[k] ? MODES[k].l : k).concat(isVip() ? ['Vroege toegang tot nieuwe updates'] : []);
   if(ui.prem==='ok' && isPrem()) return `<div class="sheetbg"><div class="sheet prem" role="dialog" aria-label="Premium"><div class="premok">${ic('check')}</div><h2>${isVip() ? 'VIP' : 'Premium'} staat aan</h2><p class="sub">Bedankt voor je steun. Alles is ontgrendeld op deze telefoon:</p><ul class="premul">${what.map(x => `<li>${esc(x)}</li>`).join('')}</ul><button class="btn green" data-a="premClose">Proost</button></div></div>`;
   return `<div class="sheetbg"><div class="sheet prem" role="dialog" aria-label="Shop"><button class="sheetx" data-a="premClose" aria-label="Sluiten"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><small class="premk">Slokkie Shop</small><h2>Ontgrendel meer</h2>${shopHtml()}<button class="btn ghost" data-a="premClose">Sluiten</button></div></div>`;
@@ -4281,7 +4284,10 @@ function bevelClose(){ clearTimeout(BV.t); const el = document.getElementById('b
 // meldingen
 const pushKan = () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
 const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints > 1);
-const isApp = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
+// NATIVE: Slokkie draait in de echte app uit de App Store of Google Play (Capacitor). Dan geen eigen betaalmanier en reclame via AdMob
+const NATIVE = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform());
+const NPLUG = n => NATIVE && window.Capacitor.Plugins ? window.Capacitor.Plugins[n] : null;
+const isApp = () => NATIVE || matchMedia('(display-mode: standalone)').matches || navigator.standalone===true;
 const pushAanStaat = () => pushKan() && Notification.permission==='granted' && !!store.get('push');
 const urlKey = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), c => c.charCodeAt(0));
 async function pushAbo(){
@@ -8366,7 +8372,7 @@ function checkVib(){
 const last = {top:null, app:null, bar:null, ov:null, menu:null};
 let tapT = null;
 function render(){
-  if(PROF && !GAD.init && GADS.client) gadInit();
+  if(PROF && !GAD.init && (GADS.client || NATIVE)) gadInit();
   const top = viewTop(), app = viewApp(), bar = viewBar();
   if(top!==last.top){ $('#top').innerHTML = top; last.top = top; tweenMine(); }
   if(app!==last.app){
@@ -8528,7 +8534,7 @@ function layCard(el, target, delay){
   const done = () => { fly.remove(); const t = document.querySelector('.pyr .pc.hl'); if(t){ t.classList.remove('hit'); void t.offsetWidth; t.classList.add('hit'); } };
   an.onfinish = done; an.oncancel = done;
 }
-function buzz(ms){ try{ if(SND.on && navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
+function buzz(ms){ try{ if(!SND.on) return; const H = NPLUG('Haptics'); if(H){ ms >= 120 ? H.vibrate({duration:Math.min(ms, 400)}) : H.impact({style:ms >= 50 ? 'MEDIUM' : 'LIGHT'}); return; } if(navigator.vibrate) navigator.vibrate(ms); }catch(e){} }
 // het getal op het viltje telt op naar de nieuwe stand
 function tweenMine(){
   const el = $('.mine .n'); if(!el) return;
@@ -8901,7 +8907,7 @@ function frLobby(){
 
 Object.assign(ICONS, {more:'<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>', chup:'<path d="m18 15-6-6-6 6"/>', chdn:'<path d="m6 9 6 6 6-6"/>', search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>', pen:'<path d="M12 20h9"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'});
 function tabbar(){
-  const T = [['home','home','Spelen'],['vrienden','users','Vrienden'],['uitleg','info','Uitleg']].concat(shopOpen() ? [['shop','bag','Shop']] : [], [['meer','more','Meer']]);
+  const T = [['home','home','Spelen'],['vrienden','users','Vrienden'],['uitleg','info','Uitleg']].concat(shopOpen() && !NATIVE ? [['shop','bag','Shop']] : [], [['meer','more','Meer']]);
   const cur = ui.tab==='updates' ? 'meer' : (ui.tab || 'home'), on = friends().filter(frOnline).length;
   return `<nav class="tabbar" aria-label="Menu">${T.map(([k,i,l]) => `<button class="${cur===k ? 'on' : ''}" data-a="tab" data-v="${k}" aria-label="${l}${k==='vrienden' && on ? ', ' + on + ' online' : ''}">${ic(i)}<span>${l}</span>${k==='vrienden' && on ? `<i class="tbdot">${on}</i>` : ''}</button>`).join('')}</nav>`;
 }
@@ -8946,6 +8952,14 @@ function homeMain(){
     <p class="foot">Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · <a class="mdx" href="/adverteren.html" target="_blank" rel="noopener">Adverteren</a> · 18+ · Drink bewust</p>`;
 }
 const QRIC = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="4" height="4" rx=".5"/><rect x="13" y="13" width="4" height="4" rx=".5"/><path d="M13 7h4v2M7 15v2h2"/></svg>';
+function viewDel(){
+  return `<div class="sheetbg"><div class="sheet" role="dialog" aria-label="Account verwijderen"><h2>Account verwijderen?</h2>
+    <p class="sub">Je account <b>${esc(PROF.name)}</b> gaat voorgoed weg: je naam, e-mailadres, munten, vrienden en statistieken. Dit kun je niet terugdraaien.</p>
+    ${isPrem() ? '<p class="sub">Let op: je Premium of VIP gaat dan ook verloren.</p>' : ''}
+    ${ui.delErr ? `<p class="err">${esc(ui.delErr)}</p>` : ''}
+    <button class="btn cream" data-a="delGo" ${ui.delBusy ? 'disabled' : ''}>${ui.delBusy ? 'Bezig...' : 'Ja, verwijder mijn account'}</button>
+    <button class="btn ghost" data-a="delClose">Annuleren</button></div></div>`;
+}
 function viewJoin(){
   const scan = ui.scan
     ? `<div class="scanbox" id="scanslot"><i class="scanframe"></i>${ui.scanErr ? `<p class="scanerr">${esc(ui.scanErr)}</p>` : '<p class="scanhint">Richt je camera op de QR-code van de host</p>'}</div><button class="btn ghost scanstop" data-a="scanClose">Stop met scannen</button><p class="scanof">of vul de code in</p>`
@@ -9018,6 +9032,11 @@ function scanStop(){
   if(SCAN.st){ SCAN.st.getTracks().forEach(t => t.stop()); SCAN.st = null; }
   if(SCAN.v){ try{ SCAN.v.pause(); }catch(e){} SCAN.v.srcObject = null; }
 }
+if(NATIVE) document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('a[href]'); if(!a) return;
+  let u; try{ u = new URL(a.href, location.href); }catch(x){ return; }
+  if(a.target==='_blank' || u.host!==location.host){ const B = NPLUG('Browser'); if(B){ e.preventDefault(); B.open({url:u.href}); } }
+}, true);
 document.addEventListener('visibilitychange', () => { if(document.hidden && ui.scan){ scanStop(); ui.scan = false; render(); } });
 function mailBox(){
   const p = PROF, edit = ui.mailEdit || !p.email || p.mailErr;
@@ -9062,7 +9081,7 @@ function weekendBox(){
   const sub = n.wd==='Sun' ? 'Volgende vrijdag en zaterdag liggen er weer munten klaar.' : 'Open Slokkie op vrijdag en zaterdag, dan staan de munten erbij.';
   return `<div class="wbox"><div class="wbox-h"><b>Weekendbeloning</b><small>${sub}</small></div>
     <div class="wtiles">${tile('Fri', 'Vrijdag', 20, 0)}${tile('Sat', 'Zaterdag', 10, 1)}</div>
-    <button class="accbtn" data-a="tab" data-v="shop"><i class="coin big"></i><span><b>${PROF.coins || 0} munten</b><small>${owns('bord') || isPrem() ? 'Drinkopoly heb je al' : (PROF.coins || 0) >= 55 ? 'Genoeg voor Drinkopoly' : 'Nog ' + (55 - (PROF.coins || 0)) + ' tot Drinkopoly'}</small></span><i>${ic('right')}</i></button></div>`;
+    <button class="accbtn" ${NATIVE ? 'disabled' : 'data-a="tab" data-v="shop"'}><i class="coin big"></i><span><b>${PROF.coins || 0} munten</b><small>${owns('bord') || isPrem() ? 'Drinkopoly heb je al' : (PROF.coins || 0) >= 55 ? 'Genoeg voor Drinkopoly' : 'Nog ' + (55 - (PROF.coins || 0)) + ' tot Drinkopoly'}</small></span><i>${ic('right')}</i></button></div>`;
 }
 // taalkeuze: Nederlands, Vlaams, Engels of Brabants. De namen zelf worden nooit vertaald
 const LANGAB = {nl:'NL', vl:'VL', en:'EN', bra:'NB'};
@@ -9084,10 +9103,11 @@ function homeMeer(){
     ${weekendBox()}
     ${mailBox()}
     <h3 class="langh">Taal</h3>${langPick()}
-    <button class="hlink" data-a="instOpen">${ic('crown')}<span><b>Slokkie als app</b><small>Zet Slokkie op je telefoon, voor iPhone en Android</small></span><i>${ic('right')}</i></button>
+    ${NATIVE ? '' : `<button class="hlink" data-a="instOpen">${ic('crown')}<span><b>Slokkie als app</b><small>Zet Slokkie op je telefoon, voor iPhone en Android</small></span><i>${ic('right')}</i></button>`}
     <button class="hlink" data-a="ckOpen">${ic('lock')}<span><b>Privacy en cookies</b><small>Wat Slokkie bewaart en waarom</small></span><i>${ic('right')}</i></button>
+    ${PROF ? `<button class="hlink" data-a="delOpen">${ic('cross')}<span><b>Account verwijderen</b><small>Je account en gegevens voorgoed weghalen</small></span><i>${ic('right')}</i></button>` : ''}
     <div class="mlist">
-      <button class="hlink" data-a="tab" data-v="shop">${ic('bag')}<span><b>Shop</b><small>Premium en VIP, één keer betalen</small></span><i>${ic('right')}</i></button>
+      ${NATIVE ? '' : `<button class="hlink" data-a="tab" data-v="shop">${ic('bag')}<span><b>Shop</b><small>Premium en VIP, één keer betalen</small></span><i>${ic('right')}</i></button>`}
       <button class="hlink" data-a="tab" data-v="vrienden">${ic('users')}<span><b>Mijn statistieken</b><small>Je potjes en slokken per dag</small></span><i>${ic('right')}</i></button>
       <button class="hlink" data-a="tab" data-v="updates">${ic('news')}<span><b>Updates</b><small>Wat er nieuw is in Slokkie</small></span><i>${ic('right')}</i></button>
     </div>
@@ -9101,7 +9121,7 @@ function homeShop(){
 function homeUpdates(){
   const nx = NEXT_UPDATE(), days = Math.ceil((nx - new Date()) / 864e5);
   return `<button class="backlink" data-a="tab" data-v="meer">${ic('left')} Meer</button><h1 class="htitle">Updates</h1>
-    <div class="nextup"><small>Volgende update</small><b>${datum(nx)}</b><span>Nog ${days} ${days===1 ? 'dag' : 'dagen'}. ${isVip() ? 'Als VIP speel je nieuwe dingen al eerder.' : 'VIP-leden spelen nieuwe dingen al eerder.'}</span>${isVip() ? '' : `<button class="mini" data-a="tab" data-v="shop">Word VIP</button>`}</div>
+    <div class="nextup"><small>Volgende update</small><b>${datum(nx)}</b><span>Nog ${days} ${days===1 ? 'dag' : 'dagen'}. ${isVip() ? 'Als VIP speel je nieuwe dingen al eerder.' : 'VIP-leden spelen nieuwe dingen al eerder.'}</span>${isVip() ? '' : `${NATIVE ? '' : '<button class="mini" data-a="tab" data-v="shop">Word VIP</button>'}`}</div>
     <div class="credits"><div class="crmaker"><small>Gemaakt door</small><b><a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a></b><p>Slokkie is bedacht, ontworpen en gebouwd door Muldex. Kijk op <a href="https://muldex.nl" target="_blank" rel="noopener">muldex.nl</a></p></div><small>Met dank aan</small><b>Onze VIP-supporters</b>${VIP_CREDITS.length ? `<div class="crnames">${VIP_CREDITS.map(n => `<span>${esc(n)}</span>`).join('')}</div>` : `<p>Hier komen de namen van iedereen die Slokkie als VIP steunt.</p>`}${isVip() && PROF && !VIP_CREDITS.includes(PROF.name) ? `<p class="crme">Jij bent VIP: jouw naam komt erbij in de volgende update.</p>` : ''}</div>
     <div class="ulog">${UPDATES.map(u => `<article><time>${datum(u.d)}</time><h2>${esc(u.t)}</h2><ul>${u.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></article>`).join('')}</div>`;
 }
@@ -9117,7 +9137,7 @@ function viewConnecting(){
 function hpBanner(host){
   const hn = S.hid && P(S.hid) ? P(S.hid).name : 'de host';
   if(S.hp) return `<div class="hpban"><img src="img/ridder.webp?v=1" alt="" width="40" height="52"><span><b>Premium-potje</b><small>${host ? 'Dankzij jouw Premium speelt de hele groep zonder reclame, met alle spellen en vragen' : `Dit potje is zonder reclame dankzij ${esc(hn)}. Alle spellen en vragen staan open`}</small></span></div>`;
-  if(host && shopOpen()) return `<button class="hpban free" data-a="endPrem"><img src="img/ridder.webp?v=1" alt="" width="40" height="52"><span><b>Speel zonder reclame</b><small>Met Premium speelt de hele groep zonder reclame. Alleen jij hebt het nodig, minder dan één biertje</small></span>${ic('right')}</button>`;
+  if(host && shopOpen() && !NATIVE) return `<button class="hpban free" data-a="endPrem"><img src="img/ridder.webp?v=1" alt="" width="40" height="52"><span><b>Speel zonder reclame</b><small>Met Premium speelt de hele groep zonder reclame. Alleen jij hebt het nodig, minder dan één biertje</small></span>${ic('right')}</button>`;
   return '';
 }
 function viewLobby(){
@@ -10381,7 +10401,24 @@ const AD_SEC = 10;
    Google bepaalt zelf hoe vaak er echt reclame komt (minimaal 90 seconden ertussen). Komt er geen, dan tonen we onze eigen. */
 const GADS = {client:'ca-pub-3265133065246565', test:false};
 const GAD = {ok:false, on:false, init:false};
+/* In de app: AdMob in plaats van AdSense (AdSense mag niet in apps). ios/and = advertentie-ID's uit AdMob.
+   Leeg = proefreclame van Google zelf, zodat de keuring bij Apple met echte werking kan testen */
+const AMOB = {ios:'', and:'', test:{ios:'ca-app-pub-3940256099942544/4411468910', and:'ca-app-pub-3940256099942544/1033173712'}};
+async function amobInit(){
+  const M = NPLUG('AdMob'); if(!M) return;
+  try{
+    await M.initialize({initializeForTesting:false});
+    try{ const st = await M.trackingAuthorizationStatus(); if(st && st.status==='notDetermined') await M.requestTrackingAuthorization(); }catch(e){}
+    GAD.am = M; GAD.ok = true;
+    const plat = window.Capacitor.getPlatform && window.Capacitor.getPlatform()==='android' ? 'and' : 'ios';
+    GAD.amId = AMOB[plat] || AMOB.test[plat];
+    amobLaad();
+  }catch(e){}
+}
+function amobLaad(){ if(!GAD.am || GAD.amKlaar || GAD.amLaadt) return; GAD.amLaadt = 1;
+  GAD.am.prepareInterstitial({adId:GAD.amId, isTesting:!(AMOB.ios || AMOB.and)}).then(() => { GAD.amKlaar = 1; }).catch(() => {}).finally(() => { GAD.amLaadt = 0; }); }
 function gadInit(){
+  if(NATIVE){ if(!GAD.init && !isPrem()){ GAD.init = true; amobInit(); } return; }
   if(GAD.init || !GADS.client || isPrem()) return; GAD.init = true;
   window.adsbygoogle = window.adsbygoogle || [];
   window.adBreak = window.adConfig = o => window.adsbygoogle.push(o);
@@ -10394,6 +10431,14 @@ function gadInit(){
 }
 // probeer een Google-reclame. klaar(true) als Google er een liet zien, klaar(false) als niet
 function gadBreak(name, klaar){
+  if(GAD.am){
+    if(isPrem() || !GAD.amKlaar || Date.now() - (GAD.amAt || 0) < 90000){ amobLaad(); klaar(false); return; }
+    GAD.amKlaar = 0; GAD.on = true; musLast = null; if(MUS.el) try{ MUS.el.pause(); }catch(e){}
+    let af = false; const einde = v => { if(af) return; af = true; GAD.on = false; musLast = null; GAD.amAt = Date.now(); [h1, h2].forEach(h => h && h.then && h.then(x => x.remove()).catch(() => {})); amobLaad(); klaar(v); };
+    const h1 = GAD.am.addListener('interstitialAdDismissed', () => einde(true)), h2 = GAD.am.addListener('interstitialAdFailedToShow', () => einde(false));
+    GAD.am.showInterstitial().catch(() => einde(false));
+    return;
+  }
   if(!GAD.ok || !window.adBreak || isPrem()){ klaar(false); return; }
   let gezien = false, af = false; const einde = v => { if(af) return; af = true; GAD.on = false; musLast = null; klaar(v); };
   try{
@@ -10451,7 +10496,7 @@ function viewAd(){
     <div class="adtop"><small>Advertentie</small><i class="adtrack"><i id="adbar" style="width:0%"></i></i></div>
     ${body}
     <button class="btn ghost" id="adclose" data-a="adClose" disabled>${adBtn(AD_SEC)}</button>
-    <button class="alink adprem" data-a="adPrem">Geen reclame? Met Premium of VIP speel je zonder</button>
+    ${NATIVE ? '' : '<button class="alink adprem" data-a="adPrem">Geen reclame? Met Premium of VIP speel je zonder</button>'}
     <a class="alink adown" href="/adverteren.html" target="_blank" rel="noopener">Wil jij jouw reclame hier?</a></div></div>`;
 }
 function viewBlock(){
@@ -10484,6 +10529,7 @@ function viewMenu(){
   if(ui.bvUitleg) return viewBevelUitleg();
   if(ui.buy) return viewBuy();
   if(ui.prem) return viewPremium();
+  if(ui.del && PROF) return viewDel();
   if(ui.join && !role && PROF) return viewJoin();
   if(ui.menu && ui.rules && !(role && S)) return viewRules(ui.rules);
   if(!ui.menu || !role || !S){ ui.rules = null; return ''; }
@@ -10840,6 +10886,18 @@ const A = {
   menu(){ ui.menu = !ui.menu; render(); },
   menuClose(){ ui.menu = false; ui.prem = null; render(); },
   prem(){ ui.prem = true; render(); },
+  delOpen(){ ui.del = true; ui.delErr = ''; render(); },
+  delClose(){ ui.del = false; ui.delErr = ''; render(); },
+  async delGo(){
+    if(!PROF || ui.delBusy) return; ui.delBusy = true; ui.delErr = ''; render();
+    try{
+      await accApi('/delete', {name:PROF.name, ck:PROF.ck, zeker:1});
+      const ck = PROF.ck; (FR.mq || []).filter(c => c.connected).forEach(c => { try{ c.publish(accTopic(ck), '', {retain:true, qos:1}); }catch(x){} });   // ook de versleutelde reservekopie weg
+      const id = PROF.id, ps = profiles(); delete ps[id]; saveProfiles(ps);
+      ui.del = false; setProfile(null); toast('Je account is verwijderd');
+    }catch(e){ ui.delErr = e.message; }
+    ui.delBusy = false; render();
+  },
   joinOpen(){ ui.join = true; ui.err = ''; render(); const i = $('#code'); if(i) i.focus(); },
   joinClose(){ scanStop(); ui.scan = false; ui.scanErr = ''; ui.join = false; ui.err = ''; render(); },
   scanOpen(){ ui.scan = true; ui.scanErr = ''; ui.err = ''; render(); },
@@ -10848,7 +10906,7 @@ const A = {
   endPrem(){ ui.prem = true; render(); },
   nudgeX(){ ui.nudgeX = true; render(); },
   nudgeOpen(){ ui.nudgeX = false; ui.nudgeAgain = true; render(); },
-  nudgeShop(){ ui.tab = 'shop'; ui.prem = null; render(); scrollTo(0,0); },
+  nudgeShop(){ if(NATIVE){ ui.prem = true; render(); return; } ui.tab = 'shop'; ui.prem = null; render(); scrollTo(0,0); },
   cmpToggle(){ ui.cmpOpen = !ui.cmpOpen; render(); },
   welkomClose(){ ui.welkom = false; render(); },
   soon(d){ ui.soon = +d.v || 0; render(); },
@@ -10856,7 +10914,7 @@ const A = {
   gjump(d){ const el = document.getElementById('gs-' + d.v); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); },
   soonShop(){ ui.soon = null; ui.vipOnly = null; ui.prem = true; render(); },
   vipOnlyClose(){ ui.vipOnly = null; render(); },
-  bevelMeld(){ if(pushKan() && !(isIOS() && !isApp())){ pushAan(); return; } if(isIOS()){ ui.inst = 'ios'; ui.instS = 0; } else ui.bvUitleg = 1; render(); },
+  bevelMeld(){ if(NATIVE){ toast('Meldingen in de app komen binnenkort'); return; } if(pushKan() && !(isIOS() && !isApp())){ pushAan(); return; } if(isIOS()){ ui.inst = 'ios'; ui.instS = 0; } else ui.bvUitleg = 1; render(); },
   instOpen(d){ ui.inst = (d && d.v) || (isIOS() ? 'ios' : 'and'); ui.instS = 0; render(); },
   instTab(d){ ui.inst = d.v==='ios' ? 'ios' : 'and'; ui.instS = 0; render(); },
   instStap(d){ const n = INST_STAP[ui.inst].length; ui.instS = Math.max(0, Math.min(n - 1, (ui.instS || 0) + (+d.v))); render(); },
@@ -11019,7 +11077,7 @@ const A = {
   frJoin(d){ if(!PROF || !/^[A-Z]{4}$/.test(d.v || '')) return; FR.inv = FR.inv.filter(x => x.code!==d.v); ui.joinCode = d.v; ui.err = ''; C.wasIn = false; clientJoin(d.v); },
   frInvite(d){ if(!S || !S.code) return; frSend(d.v, {t:'inv', code:S.code, mode:(MODES[S.mode] || {}).l || ''}); ui.frSent = Object.assign(ui.frSent || {}, {[d.v]:S.code}); toast('Uitnodiging verstuurd'); render(); },
   async frShare(){ const c = myFc(), t = 'Voeg me toe op Slokkie! Mijn vriendencode is ' + c + '. ' + location.origin + location.pathname; try{ if(navigator.share){ await navigator.share({text:t}); return; } }catch(e){ return; } try{ await navigator.clipboard.writeText(c); toast('Code gekopieerd'); }catch(e){ toast('Je code is ' + c); } },
-  tab(d){ ui.tab = d.v; ui.prem = null; if(d.v==='uitleg') ui.ul = null; render(); scrollTo(0,0); },
+  tab(d){ if(NATIVE && d.v==='shop') return; ui.tab = d.v; ui.prem = null; if(d.v==='uitleg') ui.ul = null; render(); scrollTo(0,0); },
   pickGame(){ const el = document.getElementById('spellen'); if(el) el.scrollIntoView({behavior:'smooth', block:'start'}); },
   howToggle(){ const st = (PROF && PROF.stats) || {}; ui.howOpen = !(ui.howOpen ?? !st.games); render(); },
   music(){ MUS.on = !MUS.on; store.set('music', MUS.on); musLast = null; musSync(); render(); },
@@ -11221,7 +11279,7 @@ document.addEventListener('change', async e => {
 /* ---------- Privacy en cookies: uitleg onder Meer (geen melding, Slokkie gebruikt geen volgcookies) ---------- */
 const CK_KEY = 'slokkie-ck';
 const CK_PARTS = [
-  GADS.client ? ['Reclame van Google', 'Slokkie is gratis dankzij reclame. Een deel daarvan komt van Google AdSense. Google kan daarvoor cookies en je IP-adres gebruiken, en vraagt je eerst zelf of je toestemming geeft voor reclame op maat. Zeg je nee, dan zie je gewone reclame. Met Premium of VIP zie je helemaal geen reclame en laadt Slokkie niks van Google AdSense. Meer uitleg staat op policies.google.com/technologies/ads. We gebruiken geen Google Analytics of Facebook.']
+  GADS.client ? ['Reclame van Google', (NATIVE ? 'Slokkie is gratis dankzij reclame. Een deel daarvan komt van Google AdMob. Google kan daarvoor een advertentie-ID van je telefoon en je IP-adres gebruiken, en vraagt je eerst zelf of je toestemming geeft voor reclame op maat. Zeg je nee, dan zie je gewone reclame. Met Premium of VIP zie je helemaal geen reclame en laadt Slokkie niks van Google AdMob.' : 'Slokkie is gratis dankzij reclame. Een deel daarvan komt van Google AdSense. Google kan daarvoor cookies en je IP-adres gebruiken, en vraagt je eerst zelf of je toestemming geeft voor reclame op maat. Zeg je nee, dan zie je gewone reclame. Met Premium of VIP zie je helemaal geen reclame en laadt Slokkie niks van Google AdSense. Meer uitleg staat op policies.google.com/technologies/ads. We gebruiken geen Google Analytics of Facebook.')]
     : ['Geen volgcookies', 'Slokkie zet geen cookies van Google Analytics, Facebook of andere volgdiensten. We bouwen geen profiel van je op en verkopen niks door. De advertenties in Slokkie volgen je niet: het zijn gewone plaatjes met een link.'],
   ['Op je telefoon', 'In de opslag van je browser bewaren we wat nodig is om te spelen: je profiel (naam, foto, jongen of meisje en je statistieken), een versleutelde controle van je wachtwoord, dat je ingelogd blijft, je taal, geluid en muziek, je laatste spel zodat je terug kunt komen, en of je Premium of VIP hebt. Dit blijft op je telefoon. Wissen kan door uit te loggen of je browsergegevens te wissen.'],
   ['Op onze server', 'Op onze server (bij Cloudflare) staan je naam, je e-mailadres, een sleutel van je account (niet je wachtwoord), je vriendencode, munten, aankopen en naamwijzigingen. Per potje bewaren we wanneer het was, welk spel, de namen van de spelers en de taal. Dat gebruiken we voor statistieken, zoals welke spellen populair zijn.'],
@@ -11229,7 +11287,7 @@ const CK_PARTS = [
   ['Bestellingen', 'Koop je Premium of VIP, dan bewaren we de naam op je bankrekening, je e-mailadres en je adres, om je betaling te controleren. Betalen gaat via een betaalverzoek van de Rabobank. Wij zien je bankgegevens alleen zoals ze bij de betaling staan.'],
   ['Samen spelen', 'Om telefoons met elkaar te verbinden gebruikt Slokkie PeerJS en openbare servers van EMQX en HiveMQ. Die diensten en je medespelers kunnen daarbij je IP-adres zien. Een reservekopie van je account gaat daar versleuteld overheen, zodat je op een andere telefoon kunt inloggen.'],
   ['Andere diensten', 'Lettertypes komen van Google Fonts, een paar scripts van jsDelivr en de website zelf staat bij GitHub Pages. Zoals bij elke website zien die je IP-adres als je de pagina laadt.'],
-  ['Vragen of verwijderen', 'Wil je weten wat we van je hebben, of wil je dat we je account en gegevens verwijderen? Mail ons, dan regelen we het.']
+  ['Account verwijderen', 'Je kunt je account zelf verwijderen via Meer, Account verwijderen. Je naam, e-mailadres, munten, vrienden en statistieken gaan dan voorgoed weg. Wil je weten wat we van je hebben, of lukt het niet? Mail ons, dan regelen we het.']
 ];
 function ckShow(full){
   let el = document.getElementById('ckbar');
