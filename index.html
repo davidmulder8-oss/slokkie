@@ -2243,9 +2243,8 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .wltop{position:relative;isolation:isolate;margin:-10px calc(var(--sr) * -1) 0 calc(var(--sl) * -1);padding:0 var(--sr) 22px var(--sl);background:#5e171c;overflow:hidden;border-radius:0 0 32px 32px;box-shadow:0 18px 40px rgba(58,20,16,.28)}
 .wltop:after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(120% 60% at 50% 100%,rgba(233,197,107,.16),transparent 60%),repeating-linear-gradient(135deg,rgba(255,255,255,.025) 0 14px,transparent 14px 28px)}
 .wlbg{position:absolute;inset:calc(64px + env(safe-area-inset-top)) 0 auto;aspect-ratio:16/9;z-index:-1}
-.wlbg img{display:block;width:100%;height:100%;object-fit:cover;animation:wlzoom 20s ease-in-out infinite alternate}
+.wlbg img,.wlbg video{display:block;width:100%;height:100%;object-fit:cover}
 .wlbg:after{content:"";position:absolute;inset:0 0 -1px;background:linear-gradient(#5e171c,rgba(94,23,28,0) 14%,rgba(94,23,28,0) 64%,#5e171c)}
-@keyframes wlzoom{from{transform:scale(1.02)}to{transform:scale(1.1)}}
 .wlbar{display:flex;align-items:center;gap:10px;height:64px;padding-top:env(safe-area-inset-top)}
 .wlbar img{width:40px;height:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
 .wlbar b{flex:1;font:700 30px/1 "Grenze Gotisch","Grenze",serif!important;color:#fcf2e1;letter-spacing:.01em;text-shadow:0 2px 8px rgba(0,0,0,.45)}
@@ -2279,13 +2278,24 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .wlfeat img{width:46px;height:46px;object-fit:contain;margin-bottom:4px}
 .wlfeat b{font-size:15.5px;line-height:1.2;color:var(--txt)}
 .wlfeat small{color:var(--mute);font-size:13.5px;line-height:1.35}
+.wllog{min-height:36px;padding:0 16px;border-radius:999px;border:0;background:rgba(252,242,225,.14);box-shadow:inset 0 0 0 1px rgba(252,242,225,.4);color:#fcf2e1;font:700 14.5px/1 "Figtree",sans-serif;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.wllog:active{transform:scale(.97)}
+.wlt em{font:inherit!important;font-style:normal!important;color:#f5cd5b}
+.wlsteps{position:relative}
+.wlsteps li{position:relative}
+.wlsteps li:not(:last-child):after{content:"";position:absolute;left:18px;top:calc(50% + 21px);height:calc(100% - 42px);width:2px;margin-left:-1px;background:repeating-linear-gradient(#c9952c 0 4px,transparent 4px 8px)}
+.wlsteps li+li{border-top:0}
+.wlend{position:relative;display:grid;grid-template-columns:1fr;margin-top:34px;padding:22px 96px 20px 22px;border-radius:24px;background:radial-gradient(130% 120% at 0% 0%,#a8352c,#6e1c1f 70%);border:2px solid var(--outline);box-shadow:0 4px 0 var(--outline),0 14px 28px rgba(74,50,24,.22);overflow:visible;min-height:140px}
+.wlend h2{margin:0;font:800 25px/1.05 "Grenze","Figtree",serif!important;color:#fcf2e1!important;text-wrap:balance}
+.wlend p{margin:8px 0 0;color:#f3d9b6;font-size:14.5px;line-height:1.4}
+.wlend .wlk{position:absolute;right:-6px;bottom:-2px;width:112px;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
 .wlcta{position:sticky;bottom:0;z-index:5;display:grid;gap:10px;margin:22px calc(var(--sr) * -1) 0 calc(var(--sl) * -1);padding:16px var(--sr) calc(14px + env(safe-area-inset-bottom)) var(--sl);background:linear-gradient(rgba(239,226,196,0),rgba(239,226,196,.97) 26px)}
 .wlcta .btn{margin:0!important;min-height:56px;font-size:17px}
 .wl .langpick{margin:16px 0 4px}
 .wl .langpick button{min-height:42px;font-size:16px}
 .wl .foot{margin-top:10px;line-height:1.6;text-align:center}
 @media (min-width:500px){.wlphones{height:370px}.wlph{width:168px}.wlph.m{width:188px;margin-left:-94px}.wlph.l{margin-left:-196px}.wlph.r{margin-left:28px}}
-@media (prefers-reduced-motion:reduce){.wlbg img,.wlph.m{animation:none}}
+@media (prefers-reduced-motion:reduce){.wlph.m{animation:none}}
 .langpick .fl{position:relative;width:30px;height:30px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2px var(--outline),0 2px 3px rgba(42,31,20,.35);transition:box-shadow .2s,transform .2s}
 .langpick .fl svg{display:block;width:100%;height:100%}.langpick .fl img{display:block;width:100%;height:100%;object-fit:cover;object-position:46% 50%}
 .langpick .fl:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 120%,rgba(0,0,0,.28),rgba(0,0,0,0) 60%)}
@@ -2897,8 +2907,8 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .sbtop .ic{width:14px!important;height:14px!important;stroke-width:2.6;color:#1f2e4a}
 /* Bussen: Disco-knop over de hele breedte */
 .bigopt.o-disco{grid-column:1/-1;min-height:64px!important;background:linear-gradient(110deg,#8e2a24,#c9973e 35%,#2f4f86 70%,#4f7a35)!important;border:2px solid #f3d68a!important;color:#fff!important;text-shadow:0 2px 0 rgba(0,0,0,.35)}
-/* viering 1000+ gebruikers */
-.viering{position:relative;margin:4px 0 16px;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#1f2e4a url(img/viering-1000.jpg?v=1) center/cover;box-shadow:inset 0 0 0 2px #b8862a,0 4px 12px rgba(40,24,8,.3)}
+/* viering 2000+ gebruikers */
+.viering{position:relative;margin:4px 0 16px;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#1f2e4a url(img/viering-2000.jpg?v=1) center/cover;box-shadow:inset 0 0 0 2px #b8862a,0 4px 12px rgba(40,24,8,.3)}
 .viering #vierslot,.viering video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover}
 .viering:after{content:"";position:absolute;inset:0;border-radius:16px;box-shadow:inset 0 0 0 2px #b8862a;pointer-events:none}
 /* tekst op de houten tafel leesbaar houden */
@@ -3422,7 +3432,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
-  {d:'2026-12-23', t:'Nieuw welkomstscherm', items:['Het eerste scherm is helemaal opnieuw ontworpen, met de taverne van het hof bovenaan','Je ziet meteen hoe de app eruitziet en in drie stappen hoe Slokkie werkt','Account maken staat altijd onderin beeld']},
+  {d:'2026-12-23', t:'Nieuw welkomstscherm', items:['Het eerste scherm is helemaal opnieuw ontworpen, met de taverne van het hof bovenaan','Je ziet meteen hoe de app eruitziet en in drie stappen hoe Slokkie werkt','Account maken staat altijd onderin beeld','Het filmpje van de taverne viert nu 2000+ gebruikers']},
   {d:'2026-12-22', t:'Kerstquiz', items:['Nieuw spel: een pubquiz vol kerstvragen, in 4 rondes van 5 vragen','Kerstfilms, kerstmuziek, kerst over de wereld, eten en drinken en meer. Elk potje andere vragen','Fout of te laat is 1 slok, de snelste met het goede antwoord deelt 2 uit. De laatste vraag van elke ronde telt dubbel']},
   {d:'2026-12-22', t:'QR-code scannen in de app', items:['Bij Meedoen kun je nu de QR-code van de host scannen, zonder eerst naar je camera te gaan','Zodra de code in beeld is, doe je meteen mee. Code typen kan nog steeds']},
   {d:'2026-12-22', t:'Slokkie in het Vlaams', items:['Nieuwe taal: Vlaams, met de Vlaamse Leeuw erbij. Kies hem onder Meer of op het startscherm','Alles in het spel kan in het Vlaams: van uw gsm tot een pintje en een ad fundum','Moet ge nog rijden? In het Vlaams zijt ge gewoon de BOB']},
@@ -8573,7 +8583,7 @@ function postApp(){
   const vs = document.getElementById('vierslot');
   if(vs){
     let v = ui.vierVid;
-    if(!v){ v = ui.vierVid = document.createElement('video'); v.src = 'img/viering-1000.mp4?v=2'; v.poster = 'img/viering-1000.jpg?v=1'; v.loop = true; v.autoplay = true; v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); }
+    if(!v){ v = ui.vierVid = document.createElement('video'); v.src = 'img/viering-2000.mp4?v=1'; v.poster = 'img/viering-2000.jpg?v=1'; v.loop = true; v.autoplay = true; v.muted = true; v.playsInline = true; v.preload = 'auto'; v.setAttribute('playsinline', ''); v.setAttribute('muted', ''); }
     if(v.parentNode!==vs) vs.appendChild(v);
     v.muted = true;   // altijd zonder geluid, er zit ook geen geluid meer in het filmpje
     if(v.paused) v.play().catch(() => {});
@@ -8880,14 +8890,14 @@ function viewAuth(){
   const ks = ALLG(), lo = Math.min(...ks.map(k => (GMETA[k] || [2])[0])), hi = Math.max(...ks.map(k => (GMETA[k] || [0, 2])[1]));
   const step = (n, t, sub) => `<li><i class="wlnum">${n}</i><span><b>${t}</b><small>${sub}</small></span></li>`;
   const feat = (img, t, sub) => `<li><img src="img/${img}.webp" alt="" width="64" height="64" loading="lazy"><b>${t}</b><small>${sub}</small></li>`;
-  const phone = (src, cls) => `<div class="wlph ${cls}"><img src="img/shot-${src}.webp?v=1" alt="" width="420" height="862" decoding="async"></div>`;
+  const phone = (src, cls) => `<div class="wlph ${cls}"><img src="img/shot-${src}.webp?v=2" alt="" width="420" height="862" decoding="async"></div>`;
   return `<section class="auth astart wl">
     <div class="wltop">
-      <div class="wlbg" aria-hidden="true"><img src="img/viering-1000.jpg?v=1" alt="" width="854" height="480"></div>
-      <header class="wlbar"><img src="logo.webp?v=4" alt="" width="40" height="36"><b>Slokkie</b><span class="wl18">18+</span></header>
+      <div class="wlbg" aria-hidden="true"><video src="img/viering-2000.mp4?v=1" poster="img/viering-2000.jpg?v=1" autoplay muted loop playsinline preload="auto" width="854" height="480"></video></div>
+      <header class="wlbar"><img src="logo.webp?v=4" alt="" width="40" height="36"><b>Slokkie</b><button class="wllog" data-a="loginForm">Inloggen</button></header>
       <div class="wlcopy">
         <p class="wleye">De drankspel-app voor je vriendengroep</p>
-        <h1 class="wlt">Drankspellen voor de niet nuchtere avonden</h1>
+        <h1 class="wlt">Drankspellen voor de <em>niet nuchtere</em> avonden</h1>
         <p class="wlsub">Iedereen speelt mee op zijn eigen telefoon. Geen kaarten, geen dobbelstenen, geen gedoe.</p>
       </div>
       <div class="wlphones" aria-hidden="true">${phone('home', 'l')}${phone('kies', 'm')}${phone('lobby', 'r')}</div>
@@ -8897,6 +8907,10 @@ function viewAuth(){
     <ol class="wlsteps">${step(1, 'Maak een account', 'Naam en foto, klaar in een minuut')}${step(2, 'Start een spel', 'Je vrienden scannen de QR-code en doen mee')}${step(3, 'Spelen maar', 'Slokkie houdt bij wie er moet drinken')}</ol>
     <h2 class="wlh">Waarom Slokkie</h2>
     <ul class="wlfeat">${feat('cards', 'Alles op je scherm', 'Geen kaarten of dobbelstenen nodig')}${feat('crown', 'Het Hof regelt het', 'Wie drinkt, wie uitdeelt, wie verliest')}${feat('dice', 'Elke avond anders', 'Van Bussen tot Drinkopoly')}${feat('cheers', 'In jouw taal', 'Nederlands, Vlaams, Brabants of Engels')}</ul>
+    <div class="wlend">
+      <img class="wlk" src="img/vipkoning.webp" alt="" width="260" height="360" loading="lazy">
+      <div><h2>Klaar voor de eerste ronde?</h2><p>Maak gratis een account en start vanavond nog je eerste spel</p></div>
+    </div>
     <div class="wlcta">${err}<button class="btn cream" data-a="newProfile">Account maken</button><button class="btn ghost" data-a="loginForm">Ik heb al een account</button></div>
     ${langPick()}
     <p class="foot">Log op elke telefoon in met je naam en wachtwoord.<br>Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · 18+ · Drink bewust</p></section>`;
@@ -9088,7 +9102,7 @@ function homeMain(){
       <label class="avpick small">${profAv(PROF,'lg')}<input type="file" accept="image/*" data-file="me" hidden></label></div>
     ${ui.err && !ui.join ? `<p class="err">${esc(ui.err)}</p>` : ''}
     ${frInvites()}
-    <div class="viering"><div id="vierslot" role="img" aria-label="Proost op 1000+ gebruikers"></div></div>
+    <div class="viering"><div id="vierslot" role="img" aria-label="Proost op 2000+ gebruikers"></div></div>
     <div class="hacts">
       <button class="hact main" data-a="pickGame"><span class="hact-t"><small>Jij bent de host</small><b>Spel starten</b><i>Kies een spel ${ic('right')}</i></span><img class="hact-art" src="img/koning.webp?v=1" alt="" width="140" height="126"></button>
       <button class="hact" data-a="joinOpen"><span class="hact-t"><small>Start een vriend al?</small><b>Meedoen</b><i>Scan of typ de code ${ic('right')}</i></span><img class="hact-art r" src="img/ridder.webp?v=1" alt="" width="96" height="128"></button>
