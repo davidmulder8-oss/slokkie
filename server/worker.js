@@ -152,7 +152,10 @@ export default {
     if(new URL(req.url).pathname === '/mq'){
       if(req.headers.get('upgrade') !== 'websocket') return new Response('websocket nodig', {status:426});
       if(origin && !ORIGINS.includes(origin) && !/^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) return new Response('nee', {status:403});
-      return env.HUB.get(env.HUB.idFromName('hub')).fetch(req);
+      // elk potje (spelcode van 4 letters) krijgt een eigen relay, zodat duizenden groepen tegelijk elkaar niet ophouden.
+      // vrienden, accountkopie en oude versies van de app gaan via de gedeelde relay
+      const k = new URL(req.url).searchParams.get('k') || '';
+      return env.HUB.get(env.HUB.idFromName(/^[A-Z]{4}$/.test(k) ? 'g:' + k : 'hub')).fetch(req);
     }
     // afmeldlink uit de actiemail (GET = de link, POST = de afmeldknop van Gmail)
     if(new URL(req.url).pathname === '/unsub'){
@@ -543,46 +546,81 @@ const okTopic = t => typeof t === 'string' && t.length < 160 && t.startsWith('sl
 const past = (f, t) => { const a = f.split('/'), b = t.split('/'); for(let i = 0; i < a.length; i++){ if(a[i] === '#') return true; if(i >= b.length || (a[i] !== '+' && a[i] !== b[i])) return false; } return a.length === b.length; };
 const LIVE = {at:0, d:null};
 export class Hub {
-  constructor(ctx, env){ this.ctx = ctx; this.subs = new Map(); ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong')); }
-  subsOf(ws){ let s = this.subs.get(ws); if(!s){ s = new Set((ws.deserializeAttachment() || {}).s || []); this.subs.set(ws, s); } return s; }
+  constructor(ctx, env){
+    this.ctx = ctx; this.env = env; this.subs = new Map();
+    // snelle lijsten: per onderwerp wie het volgt, en per voorvoegsel wie met + of # volgt. Zo hoeft een bericht niet langs iedereen
+    this.idx = new Map(); this.wild = new Map();
+    ctx.setWebSocketAutoResponse(new WebSocketRequestResponsePair('ping', 'pong'));
+    for(const ws of ctx.getWebSockets()) this.subsOf(ws);
+  }
+  pre(t){ const a = t.split('/'), i = a.findIndex(x => x === '+' || x === '#'); return i < 0 ? null : a.slice(0, i).join('/'); }
+  add(ws, t){ const p = this.pre(t), m = p === null ? this.idx : this.wild, k = p === null ? t : p; let set = m.get(k); if(!set) m.set(k, set = new Set()); set.add(ws); }
+  del(ws, t){ const p = this.pre(t), m = p === null ? this.idx : this.wild, k = p === null ? t : p, set = m.get(k); if(set){ set.delete(ws); if(!set.size) m.delete(k); } }
+  subsOf(ws){ let s = this.subs.get(ws); if(!s){ s = new Set((ws.deserializeAttachment() || {}).s || []); this.subs.set(ws, s); for(const t of s) this.add(ws, t); } return s; }
+  forget(ws){ const s = this.subs.get(ws); if(s) for(const t of s) this.del(ws, t); this.subs.delete(ws); }
+  kOf(ws){ return (ws.deserializeAttachment() || {}).k || ''; }
+  // een potjesrelay meldt aan de gedeelde relay hoeveel spelers er in zitten, voor de live-teller
+  async meld(k, n){ try{ await this.env.HUB.get(this.env.HUB.idFromName('hub')).fetch('https://hub/gc', {method:'POST', body:JSON.stringify({k, n})}); }catch(e){} }
   async fetch(req){
-    if(new URL(req.url).pathname === '/count'){
+    const u = new URL(req.url);
+    if(u.pathname === '/gc'){
+      const b = await req.json().catch(() => ({}));
+      if(/^[A-Z]{4}$/.test(b.k || '')){ if(b.n > 0) await this.ctx.storage.put('gc:' + b.k, {n:Math.min(+b.n, 99), at:Date.now()}); else await this.ctx.storage.delete('gc:' + b.k); }
+      return new Response('ok');
+    }
+    if(u.pathname === '/count'){
       // in een potje = geabonneerd op een spelcode (4 hoofdletters). Online = de app staat open
-      // in een potje: verbindingen op een spelcode (host /h, speler /c/..). Online: unieke accounts met vriendenstatus open
+      // in een potje: verbindingen op een spelcode (host /h, speler /c/..), hier en in de relays per potje. Online: unieke accounts met vriendenstatus open
       let play = 0; const ik = new Set(), spel = /^slokkie\/v1\/[A-Z]{4}\/(h$|c\/)/, vr = /^slokkie\/v1\/u\/([A-Z]{6})\/i$/;
       for(const ws of this.ctx.getWebSockets()){ let p = 0; for(const t of this.subsOf(ws)){ if(spel.test(t)) p = 1; const m = vr.exec(t); if(m) ik.add(m[1]); } play += p; }
+      const oud = Date.now() - 12 * 3600e3, weg = [];
+      for(const [key, v] of await this.ctx.storage.list({prefix:'gc:'})){ if(!v || v.at < oud) weg.push(key); else play += v.n; }
+      if(weg.length) await this.ctx.storage.delete(weg.slice(0, 128));
       return new Response(JSON.stringify({play, on:Math.max(ik.size, play)}), {headers:{'content-type':'application/json'}});
     }
+    const k = u.searchParams.get('k') || '', mijnK = /^[A-Z]{4}$/.test(k) ? k : '';
     const [client, server] = Object.values(new WebSocketPair());
-    this.ctx.acceptWebSocket(server); server.serializeAttachment({s:[]});
+    this.ctx.acceptWebSocket(server); server.serializeAttachment({s:[], k:mijnK}); this.subs.set(server, new Set());
+    if(mijnK) this.ctx.waitUntil(this.meld(mijnK, this.ctx.getWebSockets().length));
     return new Response(null, {status:101, webSocket:client});
   }
   async webSocketMessage(ws, raw){
     if(typeof raw !== 'string' || raw.length > 48000) return;
     let d; try{ d = JSON.parse(raw); }catch(e){ return; }
     const ack = () => { if(d.id) try{ ws.send(JSON.stringify({t:'a', id:d.id})); }catch(e){} };
+    // een potjesrelay is alleen voor dat ene potje
+    const k = this.kOf(ws), mag = t => okTopic(t) && (!k || t.startsWith('slokkie/v1/' + k + '/'));
     if(d.t === 's' && Array.isArray(d.topics)){
-      const s = this.subsOf(ws), nieuw = d.topics.filter(okTopic).slice(0, 60);
-      nieuw.forEach(t => s.add(t)); if(s.size > 200) return ws.close(1008, 'te veel');
-      ws.serializeAttachment({s:[...s]});
+      const s = this.subsOf(ws), nieuw = d.topics.filter(mag).slice(0, 60).filter(t => !s.has(t));
+      if(s.size + nieuw.length > 200) return ws.close(1008, 'te veel');
+      nieuw.forEach(t => { s.add(t); this.add(ws, t); });
+      ws.serializeAttachment({s:[...s], k});
       for(const f of nieuw){
         const w = f.search(/[+#]/);
         if(w < 0){ const m = await this.ctx.storage.get('r:' + f); if(m) ws.send(JSON.stringify({t:'m', topic:f, m, r:1})); }
-        else { const lijst = await this.ctx.storage.list({prefix:'r:' + f.slice(0, w), limit:100}); for(const [k, m] of lijst){ const t = k.slice(2); if(past(f, t)) ws.send(JSON.stringify({t:'m', topic:t, m, r:1})); } }
+        else { const lijst = await this.ctx.storage.list({prefix:'r:' + f.slice(0, w), limit:100}); for(const [key, m] of lijst){ const t = key.slice(2); if(past(f, t)) ws.send(JSON.stringify({t:'m', topic:t, m, r:1})); } }
       }
       return ack();
     }
-    if(d.t === 'u' && Array.isArray(d.topics)){ const s = this.subsOf(ws); d.topics.forEach(t => s.delete(t)); ws.serializeAttachment({s:[...s]}); return ack(); }
-    if(d.t === 'p' && okTopic(d.topic) && !/[+#]/.test(d.topic)){
+    if(d.t === 'u' && Array.isArray(d.topics)){ const s = this.subsOf(ws); d.topics.forEach(t => { if(s.delete(t)) this.del(ws, t); }); ws.serializeAttachment({s:[...s], k}); return ack(); }
+    if(d.t === 'p' && mag(d.topic) && !/[+#]/.test(d.topic)){
       const m = String(d.m ?? '');
       if(d.r){ if(m) await this.ctx.storage.put('r:' + d.topic, m); else await this.ctx.storage.delete('r:' + d.topic); }
-      if(m){ const uit = JSON.stringify({t:'m', topic:d.topic, m, r:0});
-        for(const o of this.ctx.getWebSockets()){ for(const f of this.subsOf(o)) if(past(f, d.topic)){ try{ o.send(uit); }catch(e){} break; } } }
+      if(m){
+        const uit = JSON.stringify({t:'m', topic:d.topic, m, r:0}), naar = new Set(this.idx.get(d.topic) || []);
+        const a = d.topic.split('/');
+        for(let i = 0; i <= a.length; i++){ const set = this.wild.get(a.slice(0, i).join('/')); if(set) for(const o of set) if(!naar.has(o)) for(const f of this.subsOf(o)) if(past(f, d.topic)){ naar.add(o); break; } }
+        for(const o of naar){ try{ o.send(uit); }catch(e){} }
+      }
       return ack();
     }
   }
-  webSocketClose(ws){ this.subs.delete(ws); try{ ws.close(); }catch(e){} }
-  webSocketError(ws){ this.subs.delete(ws); }
+  async dicht(ws){
+    const k = this.kOf(ws); this.forget(ws);
+    if(k) await this.meld(k, this.ctx.getWebSockets().filter(o => o !== ws).length);
+  }
+  async webSocketClose(ws){ try{ ws.close(); }catch(e){} await this.dicht(ws); }
+  async webSocketError(ws){ await this.dicht(ws); }
 }
 
 /* ---------- Teller: potjes per dag, per spel, per speler en de laatste partijen ----------

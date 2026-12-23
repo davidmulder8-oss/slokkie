@@ -4038,7 +4038,9 @@ function relayConnect(url, opt = {}){
   function later(){ if(!dicht && opt.reconnectPeriod) setTimeout(open, opt.reconnectPeriod); }
   open(); return c;
 }
-const mqConnect = (url, opt) => url === RELAY ? relayConnect(url, opt) : (typeof mqtt === 'undefined' ? relayConnect('wss://0.invalid', {}) : mqtt.connect(url, opt));
+// een potje krijgt zijn eigen relay (k = spelcode), zodat grote drukte bij andere groepen het spel niet ophoudt
+const relayFor = (url, code) => url === RELAY ? RELAY + (RELAY.includes('?') ? '&' : '?') + 'k=' + code : url;
+const mqConnect = (url, opt) => url.split('?')[0] === RELAY.split('?')[0] ? relayConnect(url, opt) : (typeof mqtt === 'undefined' ? relayConnect('wss://0.invalid', {}) : mqtt.connect(url, opt));
 const TOP = code => 'slokkie/v1/' + code;
 const MQOPT = () => ({clientId:'slk-'+rid(6), reconnectPeriod:2500, connectTimeout:8000, keepalive:30, clean:true});
 function hostNetState(){
@@ -4050,7 +4052,7 @@ function hostRelay(){
   if(LOCAL || false || !S) return;
   const code = S.code;
   H.mq = BROKERS.map((url, bi) => {
-    const c = mqConnect(url, MQOPT());
+    const c = mqConnect(relayFor(url, code), MQOPT());
     c.on('connect', () => { c.subscribe(TOP(code)+'/h'); hostNetState(); });
     c.on('close', hostNetState);
     c.on('error', () => {});
@@ -8316,7 +8318,7 @@ function clientRelay(){
   if(LOCAL || C.mq || false) return;
   const code = ui.code, cid = C.cid;
   C.mq = BROKERS.map(url => {
-    const c = mqConnect(url, MQOPT());
+    const c = mqConnect(relayFor(url, code), MQOPT());
     c.on('connect', () => {
       c.subscribe(TOP(code)+'/c/'+cid, () => {
         if(!(C.conn && C.conn.open)) c.publish(TOP(code)+'/h', JSON.stringify({from:cid, m:Object.assign(joinMsg(), {token:TOKEN})}));
