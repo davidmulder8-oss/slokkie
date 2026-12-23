@@ -164,7 +164,7 @@
   }
   function loadEn(){
     if(EN || enLoading) return; enLoading = true;
-    const s = document.createElement('script'); s.src = 'taal-en.js?v=43'; s.async = true;
+    const s = document.createElement('script'); s.src = 'taal-en.js?v=45'; s.async = true;
     s.onload = () => { EN = window.SLOKKIE_EN || {}; buildEn(); cache.clear(); if(lang === 'en') all(); };
     s.onerror = () => { enLoading = false; };
     document.head.appendChild(s);

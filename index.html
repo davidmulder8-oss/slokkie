@@ -2237,6 +2237,49 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .langpick button:active{transform:scale(.96)}
 .langpick button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .langpick button.on{background:var(--wine);color:#fbf3e0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.18)}
+/* ---- titels, kransen en ranglijst ---- */
+.avk{position:relative;display:inline-flex;flex:none;vertical-align:middle}
+.kr-goud:after,.kr-zilver:after{content:"";position:absolute;inset:-26%;background:center/contain no-repeat;pointer-events:none;z-index:1}
+.kr-goud:after{background-image:url(img/rang/krans-goud.svg)}
+.kr-zilver:after{background-image:url(img/rang/krans-zilver.svg)}
+.fav.kr-goud,.fav.kr-zilver{margin:4px}
+.fav em{z-index:2}
+.rk{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;flex:none;vertical-align:middle;font-style:normal;border:1.5px solid #3a2410;box-shadow:0 1px 0 #3a2410}
+.rk img{width:66%;height:66%;display:block}
+.rk0,.rk1{background:radial-gradient(circle at 35% 30%,#f3cfa6,#b0703a 78%)}
+.rk2,.rk3{background:radial-gradient(circle at 35% 30%,#ffffff,#a3adb8 78%)}
+.rk4,.rk5{background:radial-gradient(circle at 35% 30%,#fde68e,#c08a22 78%)}
+.rk.sm{width:18px;height:18px;margin-left:5px}
+.rk.lg{width:58px;height:58px;border-width:2px;box-shadow:0 3px 0 #3a2410}
+.rktag{display:flex;align-items:center;gap:6px;margin-top:2px;font-size:12.5px;font-weight:700;color:#7a5a20}
+.rktag .rk{width:18px;height:18px}
+.frtabs{margin:4px 0 6px}
+.tkaart{display:flex;align-items:center;gap:14px;margin-top:10px;padding:16px;border-radius:20px;background:linear-gradient(160deg,#8e2a24,#5e171c);border:2px solid var(--outline);box-shadow:0 3px 0 var(--outline);color:#fcf2e1}
+.tkaart .tktxt{display:grid;gap:4px;flex:1;min-width:0}
+.tkaart small{color:#f5cd5b;font-weight:700;font-size:13px}
+.tkaart b{font:800 26px/1 "Grenze","Figtree",serif!important;color:#fcf2e1!important}
+.tksub{color:#f3d9b6;font-size:13.5px;line-height:1.35}
+.tkbar{height:8px;border-radius:999px;background:rgba(0,0,0,.3);overflow:hidden}
+.tkbar i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#f6d870,#c9952c)}
+.tkaart .btn{margin:6px 0 0!important;justify-self:start;min-height:40px;padding:0 16px}
+.tkladder{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:10px 0 0}
+.tkladder span{display:grid;justify-items:center;gap:3px;opacity:.38;filter:grayscale(1)}
+.tkladder span.ok{opacity:1;filter:none}
+.tkladder small{font-size:10.5px;font-weight:700;color:var(--mute)}
+.rllist{display:grid;gap:8px}
+.rlrow{display:grid;grid-template-columns:26px auto 1fr auto;align-items:center;gap:10px;padding:10px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.rlrow.me{border:2px solid #c9952c}
+.rlpos{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;font:800 14px/1 "Figtree",sans-serif;font-style:normal;color:var(--mute)}
+.rlrow.top1 .rlpos{background:radial-gradient(circle at 35% 30%,#fde68e,#c08a22 78%);color:#3a2410;border:1.5px solid #3a2410}
+.rlrow.top2 .rlpos{background:radial-gradient(circle at 35% 30%,#fff,#a3adb8 78%);color:#3a2410;border:1.5px solid #3a2410}
+.rlrow.top3 .rlpos{background:radial-gradient(circle at 35% 30%,#f3cfa6,#b0703a 78%);color:#3a2410;border:1.5px solid #3a2410}
+.rlname{display:grid;min-width:0}
+.rlname b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rlname b small{display:inline!important;font-weight:600;color:var(--mute)}
+.rlfree{color:var(--mute);font-size:12.5px}
+.rlnum{display:grid;justify-items:end}
+.rlnum b{font:800 22px/1 "Grenze","Figtree",serif!important}
+.rlnum small{color:var(--mute);font-size:12px}
 /* ---- welkomstscherm (nieuw) ---- */
 .wl{gap:0;justify-content:flex-start;padding-top:0}
 .wl:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#efe2c4;opacity:.8}
@@ -3102,7 +3145,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=43"></script>
+<script src="taal.js?v=45"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -3327,11 +3370,22 @@ const P = id => S && S.players.find(p => p.id===id);
 const nm = id => { const p = P(id); return p ? p.name : '?'; };
 const ini = n => esc(((n||'?').trim().charAt(0) || '?').toUpperCase());
 const av = (id, cls='') => {
-  const p = P(id), src = AVS[id];
+  const p = P(id), src = AVS[id], kr = p ? kransVan(p.vip || p.own, p.pr) : '';
   if(p && p.own) cls += ' own'; else if(p && p.vip) cls += ' vip';
-  if(src && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src)) return `<img class="av ${cls}" alt="" src="${src}" style="border-color:${p?p.color:'#777'}">`;
-  return `<i class="av ${cls}" style="background:${p?p.color:'#777'}">${ini(p?p.name:'?')}</i>`;
+  const a = src && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(src) ? `<img class="av ${cls}" alt="" src="${src}" style="border-color:${p?p.color:'#777'}">`
+    : `<i class="av ${cls}" style="background:${p?p.color:'#777'}">${ini(p?p.name:'?')}</i>`;
+  return kr ? `<span class="avk ${kr}">${a}</span>` : a;
 };
+/* Titels voor Premium en VIP: je klimt op met het aantal gespeelde potjes. Iconen: game-icons.net (Lorc en Delapouite, CC BY 3.0) */
+const RANGEN = [[0, 'Schildknaap', 'schild'], [10, 'Jonkheer', 'zwaard'], [25, 'Ridder', 'helm'], [50, 'Baron', 'kasteel'], [100, 'Graaf', 'leeuw'], [200, 'Hertog', 'kroon']];
+const rangVan = g => { let i = 0; RANGEN.forEach((r, k) => { if((g || 0) >= r[0]) i = k; }); return i; };
+const mijnRang = () => PROF && isPrem() ? rangVan((PROF.stats || {}).games) : -1;
+const okRang = r => Number.isInteger(r) && r >= 0 && r < RANGEN.length;
+const rangIc = (i, cls='') => okRang(i) ? `<i class="rk rk${i} ${cls}" title="${RANGEN[i][1]}"><img src="img/rang/${RANGEN[i][2]}.svg" alt="" width="20" height="20"></i>` : '';
+const rangTag = i => okRang(i) ? `<span class="rktag rkt${i}">${rangIc(i)}${RANGEN[i][1]}</span>` : '';
+// krans om je profiel: goud voor VIP, zilver voor Premium
+const kransVan = (vip, pr) => vip ? 'kr-goud' : pr ? 'kr-zilver' : '';
+const frRang = i => i && (i.pr || i.v || i.o) ? rangVan(i.g) : -1;
 const vn = id => { const p = P(id), n = esc(p ? p.name : '?'); if(p && p.own) return `<span class="ownname">${n}<i class="owntag">${ic('crown')}Eigenaar</i></span>`; return p && p.vip ? `<span class="vipname">${n}<img class="vipk" src="img/vipkoning.webp?v=1" alt="VIP"></span>` : n; };
 const ICONS = {"left":"<path d=\"M15 5l-7 7 7 7\"/>","beer":"<path d=\"M17 11h1a3 3 0 0 1 0 6h-1\"/><path d=\"M9 12v6\"/><path d=\"M13 12v6\"/><path d=\"M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z\"/><path d=\"M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/>","check":"<path d=\"M20 6 9 17l-5-5\"/>","cross":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","question":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","thumbup":"<path d=\"M7 10v12\"/><path d=\"M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z\"/>","thumbdown":"<path d=\"M17 14V2\"/><path d=\"M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z\"/>","target":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"6\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/>","trophy":"<path d=\"M6 9H4.5a2.5 2.5 0 0 1 0-5H6\"/><path d=\"M18 9h1.5a2.5 2.5 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22\"/><path d=\"M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22\"/><path d=\"M18 2H6v7a6 6 0 0 0 12 0V2Z\"/>","star":"<path d=\"M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z\"/>","fire":"<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>","skull":"<circle cx=\"9\" cy=\"12\" r=\"1\"/><circle cx=\"15\" cy=\"12\" r=\"1\"/><path d=\"M8 20v2h8v-2\"/><path d=\"m12.5 17-.5-1-.5 1h1z\"/><path d=\"M16 20a2 2 0 0 0 1.56-3.25 8 8 0 1 0-11.12 0A2 2 0 0 0 8 20\"/>","dice":"<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 8h.01\"/><path d=\"M8 8h.01\"/><path d=\"M8 16h.01\"/><path d=\"M16 16h.01\"/><path d=\"M12 12h.01\"/>","ace":"<path d=\"M5 9c-1.5 1.5-3 3.2-3 5.5A5.5 5.5 0 0 0 7.5 20c1.8 0 3-.5 4.5-2 1.5 1.5 2.7 2 4.5 2a5.5 5.5 0 0 0 5.5-5.5c0-2.3-1.5-4-3-5.5l-7-7-7 7Z\"/><path d=\"M12 18v4\"/>","cards":"<rect x=\"3\" y=\"7\" width=\"13\" height=\"15\" rx=\"2\"/><path d=\"M8 3h11a2 2 0 0 1 2 2v13\"/>","stopwatch":"<path d=\"M10 2h4\"/><path d=\"m12 14 3-3\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","gauge":"<path d=\"m12 14 4-4\"/><path d=\"M3.34 19a10 10 0 1 1 17.32 0\"/>","flag":"<path d=\"M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z\"/><path d=\"M4 22v-7\"/>","crown":"<path d=\"M11.56 3.27a.5.5 0 0 1 .88 0l2.95 5.6a1 1 0 0 0 1.52.29l4.27-3.66a.5.5 0 0 1 .8.52l-2.83 10.25a1 1 0 0 1-.96.73H5.81a1 1 0 0 1-.96-.73L2.02 6.02a.5.5 0 0 1 .8-.52l4.27 3.66a1 1 0 0 0 1.52-.29z\"/><path d=\"M5 21h14\"/>","lock":"<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>","unlock":"<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 9.9-1\"/>","gear":"<path d=\"M4 6h10\"/><path d=\"M18 6h2\"/><path d=\"M4 12h4\"/><path d=\"M12 12h8\"/><path d=\"M4 18h12\"/><path d=\"M20 18h0\"/><circle cx=\"16\" cy=\"6\" r=\"2\"/><circle cx=\"10\" cy=\"12\" r=\"2\"/><circle cx=\"18\" cy=\"18\" r=\"2\"/>","sound":"<path d=\"M11 4.7a.7.7 0 0 0-1.2-.5L6.41 7.59A1.4 1.4 0 0 1 5.42 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.42a1.4 1.4 0 0 1 1 .41l3.38 3.39A.7.7 0 0 0 11 19.3z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.36 18.36a9 9 0 0 0 0-12.73\"/>","mute":"<path d=\"M11 4.7a.7.7 0 0 0-1.2-.5L6.41 7.59A1.4 1.4 0 0 1 5.42 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.42a1.4 1.4 0 0 1 1 .41l3.38 3.39A.7.7 0 0 0 11 19.3z\"/><path d=\"m22 9-6 6\"/><path d=\"m16 9 6 6\"/>","shuffle":"<path d=\"m18 14 4 4-4 4\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 18h1.97a4 4 0 0 0 3.3-1.7l5.45-8.6a4 4 0 0 1 3.3-1.7H22\"/><path d=\"M2 6h1.97a4 4 0 0 1 3.6 2.2\"/><path d=\"M22 18h-6.04a4 4 0 0 1-3.3-1.8l-.36-.45\"/>","home":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","exit":"<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/>","refresh":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","party":"<path d=\"M5.8 11.3 2 22l10.7-3.79\"/><path d=\"M4 3h.01\"/><path d=\"M22 8h.01\"/><path d=\"M15 2h.01\"/><path d=\"M22 20h.01\"/><path d=\"m22 2-2.24.75a2.9 2.9 0 0 0-1.96 3.12c.1.86-.57 1.63-1.45 1.63h-.38c-.86 0-1.6.6-1.76 1.44L14 10\"/><path d=\"M11 13c1.93 1.93 2.83 4.17 2 5-.83.83-3.07-.07-5-2-1.93-1.93-2.83-4.17-2-5 .83-.83 3.07.07 5 2Z\"/>","cheers":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><path d=\"M16 3.13a4 4 0 0 1 0 7.75\"/>","shots":"<path d=\"M5.12 4.1A1 1 0 0 1 6.11 3h11.78a1 1 0 0 1 .99 1.1L17.19 20.21A2 2 0 0 1 15.2 22H8.8a2 2 0 0 1-1.99-1.79z\"/><path d=\"M6 12a5 5 0 0 1 6 0 5 5 0 0 0 6 0\"/>","car":"<path d=\"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2\"/><circle cx=\"7\" cy=\"17\" r=\"2\"/><path d=\"M9 17h6\"/><circle cx=\"17\" cy=\"17\" r=\"2\"/>","camera":"<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","heart":"<path d=\"M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z\"/>","bus":"<path d=\"M8 6v6\"/><path d=\"M15 6v6\"/><path d=\"M2 12h19.6\"/><path d=\"M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/><path d=\"M9 18h5\"/><circle cx=\"16\" cy=\"18\" r=\"2\"/>","up":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","down":"<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>","zip":"<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>"};
 Object.assign(ICONS, {
@@ -3415,6 +3469,8 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-24', t:'Titels en ranglijst', items:['Met Premium of VIP verdien je een titel met elk potje: van Schildknaap via Ridder tot Hertog','Premium krijgt een zilveren krans om zijn profiel, VIP een gouden. Iedereen in de lobby en bij je vrienden ziet hem','Nieuw onder Vrienden: de Ranglijst. Zie wie van jullie deze week, deze maand of ooit de meeste potjes speelde']},
+  {d:'2026-12-24', t:'Premium en VIP: echt van jou', items:['Speel je mee in het potje van iemand met Premium, dan staan alle spellen en vragen nog steeds voor de hele groep open','Zonder reclame spelen geldt voortaan alleen voor wie zelf Premium of VIP heeft']},
   {d:'2026-12-23', t:'Nieuw welkomstscherm', items:['Het eerste scherm is helemaal opnieuw ontworpen, met de taverne van het hof bovenaan','Je ziet meteen hoe de app eruitziet, op drie telefoons','Account maken staat altijd onderin beeld','Het filmpje van de taverne viert nu 2000+ gebruikers']},
   {d:'2026-12-22', t:'Kerstquiz', items:['Nieuw spel: een pubquiz vol kerstvragen, in 4 rondes van 5 vragen','Kerstfilms, kerstmuziek, kerst over de wereld, eten en drinken en meer. Elk potje andere vragen','Fout of te laat is 1 slok, de snelste met het goede antwoord deelt 2 uit. De laatste vraag van elke ronde telt dubbel']},
   {d:'2026-12-22', t:'QR-code scannen in de app', items:['Bij Meedoen kun je nu de QR-code van de host scannen, zonder eerst naar je camera te gaan','Zodra de code in beeld is, doe je meteen mee. Code typen kan nog steeds']},
@@ -3522,10 +3578,10 @@ const actieOn = () => !!(PREMIUM.actie && Date.now() < PREMIUM.actie.tot && !isP
 const actieUur = () => Math.max(1, Math.ceil((PREMIUM.actie.tot - Date.now()) / 36e5));
 const kortOn = () => welkomOn() || actieOn();
 const offer = t => t==='premium' && kortOn() ? {...PREMIUM.premium, price:PREMIUM.welkom.price, link:PREMIUM.welkom.link, wk:1} : PREMIUM[t];
-const PREM_ITEMS = ['Geen reclame, niet voor en niet na een potje', 'Alle vragen: zonder Premium speel je met 70%', '9 Premium-spellen: Drinkopoly, Vals Gespeeld, Kroegentocht, Het Hof en meer', 'Imposteren met alle varianten: Mr. Snap er geen bal van, Allebei en Chaos', 'Slokken op Rustig of Extreem zetten', 'Je naam zo vaak wijzigen als je wilt', 'Nieuwe gamemodes zoals Spicy bij Doen of Waarheid'];
+const PREM_ITEMS = ['Geen reclame, niet voor en niet na een potje', 'Alle vragen: zonder Premium speel je met 70%', '9 Premium-spellen: Drinkopoly, Vals Gespeeld, Kroegentocht, Het Hof en meer', 'Imposteren met alle varianten: Mr. Snap er geen bal van, Allebei en Chaos', 'Slokken op Rustig of Extreem zetten', 'Je naam zo vaak wijzigen als je wilt', 'Nieuwe gamemodes zoals Spicy bij Doen of Waarheid', 'Titels van Schildknaap tot Hertog, en een zilveren krans om je profiel'];
 function cmpTable(){
   const Y = `<span class="cy">${ic('check')}</span>`, N = '<span class="cn">–</span>';
-  const rows = [['Alle gewone spellen', Y, Y, Y], ['Vragen', '70%', 'Alle', 'Alle'], ['Reclame', '10 sec', 'Geen', 'Geen'], ['9 Premium-spellen', '1x proberen', Y, Y], ['Imposteren', 'Imposter', 'Alle 4', 'Alle 4'], ['Slokken Rustig of Extreem', N, Y, Y], ['Naam wijzigen', '1 keer', 'Altijd', 'Altijd'], ['Nieuwe gamemodes zoals Spicy', N, Y, Y], ['Nieuwe spellen eerder spelen', N, N, Y], ['Gouden naam en VIP-badge', N, N, Y], ['100 credits per maand en de weigerkaart', N, N, Y], ['4 keer per week slokken uitdelen', N, N, Y], ['Je naam in de credits', N, N, Y]];
+  const rows = [['Alle gewone spellen', Y, Y, Y], ['Vragen', '70%', 'Alle', 'Alle'], ['Reclame', '10 sec', 'Geen', 'Geen'], ['9 Premium-spellen', '1x proberen', Y, Y], ['Imposteren', 'Imposter', 'Alle 4', 'Alle 4'], ['Slokken Rustig of Extreem', N, Y, Y], ['Naam wijzigen', '1 keer', 'Altijd', 'Altijd'], ['Nieuwe gamemodes zoals Spicy', N, Y, Y], ['Titels van Schildknaap tot Hertog', N, Y, Y], ['Krans om je profiel', N, 'Zilver', 'Goud'], ['Nieuwe spellen eerder spelen', N, N, Y], ['Gouden naam en VIP-badge', N, N, Y], ['100 credits per maand en de weigerkaart', N, N, Y], ['4 keer per week slokken uitdelen', N, N, Y], ['Je naam in de credits', N, N, Y]];
   const pp = kortOn() ? `<s>${esc(PREMIUM.premium.price)}</s> ${esc(PREMIUM.welkom.price)}` : esc(PREMIUM.premium.price);
   return `<table class="cmp"><thead><tr><th></th><th>Gratis</th><th class="cP">Premium</th><th class="cV">VIP</th></tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td><td class="cP">${r[2]}</td><td class="cV">${r[3]}</td></tr>`).join('')}<tr class="cprice"><td>Eenmalig</td><td>€0</td><td class="cP">${pp}</td><td class="cV">${esc(PREMIUM.vip.price)}</td></tr></tbody></table>`;
 }
@@ -4179,7 +4235,7 @@ function hostMsg(conn, m){
   if(!m || !m.t || !S) return;
   if(m.t==='join'){
     if(S.phase==='closed') return;
-    const pid = addPlayer(m.token, m.name, m.drive, m.g, m.vip, m.own);
+    const pid = addPlayer(m.token, m.name, m.drive, m.g, m.vip, m.own, m.pr, m.rk);
     P(pid).pu = m.pu ? 1 : 0;
     const newAv = okAvatar(m.av) ? m.av : null;
     const avChanged = (AVS[pid]||null) !== newAv;
@@ -4228,15 +4284,16 @@ function hostMsg(conn, m){
 }
 
 function uniqName(n, id){ const base=n; let k=2; while(S.players.some(p => p.id!==id && p.name.toLowerCase()===n.toLowerCase())) n = base+' '+(k++); return n; }
-function addPlayer(token, name, drive, g, vip, own){
+function addPlayer(token, name, drive, g, vip, own, pr, rk){
   g = g==='boy' || g==='girl' ? g : '';
+  const tl = q => { if(pr && !vip) q.pr = 1; else delete q.pr; if((pr || vip || own) && okRang(rk)) q.rk = rk; else delete q.rk; return q; };
   name = String(name||'').trim().slice(0,16) || 'Speler';
   let id = H.tokens[token]; const p = id && P(id);
-  if(p){ p.name = uniqName(name, id); p.drive = !!drive; if(g) p.g = g; p.vip = !!vip; if(own) p.own = 1; else delete p.own; p.on = true; return id; }
+  if(p){ p.name = uniqName(name, id); p.drive = !!drive; if(g) p.g = g; p.vip = !!vip; if(own) p.own = 1; else delete p.own; tl(p); p.on = true; return id; }
   id = 'p'+rid(3);
   H.tokens[token] = id;
   const color = COLORS.find(c => !S.players.some(q => q.color===c)) || COLORS[S.players.length % COLORS.length];
-  S.players.push({id, name:uniqName(name,id), color, drive:!!drive, g, drunk:0, given:0, on:true, vip:!!vip, own:own ? 1 : 0});
+  S.players.push(tl({id, name:uniqName(name,id), color, drive:!!drive, g, drunk:0, given:0, on:true, vip:!!vip, own:own ? 1 : 0}));
   return id;
 }
 
@@ -4534,7 +4591,7 @@ function hostCreate(){
         players:[], n:0, total:15, r:null, res:null, bus:null, seq:0 };
   H.tokens = {}; H.decks = {}; H.seen = {}; H.fresh = true; AVS = {};
   role = 'host'; offset = 0;
-  myId = addPlayer(TOKEN, me.name, me.drive, me.gender, isVip(), isOwn());
+  myId = addPlayer(TOKEN, me.name, me.drive, me.gender, isVip(), isOwn(), isPrem(), mijnRang());
   S.hid = myId; S.hp = isPrem();
   if(me.avatar) AVS[myId] = me.avatar;
   hostNet(); hostRelay(); hostLoopStart(); push();
@@ -8311,7 +8368,7 @@ function ownSync(){
   }catch(e){}
   render();
 }
-function joinMsg(){ return {t:'join', name:me.name, g:me.gender || '', drive:me.drive, av:me.avatar || '', vip:isVip(), own:isOwn(), pu:pushAanStaat() ? 1 : 0}; }
+function joinMsg(){ return {t:'join', name:me.name, g:me.gender || '', drive:me.drive, av:me.avatar || '', vip:isVip(), own:isOwn(), pr:isPrem() ? 1 : 0, rk:mijnRang(), pu:pushAanStaat() ? 1 : 0}; }
 function clientNet(){
   if(role!=='player') return;
   if(LOCAL){
@@ -8463,6 +8520,8 @@ const FX = {};
 function fxState(){
   if(!S) return;
   const p = P(myId), k = S.phase+'|'+rkey();
+  // reclame hangt alleen af van je eigen account: meespelers zonder Premium of VIP zien hem bij binnenkomst in de lobby, ook in een Premium-potje
+  if(role!=='host' && S.phase==='lobby' && FX.lob!==S.code && PROF && !isPrem()){ FX.lob = S.code; if(Date.now() - (ui.adAt || 0) > 120000) setTimeout(() => { if(S && S.phase==='lobby' && !ui.ad) adShow(1, 'lobby'); }, 1500); }
   if(k!==FX.k){
     if(FX.k){
       if(S.phase==='play'){
@@ -8472,7 +8531,7 @@ function fxState(){
       }
       if(S.phase==='result' && S.res && S.res.type!=='pyr' && !S.res.drinks.some(d => d.id===myId && d.n>0)){ const w = S.res.revealAt ? Math.max(0, S.res.revealAt - hnow()) + 400 : 0; setTimeout(() => { sfx('safe'); fxSafe('Veilig'); }, w); }
       if(S.phase==='sum' && !((S.cur||{})[myId])){ sfx('safe'); fxSafe('Niks drinken'); confetti(16); }
-      if(S.phase==='end'){ sfx('win'); fxWin(); if(!S.hp && !isPrem()) setTimeout(() => { if(S && S.phase==='end' && !ui.ad) adShow(1); }, 3500); }
+      if(S.phase==='end'){ sfx('win'); fxWin(); if(!isPrem()) setTimeout(() => { if(S && S.phase==='end' && !ui.ad) adShow(1); }, 3500); }
     }
     FX.k = k;
   }
@@ -8916,7 +8975,7 @@ function statAdd(drunk){
 function myCard(on){
   const st = PROF.stats || {games:0, drunk:0};
   const lobby = on && S && S.phase==='lobby' && S.code ? {c:S.code, m:(MODES[S.mode] || {}).l || ''} : null;
-  return {n:PROF.name, v:isVip() ? 1 : 0, o:isOwn() ? 1 : 0, on:on ? 1 : 0, t:Date.now(), g:st.games || 0, s:st.drunk || 0, d:PROF.days || {}, l:lobby, p:!!(S && S.phase && S.phase!=='lobby')};
+  return {n:PROF.name, v:isVip() ? 1 : 0, o:isOwn() ? 1 : 0, pr:isPrem() ? 1 : 0, on:on ? 1 : 0, t:Date.now(), g:st.games || 0, s:st.drunk || 0, d:PROF.days || {}, l:lobby, p:!!(S && S.phase && S.phase!=='lobby')};
 }
 function frPublish(only){
   if(!FR.mq || !PROF || PROF.fc!==FR.code) return;
@@ -9021,7 +9080,7 @@ function homeVrienden(){
   const sorted = fs.slice().sort((a, b) => frOnline(b) - frOnline(a) || ((FR.info[a] || {}).n || '').localeCompare((FR.info[b] || {}).n || ''));
   const row = c => { const i = FR.info[c], on = frOnline(c), op = ui.frOpen===c, pn = (PROF.frn || {})[c], nmx = i ? esc(i.n) : pn ? esc(pn) : 'Code ' + c;
     const st = !i ? 'Verzoek verstuurd · komt erbij zodra die Slokkie opent' : on ? (i.l ? 'In de lobby van ' + esc(i.l.m) : i.p ? 'Is aan het spelen' : 'Online') : 'Laatst online ' + ago(i.t);
-    return '<div class="frrow ' + (on ? 'on' : '') + '"><button class="frmain" data-a="frOpen" data-v="' + c + '"><i class="fav">' + ini(i ? i.n : pn || '?') + '<em></em></i><span><b class="' + (i && i.o ? 'ownname' : i && i.v ? 'vipname' : '') + '">' + nmx + (i && i.o ? '<i class="owntag">' + ic('crown') + 'Eigenaar</i>' : i && i.v ? '<img class="vipk" src="img/vipkoning.webp?v=1" alt="VIP">' : '') + '</b><small>' + st + '</small></span></button>'
+    return '<div class="frrow ' + (on ? 'on' : '') + '"><button class="frmain" data-a="frOpen" data-v="' + c + '"><i class="fav ' + (i ? kransVan(i.v || i.o, i.pr) : '') + '">' + ini(i ? i.n : pn || '?') + '<em></em></i><span><b class="' + (i && i.o ? 'ownname' : i && i.v ? 'vipname' : '') + '">' + nmx + (i && i.o ? '<i class="owntag">' + ic('crown') + 'Eigenaar</i>' : i && i.v ? '<img class="vipk" src="img/vipkoning.webp?v=1" alt="VIP">' : '') + '</b>' + rangTag(frRang(i)) + '<small>' + st + '</small></span></button>'
       + (on && i.l ? '<button class="btn cream frjoin" data-a="frJoin" data-v="' + esc(i.l.c) + '">Meedoen</button>' : '')
       + (op ? (i ? statBlock(i, true) : '<p class="sub">Klopt de code niet? Verwijder hem en vraag de juiste code.</p>') + '<button class="link" data-a="frDel" data-v="' + c + '">Vriend verwijderen</button>' : '') + '</div>'; };
   const list = '<h2 class="hsec">Je vrienden' + (fs.length ? ' (' + fs.filter(frOnline).length + ' online)' : '') + '</h2>'
@@ -9031,11 +9090,41 @@ function homeVrienden(){
     + (ui.frHit ? '<div class="frhit"><i class="fav">' + ini(ui.frHit.nm) + '</i><b>' + esc(ui.frHit.nm) + '</b>' + (friends().includes(ui.frHit.fc) ? '<small>Al je vriend</small>' : ui.frHit.fc===myFc() ? '<small>Dat ben jij</small>' : '<button class="btn cream" data-a="frAddHit">Toevoegen</button>') + '</div>' : '')
     + '<label class="lbl" for="frcode">Of vul een vriendencode in</label><div class="fradd"><input id="frcode" class="inp" data-enter="frAdd" maxlength="6" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="ABCDEF" aria-label="Vriendencode"><button class="btn cream" data-a="frAdd">Toevoegen</button></div>'
     + (ui.frErr ? '<p class="err">' + esc(ui.frErr) + '</p>' : '');
-  return '<div class="hhead"><img src="logo.webp?v=4" alt="" width="44" height="40"><b>Vrienden</b></div>'
-    + frInvites() + (fs.length ? list + add : add + list)
+  const head = '<div class="hhead"><img src="logo.webp?v=4" alt="" width="44" height="40"><b>Vrienden</b></div>'
+    + '<div class="seg frtabs">' + [['vr', 'Vrienden'], ['rl', 'Ranglijst']].map(([k, l]) => '<button class="' + ((ui.frTab || 'vr')===k ? 'on' : '') + '" data-a="frTab" data-v="' + k + '">' + l + '</button>').join('') + '</div>';
+  if(ui.frTab==='rl') return head + frInvites() + ranglijst();
+  return head + frInvites() + (fs.length ? list + add : add + list)
     + '<h2 class="hsec">Jouw statistieken</h2><div class="seg frseg">' + [[7, 'Week'], [30, 'Maand'], [90, '3 maanden']].map(([k, l]) => '<button class="' + (n===k ? 'on' : '') + '" data-a="frRange" data-v="' + k + '">' + l + '</button>').join('') + '</div>'
     + '<div class="frstat">' + statBlock(myCard(true), true) + '</div>'
     + '<p class="foot">Je naam en statistieken zijn zichtbaar voor wie jouw code heeft.</p>';
+}
+// potjes in de laatste n dagen (n = 0: altijd)
+function potjesIn(card, n){
+  if(!n) return card.g || 0;
+  let t = 0; for(let k = 0; k < n; k++){ const d = new Date(); d.setDate(d.getDate() - k); t += ((card.d || {})[dkey(d)] || [0])[0] || 0; }
+  return t;
+}
+// Ranglijst: jij en je vrienden, wie speelt de meeste potjes
+function ranglijst(){
+  const n = ui.rlRange===undefined ? 7 : ui.rlRange, me = Object.assign(myCard(true), {me:1});
+  const all = [me].concat(friends().map(c => FR.info[c]).filter(Boolean)).map(x => ({x, n:potjesIn(x, n)})).sort((a, b) => b.n - a.n || (b.x.g || 0) - (a.x.g || 0));
+  const row = ({x, n:v}, k) => '<div class="rlrow' + (x.me ? ' me' : '') + (v && k < 3 ? ' top' + (k + 1) : '') + '"><i class="rlpos">' + (k + 1) + '</i>'
+    + '<i class="fav ' + kransVan(x.v || x.o, x.pr) + '">' + ini(x.n) + '</i>'
+    + '<span class="rlname"><b>' + esc(x.n) + (x.me ? ' <small>(jij)</small>' : '') + '</b>' + (rangTag(x.me ? mijnRang() : frRang(x)) || '<small class="rlfree">Geen titel</small>') + '</span>'
+    + '<span class="rlnum"><b>' + v + '</b><small>' + (v===1 ? 'potje' : 'potjes') + '</small></span></div>';
+  return titelKaart()
+    + '<h2 class="hsec">Meeste potjes</h2><div class="seg frseg">' + [[7, 'Week'], [30, 'Maand'], [0, 'Altijd']].map(([k, l]) => '<button class="' + (n===k ? 'on' : '') + '" data-a="rlRange" data-v="' + k + '">' + l + '</button>').join('') + '</div>'
+    + '<div class="rllist">' + all.map(row).join('') + '</div>'
+    + (friends().length ? '' : '<p class="sub">Voeg vrienden toe om te zien wie van jullie het meest speelt.</p>')
+    + '<p class="foot">In de ranglijst sta jij met je vrienden.</p>';
+}
+// jouw titel met voortgang, of een uitnodiging voor Premium
+function titelKaart(){
+  const g = (PROF.stats || {}).games || 0, i = rangVan(g), nx = RANGEN[i + 1];
+  const ladder = mine => '<div class="tkladder">' + RANGEN.map((r, k) => '<span class="' + (mine >= k ? 'ok' : '') + '">' + rangIc(k) + '<small>' + r[1] + '</small></span>').join('') + '</div>';
+  if(!isPrem()) return '<div class="tkaart locked"><span class="tkic">' + rangIc(2, 'lg') + '</span><span class="tktxt"><small>Titels</small><b>Word Ridder, Graaf of Hertog</b><span class="tksub">Met Premium of VIP verdien je een titel met elk potje dat je speelt, en krijg je een krans om je profiel</span><button class="btn cream" data-a="endPrem">Bekijk Premium</button></span></div>' + ladder(-1);
+  const pct = nx ? Math.round((g - RANGEN[i][0]) / (nx[0] - RANGEN[i][0]) * 100) : 100, rest = nx ? nx[0] - g : 0;
+  return '<div class="tkaart rkc' + i + '"><span class="tkic">' + rangIc(i, 'lg') + '</span><span class="tktxt"><small>Jouw titel</small><b>' + RANGEN[i][1] + '</b><span class="tkbar"><i style="width:' + pct + '%"></i></span><span class="tksub">' + (nx ? 'Nog ' + rest + ' ' + (rest===1 ? 'potje' : 'potjes') + ' tot ' + nx[1] : 'Je hebt de hoogste titel. Lang leve de Hertog') + '</span></span></div>' + ladder(i);
 }
 // in de lobby: online vrienden uitnodigen
 function frLobby(){
@@ -9274,11 +9363,11 @@ function viewConnecting(){
   </section>`;
 }
 
-// Premium-host: iedereen in de lobby ziet dat dit potje zonder reclame is dankzij de host
+// Premium-host: iedereen in de lobby ziet dat alle spellen en vragen openstaan dankzij de host (reclame hangt af van je eigen account)
 function hpBanner(host){
   const hn = S.hid && P(S.hid) ? P(S.hid).name : 'de host';
-  if(S.hp) return `<div class="hpban"><img src="img/ridder.webp?v=1" alt="" width="40" height="52"><span><b>Premium-potje</b><small>${host ? 'Dankzij jouw Premium speelt de hele groep zonder reclame, met alle spellen en vragen' : `Dit potje is zonder reclame dankzij ${esc(hn)}. Alle spellen en vragen staan open`}</small></span></div>`;
-  if(host && shopOpen() && !NATIVE) return `<button class="hpban free" data-a="endPrem"><img src="img/ridder.webp?v=1" alt="" width="40" height="52"><span><b>Speel zonder reclame</b><small>Met Premium speelt de hele groep zonder reclame. Alleen jij hebt het nodig, minder dan één biertje</small></span>${ic('right')}</button>`;
+  if(S.hp) return `<div class="hpban"><img src="img/ridder.webp?v=1" alt="" width="40" height="52"><span><b>Premium-potje</b><small>${host ? 'Dankzij jouw Premium speelt de hele groep alle spellen en vragen' : `Alle spellen en vragen staan open dankzij ${esc(hn)}`}</small></span></div>`;
+  if(host && shopOpen() && !NATIVE) return `<button class="hpban free" data-a="endPrem"><img src="img/ridder.webp?v=1" alt="" width="40" height="52"><span><b>Speel zonder reclame</b><small>Met Premium zie jij geen reclame meer en speelt de hele groep alle spellen. Minder dan één biertje</small></span>${ic('right')}</button>`;
   return '';
 }
 function viewLobby(){
@@ -9293,7 +9382,7 @@ function viewLobby(){
   </div>
   ${hpBanner(host)}
   <h3>Spelers (${S.players.length})</h3>
-  <div class="chips">${S.players.map(q => `<button class="chip ${q.on?'':'off'} ${q.id===myId?'self':''}" data-anim="pl-${S.code}-${q.id}" ${host && q.id!==myId ? `data-a="kick" data-id="${q.id}"` : ''}>${av(q.id)}${S.hp && q.id===S.hid ? `<img class="hpchip" src="img/ridder.webp?v=1" alt="Premium-host" title="Premium-host">` : ''}${q.own ? `<span class="ownname">${esc(q.name)}</span><i class="owntag">${ic('crown')}Eigenaar</i>` : q.vip ? `<span class="vipname">${esc(q.name)}</span><i class="viptag"><img src="img/vipkoning.webp?v=1" alt="">VIP</i>` : esc(q.name)}${q.drive?' '+DRV:''}${S.mode==='dow' ? gIcon(q.g) : ''}</button>`).join('')}</div>${frLobby()}
+  <div class="chips">${S.players.map(q => `<button class="chip ${q.on?'':'off'} ${q.id===myId?'self':''}" data-anim="pl-${S.code}-${q.id}" ${host && q.id!==myId ? `data-a="kick" data-id="${q.id}"` : ''}>${av(q.id)}${S.hp && q.id===S.hid ? `<img class="hpchip" src="img/ridder.webp?v=1" alt="Premium-host" title="Premium-host">` : ''}${q.own ? `<span class="ownname">${esc(q.name)}</span><i class="owntag">${ic('crown')}Eigenaar</i>` : q.vip ? `<span class="vipname">${esc(q.name)}</span><i class="viptag"><img src="img/vipkoning.webp?v=1" alt="">VIP</i>` : esc(q.name)}${rangIc(q.rk, 'sm')}${q.drive?' '+DRV:''}${S.mode==='dow' ? gIcon(q.g) : ''}</button>`).join('')}</div>${frLobby()}
   ${host && S.players.length>1 ? `<p class="hint">Tik op een speler om die uit het spel te halen.</p>` : ''}
   <div style="height:12px"></div>
   <button class="tog ${p && p.drive ? 'on' : ''}" data-a="drive"><span>${DRV} Ik moet nog rijden<small>Rustig aan: max 4 slokken per ronde, in de piramide van Bussen max 10. Moet je echt nog rijden? Drink dan fris.</small></span><i class="sw"></i></button>`;
@@ -9634,7 +9723,7 @@ function viewResult(){
 function endPrem(){
   if(!PROF || isPrem() || !shopOpen() || !S) return '';
   const tk = S.trial && MODES[S.trial] && role==='host';
-  return `<div class="endprem"><img src="img/ridder.webp?v=1" alt="" width="48" height="62"><div><b>${tk ? 'Lekker gespeeld? Speel ' + esc(MODES[S.trial].l) + ' altijd' : 'Volgende keer zonder reclame'}</b><small>Premium kost eenmalig ${esc(offer('premium').price)}, minder dan één biertje. Alleen de host heeft het nodig.</small></div><button class="btn green" data-a="endPrem">Bekijk Premium</button></div>`;
+  return `<div class="endprem"><img src="img/ridder.webp?v=1" alt="" width="48" height="62"><div><b>${tk ? 'Lekker gespeeld? Speel ' + esc(MODES[S.trial].l) + ' altijd' : 'Volgende keer zonder reclame'}</b><small>Premium kost eenmalig ${esc(offer('premium').price)}, minder dan één biertje. Dan zie jij geen reclame meer.</small></div><button class="btn green" data-a="endPrem">Bekijk Premium</button></div>`;
 }
 function viewEnd(){
   if(S.mode==='bord' && S.bd && S.bd.winner) return viewBdEnd();
@@ -11221,6 +11310,8 @@ const A = {
   frDel(d){ if(!confirm('Deze vriend verwijderen?')) return; updateProfile(p => { p.friends = (p.friends || []).filter(x => x!==d.v); }); (FR.mq || []).forEach(m => { try{ m.unsubscribe(FTOP(d.v) + '/p'); }catch(e){} }); delete FR.info[d.v]; ui.frOpen = null; render(); },
   frOpen(d){ ui.frOpen = ui.frOpen===d.v ? null : d.v; render(); },
   frRange(d){ ui.frRange = +d.v || 7; render(); },
+  frTab(d){ ui.frTab = d.v==='rl' ? 'rl' : 'vr'; render(); },
+  rlRange(d){ ui.rlRange = +d.v || 0; render(); },
   frDismiss(d){ FR.inv = FR.inv.filter(x => x.f!==d.v); render(); },
   frJoin(d){ if(!PROF || !/^[A-Z]{4}$/.test(d.v || '')) return; FR.inv = FR.inv.filter(x => x.code!==d.v); ui.joinCode = d.v; ui.err = ''; C.wasIn = false; clientJoin(d.v); },
   frInvite(d){ if(!S || !S.code) return; frSend(d.v, {t:'inv', code:S.code, mode:(MODES[S.mode] || {}).l || ''}); ui.frSent = Object.assign(ui.frSent || {}, {[d.v]:S.code}); toast('Uitnodiging verstuurd'); render(); },
@@ -11435,6 +11526,7 @@ const CK_PARTS = [
   ['Bestellingen', 'Koop je Premium of VIP, dan bewaren we de naam op je bankrekening, je e-mailadres en je adres, om je betaling te controleren. Betalen gaat via een betaalverzoek van de Rabobank. Wij zien je bankgegevens alleen zoals ze bij de betaling staan.'],
   ['Samen spelen', 'Om telefoons met elkaar te verbinden gebruikt Slokkie PeerJS en openbare servers van EMQX en HiveMQ. Die diensten en je medespelers kunnen daarbij je IP-adres zien. Een reservekopie van je account gaat daar versleuteld overheen, zodat je op een andere telefoon kunt inloggen.'],
   ['Andere diensten', 'Lettertypes komen van Google Fonts, een paar scripts van jsDelivr en de website zelf staat bij GitHub Pages. Zoals bij elke website zien die je IP-adres als je de pagina laadt.'],
+  ['Iconen', 'De iconen van de titels komen van game-icons.net, gemaakt door Lorc en Delapouite (CC BY 3.0).'],
   ['Account verwijderen', 'Je kunt je account zelf verwijderen via Meer, Account verwijderen. Je naam, e-mailadres, munten, vrienden en statistieken gaan dan voorgoed weg. Wil je weten wat we van je hebben, of lukt het niet? Mail ons, dan regelen we het.']
 ];
 function ckShow(full){
