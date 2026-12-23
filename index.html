@@ -2265,27 +2265,10 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .wlfacts li{display:grid;gap:2px;padding:11px 4px;border-radius:16px;text-align:center;background:rgba(48,12,14,.82);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:inset 0 0 0 1px rgba(233,197,107,.3)}
 .wlfacts b{font:800 23px/1 "Grenze","Figtree",serif!important;color:#f5cd5b}
 .wlfacts span{color:#f3d9b6;font-size:12.5px;font-weight:600}
-.wlh{margin:30px 0 12px!important;font-size:24px!important;line-height:1}
-.wlsteps{list-style:none;margin:0;padding:4px 16px;display:grid;background:var(--card);border:1.5px solid rgba(74,50,24,.28);border-radius:20px;box-shadow:0 2px 0 rgba(74,50,24,.18)}
-.wlsteps li{display:flex;align-items:center;gap:14px;padding:13px 0}
-.wlsteps li+li{border-top:1px solid rgba(74,50,24,.14)}
-.wlnum{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6d870,#c9952c 70%);border:2px solid var(--outline);color:#3a2a18;font:800 19px/1 "Grenze","Figtree",serif!important;font-style:normal;box-shadow:0 2px 0 var(--outline)}
-.wlsteps span{display:grid;gap:2px}
-.wlsteps b{font-size:16.5px;color:var(--txt)}
-.wlsteps small{color:var(--mute);font-size:14px;line-height:1.35}
-.wlfeat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.wlfeat li{display:grid;gap:4px;align-content:start;padding:14px;border-radius:18px;background:var(--card);border:1.5px solid rgba(74,50,24,.28);box-shadow:0 2px 0 rgba(74,50,24,.18)}
-.wlfeat img{width:46px;height:46px;object-fit:contain;margin-bottom:4px}
-.wlfeat b{font-size:15.5px;line-height:1.2;color:var(--txt)}
-.wlfeat small{color:var(--mute);font-size:13.5px;line-height:1.35}
 .wllog{min-height:36px;padding:0 16px;border-radius:999px;border:0;background:rgba(252,242,225,.14);box-shadow:inset 0 0 0 1px rgba(252,242,225,.4);color:#fcf2e1;font:700 14.5px/1 "Figtree",sans-serif;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .wllog:active{transform:scale(.97)}
 .wlt em{font:inherit!important;font-style:normal!important;color:#f5cd5b}
-.wlsteps{position:relative}
-.wlsteps li{position:relative}
-.wlsteps li:not(:last-child):after{content:"";position:absolute;left:18px;top:calc(50% + 21px);height:calc(100% - 42px);width:2px;margin-left:-1px;background:repeating-linear-gradient(#c9952c 0 4px,transparent 4px 8px)}
-.wlsteps li+li{border-top:0}
-.wlend{position:relative;display:grid;grid-template-columns:1fr;margin-top:34px;padding:22px 96px 20px 22px;border-radius:24px;background:radial-gradient(130% 120% at 0% 0%,#a8352c,#6e1c1f 70%);border:2px solid var(--outline);box-shadow:0 4px 0 var(--outline),0 14px 28px rgba(74,50,24,.22);overflow:visible;min-height:140px}
+.wlend{position:relative;display:grid;grid-template-columns:1fr;margin-top:28px;padding:22px 96px 20px 22px;border-radius:24px;background:radial-gradient(130% 120% at 0% 0%,#a8352c,#6e1c1f 70%);border:2px solid var(--outline);box-shadow:0 4px 0 var(--outline),0 14px 28px rgba(74,50,24,.22);overflow:visible;min-height:140px}
 .wlend h2{margin:0;font:800 25px/1.05 "Grenze","Figtree",serif!important;color:#fcf2e1!important;text-wrap:balance}
 .wlend p{margin:8px 0 0;color:#f3d9b6;font-size:14.5px;line-height:1.4}
 .wlend .wlk{position:absolute;right:-6px;bottom:-2px;width:112px;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.3))}
@@ -3432,7 +3415,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
-  {d:'2026-12-23', t:'Nieuw welkomstscherm', items:['Het eerste scherm is helemaal opnieuw ontworpen, met de taverne van het hof bovenaan','Je ziet meteen hoe de app eruitziet en in drie stappen hoe Slokkie werkt','Account maken staat altijd onderin beeld','Het filmpje van de taverne viert nu 2000+ gebruikers']},
+  {d:'2026-12-23', t:'Nieuw welkomstscherm', items:['Het eerste scherm is helemaal opnieuw ontworpen, met de taverne van het hof bovenaan','Je ziet meteen hoe de app eruitziet, op drie telefoons','Account maken staat altijd onderin beeld','Het filmpje van de taverne viert nu 2000+ gebruikers']},
   {d:'2026-12-22', t:'Kerstquiz', items:['Nieuw spel: een pubquiz vol kerstvragen, in 4 rondes van 5 vragen','Kerstfilms, kerstmuziek, kerst over de wereld, eten en drinken en meer. Elk potje andere vragen','Fout of te laat is 1 slok, de snelste met het goede antwoord deelt 2 uit. De laatste vraag van elke ronde telt dubbel']},
   {d:'2026-12-22', t:'QR-code scannen in de app', items:['Bij Meedoen kun je nu de QR-code van de host scannen, zonder eerst naar je camera te gaan','Zodra de code in beeld is, doe je meteen mee. Code typen kan nog steeds']},
   {d:'2026-12-22', t:'Slokkie in het Vlaams', items:['Nieuwe taal: Vlaams, met de Vlaamse Leeuw erbij. Kies hem onder Meer of op het startscherm','Alles in het spel kan in het Vlaams: van uw gsm tot een pintje en een ad fundum','Moet ge nog rijden? In het Vlaams zijt ge gewoon de BOB']},
@@ -8888,8 +8871,6 @@ function viewAuth(){
       <p class="hint center"><button class="alink" data-a="forgotForm">Wachtwoord vergeten?</button></p></section>`;
   }
   const ks = ALLG(), lo = Math.min(...ks.map(k => (GMETA[k] || [2])[0])), hi = Math.max(...ks.map(k => (GMETA[k] || [0, 2])[1]));
-  const step = (n, t, sub) => `<li><i class="wlnum">${n}</i><span><b>${t}</b><small>${sub}</small></span></li>`;
-  const feat = (img, t, sub) => `<li><img src="img/${img}.webp" alt="" width="64" height="64" loading="lazy"><b>${t}</b><small>${sub}</small></li>`;
   const phone = (src, cls) => `<div class="wlph ${cls}"><img src="img/shot-${src}.webp?v=2" alt="" width="420" height="862" decoding="async"></div>`;
   return `<section class="auth astart wl">
     <div class="wltop">
@@ -8903,10 +8884,6 @@ function viewAuth(){
       <div class="wlphones" aria-hidden="true">${phone('home', 'l')}${phone('kies', 'm')}${phone('lobby', 'r')}</div>
       <ul class="wlfacts"><li><b>${ks.length}</b><span>spellen</span></li><li><b>Gratis</b><span>te spelen</span></li><li><b>${lo}-${hi}</b><span>spelers</span></li></ul>
     </div>
-    <h2 class="wlh">Zo werkt het</h2>
-    <ol class="wlsteps">${step(1, 'Maak een account', 'Naam en foto, klaar in een minuut')}${step(2, 'Start een spel', 'Je vrienden scannen de QR-code en doen mee')}${step(3, 'Spelen maar', 'Slokkie houdt bij wie er moet drinken')}</ol>
-    <h2 class="wlh">Waarom Slokkie</h2>
-    <ul class="wlfeat">${feat('cards', 'Alles op je scherm', 'Geen kaarten of dobbelstenen nodig')}${feat('crown', 'Het Hof regelt het', 'Wie drinkt, wie uitdeelt, wie verliest')}${feat('dice', 'Elke avond anders', 'Van Bussen tot Drinkopoly')}${feat('cheers', 'In jouw taal', 'Nederlands, Vlaams, Brabants of Engels')}</ul>
     <div class="wlend">
       <img class="wlk" src="img/vipkoning.webp" alt="" width="260" height="360" loading="lazy">
       <div><h2>Klaar voor de eerste ronde?</h2><p>Maak gratis een account en start vanavond nog je eerste spel</p></div>
