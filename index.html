@@ -2237,6 +2237,46 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .langpick button:active{transform:scale(.96)}
 .langpick button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .langpick button.on{background:var(--wine);color:#fbf3e0;box-shadow:inset 0 -3px 0 rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.18)}
+/* ---- welkomstscherm (nieuw) ---- */
+.wl{gap:0;justify-content:flex-start;padding-top:0}
+.wl:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:#efe2c4;opacity:.72}
+.wlbar{display:flex;align-items:center;gap:10px;padding:4px 0 14px}
+.wlbar img{width:40px;height:auto}
+.wlbar b{flex:1;font:700 30px/1 "Grenze Gotisch","Grenze",serif!important;color:var(--txt);letter-spacing:.01em}
+.wl18{padding:4px 10px;border-radius:999px;border:1.5px solid rgba(74,50,24,.35);color:var(--mute);font-weight:800;font-size:13px}
+.wlhero{border-radius:24px;overflow:hidden;background:var(--wine);border:2px solid var(--outline);box-shadow:0 4px 0 var(--outline),0 14px 30px rgba(74,50,24,.22)}
+.wlscene{position:relative;aspect-ratio:16/9;overflow:hidden}
+.wlscene img{display:block;width:100%;height:100%;object-fit:cover;animation:wlzoom 18s ease-in-out infinite alternate}
+.wlscene:after{content:"";position:absolute;inset:auto 0 -1px;height:40%;background:linear-gradient(rgba(142,42,36,0),var(--wine))}
+@keyframes wlzoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+.wlcopy{padding:2px 20px 20px;text-align:center}
+.wlt{margin:0;font:800 29px/1.08 "Grenze","Figtree",serif!important;color:#fcf2e1;letter-spacing:-.01em;text-wrap:balance}
+.wl .atag{margin:10px auto 0;color:#f3d9b6;font-size:15px;font-weight:500;max-width:300px;line-height:1.45}
+.wlfacts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;margin:18px 0 0;padding:0}
+.wlfacts li{display:grid;gap:2px;padding:10px 4px;border-radius:14px;background:rgba(0,0,0,.2);box-shadow:inset 0 0 0 1px rgba(233,197,107,.35)}
+.wlfacts b{font:800 22px/1 "Grenze","Figtree",serif!important;color:#f5cd5b}
+.wlfacts span{color:#f3d9b6;font-size:12.5px;font-weight:600}
+.wlh{margin:28px 0 12px!important;font-size:24px!important;line-height:1}
+.wlsteps{list-style:none;margin:0;padding:6px 16px;display:grid;background:var(--card);border:1.5px solid rgba(74,50,24,.28);border-radius:20px;box-shadow:0 2px 0 rgba(74,50,24,.18)}
+.wlsteps li{display:flex;align-items:center;gap:14px;padding:12px 0}
+.wlsteps li+li{border-top:1px solid rgba(74,50,24,.14)}
+.wlnum{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6d870,#c9952c 70%);border:2px solid var(--outline);color:#3a2a18;font:800 19px/1 "Grenze","Figtree",serif!important;font-style:normal;box-shadow:0 2px 0 var(--outline)}
+.wlsteps span{display:grid;gap:2px}
+.wlsteps b{font-size:16.5px;color:var(--txt)}
+.wlsteps small{color:var(--mute);font-size:14px;line-height:1.35}
+.wlgames{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.wlsub{color:var(--mute);font-size:14px;font-weight:600}
+.wlrow{overflow:hidden;margin:0 calc(var(--sr) * -1) 10px calc(var(--sl) * -1);-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.wltrack{display:flex;gap:10px;width:max-content;animation:amarq 60s linear infinite;will-change:transform}
+.wltrack.rev{animation-direction:reverse;animation-duration:70s}
+.wlban{flex:none;width:228px;aspect-ratio:900/300;border-radius:14px;overflow:hidden;border:2px solid var(--outline);box-shadow:0 2px 0 var(--outline);background:var(--card)}
+.wlban img{display:block;width:100%;height:100%;object-fit:cover}
+.wlcta{position:sticky;bottom:0;z-index:5;display:grid;gap:10px;margin:18px calc(var(--sr) * -1) 0 calc(var(--sl) * -1);padding:14px var(--sr) calc(14px + env(safe-area-inset-bottom)) var(--sl);background:linear-gradient(rgba(239,226,196,0),rgba(239,226,196,.97) 26px)}
+.wlcta .btn{margin:0!important;min-height:56px;font-size:17px}
+.wl .langpick{margin:16px 0 4px}
+.wl .langpick button{min-height:42px;font-size:16px}
+.wl .foot{margin-top:10px;line-height:1.6;text-align:center}
+@media (prefers-reduced-motion:reduce){.wlscene img,.wltrack{animation:none}}
 .langpick .fl{position:relative;width:30px;height:30px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 2px var(--outline),0 2px 3px rgba(42,31,20,.35);transition:box-shadow .2s,transform .2s}
 .langpick .fl svg{display:block;width:100%;height:100%}.langpick .fl img{display:block;width:100%;height:100%;object-fit:cover;object-position:46% 50%}
 .langpick .fl:after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.55),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 120%,rgba(0,0,0,.28),rgba(0,0,0,0) 60%)}
@@ -3060,7 +3100,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=42"></script>
+<script src="taal.js?v=43"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -3373,6 +3413,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-23', t:'Nieuw welkomstscherm', items:['Het eerste scherm is opnieuw ontworpen: rustiger, overzichtelijker en met de taverne van het hof','In drie stappen zie je meteen hoe Slokkie werkt','Alle spellen schuiven voorbij als banner, en Account maken staat altijd onderin beeld']},
   {d:'2026-12-22', t:'Kerstquiz', items:['Nieuw spel: een pubquiz vol kerstvragen, in 4 rondes van 5 vragen','Kerstfilms, kerstmuziek, kerst over de wereld, eten en drinken en meer. Elk potje andere vragen','Fout of te laat is 1 slok, de snelste met het goede antwoord deelt 2 uit. De laatste vraag van elke ronde telt dubbel']},
   {d:'2026-12-22', t:'QR-code scannen in de app', items:['Bij Meedoen kun je nu de QR-code van de host scannen, zonder eerst naar je camera te gaan','Zodra de code in beeld is, doe je meteen mee. Code typen kan nog steeds']},
   {d:'2026-12-22', t:'Slokkie in het Vlaams', items:['Nieuwe taal: Vlaams, met de Vlaamse Leeuw erbij. Kies hem onder Meer of op het startscherm','Alles in het spel kan in het Vlaams: van uw gsm tot een pintje en een ad fundum','Moet ge nog rijden? In het Vlaams zijt ge gewoon de BOB']},
@@ -8827,12 +8868,24 @@ function viewAuth(){
       <button class="btn cream" data-a="doLogin">Inloggen</button>
       <p class="hint center"><button class="alink" data-a="forgotForm">Wachtwoord vergeten?</button></p></section>`;
   }
-  const ks = Object.keys(MODES), tiles = ks.concat(ks).map(k => gArt(k).replace(' loading="lazy"', ' loading="eager" decoding="async"')).join('');
-  return `<section class="auth astart">
-    <div class="ahero"><img class="alogo" src="logo.webp?v=4" alt="" width="700" height="630"><h1 class="awm">Slokkie</h1><p class="atag">Drankspellen voor de niet nuchtere avonden</p></div>
-    <div class="amarq" aria-hidden="true"><div class="amtrack">${tiles}</div></div>
-    <p class="acount">${ks.length} spellen · iedereen speelt op zijn eigen telefoon</p>
-    <div class="abtns">${err}<button class="btn cream" data-a="newProfile">Account maken</button><button class="btn ghost" data-a="loginForm">Inloggen</button></div>
+  const ks = ALLG(), half = Math.ceil(ks.length / 2);
+  const strip = (list, rev) => `<div class="wlrow" aria-hidden="true"><div class="wltrack ${rev ? 'rev' : ''}">${list.concat(list).map(k => `<span class="wlban"><img src="img/b-${k}.webp?v=2" alt="" width="900" height="240" loading="eager" decoding="async"></span>`).join('')}</div></div>`;
+  const step = (n, t, sub) => `<li><i class="wlnum">${n}</i><span><b>${t}</b><small>${sub}</small></span></li>`;
+  return `<section class="auth astart wl">
+    <header class="wlbar"><img src="logo.webp?v=4" alt="" width="40" height="36"><b>Slokkie</b><span class="wl18">18+</span></header>
+    <div class="wlhero">
+      <div class="wlscene"><img src="img/viering-1000.jpg?v=1" alt="" width="854" height="480"></div>
+      <div class="wlcopy">
+        <h1 class="wlt">Drankspellen voor de niet nuchtere avonden</h1>
+        <p class="atag">Iedereen speelt mee op zijn eigen telefoon. Geen kaarten, geen dobbelstenen, geen gedoe.</p>
+        <ul class="wlfacts"><li><b>${ks.length}</b><span>spellen</span></li><li><b>Gratis</b><span>te spelen</span></li><li><b>${Math.min(...ks.map(k => (GMETA[k]||[2])[0]))}-${Math.max(...ks.map(k => (GMETA[k]||[0,2])[1]))}</b><span>spelers</span></li></ul>
+      </div>
+    </div>
+    <h2 class="wlh">Zo werkt het</h2>
+    <ol class="wlsteps">${step(1, 'Maak een account', 'Naam en foto, klaar in een minuut')}${step(2, 'Start een spel of doe mee', 'Je vrienden komen erbij met een code')}${step(3, 'Spelen maar', 'Slokkie houdt bij wie er moet drinken')}</ol>
+    <div class="wlgames"><h2 class="wlh">De spellen</h2><span class="wlsub">Van Bussen tot Drinkopoly</span></div>
+    ${strip(ks.slice(0, half))}${strip(ks.slice(half), 1)}
+    <div class="wlcta">${err}<button class="btn cream" data-a="newProfile">Account maken</button><button class="btn ghost" data-a="loginForm">Ik heb al een account</button></div>
     ${langPick()}
     <p class="foot">Log op elke telefoon in met je naam en wachtwoord.<br>Een app van <a class="mdx" href="https://muldex.nl" target="_blank" rel="noopener">Muldex</a> · 18+ · Drink bewust</p></section>`;
 }
