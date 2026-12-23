@@ -1,5 +1,16 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
 window.SLOKKIE_EN = {
+"De drankspel-app voor je vriendengroep":"The drinking game app for your group of friends",
+"Start een spel":"Start a game",
+"Je vrienden scannen de QR-code en doen mee":"Your friends scan the QR code and join in",
+"Waarom Slokkie":"Why Slokkie",
+"Alles op je scherm":"Everything on your screen",
+"Geen kaarten of dobbelstenen nodig":"No cards or dice needed",
+"Het Hof regelt het":"The Court handles it",
+"Wie drinkt, wie uitdeelt, wie verliest":"Who drinks, who hands out, who loses",
+"Elke avond anders":"Different every night",
+"In jouw taal":"In your language",
+"Nederlands, Vlaams, Brabants of Engels":"Dutch, Flemish, Brabantish or English",
 "Iedereen speelt mee op zijn eigen telefoon. Geen kaarten, geen dobbelstenen, geen gedoe.":"Everyone plays along on their own phone. No cards, no dice, no hassle.",
 "te spelen":"to play",
 "Maak een account":"Create an account",
