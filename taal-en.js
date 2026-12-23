@@ -1,15 +1,5 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
 window.SLOKKIE_EN = {
-"Iedereen speelt mee op zijn eigen telefoon. Geen kaarten, geen dobbelstenen, geen gedoe.":"Everyone plays along on their own phone. No cards, no dice, no hassle.",
-"te spelen":"to play",
-"Maak een account":"Create an account",
-"Naam en foto, klaar in een minuut":"Name and photo, done in a minute",
-"Start een spel of doe mee":"Start a game or join one",
-"Je vrienden komen erbij met een code":"Your friends join with a code",
-"Spelen maar":"Let's play",
-"Slokkie houdt bij wie er moet drinken":"Slokkie keeps track of who has to drink",
-"Van Bussen tot Drinkopoly":"From Bussen to Drinkopoly",
-"Ik heb al een account":"I already have an account",
 "Kerstquiz":"Christmas Quiz",
 "Een pubquiz vol kerstvragen in 4 rondes. Fout is drinken, de snelste deelt uit":"A pub quiz full of Christmas questions in 4 rounds. Wrong means drinking, the fastest hands out",
 "Een pubquiz vol kerstvragen in 4 rondes van 5 vragen. Fout of te laat: 1 slok. De snelste met het goede antwoord deelt 2 uit. De laatste vraag van elke ronde telt dubbel. Aan het eind deelt de kampioen 5 uit.":"A pub quiz full of Christmas questions in 4 rounds of 5. Wrong or too late: 1 sip. The fastest correct answer hands out 2. The last question of each round counts double. At the end the champion hands out 5.",
