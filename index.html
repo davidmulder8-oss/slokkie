@@ -3145,7 +3145,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=45"></script>
+<script src="taal.js?v=46"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -3469,6 +3469,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-24', t:'Inloggen met je e-mail', items:['Log in met je naam of je e-mailadres, handig als je je naam vergeten bent','Wachtwoord vergeten zegt het nu eerlijk als er even geen mail verstuurd kan worden, met wat je dan kunt doen']},
   {d:'2026-12-24', t:'Titels en ranglijst', items:['Met Premium of VIP verdien je een titel met elk potje: van Schildknaap via Ridder tot Hertog','Premium krijgt een zilveren krans om zijn profiel, VIP een gouden. Iedereen in de lobby en bij je vrienden ziet hem','Nieuw onder Vrienden: de Ranglijst. Zie wie van jullie deze week, deze maand of ooit de meeste potjes speelde']},
   {d:'2026-12-24', t:'Premium en VIP: echt van jou', items:['Speel je mee in het potje van iemand met Premium, dan staan alle spellen en vragen nog steeds voor de hele groep open','Zonder reclame spelen geldt voortaan alleen voor wie zelf Premium of VIP heeft']},
   {d:'2026-12-23', t:'Nieuw welkomstscherm', items:['Het eerste scherm is helemaal opnieuw ontworpen, met de taverne van het hof bovenaan','Je ziet meteen hoe de app eruitziet, op drie telefoons','Account maken staat altijd onderin beeld','Het filmpje van de taverne viert nu 2000+ gebruikers']},
@@ -8887,11 +8888,11 @@ function viewAuth(){
       <p class="hint center">Al een account? <button class="alink" data-a="loginForm">Inloggen</button></p></section>`;
   }
   if(ui.auth==='login'){
-    let h = `<section class="auth aform">${top('Welkom terug', 'Log in met je naam en wachtwoord, ook op een andere telefoon.')}`;
+    let h = `<section class="auth aform">${top('Welkom terug', 'Log in met je naam of e-mailadres en je wachtwoord, ook op een andere telefoon.')}`;
     if(ps.length) h += `<p class="lbl">Op deze telefoon</p><div class="aprofs">${ps.map(p => `<button data-a="pickProfile" data-id="${p.id}">${profAv(p,'lg')}<span>${esc(p.name)}</span></button>`).join('')}</div>`;
     return h + `<div class="acard">
-        <label class="lbl" for="lname">Naam</label>
-        <input id="lname" class="inp" maxlength="16" autocomplete="username" placeholder="Je naam" value="${esc(f.name)}">
+        <label class="lbl" for="lname">Naam of e-mailadres</label>
+        <input id="lname" class="inp" maxlength="120" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="Je naam of jij@voorbeeld.nl" value="${esc(f.name)}">
         <label class="lbl" for="lpass">Wachtwoord</label>
         <input id="lpass" class="inp" type="password" autocomplete="current-password" placeholder="Wachtwoord" value="${esc(f.pass)}">
       </div>${err}
@@ -10933,7 +10934,8 @@ const A = {
     const who = ((ui.form && ui.form.who) || '').trim();
     if(!who){ ui.err = 'Vul je naam of e-mailadres in.'; render(); return; }
     if(ui.busy) return; ui.busy = 'Versturen...'; ui.err = ''; render();
-    try{ await accApi('/forgot', {who}); ui.fsent = true; }catch(e){ ui.err = e.message; }
+    try{ await accApi('/forgot', {who}); ui.fsent = true; }
+    catch(e){ ui.err = e.message==='vol' ? 'Er kan vandaag even geen mail meer de deur uit. Mail ons op info.muldex@gmail.com met je naam, dan sturen we je zelf een link om je wachtwoord te veranderen.' : e.message; }
     ui.busy = ''; render();
   },
   async doReset(){
@@ -10964,8 +10966,22 @@ const A = {
     ui.busy = ''; render();
   },
   async doLoginName(){
-    const f = ui.form || {}, name = (f.name||'').trim().toLowerCase();
-    if(!name){ ui.err = 'Vul je naam in.'; render(); return; }
+    const f = ui.form || {}; let name = (f.name||'').trim().toLowerCase();
+    if(!name){ ui.err = 'Vul je naam of e-mailadres in.'; render(); return; }
+    // inloggen met je e-mailadres: eerst kijken welke naam erbij hoort (op deze telefoon of op de server)
+    if(name.includes('@')){
+      const loc = Object.values(profiles()).find(q => (q.email || '').toLowerCase()===name);
+      if(loc){ name = loc.name.toLowerCase(); f.name = loc.name; }
+      else{
+        if(!okMail(name)){ ui.err = 'Vul een geldig e-mailadres in.'; render(); return; }
+        if(!f.pass){ ui.err = 'Vul je wachtwoord in.'; render(); return; }
+        if(ui.busy) return;
+        ui.busy = 'Account zoeken...'; ui.err = ''; render();
+        try{ const j = await accApi('/who', {email:name}); f.name = j.name; name = j.name.toLowerCase(); }
+        catch(e){ ui.busy = ''; ui.err = e.net ? e.message : 'Geen account gevonden met dit e-mailadres en dit wachtwoord. Nog geen account? Maak er een.'; if(ui.form) ui.form.pass = ''; render(); return; }
+        ui.busy = '';
+      }
+    }
     const p = Object.values(profiles()).find(q => q.name.toLowerCase()===name);
     if(p){ ui.auth = {login:p.id}; return A.doLogin(true); }
     // niet op deze telefoon: account uit de cloud halen

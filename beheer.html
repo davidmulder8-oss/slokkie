@@ -195,7 +195,7 @@ function render(){
     <table><tr><th>Naam</th><th>E-mail</th><th class="n">Potjes</th><th>Laatst gespeeld</th><th>Speelt vaak met</th><th>Laatst open</th><th class="n">Munten</th><th>Status</th><th></th></tr>
     ${us.slice(0, 400).map(u => `<tr><td><b>${esc(u.nm)}</b></td><td>${typeof u.mail==='string' && u.mail ? `<a class="mail" href="mailto:${esc(u.mail)}?subject=${encodeURIComponent('Slokkie')}">${esc(u.mail)}</a>` : u.mail ? '<span class="muted">(na de update zichtbaar)</span>' : '<span class="muted">geen</span>'}</td><td class="n">${u.plays || 0}</td><td>${fmtD(u.last)}</td><td>${metTop(u.nm) || '<span class="muted">-</span>'}</td><td>${esc(u.seen || '')}</td><td class="n">${u.coins || 0}</td>
       <td>${u.blk ? '<span class="tag blk">Geblokkeerd</span> ' : ''}${u.tier ? `<span class="tag ${u.tier}">${TL[u.tier]}</span>` : u.lt ? `<span class="tag ${u.lt}">${TL[u.lt]}</span> <span class="muted">alleen op telefoon</span>` : '<span class="muted">Gratis</span>'}</td>
-      <td><div class="acts">${u.blk ? `<button class="ok" data-u="${esc(u.n)}" data-act="unblock">Vrijgeven</button>` : `<button class="no" data-u="${esc(u.n)}" data-act="block">Blokkeren</button>`}
+      <td><div class="acts">${u.blk ? `<button class="ok" data-u="${esc(u.n)}" data-act="unblock">Vrijgeven</button>` : `<button class="no" data-u="${esc(u.n)}" data-act="block">Blokkeren</button>`}<button data-rl="${esc(u.n)}" title="Maakt een link waarmee deze speler een nieuw wachtwoord kiest. Stuur hem zelf via WhatsApp of DM">Resetlink</button>
         <select data-tier="${esc(u.n)}" aria-label="Status van ${esc(u.nm)}"><option value="" ${!u.tier ? 'selected' : ''}>Gratis</option><option value="premium" ${u.tier === 'premium' ? 'selected' : ''}>Premium</option><option value="vip" ${u.tier === 'vip' ? 'selected' : ''}>VIP</option></select></div></td></tr>`).join('')}</table></div>`;
   $('#rl').onclick = () => load();
   $('#lo').onclick = () => { KEY = ''; D = null; localStorage.removeItem('slokkie-beheer'); render(); };
@@ -223,6 +223,14 @@ function render(){
   });
   app.querySelectorAll('[data-tier]').forEach(sel => sel.onchange = async () => {
     sel.disabled = true; try{ await api({op:'user', n:sel.dataset.tier, act:'tier', tier:sel.value}); await load(); }catch(e){ err = e.message; render(); }
+  });
+  // resetlink: werkt ook als de mail niet aankomt. 24 uur geldig, één keer te gebruiken
+  app.querySelectorAll('[data-rl]').forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    try{ const j = await api({op:'resetlink', n:b.dataset.rl}); try{ await navigator.clipboard.writeText(j.link); }catch(e){}
+      prompt('Resetlink voor ' + j.nm + ' (al gekopieerd). Stuur hem zelf door, hij werkt 24 uur en één keer:', j.link); }
+    catch(e){ alert(e.message); }
+    b.disabled = false;
   });
   app.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => {
     if(b.dataset.act === 'block' && !confirm('Account blokkeren? De speler ziet de poortwachter.')) return;

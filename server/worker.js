@@ -110,8 +110,19 @@ ${btn ? `<tr><td align="center" style="padding:18px 30px 6px"><a href="${esc(btn
 <tr><td align="center" style="padding:18px 20px 0;${F};font-size:12px;line-height:18px;color:#7d6a50">Melding van slokkiespel.nl · alleen voor de eigenaar</td></tr>
 </table></td></tr></table></body></html>`;
 }
+// mailtegoed bij Brevo: hoeveel mails er vandaag nog kunnen. Twee minuten onthouden, bij twijfel gewoon proberen
+let TEGOED = {at:0, n:999};
+async function tegoed(env){
+  if(Date.now() - TEGOED.at < 12e4) return TEGOED.n;
+  let n = 999;
+  try{ const r = await fetch('https://api.brevo.com/v3/account', {headers:{'api-key':env.BREVO_KEY, accept:'application/json'}});
+    if(r.ok){ const a = await r.json(); const pl = (a.plan || []).filter(x => typeof x.credits === 'number'); if(pl.length) n = pl.reduce((t, x) => t + Math.max(0, x.credits), 0); } }catch(e){}
+  TEGOED = {at:Date.now(), n}; return n;
+}
 async function ownerMail(env, {subject, replyTo, ...m}){
   if(!env.ORDER_MAIL || !env.BREVO_KEY) return;
+  // meldingen aan de eigenaar staan ook in beheer: als het tegoed bijna op is, bewaren we de laatste mails voor wachtwoord vergeten
+  if(await tegoed(env) < 40) return;
   try{ await fetch('https://api.brevo.com/v3/smtp/email', {method:'POST', headers:{'api-key':env.BREVO_KEY, 'content-type':'application/json', accept:'application/json'},
     body:JSON.stringify(Object.assign({sender:FROM, to:[{email:env.ORDER_MAIL}], subject, htmlContent:ownerHtml(m),
       textContent:[m.title, m.intro || ''].concat(m.rows.filter(r => r[1]).map(([k, v]) => k + ': ' + v)).join('\n')}, replyTo ? {replyTo} : {}))}); }catch(err){}
@@ -414,6 +425,13 @@ export default {
         await save(env, n, cur);
         return json({ok:true}, 200, cors);
       }
+      if(b.op === 'resetlink'){
+        const n = low(b.n), cur = okName(n) ? await env.ACC.get('u:' + n, 'json') : null;
+        if(!cur) return json({err:'Account niet gevonden.'}, 404, cors);
+        const t = token(); await env.ACC.put('t:' + t, n, {expirationTtl:24 * 3600});
+        return json({ok:true, nm:cur.nm || n, link:SITE + '/?reset=' + t}, 200, cors);
+      }
+      if(b.op === 'tegoed'){ TEGOED.at = 0; return json({ok:true, n:await tegoed(env)}, 200, cors); }
       if(b.op === 'delorder'){ await env.ACC.delete('o:' + b.id); return json({ok:true}, 200, cors); }
       return json({err:'bad'}, 400, cors);
     }
@@ -432,6 +450,17 @@ export default {
       const cur = await env.ACC.get('u:' + n, 'json');
       if(!cur || !cur.fc) return json({err:'Niemand gevonden met de naam ' + String(b.name).trim().slice(0, 16) + '. Klopt de naam precies?'}, 404, cors);
       return json({nm:cur.nm || n, fc:cur.fc}, 200, cors);
+    }
+
+    // inloggen met e-mail: welke naam hoort bij dit adres? Hooguit 30 keer per uur per IP
+    if(path === '/who'){
+      const m = low(b.email); if(!okMail(m)) return json({err:'Vul een geldig e-mailadres in.'}, 400, cors);
+      const ip = req.headers.get('cf-connecting-ip') || '?', rk = 'wh:' + ip + ':' + new Date().toISOString().slice(0, 13), c = +(await env.ACC.get(rk) || 0);
+      if(c >= 30) return json({err:'Te vaak geprobeerd. Probeer het over een uur nog eens.'}, 429, cors);
+      await env.ACC.put(rk, String(c + 1), {expirationTtl:7200});
+      const n = await env.ACC.get('m:' + m), cur = n ? await env.ACC.get('u:' + n, 'json') : null;
+      if(!cur) return json({err:'Geen account gevonden met deze naam of dit e-mailadres en dit wachtwoord.'}, 404, cors);
+      return json({name:cur.nm || n}, 200, cors);
     }
 
     // eigen gegevens: munten, gekochte spellen
@@ -506,13 +535,15 @@ export default {
     // wachtwoord vergeten: altijd hetzelfde antwoord, zodat niemand kan zien welke accounts bestaan
     if(path === '/forgot'){
       const q = low(b.who);
+      if(await tegoed(env) < 1) return json({err:'vol'}, 503, cors);
       const n = q.includes('@') ? await env.ACC.get('m:' + q) : q;
       const cur = n && okName(n) ? await env.ACC.get('u:' + n, 'json') : null;
       if(cur && cur.email && !(await env.ACC.get('w:' + n))){
         const t = token();
         await env.ACC.put('t:' + t, n, {expirationTtl:3600});
         await env.ACC.put('w:' + n, '1', {expirationTtl:120});
-        await mail(env, cur.email, cur.nm || n, SITE + '/?reset=' + t);
+        if(!(await mail(env, cur.email, cur.nm || n, SITE + '/?reset=' + t))){ await env.ACC.delete('w:' + n); return json({err:'vol'}, 503, cors); }
+        TEGOED.n--;
       }
       return json({ok:true}, 200, cors);
     }
