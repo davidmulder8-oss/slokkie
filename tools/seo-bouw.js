@@ -26,7 +26,7 @@ const LISTS = [
   {f:'quizvragen-met-antwoorden', t:'Quizvragen met antwoorden', h:`${V.quiz.length} quizvragen met antwoorden`, d:`${V.quiz.length} algemene kennis quizvragen met antwoorden, voor een pubquiz of drankspel met vrienden.`, intro:'Een mix van algemene kennis: aardrijkskunde, sport, muziek, eten en meer. Fout? Dan drink je.', qa:V.quiz.map(q => [q[0], q[1]]), play:'classic'},
 ];
 
-const css = `:root{--bg:#efe2c4;--card:#faf2df;--ink:#2a1f14;--mute:#6a5741;--line:#3a2a18;--gold:#b8862a;--red:#8e2a24}
+const css = `:root{--bg:#e5d3ab;--card:#f3e6c9;--ink:#2a1f14;--mute:#5f4d38;--line:#3a2a18;--gold:#b8862a;--red:#8e2a24}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
 a{color:var(--red)}
@@ -62,7 +62,7 @@ function page({file, title, desc, h1, crumbs, body, ld, lang}){
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${url}">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#efe2c4">
+<meta name="theme-color" content="#e5d3ab">
 <link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png"><link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
 <meta property="og:type" content="article"><meta property="og:site_name" content="Slokkie"><meta property="og:locale" content="${lang==='en' ? 'en_GB' : 'nl_NL'}">
 <meta property="og:url" content="${url}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}">
