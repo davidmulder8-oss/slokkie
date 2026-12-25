@@ -3198,7 +3198,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=48"></script>
+<script src="taal.js?v=49"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -3522,6 +3522,7 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
+  {d:'2026-12-25', t:'Kerstquiz zonder slokken', items:['Kies in de lobby van de Kerstquiz voor Zonder slokken, dan speel je alleen om punten','Handig met de hele familie, of als je moet rijden','Het Koninklijk Bevel staat dan ook uit']},
   {d:'2026-12-25', t:'Slokkie wordt Hertogen', items:['Binnenkort krijgt Slokkie een nieuwe naam: Hertogen','Je vindt ons gewoon op slokkiespel.nl, zoals je gewend bent','Je account, Premium of VIP, munten en vrienden gaan straks gewoon mee']},
   {d:'2026-12-25', t:'Winterspecial', items:['Bovenaan de spellen staat nu de winterspecial met de Kerstquiz, met kerstbomen en zuurstokken, tot en met 6 januari','De Kerstquiz gaat nu vooral over drank: ruim 120 vragen over glühwein, bier, shotjes en cocktails, maar ook oud en nieuw, carnaval en foute feestnummers','Nieuw na elke ronde: rondje van de zaak. Wie onderaan staat drinkt 2, de koploper deelt 3 uit']},
   {d:'2026-12-25', t:'Warmere kleur', items:['Nieuwe, donkerdere perkamenttekening op de achtergrond','Het beige is overal warmer en donkerder, in de app en op de speluitleg','Goud, groen en grijze tekst zijn meegegaan, zodat alles goed leesbaar blijft','De achtergrond is scherper en zoomt niet meer in tijdens het scrollen']},
@@ -3740,7 +3741,7 @@ const GIFT_WEEK = 4, GIFT_MAX = 2;
 const weekKey = () => { const d = new Date(), t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())), day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return t.getUTCFullYear() + '-' + Math.ceil(((t - y) / 864e5 + 1) / 7); };
 const giftsLeft = () => { const g = store.get(ck('gifts'), {}); return Math.max(0, GIFT_WEEK - (g.w===weekKey() ? g.n : 0)); };
 function giftHtml(){
-  if(!S || !isVip() || !['play', 'result'].includes(S.phase)) return '';
+  if(!S || !isVip() || xqGeen() || !['play', 'result'].includes(S.phase)) return '';
   const others = S.players.filter(p => p.id!==myId); if(!others.length) return '';
   const left = giftsLeft();
   if(!ui.gift) return `<button class="giftbtn" data-a="giftOpen" ${left ? '' : 'disabled'}>${ic('crown')}<b>Geef een slok</b><small>${left ? `nog ${left}` : 'op'}</small></button>`;
@@ -3854,7 +3855,7 @@ const MODES = {
   hs:     {l:'De Hofschilder', d:'Schilder op je telefoon. Raad wat de rest tekent, of kijk hoe een zin via tekeningen helemaal misgaat', e:ic('star'), cat:'hof', art:'star', tone:'#2a2214', tag:'Nieuw'},
   kb:     {l:'Koningsbel', d:'Telefoons op zak. De hele avond kan de Koning bellen, en wie hij roept, doet een atje', e:ic('crown'), cat:'hof', art:'bell', tone:'#2e1c10', tag:'Nieuw'},
   snap:   {l:'Imposteren', d:'Iedereen krijgt hetzelfde woord, op één na. Wie snapt er geen bal van?', e:ic('question'), cat:'party', art:'cheers', tone:'#5f8f1f'},
-  xq:     {l:'Kerstquiz', d:'Pubquiz over drank, de kroeg en kerst. Fout is drinken, de snelste deelt uit', e:ic('star'), cat:'party', art:'star', tone:'#2a1414', tag:'Kerst'},
+  xq:     {l:'Kerstquiz', d:'Pubquiz over drank, de kroeg en kerst. Met of zonder slokken', e:ic('star'), cat:'party', art:'star', tone:'#2a1414', tag:'Kerst'},
   classic:{l:'Slokkie', d:'Kahoot-rondes: quiz, stemmen, tik-race en meer', e:ic('cheers'), cat:'party', art:'cheers', tone:'#33250f', cover:1}
 };
 // spelers (van, tot) en ongeveer hoe lang een potje duurt, in minuten
@@ -4321,6 +4322,7 @@ function hostMsg(conn, m){
   if(m.t==='answer'){ onAnswer(id, m); if(changed && S.phase!=='result') push(); return; }
   if(m.t==='give'){ onGive(id, m.to); return; }
   if(m.t==='gift'){
+    if(xqGeen()) return;
     const n = Math.min(GIFT_MAX, Math.max(1, Math.round(+m.n) || 1));
     if(!p.vip || !P(m.to) || m.to===id) return;
     const k = addSips(m.to, n); if(!k) return;
@@ -4391,7 +4393,7 @@ const BEVELEN = [
   {k:'atje', van:'de Koning', s:5, d:'wie', vid:'img/bevel-atje.mp4?v=1', poster:'img/bevel-atje.jpg?v=1', txt:2.6, knop:8, t:() => `doet een atje tot eer van de Koning`},
   {k:'koning', van:'de Koning', s:3, d:'wie', rustig:1, vid:'img/bevel-atje.mp4?v=1', poster:'img/bevel-atje.jpg?v=1', txt:2.6, knop:8, t:(n, x) => `drinkt ${x} ${sl(x)} op de gezondheid van de Koning`}
 ];
-const bevelSet = () => (S && S.set && S.set.bevel) || 'soms';
+const bevelSet = () => xqGeen() ? 'uit' : (S && S.set && S.set.bevel) || 'soms';
 const rndMin = ([a, b]) => (a + Math.random() * (b - a)) * 60000;
 function bevelTick(now){
   const f = BEVEL_FREQ[bevelSet()];
@@ -6208,6 +6210,9 @@ Object.assign(NEWG, {
    Fout of geen antwoord: 1 slok. Snelste goede antwoord: een punt extra en 2 slokken uitdelen.
    De laatste vraag van elke ronde telt dubbel. Na elke ronde: rondje van de zaak, wie onderaan staat drinkt 2 en de koploper deelt 3 uit. Na de laatste vraag deelt de kampioen 5 uit en drinkt de laatste 3. */
 const XQ_R = 4, XQ_N = 5, XQ_SEC = 20;
+const XQ_HINT0 = 'Niemand hoeft te drinken, het gaat alleen om punten. Goed is 1 punt, de snelste krijgt er een punt bij. De laatste vraag van elke ronde telt dubbel. Wie na 4 rondes de meeste punten heeft, wint.';
+// zonder slokken: alleen punten, en ook geen Koninklijk Bevel
+const xqGeen = () => !!(S && S.mode==='xq' && S.set && S.set.xq==='punten');
 const xqData = () => (window.SLOKKIE_KERST || []).filter(x => x && x.t && x.q && x.q.length >= XQ_N);
 function xqStart(){
   const rondes = shuffle(xqData().slice()).slice(0, XQ_R).map(x => ({t:x.t, q:shuffle(x.q.slice()).slice(0, XQ_N)}));
@@ -6217,7 +6222,7 @@ function xqStart(){
 }
 function makeXq(ids, t0){
   const i = S.n - 1, ri = Math.floor(i / XQ_N), ni = i % XQ_N, R = S.xq.rondes[ri], q = R.q[ni], order = shuffle([0,1,2,3]);
-  return {type:'xq', ids, ans:{}, t0, dl:t0 + XQ_SEC * 1000, ronde:ri + 1, rt:R.t, nr:ni + 1, dub:ni===XQ_N - 1,
+  return {type:'xq', ids, ans:{}, t0, dl:t0 + XQ_SEC * 1000, ronde:ri + 1, rt:R.t, nr:ni + 1, dub:ni===XQ_N - 1, geen:xqGeen() ? 1 : 0,
     q:q[0], opts:order.map(k => q[k + 1]), ok:order.indexOf(0), log:'Ronde ' + (ri + 1) + ': ' + R.t + ', vraag ' + (ni + 1)};
 }
 function xqTick(r, now){
@@ -6230,7 +6235,8 @@ function xqAnswer(id, m, r){
   r.ans[id] = {v, t:Date.now() - r.t0}; push();
 }
 function xqResult(r, res, D, G){
-  const T = S.xq, k = r.dub ? 2 : 1, cnt = [0,0,0,0]; let best = null;
+  const T = S.xq, k = r.dub ? 2 : 1, cnt = [0,0,0,0], voor = Object.assign({}, T.pts); let best = null;
+  if(r.geen){ res.geen = 1; D = G = () => {}; }
   res.mini = true; res.q = r.q; res.rt = r.rt; res.ronde = r.ronde; res.nr = r.nr; res.dub = r.dub;
   r.ids.forEach(id => {
     const a = r.ans[id];
@@ -6242,9 +6248,9 @@ function xqResult(r, res, D, G){
   if(best){ T.pts[best.id] += 1; G(best.id, 2 * k, 'Snelste goede antwoord'); }
   res.bars = r.opts.map((o, i) => ({label:o, n:cnt[i], hi:i===r.ok, k:i}));
   res.note = best ? nm(best.id) + ' was het snelst met het goede antwoord (' + secs(best.t) + ')' : 'Niemand had het goed';
-  res.board = r.ids.map(id => ({id, p:T.pts[id] || 0})).sort((a, b) => b.p - a.p);
+  res.board = r.ids.map(id => ({id, p:T.pts[id] || 0, w:(T.pts[id] || 0) - (voor[id] || 0)})).sort((a, b) => b.p - a.p);
   res.rondeKlaar = r.nr===XQ_N;
-  if(res.rondeKlaar && S.n < S.total && res.board.length > 1){
+  if(res.rondeKlaar && !res.geen && S.n < S.total && res.board.length > 1){
     const hi = res.board[0].p, lo = res.board[res.board.length - 1].p;
     if(hi!==lo){
       res.rondje = {op:res.board.filter(x => x.p===hi).map(x => x.id), onder:res.board.filter(x => x.p===lo).map(x => x.id)};
@@ -6263,7 +6269,7 @@ function xqResult(r, res, D, G){
 }
 function viewXq(r){
   let h = head(`${ic('star')} Ronde ${r.ronde}: ${esc(r.rt)} · ${r.nr}/${XQ_N}`, r);
-  if(r.dub) h += `<p class="xqdub">${ic('beer')} Laatste vraag van de ronde: dubbele slokken</p>`;
+  if(r.dub) h += `<p class="xqdub">${ic(r.geen ? 'star' : 'beer')} ${r.geen ? 'Laatste vraag van de ronde: dubbele punten' : 'Laatste vraag van de ronde: dubbele slokken'}</p>`;
   h += `<div class="q center xqq">${esc(r.q)}</div>`;
   if(!r.ids.includes(myId)) return h + waitBox('Je kijkt mee', 'Volgende vraag doe je mee.');
   const mine = r.ans[myId];
@@ -6271,16 +6277,16 @@ function viewXq(r){
   return h + countLine(r);
 }
 function xqResView(res){
-  let h = `<p class="sub center">Ronde ${res.ronde}: ${esc(res.rt)} · vraag ${res.nr}${res.dub ? ' · dubbele slokken' : ''}</p><div class="q center xqq">${esc(res.q)}</div>` + barsHtml(res.bars, {check:1});
+  let h = `<p class="sub center">Ronde ${res.ronde}: ${esc(res.rt)} · vraag ${res.nr}${res.dub ? (res.geen ? ' · dubbele punten' : ' · dubbele slokken') : ''}</p><div class="q center xqq">${esc(res.q)}</div>` + barsHtml(res.bars, {check:1});
   if(res.fin){
-    h += `<div class="hofridder">${ic('trophy')}<span><b>${res.kamp.map(id => esc(nm(id))).join(' en ')} ${res.kamp.length > 1 ? 'zijn' : 'is'} Kerstquizkampioen</b><small>Deelt 5 slokken uit.${res.laatst.length ? ' ' + res.laatst.map(id => esc(nm(id))).join(' en ') + ' eindigde onderaan en drinkt 3.' : ''}</small></span></div>`;
+    h += `<div class="hofridder">${ic('trophy')}<span><b>${res.kamp.map(id => esc(nm(id))).join(' en ')} ${res.kamp.length > 1 ? 'zijn' : 'is'} Kerstquizkampioen</b><small>${res.geen ? 'Met ' + res.board[0].p + ' punten' : 'Deelt 5 slokken uit.'}${!res.geen && res.laatst.length ? ' ' + res.laatst.map(id => esc(nm(id))).join(' en ') + ' eindigde onderaan en drinkt 3.' : ''}</small></span></div>`;
   }
   if(res.rondje){
     const nms = ids => ids.map(id => esc(nm(id))).join(' en ');
     h += `<div class="hofridder">${ic('beer')}<span><b>Rondje van de zaak</b><small>${nms(res.rondje.op)}: 3 slokken uitdelen</small><small>${nms(res.rondje.onder)}: 2 slokken drinken</small></span></div>`;
   }
   const t = res.fin ? 'Eindstand' : res.rondeKlaar ? 'Stand na ronde ' + res.ronde : 'Stand';
-  return h + `<h3>${t}</h3><div class="dl">${res.board.map((x, i) => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}${i===0 && x.p > 0 ? ' <small>koploper</small>' : ''}</div><div class="n">${x.p}</div></div>`).join('')}</div>`;
+  return h + `<h3>${t}</h3><div class="dl">${res.board.map((x, i) => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}${i===0 && x.p > 0 ? ' <small>koploper</small>' : ''}</div>${res.geen && x.w ? `<span class="ok">+${x.w}</span>` : ''}<div class="n">${x.p}</div></div>`).join('')}</div>`;
 }
 Object.assign(NEWG, {
   xq:{l:'Kerstquiz', e:ic('star'), min:2, start:xqStart, make:makeXq, tick:xqTick, ans:xqAnswer, res:xqResult, view:r => viewXq(r), rv:res => xqResView(res),
@@ -8598,7 +8604,8 @@ function fxState(){
         const rid = (S.r ? S.r.t0 : 0)+'|'+S.n+'|'+(S.bus ? S.bus.stage : '');
         if(rid!==FX.rid){ const rt = roundTitle(); if(rt) fxRound(rt[0], rt[1]); }
       }
-      if(S.phase==='result' && S.res && S.res.type!=='pyr' && !S.res.drinks.some(d => d.id===myId && d.n>0)){ const w = S.res.revealAt ? Math.max(0, S.res.revealAt - hnow()) + 400 : 0; setTimeout(() => { sfx('safe'); fxSafe('Veilig'); }, w); }
+      if(S.phase==='result' && S.res && S.res.geen){ if((S.res.board.find(x => x.id===myId) || {}).w > 0){ sfx('safe'); fxSafe('Goed'); } }
+      else if(S.phase==='result' && S.res && S.res.type!=='pyr' && !S.res.drinks.some(d => d.id===myId && d.n>0)){ const w = S.res.revealAt ? Math.max(0, S.res.revealAt - hnow()) + 400 : 0; setTimeout(() => { sfx('safe'); fxSafe('Veilig'); }, w); }
       if(S.phase==='sum' && !((S.cur||{})[myId])){ sfx('safe'); fxSafe('Niks drinken'); confetti(16); }
       if(S.phase==='end'){ sfx('win'); fxWin(); if(!isPrem()) setTimeout(() => { if(S && S.phase==='end' && !ui.ad) adShow(1); }, 3500); }
     }
@@ -9469,6 +9476,7 @@ function viewLobby(){
   <button class="tog ${p && p.drive ? 'on' : ''}" data-a="drive"><span>${DRV} Ik moet nog rijden<small>Rustig aan: max 4 slokken per ronde, in de piramide van Bussen max 10. Moet je echt nog rijden? Drink dan fris.</small></span><i class="sw"></i></button>`;
   // Koninklijk Bevel hoog in de lobby: de host kiest, iedereen kan meldingen aanzetten
   if(S.mode==='kb') h += kbMeld();
+  else if(xqGeen()) h += '';
   else if(host) h += `<h3>Koninklijk Bevel</h3><div class="seg">${[['uit','Uit'],['soms','Soms'],['vaak','Vaak']].map(([k,l]) => `<button class="${bevelSet()===k?'on':''}" data-a="set" data-k="bevel" data-v="${k}">${l}</button>`).join('')}</div><p class="hint">${bevelSet()==='uit' ? 'Geen bevelen van het Hof.' : `Ongeveer elke ${bevelSet()==='vaak' ? '4 tot 8' : '9 tot 16'} minuten roept het Hof iemand. De heraut blaast op zijn trompet en de Koning vertelt wat er moet gebeuren. Alleen de Koning geeft bevelen: een atje, of bij Rustig een paar slokken. Wie nog moet rijden, wordt nooit geroepen.`}</p>${bevelMeld()}`;
   else if(bevelSet()!=='uit') h += `<h3>Koninklijk Bevel</h3><p class="hint">${bevelSet()==='vaak' ? 'Vaak' : 'Af en toe'} roept de Koning iemand voor een atje.</p>${bevelMeld()}`;
   if(host){
@@ -9477,7 +9485,8 @@ function viewLobby(){
     if(S.mode==='snap') h += snapLobby();
     if(S.mode==='kb') h += kbLobby();
     if(S.mode==='hs') h += hsLobby();
-    if(NEWG[S.mode]) h += `<p class="hint">${NEWG[S.mode].hint}</p>${vipEarly(S.mode) ? `<p class="vipnote">Vroege toegang: ${vipStage(S.mode).replace(/^Nu/, 'nu')}</p>` : ''}`;
+    if(S.mode==='xq') h += `<h3>Slokken</h3><div class="seg">${[['slokken','Met slokken'],['punten','Zonder slokken']].map(([k, l]) => `<button class="${(xqGeen() ? 'punten' : 'slokken')===k ? 'on' : ''}" data-a="set" data-k="xq" data-v="${k}">${l}</button>`).join('')}</div>`;
+    if(NEWG[S.mode]) h += `<p class="hint">${xqGeen() ? XQ_HINT0 : NEWG[S.mode].hint}</p>${vipEarly(S.mode) ? `<p class="vipnote">Vroege toegang: ${vipStage(S.mode).replace(/^Nu/, 'nu')}</p>` : ''}`;
     if(S.mode==='rt') h += `<p class="hint">Iedereen speelt mee in een toernooischema. Per duel omschrijven twee ridders om de beurt 5 woorden in 40 seconden, de rest van de tafel raadt. Wie de meeste woorden haalt, gaat door. Minimaal 3 spelers.</p>${vipEarly('rt') ? `<p class="vipnote">Vroege toegang: nu alleen voor VIP's, officieel uit op ${vipDate(MODES.rt.vip)}</p>` : ''}`;
     if(S.mode==='dow') h += dowLobby(true) + `<p class="hint">Wie twee keer achter elkaar waarheid kiest, moet daarna doen. Overslaan kost 1 tot 12 slokken, afhankelijk van hoe pittig de vraag is, plus een strafpunt.</p>`;
     if(S.mode==='bord'){ const c = bdCfg();
@@ -9490,8 +9499,8 @@ function viewLobby(){
     if(S.mode==='ub') h += `<h3>Aantal U-boten</h3><div class="seg">${[3,5,8].map(n => `<button class="${ubSet()===n?'on':''}" data-a="set" data-k="ub" data-v="${n}">${n}</button>`).join('')}</div><p class="hint">Iedereen schenkt om en om bij in het drijvende shotje, gewoon aan tafel. Zinkt hij of schenkt iemand ernaast, dan meld je dat in de app. Die persoon drinkt de U-boot leeg en er komt een nieuwe.</p>`;
     if(S.mode==='br') h += `<p class="hint">Zet zes glazen op een rij, genummerd 1 tot en met 6. Leeg glas gegooid: vullen. Vol glas gegooid: leegdrinken.</p>`;
     if(S.mode==='vier') h += `<h3>Aantal vierkanten</h3><div class="seg">${[1,2,3].map(n => `<button class="${vkSquares()===n?'on':''}" data-a="set" data-k="vk" data-v="${n}">${n}</button>`).join('')}</div><p class="hint">Elk vierkant heeft 12 kaarten om te raden. Naast een hoek raad je hoger of lager, de middelste kaart van een zijde is binnen of buiten. Je blijft aan de beurt tot je er twee achter elkaar goed hebt. Fout: ${sip(1)===1 ? 'één slok' : sip(1)+' slokken'} per open kaart.</p>`;
-    if(S.mode!=='bus' && S.mode!=='vier' && S.mode!=='ub' && S.mode!=='bord' && S.mode!=='kb' && S.mode!=='hs') h += `<h3>${S.mode==='br' ? 'Aantal worpen' : S.mode==='wof' ? 'Aantal vragen' : S.mode==='dow' ? 'Aantal beurten' : 'Aantal rondes'}</h3><div class="seg">${[10,15,20,30].map(n => `<button class="${s.rounds===n?'on':''}" data-a="set" data-k="rounds" data-v="${n}">${n}</button>`).join('')}</div>`;
-    if(S.mode!=='kb') h += `<h3>Intensiteit</h3><div class="seg">${[['rustig','Rustig'],['normal','Normaal'],['pittig','Extreem']].map(([k,l]) => `<button class="${(intLocked(s.intensity) ? 'normal' : s.intensity)===k?'on':''} ${intLocked(k) ? 'locked' : ''}" data-a="set" data-k="intensity" data-v="${k}">${intLocked(k) ? ic('lock') : ''}${l}</button>`).join('')}</div>
+    if(S.mode!=='bus' && S.mode!=='vier' && S.mode!=='ub' && S.mode!=='bord' && S.mode!=='kb' && S.mode!=='hs' && S.mode!=='xq') h += `<h3>${S.mode==='br' ? 'Aantal worpen' : S.mode==='wof' ? 'Aantal vragen' : S.mode==='dow' ? 'Aantal beurten' : 'Aantal rondes'}</h3><div class="seg">${[10,15,20,30].map(n => `<button class="${s.rounds===n?'on':''}" data-a="set" data-k="rounds" data-v="${n}">${n}</button>`).join('')}</div>`;
+    if(S.mode!=='kb' && !xqGeen()) h += `<h3>Intensiteit</h3><div class="seg">${[['rustig','Rustig'],['normal','Normaal'],['pittig','Extreem']].map(([k,l]) => `<button class="${(intLocked(s.intensity) ? 'normal' : s.intensity)===k?'on':''} ${intLocked(k) ? 'locked' : ''}" data-a="set" data-k="intensity" data-v="${k}">${intLocked(k) ? ic('lock') : ''}${l}</button>`).join('')}</div>
       <p class="hint">${s.intensity==='rustig' ? 'Alle slokken gehalveerd, minimaal 1.' : s.intensity==='pittig' ? 'Overal 1 slok extra.' : 'De standaard slokken.'}${freeLim() ? ' Rustig en Extreem zitten in Premium.' : ''}</p>`;
     if(S.mode==='mini') h += `<h3>Minigames</h3>${Object.keys(MINI).map(k => `<button class="tog ${(s.mini||{})[k]?'on':''}" data-a="set" data-k="mini" data-v="${k}"><span>${MINI[k].e} ${MINI[k].l}<small>${MINI[k].d}</small></span><i class="sw"></i></button>`).join('')}<p class="hint">Bij elke minigame drinkt de verliezer. Bij een gelijke uitslag drinken alle verliezers.</p>`;
     if(S.mode==='wof') h += `<p class="hint">${MV.welOfNiet.length} spannende stellingen over relaties, geheimen en vriendschap. Iedereen kiest stiekem JA of NEE. De minderheid krijgt een strafpunt (${sip(1)} ${sl(sip(1))}). Bij gelijke verdeling niemand. Geen vraag komt twee keer.</p>`;
@@ -9762,6 +9771,7 @@ function viewResult(){
     const first = ['wof','getal','emo','wnw','verb','wbi','boer','snap','schat','reken','stroop','vlag','xq'].includes(res.type);
     if(first) h += bodyH;
     if(res.note) h += `<p class="note">${esc(res.note)}</p>`;
+    if(res.geen) return h;
     h += personal(res, false) + pendingOthers(res);
     if(!first) h += bodyH;
     return h + `<h3>${res.type==='wof' ? 'Strafpunten deze vraag' : 'Wie drinkt er'}</h3>` + drinkList(res);
@@ -9806,8 +9816,20 @@ function endPrem(){
   const tk = S.trial && MODES[S.trial] && role==='host';
   return `<div class="endprem"><img src="img/ridder.webp?v=1" alt="" width="48" height="62"><div><b>${tk ? 'Lekker gespeeld? Speel ' + esc(MODES[S.trial].l) + ' altijd' : 'Volgende keer zonder reclame'}</b><small>Premium kost eenmalig ${esc(offer('premium').price)}, minder dan één biertje. Dan zie jij geen reclame meer.</small></div><button class="btn green" data-a="endPrem">Bekijk Premium</button></div>`;
 }
+// eindscherm van de Kerstquiz zonder slokken: alleen punten
+function viewXqEnd(){
+  const pt = id => (S.xq.pts || {})[id] || 0, rows = S.players.slice().sort((a, b) => pt(b.id) - pt(a.id)), top = rows.length ? pt(rows[0].id) : 0;
+  const win = top ? rows.filter(p => pt(p.id)===top) : [];
+  let h = win.length ? `<div class="king">${av(win[0].id, 'xl')}<div class="kcrown">${art('crown')}</div>
+      <div class="klbl">Kerstquizkampioen</div><div class="kname">${win.map(p => esc(p.name)).join(' en ')}</div><div class="ksub">${top} ${top===1 ? 'punt' : 'punten'}</div></div>`
+    : `<div class="crown">${art('trophy')}</div><div class="etitle">Eindstand</div>`;
+  h += `<h3>Eindstand</h3><div class="dl">${rows.map((p, i) => `<div class="row">${av(p.id)}<div class="nm">${i + 1}. ${esc(p.name)}</div><div class="n">${pt(p.id)}</div></div>`).join('')}</div>` + endPrem();
+  if(role!=='host') h += waitBox('Wachten op de host', 'Nog een potje of afsluiten?') + `<button class="link" data-a="leave">Spel verlaten</button>`;
+  return h;
+}
 function viewEnd(){
   if(S.mode==='bord' && S.bd && S.bd.winner) return viewBdEnd();
+  if(xqGeen() && S.xq) return viewXqEnd();
   const rows = S.players.slice().sort((a,b) => b.drunk-a.drunk || b.given-a.given);
   const king = rows[0], hist = S.hist || [];
   const total = rows.reduce((t,p) => t+p.drunk, 0);
@@ -10340,7 +10362,7 @@ const RULES = {
   xq: {
     doel: 'Een pubquiz over drank, de kroeg en kerst. Wie de meeste punten heeft, is Kerstquizkampioen.',
     nodig: ['2 of meer spelers, ieder met een eigen telefoon', 'Een drankje per speler'],
-    hoe: ['Er zijn 4 rondes met elk een eigen thema, zoals Glühwein en kerstdrank of Shotjes en sterk spul.', 'Elke ronde heeft 5 vragen. Je hebt 20 seconden om op je eigen telefoon het goede antwoord te kiezen.', 'Goed is 1 punt. De snelste met het goede antwoord krijgt een punt extra en deelt 2 slokken uit.', 'De laatste vraag van elke ronde telt dubbel: dubbele punten en dubbele slokken.', 'Na elke ronde is er een rondje van de zaak: de koploper deelt 3 slokken uit.'],
+    hoe: ['Er zijn 4 rondes met elk een eigen thema, zoals Glühwein en kerstdrank of Shotjes en sterk spul.', 'Elke ronde heeft 5 vragen. Je hebt 20 seconden om op je eigen telefoon het goede antwoord te kiezen.', 'Goed is 1 punt. De snelste met het goede antwoord krijgt een punt extra en deelt 2 slokken uit.', 'De laatste vraag van elke ronde telt dubbel: dubbele punten en dubbele slokken.', 'Na elke ronde is er een rondje van de zaak: de koploper deelt 3 slokken uit.', 'Liever niet drinken? Kies in de lobby Zonder slokken, dan speel je alleen om punten.'],
     verlies: ['Fout of geen antwoord: 1 slok, bij de laatste vraag van de ronde 2.', 'Sta je na een ronde onderaan: 2 slokken.', 'Na de laatste vraag deelt de kampioen 5 slokken uit en drinkt wie onderaan staat 3 slokken.'],
     kort: ['4 rondes, elk 5 vragen over drank en kerst', '20 seconden per vraag', 'Fout: 1 slok, snelste goed: 2 uitdelen', 'Onderaan na een ronde: 2 slokken']
   },
@@ -11444,6 +11466,7 @@ const A = {
     else if(d.k==='ub') s.ub = [3,5,8].includes(+d.v) ? +d.v : 5;
     else if(d.k==='vk') s.vk = Math.max(1, Math.min(3, +d.v || 1));
     else if(d.k==='intensity') s.intensity = d.v;
+    else if(d.k==='xq') s.xq = d.v==='punten' ? 'punten' : 'slokken';
     else if(d.k==='bevel') s.bevel = d.v in BEVEL_FREQ ? d.v : 'soms';
     else if(d.k==='hs') s.hs = d.v==='bood' ? 'bood' : 'raad';
     else if(d.k==='hsr') s.hsr = d.v==='2' ? 2 : 1;
