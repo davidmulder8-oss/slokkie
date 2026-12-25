@@ -1881,7 +1881,7 @@ img.cf{width:26px!important;height:26px!important}
 /* ---- middeleeuwse stijl, in de lijn van het logo ---- */
 :root{--acc:#e0ac45;--gold:#d4a03a;--wine:#8c1d2c;--royal:#24508f;--outline:#17151f;--card:rgba(27,24,22,.94);--card2:#2a2622;--line:rgba(224,172,69,.16)}
 body{background:transparent!important}
-body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(13,11,10,.91),rgba(13,11,10,.93)),url(bg.webp?v=4) center/cover no-repeat}
+body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(rgba(13,11,10,.91),rgba(13,11,10,.93)),url(bg.webp?v=5) center/cover no-repeat}
 .disp,h2,.htitle,.hsec,.hh,.hhead b,.hero-t b,.gtxt b,.ztxt b,.prod-h b,.ulog h2,.nextup b,.dc-q,.dowbtn,.bigcode,.inp.code,.codechip span,.dowmode b,.dowturn .disp,.q,.wofq,.bigword,.etitle,.kname,.sheet.prem h2,.joinsheet h2,.premok+h2,.xtb-sub,.roomtm,.atitle,.snapwords b,.bfront b,.verdict,.bbig{font-family:"Grenze","Figtree",serif!important;font-weight:800!important;letter-spacing:0!important}
 .awm,.hhead>b,.logo .wm{font-family:"Grenze Gotisch","Grenze",serif!important;font-weight:700!important;letter-spacing:.01em!important}
 .awm{font-size:58px!important}
@@ -1908,7 +1908,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .home .gcard .gart.pic,.ggrid .gcard .gart.pic{padding:8px 8px 0}
 .gart.pic.big{aspect-ratio:16/10!important;background:var(--wine)!important;padding:14px;border-bottom:2.5px solid var(--outline)!important}
 .amtrack .gart.pic{width:104px;flex-basis:104px}
-#splash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#141311 url(bg.webp?v=4) center/cover no-repeat;transition:opacity .5s ease}
+#splash{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#141311 url(bg.webp?v=5) center/cover no-repeat;transition:opacity .5s ease}
 #splash:before{content:"";position:absolute;inset:0;background:rgba(13,11,10,.9)}
 #splash>*{position:relative}
 #splash img{width:min(70vw,280px);height:auto;animation:spIn .8s cubic-bezier(.2,1.4,.4,1) both,slok 1.1s .8s ease-in-out}
@@ -1946,7 +1946,7 @@ body:before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 }
 html{background:var(--bg)!important}
 body,body.spice,body.dowspicy{background:transparent!important;color:var(--txt)}
-body:before{background:linear-gradient(rgba(229,211,171,.8),rgba(229,211,171,.84)),url(bg.webp?v=4) center/cover no-repeat!important}
+body:before{background:linear-gradient(rgba(229,211,171,.75),rgba(229,211,171,.79)),url(bg.webp?v=5) center/cover no-repeat!important}
 .gcard,.hero,.acard,.hcard,.prod,.zrow,.dl .row,.waitbox,.howrow button,.joinpill,.aback,.tog,.seg{background:var(--card)!important;border-color:rgba(74,50,24,.28)!important;color:var(--txt)!important}
 .gcard,.hero,.acard,.hcard,.prod{box-shadow:0 2px 0 rgba(74,50,24,.18)!important}
 .gcard.on{border-color:var(--wine)!important;background:#ecd6a8!important}
@@ -1968,8 +1968,9 @@ body:before{background:linear-gradient(rgba(229,211,171,.8),rgba(229,211,171,.84
 .alink{color:var(--wine)!important}
 .ahero{box-shadow:inset 0 0 0 6px var(--wine),inset 0 0 0 8px #d9a944,0 8px 24px rgba(74,50,24,.3)!important}
 .gart.pic.big{background:var(--royal)!important}
-#splash{background:#e5d3ab url(bg.webp?v=4) center/cover no-repeat!important}
-#splash:before{background:rgba(229,211,171,.78)!important}
+#splash{background:#e5d3ab!important}
+/* Zelfde maat en laag als de achtergrond van de app, zodat de plaat niet verspringt als het laadscherm weggaat */
+#splash:before{inset:0 auto auto 0;width:100vw;height:100vh;height:var(--bgh,100lvh);background:linear-gradient(rgba(229,211,171,.75),rgba(229,211,171,.79)),url(bg.webp?v=5) center/cover no-repeat!important}
 #splash b{color:var(--txt)!important}
 .say{background:#faf0db!important}
 .say:after{background:#faf0db!important}
@@ -2001,7 +2002,7 @@ body:before{background:linear-gradient(rgba(229,211,171,.8),rgba(229,211,171,.84
 .dowres.ok{background:#dfe8c8!important;color:#3d6326!important}.dowres.ko{background:#f3d3c8!important;color:#8e2a24!important}
 .bg b{color:var(--mute)!important}.bg .gl{border-color:rgba(58,42,24,.55)!important;border-top-color:transparent!important}
 /* Drinkopoly-bord in perkament */
-.bview{background:linear-gradient(rgba(233,214,172,.86),rgba(224,202,156,.9)),url(bg.webp?v=4) center/cover!important;box-shadow:inset 0 0 0 2.5px var(--outline),inset 0 0 0 6px #e2cfa4,inset 0 0 0 7.5px #b8862a!important}
+.bview{background:linear-gradient(rgba(233,214,172,.86),rgba(224,202,156,.9)),url(bg.webp?v=5) center/cover!important;box-shadow:inset 0 0 0 2.5px var(--outline),inset 0 0 0 6px #e2cfa4,inset 0 0 0 7.5px #b8862a!important}
 .bboard{background:#c4a26a!important;box-shadow:inset 0 0 0 1.5px var(--outline),0 6px 18px rgba(74,50,24,.35)!important}
 .bmid{background:radial-gradient(ellipse at 50% 45%,#eedbb6 0%,#e0ca9d 70%,#d2b785 100%);border-radius:6px;box-shadow:inset 0 0 0 1px rgba(58,42,24,.35),inset 0 0 0 3px #e0ca9d,inset 0 0 0 4px #b8862a}
 .blogo{font-family:"Grenze Gotisch","Grenze",serif!important;font-weight:700!important;color:var(--wine)!important;letter-spacing:.02em!important;font-size:24px!important}
@@ -2223,7 +2224,7 @@ img{max-width:100%}
 html{overflow-x:hidden}
 body{overflow-x:visible!important}
 @supports (overflow:clip){html,body{overflow-x:clip!important}}
-body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100vw!important;height:100vh!important;height:100lvh!important;background-attachment:scroll!important;transform:translateZ(0);will-change:transform}
+body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!important;width:100vw!important;height:100vh!important;height:100lvh!important;height:var(--bgh,100lvh)!important;background-attachment:scroll!important;transform:translateZ(0)}
 .seo{max-width:560px;margin:0 auto;padding:24px 18px 120px;line-height:1.5}.seo a{color:inherit}
 .tabbar{grid-template-columns:repeat(auto-fit,minmax(0,1fr))!important;grid-auto-flow:column}
 .tabbar button{position:relative}
@@ -3100,7 +3101,36 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 .scanhint,.scanerr{position:absolute;left:14px;right:14px;margin:0;text-align:center;color:#fbf3e0;font-size:14px;line-height:1.35;text-shadow:0 1px 3px rgba(0,0,0,.8)}
 .scanhint{bottom:12px}.scanerr{top:50%;transform:translateY(-50%);font-size:15px}
 .scanstop{margin-top:0}
+/* Winterspecial: nachtblauw vak met sneeuw op de rand en vallende vlokken */
+.wint{position:relative;overflow:hidden;margin:16px 0 8px;padding:46px 14px 14px;border-radius:18px;border:2px solid #3a2a18;background:linear-gradient(180deg,#16284a 0%,#24477a 62%,#5f8fbd 100%);box-shadow:0 4px 0 #3a2a18;isolation:isolate}
+.wint-cap{position:absolute;top:-1px;left:0;width:100%;height:30px;z-index:2;filter:drop-shadow(0 2px 0 #b9d3ea)}
+.wint-s{position:absolute;left:0;right:0;top:-220px;bottom:0;z-index:-1;background-image:radial-gradient(circle,#fff 0 2px,transparent 2.6px),radial-gradient(circle,rgba(255,255,255,.8) 0 1.4px,transparent 2px),radial-gradient(circle,rgba(255,255,255,.65) 0 1.1px,transparent 1.6px);background-size:110px 220px,74px 110px,55px 55px;background-position:20px 30px,60px 80px,10px 20px;animation:wintval 14s linear infinite}
+.wint-s.b{opacity:.55;background-position:75px 120px,15px 20px,40px 45px;animation-duration:22s}
+@keyframes wintval{to{transform:translate3d(0,220px,0)}}
+@media (prefers-reduced-motion:reduce){.wint-s{animation:none}}
+.wint-h{display:grid;justify-items:center;text-align:center;gap:4px;margin:0 0 14px}
+.wint-l{padding:5px 12px;border-radius:999px;background:#8e2a24;color:#fff;border:1.5px solid #f3d68a;font:800 12px/1 Figtree,sans-serif}
+.wint-h b{margin-top:4px;font:700 34px/1 "Grenze Gotisch",Grenze,serif!important;color:#fff!important}
+.wint-h small{font:600 14px/1.35 Figtree,sans-serif;color:#dcebf8;max-width:280px;text-wrap:balance}
+.wint .sbcard{margin-bottom:12px}
+.wint-t{margin:10px 0 0;text-align:center;font:700 12.5px/1.3 Figtree,sans-serif;color:#fff}
+/* Kleine tekst los op de achtergrond: zacht randje zodat de tekening er niet doorheen loopt */
+.sbcat,.sbcat small,.hsec,.hsec+.sub,.acount{text-shadow:0 0 3px #e0cda3,0 0 6px #e0cda3,0 0 10px #e0cda3}
+.sbcat small,.acount{color:#3f3122!important}
 </style>
+<script>
+/* Achtergrond: vaste hoogte per schermbreedte. Een in- of uitklappende adresbalk of toetsenbord laat de plaat dus niet meer zoomen */
+(function(){
+  var w = 0, touch = matchMedia('(pointer:coarse)').matches, de = document.documentElement;
+  function set(){
+    var iw = innerWidth, h = innerHeight;
+    if(!iw || (touch && iw===w)) return;
+    if(touch){ var a = screen.width, b = screen.height; h = Math.max(h, h>iw ? Math.max(a,b) : Math.min(a,b)); }
+    w = iw; de.style.setProperty('--bgh', h + 'px');
+  }
+  set(); addEventListener('resize', set);
+})();
+</script>
 </head>
 <body>
 <div id="splash" aria-hidden="true"><video class="spking" src="img/hof/koning-drinkt.mp4?v=1" poster="img/hof/koning-drinkt.jpg?v=1" autoplay muted loop playsinline preload="auto"></video><b>Slokkie</b><i></i></div>
@@ -3145,13 +3175,13 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=46"></script>
+<script src="taal.js?v=47"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
 <script src="snapwoorden.js?v=30"></script>
 <script src="vragen-extra.js?v=30"></script>
-<script src="kerstquiz.js?v=1"></script>
+<script src="kerstquiz.js?v=2"></script>
 <script>
 (function(){
 'use strict';
@@ -3469,7 +3499,8 @@ const vipDate = d => { const [y, m, dd] = d.split('-').map(Number); return dd + 
 const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.vip); };
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
-  {d:'2026-12-25', t:'Warmere kleur', items:['Nieuwe, donkerdere perkamenttekening op de achtergrond','Het beige is overal iets warmer, in de app en op de speluitleg','Goud, groen en grijze tekst zijn meegegaan, zodat alles goed leesbaar blijft']},
+  {d:'2026-12-25', t:'Winterspecial', items:['Bovenaan de spellen staat nu de winterspecial met de Kerstquiz, tot en met 6 januari','De Kerstquiz gaat nu vooral over drank: ruim 120 vragen over glühwein, bier, shotjes en cocktails, maar ook oud en nieuw, carnaval en foute feestnummers','Nieuw na elke ronde: rondje van de zaak. Wie onderaan staat drinkt 2, de koploper deelt 3 uit']},
+  {d:'2026-12-25', t:'Warmere kleur', items:['Nieuwe, donkerdere perkamenttekening op de achtergrond','Het beige is overal iets warmer, in de app en op de speluitleg','Goud, groen en grijze tekst zijn meegegaan, zodat alles goed leesbaar blijft','De achtergrond is scherper en zoomt niet meer in tijdens het scrollen']},
   {d:'2026-12-24', t:'Inloggen met je e-mail', items:['Log in met je naam of je e-mailadres, handig als je je naam vergeten bent','Wachtwoord vergeten zegt het nu eerlijk als er even geen mail verstuurd kan worden, met wat je dan kunt doen']},
   {d:'2026-12-24', t:'Titels en ranglijst', items:['Met Premium of VIP verdien je een titel met elk potje: van Schildknaap via Ridder tot Hertog','Premium krijgt een zilveren krans om zijn profiel, VIP een gouden. Iedereen in de lobby en bij je vrienden ziet hem','Nieuw onder Vrienden: de Ranglijst. Zie wie van jullie deze week, deze maand of ooit de meeste potjes speelde']},
   {d:'2026-12-24', t:'Premium en VIP: echt van jou', items:['Speel je mee in het potje van iemand met Premium, dan staan alle spellen en vragen nog steeds voor de hele groep open','Zonder reclame spelen geldt voortaan alleen voor wie zelf Premium of VIP heeft']},
@@ -3799,7 +3830,7 @@ const MODES = {
   hs:     {l:'De Hofschilder', d:'Schilder op je telefoon. Raad wat de rest tekent, of kijk hoe een zin via tekeningen helemaal misgaat', e:ic('star'), cat:'hof', art:'star', tone:'#2a2214', tag:'Nieuw'},
   kb:     {l:'Koningsbel', d:'Telefoons op zak. De hele avond kan de Koning bellen, en wie hij roept, doet een atje', e:ic('crown'), cat:'hof', art:'bell', tone:'#2e1c10', tag:'Nieuw'},
   snap:   {l:'Imposteren', d:'Iedereen krijgt hetzelfde woord, op één na. Wie snapt er geen bal van?', e:ic('question'), cat:'party', art:'cheers', tone:'#5f8f1f'},
-  xq:     {l:'Kerstquiz', d:'Een pubquiz vol kerstvragen in 4 rondes. Fout is drinken, de snelste deelt uit', e:ic('star'), cat:'party', art:'star', tone:'#2a1414', tag:'Kerst'},
+  xq:     {l:'Kerstquiz', d:'Pubquiz over drank, de kroeg en kerst. Fout is drinken, de snelste deelt uit', e:ic('star'), cat:'party', art:'star', tone:'#2a1414', tag:'Kerst'},
   classic:{l:'Slokkie', d:'Kahoot-rondes: quiz, stemmen, tik-race en meer', e:ic('cheers'), cat:'party', art:'cheers', tone:'#33250f', cover:1}
 };
 // spelers (van, tot) en ongeveer hoe lang een potje duurt, in minuten
@@ -6149,9 +6180,9 @@ Object.assign(NEWG, {
     hint:'Iedereen gooit in het geheim twee dobbelstenen. Hou je worp, of speel vals en kies zelf wat je gooide. Daarna beschuldig je wie volgens jou vals speelde. Betrapt kost slokken, maar onterecht beschuldigen ook. Minimaal 3 spelers.'}
 });
 
-/* ---------- Kerstquiz: een pubquiz in 4 rondes van 5 kerstvragen (de vragen staan in kerstquiz.js) ----------
+/* ---------- Kerstquiz: een pubquiz over drank en kerst in 4 rondes van 5 vragen (de vragen staan in kerstquiz.js) ----------
    Fout of geen antwoord: 1 slok. Snelste goede antwoord: een punt extra en 2 slokken uitdelen.
-   De laatste vraag van elke ronde telt dubbel. Na de laatste vraag deelt de kampioen 5 uit en drinkt de laatste 3. */
+   De laatste vraag van elke ronde telt dubbel. Na elke ronde: rondje van de zaak, wie onderaan staat drinkt 2 en de koploper deelt 3 uit. Na de laatste vraag deelt de kampioen 5 uit en drinkt de laatste 3. */
 const XQ_R = 4, XQ_N = 5, XQ_SEC = 20;
 const xqData = () => (window.SLOKKIE_KERST || []).filter(x => x && x.t && x.q && x.q.length >= XQ_N);
 function xqStart(){
@@ -6189,6 +6220,14 @@ function xqResult(r, res, D, G){
   res.note = best ? nm(best.id) + ' was het snelst met het goede antwoord (' + secs(best.t) + ')' : 'Niemand had het goed';
   res.board = r.ids.map(id => ({id, p:T.pts[id] || 0})).sort((a, b) => b.p - a.p);
   res.rondeKlaar = r.nr===XQ_N;
+  if(res.rondeKlaar && S.n < S.total && res.board.length > 1){
+    const hi = res.board[0].p, lo = res.board[res.board.length - 1].p;
+    if(hi!==lo){
+      res.rondje = {op:res.board.filter(x => x.p===hi).map(x => x.id), onder:res.board.filter(x => x.p===lo).map(x => x.id)};
+      res.rondje.op.forEach(id => G(id, 3, 'Koploper na de ronde'));
+      res.rondje.onder.forEach(id => D(id, 2, 'Onderaan na de ronde'));
+    }
+  }
   if(S.n >= S.total && res.board.length > 1){
     res.fin = true;
     const hi = res.board[0].p, lo = res.board[res.board.length - 1].p;
@@ -6212,13 +6251,17 @@ function xqResView(res){
   if(res.fin){
     h += `<div class="hofridder">${ic('trophy')}<span><b>${res.kamp.map(id => esc(nm(id))).join(' en ')} ${res.kamp.length > 1 ? 'zijn' : 'is'} Kerstquizkampioen</b><small>Deelt 5 slokken uit.${res.laatst.length ? ' ' + res.laatst.map(id => esc(nm(id))).join(' en ') + ' eindigde onderaan en drinkt 3.' : ''}</small></span></div>`;
   }
+  if(res.rondje){
+    const nms = ids => ids.map(id => esc(nm(id))).join(' en ');
+    h += `<div class="hofridder">${ic('beer')}<span><b>Rondje van de zaak</b><small>${nms(res.rondje.op)}: 3 slokken uitdelen</small><small>${nms(res.rondje.onder)}: 2 slokken drinken</small></span></div>`;
+  }
   const t = res.fin ? 'Eindstand' : res.rondeKlaar ? 'Stand na ronde ' + res.ronde : 'Stand';
   return h + `<h3>${t}</h3><div class="dl">${res.board.map((x, i) => `<div class="row">${av(x.id)}<div class="nm">${esc(nm(x.id))}${i===0 && x.p > 0 ? ' <small>koploper</small>' : ''}</div><div class="n">${x.p}</div></div>`).join('')}</div>`;
 }
 Object.assign(NEWG, {
   xq:{l:'Kerstquiz', e:ic('star'), min:2, start:xqStart, make:makeXq, tick:xqTick, ans:xqAnswer, res:xqResult, view:r => viewXq(r), rv:res => xqResView(res),
     prim:() => ['stopTime', 'Iedereen heeft geantwoord'],
-    hint:'Een pubquiz vol kerstvragen in 4 rondes van 5 vragen. Fout of te laat: 1 slok. De snelste met het goede antwoord deelt 2 uit. De laatste vraag van elke ronde telt dubbel. Aan het eind deelt de kampioen 5 uit.'}
+    hint:'Een pubquiz over drank, de kroeg en kerst in 4 rondes van 5 vragen. Fout of te laat: 1 slok. De snelste met het goede antwoord deelt 2 uit. De laatste vraag van elke ronde telt dubbel. Na elke ronde drinkt wie onderaan staat 2 en deelt de koploper 3 uit.'}
 });
 
 /* ---------- Riddertoernooi: duels in een toernooischema ----------
@@ -8856,10 +8899,16 @@ function bannerCard(k, on, act, top){
   const slot = prem ? `<span class="sbslot ${dicht ? 'dicht' : 'open'}">${SLOT(!dicht)}<i>${dicht ? (trialOk(k) ? '1x gratis' : 'Premium') : 'Premium'}</i></span>` : '';
   return `<button class="sbcard ${on ? 'on' : ''} ${dicht ? 'locked' : ''} ${top ? 'istop' : ''}" ${act} aria-label="${M.l}${dicht ? ', alleen met Premium' : ''}"><img src="img/b-${k}.webp?v=2" alt="" width="900" height="240">${top ? `<span class="sbtop">${ic('crown')}Nr. 1 meest gespeeld</span>` : ''}${slot}<span class="sbplate">${on ? `${ic('check')}<b>Gekozen</b><i></i>` : ''}${POP}<b>${m[0]}-${m[1]}</b><i></i>${KLOK}<b>${m[2]} min</b></span></button>`;
 }
+// Winterspecial bovenaan de spellen, tot en met 6 januari. Daarna staat de Kerstquiz weer gewoon tussen de rest
+const WINTER = {k:'xq', tot:Date.parse('2027-01-07T00:00:00+01:00')};
+const winterOn = () => Date.now() < WINTER.tot;
+const winterVak = kaart => `<section class="wint" aria-label="Winterspecial"><i class="wint-s" aria-hidden="true"></i><i class="wint-s b" aria-hidden="true"></i>
+  <svg class="wint-cap" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h400v14c-9 0-12 9-21 9s-12-7-22-7-14 15-26 15-13-13-25-13-15 7-26 7-13-11-25-11-15 17-28 17-14-14-26-14-14 6-25 6-13-9-24-9-14 13-26 13-13-11-24-11-13 9-25 9-15-13-27-13-13 11-24 11S12 14 0 14z" fill="#fff"/></svg>
+  <div class="wint-h"><span class="wint-l">Winterspecial</span><b>Proost op de winter</b><small>Glühwein, bier en shotjes. Hoeveel weet jij van drank?</small></div>${kaart}<p class="wint-t">Nog te spelen tot en met 6 januari</p></section>`;
 function gameList(act, sel, top){
-  const all = ALLG().filter(k => k!==top), nieuw = all.filter(k => vipEarly(k));
+  const wint = winterOn() && MODES[WINTER.k], all = ALLG().filter(k => k!==top && !(wint && k===WINTER.k)), nieuw = all.filter(k => vipEarly(k));
   const sec = (t, sub, ks) => ks.length ? `<h3 class="sbcat">${t}${sub ? `<small>${sub}</small>` : ''}</h3><div class="sblist">${ks.map(k => bannerCard(k, sel===k, act(k))).join('')}</div>` : '';
-  return (top ? `<h3 class="sbcat gold">${ic('crown')}Meest gespeeld</h3><div class="sblist">${bannerCard(top, sel===top, act(top), 1)}</div>` : '') + sec('Nieuw', 'VIP speelt ze nu al', nieuw) + sec('Gratis', 'Altijd te spelen', all.filter(k => !nieuw.includes(k) && !PREMIUM.modes.includes(k))) + sec('Premium', isPrem() ? 'Jij speelt ze allemaal' : 'Met Premium speel je ze allemaal', all.filter(k => !nieuw.includes(k) && PREMIUM.modes.includes(k)));
+  return (wint ? winterVak(bannerCard(WINTER.k, sel===WINTER.k, act(WINTER.k))) : '') + (top ? `<h3 class="sbcat gold">${ic('crown')}Meest gespeeld</h3><div class="sblist">${bannerCard(top, sel===top, act(top), 1)}</div>` : '') + sec('Nieuw', 'VIP speelt ze nu al', nieuw) + sec('Gratis', 'Altijd te spelen', all.filter(k => !nieuw.includes(k) && !PREMIUM.modes.includes(k))) + sec('Premium', isPrem() ? 'Jij speelt ze allemaal' : 'Met Premium speel je ze allemaal', all.filter(k => !nieuw.includes(k) && PREMIUM.modes.includes(k)));
 }
 function catalog(sel){
   return gameList(k => `data-a="set" data-k="mode" data-v="${k}"`, sel);
@@ -10259,11 +10308,11 @@ function boerResView(res){
 /* ---------- speluitleg per spelvorm: doel, nodig, hoe, verliezen, kort ---------- */
 const RULES = {
   xq: {
-    doel: 'Een pubquiz vol kerstvragen. Wie de meeste punten heeft, is Kerstquizkampioen.',
+    doel: 'Een pubquiz over drank, de kroeg en kerst. Wie de meeste punten heeft, is Kerstquizkampioen.',
     nodig: ['2 of meer spelers, ieder met een eigen telefoon', 'Een drankje per speler'],
-    hoe: ['Er zijn 4 rondes met elk een eigen thema, zoals Kerstfilms of Kerstmuziek.', 'Elke ronde heeft 5 vragen. Je hebt 20 seconden om op je eigen telefoon het goede antwoord te kiezen.', 'Goed is 1 punt. De snelste met het goede antwoord krijgt een punt extra en deelt 2 slokken uit.', 'De laatste vraag van elke ronde telt dubbel: dubbele punten en dubbele slokken.'],
-    verlies: ['Fout of geen antwoord: 1 slok, bij de laatste vraag van de ronde 2.', 'Na de laatste vraag deelt de kampioen 5 slokken uit en drinkt wie onderaan staat 3 slokken.'],
-    kort: ['4 rondes, elk 5 kerstvragen', '20 seconden per vraag', 'Fout: 1 slok, snelste goed: 2 uitdelen', 'Laatste vraag van de ronde telt dubbel']
+    hoe: ['Er zijn 4 rondes met elk een eigen thema, zoals Glühwein en kerstdrank of Shotjes en sterk spul.', 'Elke ronde heeft 5 vragen. Je hebt 20 seconden om op je eigen telefoon het goede antwoord te kiezen.', 'Goed is 1 punt. De snelste met het goede antwoord krijgt een punt extra en deelt 2 slokken uit.', 'De laatste vraag van elke ronde telt dubbel: dubbele punten en dubbele slokken.', 'Na elke ronde is er een rondje van de zaak: de koploper deelt 3 slokken uit.'],
+    verlies: ['Fout of geen antwoord: 1 slok, bij de laatste vraag van de ronde 2.', 'Sta je na een ronde onderaan: 2 slokken.', 'Na de laatste vraag deelt de kampioen 5 slokken uit en drinkt wie onderaan staat 3 slokken.'],
+    kort: ['4 rondes, elk 5 vragen over drank en kerst', '20 seconden per vraag', 'Fout: 1 slok, snelste goed: 2 uitdelen', 'Onderaan na een ronde: 2 slokken']
   },
   hs: {
     doel: 'Schilder zo goed als je kunt op je telefoon. Twee manieren om te spelen: Schilderen en raden, of De Boodschapper.',

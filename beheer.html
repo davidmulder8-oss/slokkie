@@ -86,16 +86,41 @@ async function api(body){
   return j;
 }
 let LV = null;
+/* Klikken werkt meteen: de wijziging staat direct op het scherm en gaat op de achtergrond naar de server.
+   Het overzicht van de server loopt tot een minuut achter, dus een eigen wijziging blijft 5 minuten voorgaan op wat daar uit komt. */
+const HOLD = 5 * 6e4;
+let PD = {}; try{ PD = JSON.parse(localStorage.getItem('slokkie-beheer-pd') || '{}') || {}; }catch(e){}
+const pdSave = () => { try{ localStorage.setItem('slokkie-beheer-pd', JSON.stringify(PD)); }catch(e){} };
+function pdApply(){
+  if(!D) return;
+  let weg = 0; Object.keys(PD).forEach(k => { if(Date.now() - PD[k].at > HOLD){ delete PD[k]; weg = 1; } }); if(weg) pdSave();
+  D.orders.forEach(o => { const p = PD['o:' + o.id]; if(p) Object.assign(o, p.v); });
+  D.users.forEach(u => { const p = PD['u:' + u.n]; if(p) Object.assign(u, p.v); });
+}
+let rij = Promise.resolve(), wacht = 0;
+// patches: [sleutel, nieuwe waarden]. Mislukt het, dan gaat alles terug en zie je de melding
+function doe(patches, body){
+  const oud = patches.map(([k]) => [k, PD[k]]), vind = k => k[0] === 'o' ? D.orders.find(o => 'o:' + o.id === k) : D.users.find(u => 'u:' + u.n === k);
+  const was = patches.map(([k, v]) => { const x = vind(k), w = {}; if(x) Object.keys(v).forEach(f => w[f] = x[f]); return [k, w]; });
+  patches.forEach(([k, v]) => PD[k] = {at:Date.now(), v:Object.assign({}, (PD[k] || {}).v, v)});
+  err = ''; pdSave(); pdApply(); wacht++; render();
+  rij = rij.then(() => api(body)).then(() => { patches.forEach(([k]) => { if(PD[k]) PD[k].at = Date.now(); }); }).catch(e => {
+    oud.forEach(([k, p]) => { if(p) PD[k] = p; else delete PD[k]; });
+    was.forEach(([k, w]) => { const x = vind(k); if(x) Object.assign(x, w); });
+    err = 'Niet gelukt: ' + (e.message || 'geen verbinding') + '. Probeer het nog een keer.'; alert(err);
+  }).then(() => { wacht--; pdSave(); render(); });
+}
+window.addEventListener('beforeunload', e => { if(wacht){ e.preventDefault(); e.returnValue = ''; } });
 async function load(quiet){
   if(busy) return;
   busy = true; if(!quiet) render();
   // live spelers van de relay, los van het overzicht: als dit mislukt, laadt de rest gewoon
   const lv = fetch(API + '/live').then(r => r.json()).then(d => { LV = d; }).catch(() => {});
-  try{ D = await api({op:'overview'}); await lv; err = ''; localStorage.setItem('slokkie-beheer', KEY); }
+  try{ D = await api({op:'overview'}); pdApply(); await lv; err = ''; localStorage.setItem('slokkie-beheer', KEY); }
   catch(e){ err = e.message; if(/beheercode/.test(err)){ KEY = ''; localStorage.removeItem('slokkie-beheer'); D = null; } }
   busy = false; liveAt = Date.now();
   // tijdens typen in het zoekveld niet opnieuw tekenen, anders verspringt de cursor
-  if(quiet && document.activeElement && document.activeElement.id === 'q') return;
+  if(quiet && document.activeElement && (document.activeElement.id === 'q' || document.activeElement.tagName === 'SELECT')) return;
   if(quiet && window.scrollY > 0){ const y = window.scrollY; render(); window.scrollTo(0, y); } else render();
 }
 // live: elke 30 seconden vernieuwen zolang de pagina open en zichtbaar is
@@ -118,7 +143,14 @@ function partijen(days){
   const nn = g.filter(x => x.n), avg = nn.length ? sum(nn, x => x.n) / nn.length : 0, big = nn.reduce((a, x) => x.n > a.n ? x : a, {n:0});
   return {g, sizes, pairs, met, langs, avg, big};
 }
+// opnieuw tekenen zonder dat de pagina of een tabel verspringt
 function render(){
+  const y = window.scrollY, x = [...app.querySelectorAll('.wrap')].map(w => w.scrollLeft);
+  teken();
+  [...app.querySelectorAll('.wrap')].forEach((w, i) => { if(x[i]) w.scrollLeft = x[i]; });
+  if(y && Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);
+}
+function teken(){
   if(!KEY){
     app.innerHTML = `<form class="login" id="lf"><h1>Slokkie beheer</h1><p class="muted">Vul je beheercode in.</p>
       <input id="key" type="password" autocomplete="current-password" placeholder="Beheercode" aria-label="Beheercode">
@@ -217,12 +249,15 @@ function render(){
     const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'slokkie-emails-' + mlk + '-' + new Date().toISOString().slice(0, 10) + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
   const mb = $('#mails'); if(mb) mb.onclick = async () => { const l = [...new Set(us.map(u => u.mail).filter(m => typeof m==='string' && m))].join(', '); try{ await navigator.clipboard.writeText(l); mb.textContent = 'Gekopieerd'; }catch(e){ prompt('Kopieer de e-mailadressen:', l); } };
   const qi = $('#q'); qi.oninput = () => { clearTimeout(qi.t); qi.t = setTimeout(() => { q = qi.value; const p = qi.selectionStart; render(); const n = $('#q'); n.focus(); n.setSelectionRange(p, p); }, 250); };
-  app.querySelectorAll('[data-mark]').forEach(b => b.onclick = async () => {
-    if(b.dataset.st === 'unpaid' && !confirm('Niet betaald: dit account wordt geblokkeerd. Doorgaan?')) return;
-    b.disabled = true; try{ await api({op:'mark', id:b.dataset.mark, st:b.dataset.st}); await load(); }catch(e){ err = e.message; render(); }
+  app.querySelectorAll('[data-mark]').forEach(b => b.onclick = () => {
+    const st = b.dataset.st, o = D.orders.find(x => String(x.id) === b.dataset.mark); if(!o) return;
+    if(st === 'unpaid' && !confirm('Niet betaald: dit account wordt geblokkeerd. Doorgaan?')) return;
+    const ps = [['o:' + o.id, {st}]], u = D.users.find(x => x.n === o.n);
+    if(u) ps.push(['u:' + u.n, st === 'paid' ? (o.gift ? {blk:0} : {blk:0, tier:u.tier === 'vip' ? 'vip' : o.tier}) : (o.gift ? {blk:1} : {blk:1, tier:'', lt:''})]);
+    doe(ps, {op:'mark', id:o.id, st});
   });
-  app.querySelectorAll('[data-tier]').forEach(sel => sel.onchange = async () => {
-    sel.disabled = true; try{ await api({op:'user', n:sel.dataset.tier, act:'tier', tier:sel.value}); await load(); }catch(e){ err = e.message; render(); }
+  app.querySelectorAll('[data-tier]').forEach(sel => sel.onchange = () => {
+    const tier = sel.value; sel.blur(); doe([['u:' + sel.dataset.tier, tier ? {tier} : {tier:'', lt:''}]], {op:'user', n:sel.dataset.tier, act:'tier', tier});
   });
   // resetlink: werkt ook als de mail niet aankomt. 24 uur geldig, één keer te gebruiken
   app.querySelectorAll('[data-rl]').forEach(b => b.onclick = async () => {
@@ -232,9 +267,9 @@ function render(){
     catch(e){ alert(e.message); }
     b.disabled = false;
   });
-  app.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => {
-    if(b.dataset.act === 'block' && !confirm('Account blokkeren? De speler ziet de poortwachter.')) return;
-    b.disabled = true; try{ await api({op:'user', n:b.dataset.u, act:b.dataset.act}); await load(); }catch(e){ err = e.message; render(); }
+  app.querySelectorAll('[data-act]').forEach(b => b.onclick = () => {
+    const act = b.dataset.act; if(act === 'block' && !confirm('Account blokkeren? De speler ziet de poortwachter.')) return;
+    doe([['u:' + b.dataset.u, act === 'block' ? {blk:1, tier:'', lt:''} : {blk:0}]], {op:'user', n:b.dataset.u, act});
   });
 }
 render(); if(KEY) load();
