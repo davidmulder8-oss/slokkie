@@ -1,5 +1,11 @@
 /* Slokkie: Engels woordenboek (Nederlands → Engels), gebruikt door taal.js */
 window.SLOKKIE_EN = {
+
+"Slokkie wordt Hertogen":"Slokkie becomes Hertogen",
+"Je account en Premium gaan mee":"Your account and Premium come along",
+"Binnenkort krijgt Slokkie een nieuwe naam: Hertogen":"Slokkie is getting a new name soon: Hertogen",
+"Je vindt ons gewoon op slokkiespel.nl, zoals je gewend bent":"You will still find us at slokkiespel.nl, just like you are used to",
+"Je account, Premium of VIP, munten en vrienden gaan straks gewoon mee":"Your account, Premium or VIP, coins and friends will simply come along",
 "Ranglijst":"Leaderboard",
 "Meeste potjes":"Most games",
 "Geen titel":"No title",
