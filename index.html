@@ -3110,10 +3110,18 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 @media (prefers-reduced-motion:reduce){.wint-s{animation:none}}
 .wint-h{display:grid;justify-items:center;text-align:center;gap:4px;margin:0 0 14px}
 .wint-l{padding:5px 12px;border-radius:999px;background:#8e2a24;color:#fff;border:1.5px solid #f3d68a;font:800 12px/1 Figtree,sans-serif}
-.wint-h b{margin-top:4px;font:700 34px/1 "Grenze Gotisch",Grenze,serif!important;color:#fff!important}
+.wint-h b{margin-top:20px;font:700 34px/1 "Grenze Gotisch",Grenze,serif!important;color:#fff!important}
 .wint-h small{font:600 14px/1.35 Figtree,sans-serif;color:#dcebf8;max-width:280px;text-wrap:balance}
 .wint .sbcard{margin-bottom:12px}
-.wint-t{margin:10px 0 0;text-align:center;font:700 12.5px/1.3 Figtree,sans-serif;color:#fff}
+.wint-d{position:absolute;z-index:1;pointer-events:none;display:block}
+.wint-d.boom{left:16px;top:35px;width:38px}.wint-d.stok{right:14px;top:36px;width:45px}
+.wint-d.stok svg{transform-origin:50% 90%;animation:wintwieg 4s ease-in-out infinite alternate}.wint-d svg{display:block;width:100%;height:auto;overflow:visible}
+@keyframes wintwieg{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
+.wint-lamp{animation:wintlamp 1.6s steps(2,jump-none) infinite alternate}.wint-lamp.b{animation-delay:-1.6s}
+@keyframes wintlamp{from{opacity:1}to{opacity:.35}}
+.wint-g{position:relative;height:76px;margin:-16px -14px -14px}.wint-g>svg{position:absolute;left:0;bottom:0;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.wint-d.stok svg,.wint-lamp{animation:none}}
+.wint-t{position:relative;z-index:1;margin:10px 0 0;text-align:center;font:700 12.5px/1.3 Figtree,sans-serif;color:#fff}
 /* Kleine tekst los op de achtergrond: zacht randje zodat de tekening er niet doorheen loopt */
 .sbcat,.sbcat small,.hsec,.hsec+.sub,.acount{text-shadow:0 0 3px #d6c194,0 0 6px #d6c194,0 0 10px #d6c194}
 .sbcat small,.acount{color:#3f3122!important}
@@ -3510,7 +3518,7 @@ const vipEarly = k => { const M = MODES[k]; return !!(M && M.vip && today() < M.
 /* Updatelog: elke 1e van de maand een update. Nieuwste bovenaan. */
 const UPDATES = [
   {d:'2026-12-25', t:'Slokkie wordt Hertogen', items:['Binnenkort krijgt Slokkie een nieuwe naam: Hertogen','Je vindt ons gewoon op slokkiespel.nl, zoals je gewend bent','Je account, Premium of VIP, munten en vrienden gaan straks gewoon mee']},
-  {d:'2026-12-25', t:'Winterspecial', items:['Bovenaan de spellen staat nu de winterspecial met de Kerstquiz, tot en met 6 januari','De Kerstquiz gaat nu vooral over drank: ruim 120 vragen over glühwein, bier, shotjes en cocktails, maar ook oud en nieuw, carnaval en foute feestnummers','Nieuw na elke ronde: rondje van de zaak. Wie onderaan staat drinkt 2, de koploper deelt 3 uit']},
+  {d:'2026-12-25', t:'Winterspecial', items:['Bovenaan de spellen staat nu de winterspecial met de Kerstquiz, met kerstbomen en zuurstokken, tot en met 6 januari','De Kerstquiz gaat nu vooral over drank: ruim 120 vragen over glühwein, bier, shotjes en cocktails, maar ook oud en nieuw, carnaval en foute feestnummers','Nieuw na elke ronde: rondje van de zaak. Wie onderaan staat drinkt 2, de koploper deelt 3 uit']},
   {d:'2026-12-25', t:'Warmere kleur', items:['Nieuwe, donkerdere perkamenttekening op de achtergrond','Het beige is overal warmer en donkerder, in de app en op de speluitleg','Goud, groen en grijze tekst zijn meegegaan, zodat alles goed leesbaar blijft','De achtergrond is scherper en zoomt niet meer in tijdens het scrollen']},
   {d:'2026-12-24', t:'Inloggen met je e-mail', items:['Log in met je naam of je e-mailadres, handig als je je naam vergeten bent','Wachtwoord vergeten zegt het nu eerlijk als er even geen mail verstuurd kan worden, met wat je dan kunt doen']},
   {d:'2026-12-24', t:'Titels en ranglijst', items:['Met Premium of VIP verdien je een titel met elk potje: van Schildknaap via Ridder tot Hertog','Premium krijgt een zilveren krans om zijn profiel, VIP een gouden. Iedereen in de lobby en bij je vrienden ziet hem','Nieuw onder Vrienden: de Ranglijst. Zie wie van jullie deze week, deze maand of ooit de meeste potjes speelde']},
@@ -8913,9 +8921,14 @@ function bannerCard(k, on, act, top){
 // Winterspecial bovenaan de spellen, tot en met 6 januari. Daarna staat de Kerstquiz weer gewoon tussen de rest
 const WINTER = {k:'xq', tot:Date.parse('2027-01-07T00:00:00+01:00')};
 const winterOn = () => Date.now() < WINTER.tot;
-const winterVak = kaart => `<section class="wint" aria-label="Winterspecial"><i class="wint-s" aria-hidden="true"></i><i class="wint-s b" aria-hidden="true"></i>
+// kerstboom en zuurstok, getekend in de stijl van het spel
+const W_BOOM = `<path d="M21 62h8v9h-8z" fill="#7a4a22"/><path d="M25 8 38 27h-6l10 16h-7l11 20H4l11-20H8l10-16h-6z" fill="#2f7a4a"/><path d="M25 8 38 27c-4 3-7-1-10 1s-7 2-9-1-4 1-7 0zM18 27h-.1L8 43c4 3 7-1 11 1s8 2 11-1 8 3 12 0L32 27" fill="#fff" stroke="none" opacity=".28"/><path d="M25 8 38 27h-6l10 16h-7l11 20H4l11-20H8l10-16h-6z" fill="none"/><path d="m25 0 2.4 5 5.4.7-4 3.8 1 5.4L25 12.300l-4.800 2.600 1-5.400-4-3.800 5.400-.7z" fill="#f0bf3f" stroke-width="1.500"/><g stroke-width="1.300"><g class="wint-lamp"><circle cx="21" cy="24" r="2.600" fill="#d8332b"/><circle cx="33" cy="39" r="2.600" fill="#f0bf3f"/><circle cx="15" cy="56" r="2.800" fill="#3d7fd0"/></g><g class="wint-lamp b"><circle cx="18" cy="40" r="2.600" fill="#3d7fd0"/><circle cx="27" cy="50" r="2.800" fill="#d8332b"/><circle cx="37" cy="57" r="2.800" fill="#f0bf3f"/></g></g>`;
+const W_STOK = `<g fill="none" stroke-linecap="round"><path d="M8 62V19a10 10 0 0 1 20 0v5" stroke="#2a1f14" stroke-width="12"/><path d="M8 62V19a10 10 0 0 1 20 0v5" stroke="#fff" stroke-width="8.500"/><path d="M8 62V19a10 10 0 0 1 20 0v5" stroke="#cf2e2a" stroke-width="8.500" stroke-linecap="butt" stroke-dasharray="6 6.500"/></g>`;
+const wBoom = t => `<g transform="${t}" stroke="#2a1f14" stroke-width="2" stroke-linejoin="round">${W_BOOM}</g>`, wStok = t => `<g transform="${t}">${W_STOK}</g>`;
+const winterGrond = () => `<svg viewBox="0 0 360 76" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${wBoom('translate(4 2) scale(.94)')}${wBoom('translate(46 24) scale(.62)')}${wStok('translate(84 34) scale(.56) rotate(-8 8 62)')}${wStok('translate(258 34) scale(.56) rotate(8 8 62)')}${wBoom('translate(284 24) scale(.62)')}${wBoom('translate(310 2) scale(.94)')}<path d="M0 66q45-14 90-5t90 2 90-3 90 6v12H0z" fill="#fff"/></svg>`;
+const winterVak = kaart => `<section class="wint" aria-label="Winterspecial"><i class="wint-s" aria-hidden="true"></i><i class="wint-s b" aria-hidden="true"></i><i class="wint-d boom" aria-hidden="true"><svg viewBox="0 0 50 72">${wBoom('')}</svg></i><i class="wint-d stok" aria-hidden="true"><svg viewBox="0 0 62 72"><g transform="rotate(-18 31 40)">${wStok('translate(5 2)')}</g><g transform="translate(62 0) scale(-1 1) rotate(-18 31 40)">${wStok('translate(5 2)')}</g></svg></i>
   <svg class="wint-cap" viewBox="0 0 400 34" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0h400v14c-9 0-12 9-21 9s-12-7-22-7-14 15-26 15-13-13-25-13-15 7-26 7-13-11-25-11-15 17-28 17-14-14-26-14-14 6-25 6-13-9-24-9-14 13-26 13-13-11-24-11-13 9-25 9-15-13-27-13-13 11-24 11S12 14 0 14z" fill="#fff"/></svg>
-  <div class="wint-h"><span class="wint-l">Winterspecial</span><b>Proost op de winter</b><small>Glühwein, bier en shotjes. Hoeveel weet jij van drank?</small></div>${kaart}<p class="wint-t">Nog te spelen tot en met 6 januari</p></section>`;
+  <div class="wint-h"><span class="wint-l">Winterspecial</span><b>Proost op de winter</b><small>Glühwein, bier en shotjes. Hoeveel weet jij van drank?</small></div>${kaart}<p class="wint-t">Nog te spelen tot en met 6 januari</p><div class="wint-g">${winterGrond()}</div></section>`;
 function gameList(act, sel, top){
   const wint = winterOn() && MODES[WINTER.k], all = ALLG().filter(k => k!==top && !(wint && k===WINTER.k)), nieuw = all.filter(k => vipEarly(k));
   const sec = (t, sub, ks) => ks.length ? `<h3 class="sbcat">${t}${sub ? `<small>${sub}</small>` : ''}</h3><div class="sblist">${ks.map(k => bannerCard(k, sel===k, act(k))).join('')}</div>` : '';
