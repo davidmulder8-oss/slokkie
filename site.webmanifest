@@ -3,8 +3,8 @@
  "short_name": "Slokkie",
  "start_url": "/",
  "display": "standalone",
- "background_color": "#e5d3ab",
- "theme_color": "#e5d3ab",
+ "background_color": "#dac496",
+ "theme_color": "#dac496",
  "lang": "nl",
  "icons": [
   {
