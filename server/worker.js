@@ -9,6 +9,7 @@
      w:<naam>                     wachttijd tussen twee resetmails
      o:<tijd>-<rnd>               bestelling Premium/VIP {nm, n, tier, bn, email, addr, at, st:'open'|'paid'|'unpaid'}
      d:<datum>                    potjes die dag {t, m:{spel:aantal}, u:{naam:aantal}, l:{taal:aantal}, g:[{at, m, h, n, ps:[namen], l}]}
+     v:<datum>                    (in de Teller) bezoekers en reclame die dag, alleen aantallen {v, p, am, a:{bron:aantal}}
      p:<token>                    pushabonnement voor het Koninklijk Bevel {endpoint} (60 dagen)
      pr:<token>                   wachttijd tussen twee bevel-meldingen (2 minuten)
    Pushmeldingen gebruiken de geheimen VAPID_PUB en VAPID_KEY (aanmaken met tools/push-sleutels.mjs).
@@ -151,6 +152,8 @@ async function mail(env, to, name, link){
   return r.ok;
 }
 
+// waar een reclame vandaan komt. Nieuwe adverteerder in index.html (ADS)? Zet zijn id er hier bij
+const ADV_BRON = ['google', 'maas', 'muldex', 'vrij'];
 const lastDays = n => { const now = Date.now(), f = new Intl.DateTimeFormat('en-CA', {timeZone:'Europe/Amsterdam', year:'numeric', month:'2-digit', day:'2-digit'}); return Array.from({length:n}, (_, i) => f.format(new Date(now - i * 864e5))); };
 // samenvatting van een bestelling, past ruim binnen de 1024 bytes van KV
 const orderMeta = o => { const m = {nm:o.nm, n:o.n, tier:o.tier, bn:o.bn, email:o.email, addr:o.addr, at:o.at, st:o.st, done:o.done || 0, gift:o.gift || 0, code:o.code || ''}; while(new TextEncoder().encode(JSON.stringify(m)).length > 1000) m.addr = String(m.addr || '').slice(0, Math.max(0, String(m.addr || '').length - 40)); return m; };
@@ -266,6 +269,15 @@ export default {
       // tellen gebeurt in een Durable Object: nooit dubbel schrijven, ook niet als honderden groepen tegelijk starten
       await teller(env, {op:'play', day, mode, who, lang, g:{at:Date.now(), m:mode, h:who, n:Math.max(ps.length, Math.min(99, +b.n || 0)), ps, l:lang}});
       if(cur){ cur.plays = (cur.plays || 0) + 1; cur.last = Date.now(); await save(env, cur._n, cur); }
+      return json({ok:true}, 200, cors);
+    }
+
+    // bezoekersteller (tel.js): alleen aantallen per dag. Bewust geen IP-adres, naam, apparaat of tijdstip lezen of bewaren
+    if(path === '/tel'){
+      if(!ORIGINS.includes(origin)) return json({err:'nee'}, 403, cors);
+      if(b.s !== 'v' && b.s !== 'a') return json({err:'bad'}, 400, cors);
+      if(b.s === 'a' && !ADV_BRON.includes(b.b)) return json({err:'bad'}, 400, cors);
+      await teller(env, {op:'tel', day:nlDay().date, s:b.s, n:b.n === 1 ? 1 : 0, b:b.b});
       return json({ok:true}, 200, cors);
     }
 
@@ -399,7 +411,8 @@ export default {
         orders.sort((a, c) => c.at - a.at); orders.splice(1000);
         // partijen alleen van de laatste 14 dagen meesturen, de tellingen van alle 30
         const days = (await teller(env, {op:'days', dates:lastDays(30)})).map((d, i) => i < 14 ? d : Object.assign({}, d, {g:[]}));
-        return json({ok:true, users, orders, days}, 200, cors);
+        const tel = await teller(env, {op:'telDagen', dates:lastDays(30)});
+        return json({ok:true, users, orders, days, tel}, 200, cors);
       }
       if(b.op === 'mark'){
         const o = await env.ACC.get('o:' + b.id, 'json'); if(!o) return json({err:'Bestelling niet gevonden.'}, 404, cors);
@@ -675,6 +688,18 @@ export class Teller {
       // oude dagen opruimen (na 400 dagen)
       if(Math.random() < .01){ const oud = await this.ctx.storage.list({prefix:'d:', end:'d:' + new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10)}); if(oud.size) await this.ctx.storage.delete([...oud.keys()]); }
       return Response.json({ok:true});
+    }
+    // bezoekers en reclame: v = bezoekers, p = keer geopend, am = mensen die reclame zagen, a = getoonde reclames per bron
+    if(b.op === 'tel'){
+      const k = 'v:' + b.day, d = (await this.ctx.storage.get(k)) || {v:0, p:0, am:0, a:{}};
+      if(b.s === 'v'){ d.p++; d.v += b.n; } else { d.a[b.b] = (d.a[b.b] || 0) + 1; d.am += b.n; }
+      await this.ctx.storage.put(k, d);
+      if(Math.random() < .005){ const oud = await this.ctx.storage.list({prefix:'v:', end:'v:' + new Date(Date.now() - 400 * 864e5).toISOString().slice(0, 10)}); if(oud.size) await this.ctx.storage.delete([...oud.keys()].slice(0, 128)); }
+      return Response.json({ok:true});
+    }
+    if(b.op === 'telDagen'){
+      const m = await this.ctx.storage.get(b.dates.map(d => 'v:' + d));
+      return Response.json(b.dates.map(date => Object.assign({date}, m.get('v:' + date) || {leeg:1, v:0, p:0, am:0, a:{}})));
     }
     if(b.op === 'days'){
       const out = [];

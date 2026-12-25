@@ -68,6 +68,17 @@ a.mail{color:var(--wine);font-weight:700;word-break:break-all}
 .ppl{display:flex;flex-wrap:wrap;gap:4px}
 .ppl span{background:rgba(74,50,24,.08);border-radius:999px;padding:1px 8px;font-size:13px}
 .ppl span.h{background:#f3dc9b;color:#6b4a07;font-weight:700}
+.dagk{display:flex;align-items:center;gap:8px;margin:28px 0 10px;flex-wrap:wrap}
+.dagk h2{margin:0;flex:1 1 auto}
+.dagk button{min-width:44px;min-height:44px}
+.dagk b{min-width:128px;text-align:center}
+.chart button{flex:1;min-width:0;height:100%;min-height:0;padding:0;border:0;border-radius:3px;background:none;display:flex;align-items:flex-end}
+.chart button i{display:block;width:100%;min-height:2px;border-radius:3px 3px 0 0;background:var(--wine);opacity:.45}
+.chart button.on i,.chart button:hover i{opacity:1}
+.chart button.z i{background:var(--mute);opacity:.25}
+@media(max-width:700px){.dagk h2{flex-basis:100%}.dagk b{flex:1}}
+.telt th{white-space:normal;text-align:right;vertical-align:bottom;font-size:13px}.telt th:first-child{text-align:left}.telt td:first-child{white-space:nowrap}
+tr.on td{background:rgba(140,29,44,.07);font-weight:700}
 </style>
 </head>
 <body>
@@ -143,6 +154,27 @@ function partijen(days){
   const nn = g.filter(x => x.n), avg = nn.length ? sum(nn, x => x.n) / nn.length : 0, big = nn.reduce((a, x) => x.n > a.n ? x : a, {n:0});
   return {g, sizes, pairs, met, langs, avg, big};
 }
+// bezoekers en reclame per dag: alleen aantallen, van tel.js
+let telDag = '';
+const BRON = {google:'Google', maas:'Eetcafé Maas en Vrienden', muldex:'Muldex', vrij:'Eigen oproep om te adverteren'};
+const dagNaam = (d, i) => i === 0 ? 'Vandaag' : i === 1 ? 'Gisteren' : new Date(d + 'T12:00').toLocaleDateString('nl-NL', {weekday:'short', day:'numeric', month:'short'});
+function telHtml(rank){
+  const T = D.tel; if(!T || !T.length) return '';
+  const i = Math.max(0, T.findIndex(d => d.date === telDag)), d = T[i], adv = x => sum(Object.values(x.a || {}), v => v), mx = Math.max(1, ...T.map(x => x.v));
+  const vol = T.filter(x => !x.leeg), pct = d.v ? Math.min(100, Math.round(d.am / d.v * 100)) + '% van de bezoekers' : '';
+  return `<div class="dagk"><h2>Bezoekers en reclame</h2><button data-tel="${i + 1}" ${i >= T.length - 1 ? 'disabled' : ''} aria-label="Dag eerder">&lsaquo;</button><b>${dagNaam(d.date, i)}</b><button data-tel="${i - 1}" ${i ? '' : 'disabled'} aria-label="Dag later">&rsaquo;</button></div>
+  <div class="stats" style="margin-top:0">
+    <div class="stat"><small>Bezoekers</small><b>${d.leeg ? '-' : d.v}</b><small>Elk apparaat telt 1 keer per dag</small></div>
+    <div class="stat"><small>Pagina's geopend</small><b>${d.leeg ? '-' : d.p}</b></div>
+    <div class="stat"><small>Mensen die reclame zagen</small><b>${d.leeg ? '-' : d.am}</b><small>${pct}</small></div>
+    <div class="stat"><small>Reclames getoond</small><b>${d.leeg ? '-' : adv(d)}</b></div>
+  </div>
+  <div class="two" style="margin-top:10px"><div class="card"><small class="muted">Bezoekers per dag, tik op een dag</small><div class="chart">${T.map((x, n) => `<button data-tel="${n}" class="${n === i ? 'on' : ''} ${x.v ? '' : 'z'}" title="${dagNaam(x.date, n)}: ${x.v}" aria-label="${dagNaam(x.date, n)}: ${x.v} bezoekers"><i style="height:${x.v / mx * 100}%"></i></button>`).reverse().join('')}</div>
+    <div class="axis"><span>${T[T.length - 1].date.slice(8)}-${T[T.length - 1].date.slice(5, 7)}</span><span>vandaag</span></div></div>
+    <div class="card"><small class="muted">Getoond per adverteerder, ${dagNaam(d.date, i).toLowerCase()}</small>${adv(d) ? rank(Object.fromEntries(Object.entries(d.a).map(([k, v]) => [BRON[k] || k, v]))) : '<p class="muted">Nog geen reclame getoond.</p>'}</div></div>
+  ${vol.length ? `<div class="card wrap" style="margin-top:10px"><table class="telt"><tr><th>Dag</th><th>Bezoe&shy;kers</th><th>Pagina's geopend</th><th>Zagen reclame</th><th>Reclames getoond</th></tr>${T.map((x, n) => x.leeg ? '' : `<tr class="${n === i ? 'on' : ''}"><td>${dagNaam(x.date, n)}</td><td class="n">${x.v}</td><td class="n">${x.p}</td><td class="n">${x.am}</td><td class="n">${adv(x)}</td></tr>`).join('')}</table></div>` : ''}
+  <p class="muted">Telt zonder iemand te volgen: we bewaren alleen aantallen. Apparaten waarop je hier bent ingelogd tellen niet mee.</p>`;
+}
 // opnieuw tekenen zonder dat de pagina of een tabel verspringt
 function render(){
   const y = window.scrollY, x = [...app.querySelectorAll('.wrap')].map(w => w.scrollLeft);
@@ -190,6 +222,7 @@ function teken(){
     <div class="stat"><small>Premium of VIP</small><b>${paying}</b></div>
     <div class="stat"><small>Open bestellingen</small><b>${open}</b></div>
   </div>
+  ${telHtml(rank)}
   <h2>Potjes per dag</h2>
   <div class="card"><div class="chart">${rev.map(d => `<div class="${d.t ? '' : 'z'}" style="height:${d.t / mx * 100}%" data-t="${d.date.slice(8)}-${d.date.slice(5, 7)}: ${d.t}"></div>`).join('')}</div>
     <div class="axis"><span>${rev[0].date.slice(8)}-${rev[0].date.slice(5, 7)}</span><span>vandaag</span></div></div>
@@ -230,6 +263,7 @@ function teken(){
       <td><div class="acts">${u.blk ? `<button class="ok" data-u="${esc(u.n)}" data-act="unblock">Vrijgeven</button>` : `<button class="no" data-u="${esc(u.n)}" data-act="block">Blokkeren</button>`}<button data-rl="${esc(u.n)}" title="Maakt een link waarmee deze speler een nieuw wachtwoord kiest. Stuur hem zelf via WhatsApp of DM">Resetlink</button>
         <select data-tier="${esc(u.n)}" aria-label="Status van ${esc(u.nm)}"><option value="" ${!u.tier ? 'selected' : ''}>Gratis</option><option value="premium" ${u.tier === 'premium' ? 'selected' : ''}>Premium</option><option value="vip" ${u.tier === 'vip' ? 'selected' : ''}>VIP</option></select></div></td></tr>`).join('')}</table></div>`;
   $('#rl').onclick = () => load();
+  app.querySelectorAll('[data-tel]').forEach(b => b.onclick = () => { const x = D.tel[+b.dataset.tel]; if(x){ telDag = +b.dataset.tel ? x.date : ''; render(); } });
   $('#lo').onclick = () => { KEY = ''; D = null; localStorage.removeItem('slokkie-beheer'); render(); };
   const ag = $('#acgo'); if(ag) ag.onclick = async () => {
     if(acBusy) return;

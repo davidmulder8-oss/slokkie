@@ -81,6 +81,7 @@ ${body}
 ${allNav()}
 </main>
 <footer>Slokkie is een gratis drankspellen-app voor 18+, iedereen speelt op de eigen telefoon. Drink bewust: niemand hoeft te drinken, een slok water mag altijd en rijd nooit onder invloed. <a href="/">slokkiespel.nl</a> · <a href="/spellen/">Alle drankspellen</a> · Een app van <a href="https://muldex.nl">Muldex</a></footer>
+<script src="/tel.js?v=1" defer></script>
 </body>
 </html>
 `;

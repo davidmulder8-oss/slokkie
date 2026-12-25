@@ -3198,7 +3198,7 @@ body:before{top:0!important;left:0!important;right:auto!important;bottom:auto!im
 <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js"></script>
-<script src="taal.js?v=49"></script>
+<script src="taal.js?v=50"></script>
 <script src="vragen.js?v=30"></script>
 <script src="minigames.js?v=30"></script>
 <script src="doenofwaarheid.js?v=30"></script>
@@ -10775,7 +10775,7 @@ function gadBreak(name, klaar){
     if(isPrem() || !GAD.amKlaar || Date.now() - (GAD.amAt || 0) < 90000){ amobLaad(); klaar(false); return; }
     GAD.amKlaar = 0; GAD.on = true; musLast = null; if(MUS.el) try{ MUS.el.pause(); }catch(e){}
     let af = false; const einde = v => { if(af) return; af = true; GAD.on = false; musLast = null; GAD.amAt = Date.now(); [h1, h2].forEach(h => h && h.then && h.then(x => x.remove()).catch(() => {})); amobLaad(); klaar(v); };
-    const h1 = GAD.am.addListener('interstitialAdDismissed', () => einde(true)), h2 = GAD.am.addListener('interstitialAdFailedToShow', () => einde(false));
+    const h1 = GAD.am.addListener('interstitialAdDismissed', () => { if(window.telAdv) telAdv('google'); einde(true); }), h2 = GAD.am.addListener('interstitialAdFailedToShow', () => einde(false));
     GAD.am.showInterstitial().catch(() => einde(false));
     return;
   }
@@ -10783,7 +10783,7 @@ function gadBreak(name, klaar){
   let gezien = false, af = false; const einde = v => { if(af) return; af = true; GAD.on = false; musLast = null; klaar(v); };
   try{
     window.adBreak({type:'next', name,
-      beforeAd:() => { gezien = true; GAD.on = true; musLast = null; if(MUS.el) try{ MUS.el.pause(); }catch(e){} },
+      beforeAd:() => { gezien = true; if(window.telAdv) telAdv('google'); GAD.on = true; musLast = null; if(MUS.el) try{ MUS.el.pause(); }catch(e){} },
       afterAd:() => { GAD.on = false; musLast = null; },
       adBreakDone:info => einde(gezien && info && info.breakStatus==='viewed')});
   }catch(e){ einde(false); }
@@ -10818,6 +10818,7 @@ function adShow(na, gNaam){
 }
 function adShowEigen(na){
   const kind = adPick(), ad = ADS.find(a => a.id===kind);
+  if(window.telAdv) telAdv(kind);
   ui.ad = {end:Date.now() + AD_SEC * 1000, kind, na:!!na, v:ad && ad.vids ? ad.vids[Math.floor(Math.random() * ad.vids.length)] : ''}; render();
   clearInterval(adShow.t);
   // de html van de advertentie blijft gelijk (anders begint het filmpje opnieuw); aftellen en balk gaan hier
@@ -11641,6 +11642,7 @@ const CK_PARTS = [
     : ['Geen volgcookies', 'Slokkie zet geen cookies van Google Analytics, Facebook of andere volgdiensten. We bouwen geen profiel van je op en verkopen niks door. De advertenties in Slokkie volgen je niet: het zijn gewone plaatjes met een link.'],
   ['Op je telefoon', 'In de opslag van je browser bewaren we wat nodig is om te spelen: je profiel (naam, foto, jongen of meisje en je statistieken), een versleutelde controle van je wachtwoord, dat je ingelogd blijft, je taal, geluid en muziek, je laatste spel zodat je terug kunt komen, en of je Premium of VIP hebt. Dit blijft op je telefoon. Wissen kan door uit te loggen of je browsergegevens te wissen.'],
   ['Op onze server', 'Op onze server (bij Cloudflare) staan je naam, je e-mailadres, een sleutel van je account (niet je wachtwoord), je vriendencode, munten, aankopen en naamwijzigingen. Per potje bewaren we wanneer het was, welk spel, de namen van de spelers en de taal. Dat gebruiken we voor statistieken, zoals welke spellen populair zijn.'],
+  ['Bezoekers tellen', 'We tellen per dag hoeveel mensen Slokkie openen en hoeveel er een reclame zien. Daarvoor onthoudt je telefoon alleen de datum van vandaag en dat je al geteld bent, zodat we je niet dubbel tellen. Op onze server staan alleen aantallen: geen naam, geen IP-adres en niks waarmee we je kunnen herkennen.'],
   ['Je e-mailadres', 'We gebruiken je e-mailadres om je wachtwoord terug te zetten als je het vergeet (die mail gaat via Brevo) en om je persoonlijk te mailen als dat nodig is, bijvoorbeeld over je account, een bestelling of een belangrijke wijziging. Geen nieuwsbrief of reclame zonder dat je daar zelf om vraagt.'],
   ['Bestellingen', 'Koop je Premium of VIP, dan bewaren we de naam op je bankrekening, je e-mailadres en je adres, om je betaling te controleren. Betalen gaat via een betaalverzoek van de Rabobank. Wij zien je bankgegevens alleen zoals ze bij de betaling staan.'],
   ['Samen spelen', 'Om telefoons met elkaar te verbinden gebruikt Slokkie PeerJS en openbare servers van EMQX en HiveMQ. Die diensten en je medespelers kunnen daarbij je IP-adres zien. Een reservekopie van je account gaat daar versleuteld overheen, zodat je op een andere telefoon kunt inloggen.'],
@@ -11664,5 +11666,6 @@ Object.assign(A, {
 });
 })();
 </script>
+<script src="/tel.js?v=1" defer></script>
 </body>
 </html>
