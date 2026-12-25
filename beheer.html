@@ -199,7 +199,7 @@ function teken(){
   const rank = (o, n = 10) => { const e = Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, n), mx = e.length ? e[0][1] : 1;
     return e.length ? `<div class="rank">${e.map(([k, v]) => `<div><span>${esc(k)}</span><b>${v}</b><i><b style="width:${v / mx * 100}%"></b></i></div>`).join('')}</div>` : '<p class="muted">Nog geen potjes.</p>'; };
   const rev = days.slice().reverse(), mx = Math.max(1, ...rev.map(d => d.t));
-  const PT = partijen(days), today0 = PT.g.filter(x => x.date === today.date).length, smx = Math.max(1, ...Object.values(PT.sizes));
+  const PT = partijen(days), sp7 = new Set(PT.g.filter(x => now - x.at < 7 * 864e5).flatMap(x => (x.ps || []).map(v => v.trim().toLowerCase()).filter(Boolean))).size, today0 = PT.g.filter(x => x.date === today.date).length, smx = Math.max(1, ...Object.values(PT.sizes));
   const metTop = n => { const m = PT.met[String(n).toLowerCase()]; if(!m) return ''; return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${esc(k)} <span class="muted">${v}x</span>`).join(', '); };
   const ql = q.toLowerCase();
   // e-maillijst: alle accounts met een e-mailadres, plus adressen uit bestellingen
@@ -218,7 +218,8 @@ function teken(){
     <div class="stat"><small>Potjes deze 7 dagen</small><b>${sum(wk, d => d.t)}</b></div>
     <div class="stat"><small>Potjes 30 dagen</small><b>${sum(days, d => d.t)}</b></div>
     <div class="stat"><small>Accounts</small><b>${users.length}</b></div>
-    <div class="stat"><small>Actief deze week</small><b>${act7}</b></div>
+    <div class="stat"><small>Hosts</small><b>${act7}</b><small>Startten deze week een potje</small></div>
+    <div class="stat"><small>Gespeeld deze week</small><b>${sp7}</b><small>Iedereen die meedeed, geteld op naam</small></div>
     <div class="stat"><small>Premium of VIP</small><b>${paying}</b></div>
     <div class="stat"><small>Open bestellingen</small><b>${open}</b></div>
   </div>
