@@ -1,0 +1,1 @@
+window.JARVIS_CFG = {"relay":"wss://slokkie-acc.slokkie.workers.dev/mq","kanaal":"JRVS","sleutel":{"kty":"EC","crv":"P-256","x":"9_7KzDFKTFKx_IGYNkM4NHv15nYmFkyxbONYZ3tijAo","y":"csefbPM3ZsGes0nT0A0lJ95v_6AjhElyTlChVv7BjSc"}};
